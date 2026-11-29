@@ -103,7 +103,10 @@ Jedna stránka, žádný build step, žádné frameworky.
 - `src/worker.js` — servíruje `public/` + bezpečnostní hlavičky + `POST /api/poptavka` + `/api/kniha`
   + přesměrování podle jazyka (`PAGES`, `languageRedirect`)
 - Zkracovač `indg.cz` (+ `www.`, zóna ve stejném CF účtu, registrace Subreg): stejný Worker,
-  `indg.cz/<cesta>` → 302 na `indigostudio.cz/<cesta>`; vlastní zkratky v `SHORT_LINKS` (`src/worker.js`)
+  `indg.cz/<cesta>` → 302 na `indigostudio.cz/<cesta>`; vlastní zkratky v `SHORT_LINKS` (`src/worker.js`).
+  Nameservery: Cloudflare přiděluje každé zóně vlastní dvojici — `indg.cz` má `alex`/`grace` ve vlastní
+  sadě u Subregu (`SUB-20261129121702`), `indigostudio.cz` má `selah`/`syeef` (`SUB-20240522152301`).
+  Volba Subregu „DNS přesměrování na Cloudflare" dá doméně tu druhou sadu a zóna pak zůstane „pending".
 - Online nástroje (`nastroje.`, subdomény nástrojů, `ceska-republika.`) tady nejsou: žijí
   v repozitáři `IndigoStudioCZ/nastroje` (`~/nastroje.indigostudio.cz`) na vlastním Workeru
   `nastroje`. Jejich domény do `wrangler.toml` nepřidávat — nasazení vizitky by si je přetáhlo.
