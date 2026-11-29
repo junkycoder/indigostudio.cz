@@ -84,23 +84,54 @@
     log.scrollTop = 0;
   }
 
-  // ---- „Celá historie" z úvodu: menší samostatné okno jako u starých webových chatů ----
-  // Na telefonu, s modifikátorem (nová karta) nebo při zablokovaném okně se odkaz otevře normálně.
+  // ---- „Celá historie" z úvodu: kniha v menším samostatném okně jako u starých webových chatů ----
+  // Chrome a Edge: okno „obraz v obraze" (Document Picture-in-Picture) — bez adresního řádku, drží se
+  // nad ostatními okny, uvnitř je stránka knihy v režimu okna (?okno=1) v rámu přes celé okno.
+  // Ostatní prohlížeče: vyskakovací okno. Na telefonu, s modifikátorem (nová karta) nebo když se okno
+  // otevřít nepodaří, se odkaz otevře normálně jako stránka.
   var popup = chat.querySelector(".chat-link[data-okno]");
   if (popup) {
     popup.addEventListener("click", function (e) {
       if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (window.matchMedia("(max-width: 760px)").matches) return;
+      var src = popup.dataset.okno;
       var w = Math.min(880, screen.availWidth);
       var h = Math.min(640, screen.availHeight);
-      var left = Math.round((screen.availLeft || 0) + (screen.availWidth - w) / 2);
-      var top = Math.round((screen.availTop || 0) + (screen.availHeight - h) / 3);
-      var win = window.open(popup.dataset.okno, "indigo-kniha", "popup,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
-      if (win) {
+
+      if ("documentPictureInPicture" in window) {
         e.preventDefault();
-        win.focus();
+        var open = window.documentPictureInPicture.window;
+        if (open) { open.focus(); return; }
+        window.documentPictureInPicture.requestWindow({ width: w, height: h })
+          .then(function (pip) { fillPip(pip, src); })
+          .catch(function () { openPopup(src, w, h) || (location.href = popup.href); });
+        return;
       }
+      if (openPopup(src, w, h)) e.preventDefault();
     });
+  }
+
+  function openPopup(src, w, h) {
+    var left = Math.round((screen.availLeft || 0) + (screen.availWidth - w) / 2);
+    var top = Math.round((screen.availTop || 0) + (screen.availHeight - h) / 3);
+    var win = window.open(src, "indigo-kniha", "popup,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
+    if (win) win.focus();
+    return !!win;
+  }
+
+  function fillPip(pip, src) {
+    var doc = pip.document;
+    doc.documentElement.lang = document.documentElement.lang;
+    doc.title = chat.querySelector(".chat-room").textContent + " — Indigo Studio";
+    var style = doc.createElement("style");
+    // barva pozadí stránky, ať okno při načítání nebliká bíle
+    style.textContent = "html, body { margin: 0; height: 100%; background: " + getComputedStyle(document.body).backgroundColor + "; }" +
+      " iframe { display: block; width: 100%; height: 100%; border: 0; }";
+    doc.head.appendChild(style);
+    var frame = doc.createElement("iframe");
+    frame.src = src;
+    frame.title = doc.title;
+    doc.body.appendChild(frame);
   }
 
   // ---- výběr emoji ----

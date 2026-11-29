@@ -188,6 +188,11 @@ export default {
       headers.delete("ETag");
       headers.delete("Last-Modified");
       headers.set("Cache-Control", "private, no-cache");
+      // kniha v režimu okna se vkládá do okna „obraz v obraze" z úvodu (public/kniha.js) — jen z vlastního webu
+      if (view === "book" && url.searchParams.has("okno")) {
+        headers.set("X-Frame-Options", "SAMEORIGIN");
+        headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+      }
       const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
       return knihaRewriter(knihaData, pathLang(url.pathname), view, url).transform(out);
     }

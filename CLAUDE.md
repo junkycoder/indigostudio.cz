@@ -42,7 +42,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   en `#guestbook`, vi `#so-luu-but`), téma, log, vpravo počítadlo a „V místnosti", dole přezdívka + zpráva
   + emoji. Je na úvodu (sekce `#kniha`) a na `public/kniha-navstev.html` (`/en/guestbook`, `/vi/guestbook`),
   HTML okna je na všech šesti místech stejné (liší se texty, `from` a výška logu). „Celá historie ↗" na úvodu
-  otevře knihu v menším samostatném okně (`?okno=1`: jen chat přes celé okno). Logika `src/kniha.js`,
+  otevře knihu v menším samostatném okně (Chrome/Edge „obraz v obraze" bez adresního řádku, jinde popup;
+  `?okno=1`: jen chat přes celé okno, smí se vložit do rámu z vlastního webu). Logika `src/kniha.js`,
   D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`). Zprávy jdou na web až po schválení
   odkazem z e-mailu na info@ (Resend); odpověď studia píše `@IndigoStudio`. Počítadlo = unikátní návštěvníci
   za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),

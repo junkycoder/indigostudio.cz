@@ -378,7 +378,9 @@ export function knihaRewriter(dataPromise, lang, view, url) {
   if (okno) {
     rw.on("html", { element: (el) => el.setAttribute("class", `${el.getAttribute("class") || ""} okno`.trim()) })
       .on("title", { element: (el) => el.setInnerContent(`${ROOMS[lang]} — Indigo Studio`) })
-      .on("head", { element: (el) => el.append('<meta name="robots" content="noindex">', { html: true }) });
+      .on("head", { element: (el) => el.append('<meta name="robots" content="noindex">', { html: true }) })
+      // odkaz na vysvětlení počítadla vede mimo okno
+      .on(".counter-note a", { element: (el) => el.setAttribute("target", "_blank") });
   }
   return rw
     .on("[data-kniha-show]", fill((el) => el.removeAttribute("hidden")))

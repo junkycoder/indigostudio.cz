@@ -72,8 +72,10 @@ Kniha vypadá jako staré chatovací okno (IRC, XChat): lišta s názvem místno
 (čas, `<přezdívka>`, oddělovač dne, odpovědi studia od `@IndigoStudio`, dole váš příchod do místnosti),
 vpravo počítadlo a lidé v místnosti, dole řádek pro psaní s emoji. Je na úvodu a na stránce
 `/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) s delší historií po 30 zprávách. Odkaz „Celá historie ↗"
-z úvodu ji otevře v menším samostatném okně (`window.open`, `?okno=1` = jen chat přes celé okno, `noindex`);
-na telefonu a bez JS jako běžnou stránku.
+z úvodu ji otevře v menším samostatném okně: v Chromu a Edge okno „obraz v obraze" (Document Picture-in-Picture,
+bez adresního řádku, drží se nad ostatními, zavře se s úvodní stránkou) s knihou v rámu, jinde vyskakovací okno.
+`?okno=1` = jen chat přes celé okno, `noindex`, `X-Frame-Options: SAMEORIGIN` (jinde zůstává `DENY`).
+Na telefonu a bez JS se otevře jako běžná stránka.
 Logika v `src/kniha.js`, data v D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`).
 
 - **Zpráva:** `POST /api/kniha` (přezdívka, zpráva, `from` = home | book, honeypot `company`). Uloží se jako
