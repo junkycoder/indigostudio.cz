@@ -57,7 +57,9 @@ const SHORT_LINKS = {
 // Odkaz s ?prani (nebo ?pf) na kterékoli stránce ukáže nejdřív přání (public/vanoce.js). Náhled odkazu
 // pro sdílení tu dostane vlastní titulek, popis a obrázek (og-prani*.jpg ze scripts/og-vanoce.mjs);
 // og:url míří na adresu s ?prani, jinak by si Facebook načetl náhled stránky bez přání.
+// Po změně obrázku zvednout GREETING_OG_VERSION: sítě a messengery si náhled pamatují podle adresy.
 const GREETING_END = Date.UTC(2027, 0, 7);
+const GREETING_OG_VERSION = 2;
 const GREETING_META = {
   cs: {
     title: "Veselé Vánoce a PF 2027 | Indigo Studio",
@@ -86,7 +88,7 @@ const GREETING_PHOTO = "/prani/daniel-veronika.webp";
 
 function greetingRewriter(url) {
   const m = GREETING_META[pathLang(url.pathname)];
-  const image = `https://indigostudio.cz/${m.image}`;
+  const image = `https://indigostudio.cz/${m.image}?v=${GREETING_OG_VERSION}`;
   const content = (value) => ({ element(el) { el.setAttribute("content", value); } });
   const preload = `<link rel="preload" as="image" href="${GREETING_PHOTO}" type="image/webp" fetchpriority="high">`;
   return new HTMLRewriter()

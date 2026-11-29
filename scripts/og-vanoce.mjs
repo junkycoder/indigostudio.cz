@@ -1,7 +1,7 @@
 // Vánoční share preview (OG 1200×630) — sezónní, do 6. 1. 2027
 //   og-vanoce(-en|-vi).png  = celý web: běžný OG obrázek + větev s baňkou
 //   og-tynecko(-en|-vi).png = /tynecko: nabídka „dárek k Vánocům" + větev, visačka, linka se srdcem
-//   og-prani(-en|-vi).jpg   = vánoční přání (odkaz s ?prani): fotka Daniela a Veroniky + větev
+//   og-prani(-en|-vi).jpg   = vánoční přání (odkaz s ?prani): text + fotka Daniela a Veroniky
 // Motivy z public/vanoce/ se jen umisťují (dodané, neupravovat). Logo = cesty ze scripts/og*.svg.
 // sharp (librsvg) obrázky webp ve SVG nevykreslí, proto se renderuje headless Chromem.
 // Spuštění: node scripts/og-vanoce.mjs
@@ -111,7 +111,7 @@ function tyneckoSvg(lang) {
     `Share preview /tynecko (${lang}).`);
 }
 
-// ---- vánoční přání (odkaz s ?prani): fotka Daniela a Veroniky, přes její roh větev ----
+// ---- vánoční přání (odkaz s ?prani): text a fotka Daniela a Veroniky, bez větve ----
 const PHOTO = { href: "../public/prani/daniel-veronika.webp" };
 const PRANI = {
   cs: { kicker: "PF 2027", title: ["Veselé", "Vánoce"], sub: "a šťastný nový rok 2027", sign: "Daniel a Veronika" },
@@ -126,10 +126,9 @@ function praniSvg(lang) {
     `<text x="72" y="${284 + i * 88}" font-family="${FONT}" font-size="84" font-weight="700" letter-spacing="-2" fill="${INK}">${esc(line)}</text>`).join("\n  ");
   return svg(`  <rect width="1200" height="630" fill="#fbf7f0"/>
   <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
-  <clipPath id="photo"><rect x="660" y="56" width="400" height="518" rx="28"/></clipPath>
-  <image href="${PHOTO.href}" x="660" y="56" width="400" height="518" preserveAspectRatio="xMidYMin slice" clip-path="url(#photo)"/>
-  <rect x="660" y="56" width="400" height="518" rx="28" fill="none" stroke="rgba(12,13,22,0.08)" stroke-width="2"/>
-  ${branch(380)}
+  <clipPath id="photo"><rect x="698" y="56" width="430" height="518" rx="28"/></clipPath>
+  <image href="${PHOTO.href}" x="698" y="56" width="430" height="518" preserveAspectRatio="xMidYMin slice" clip-path="url(#photo)"/>
+  <rect x="698" y="56" width="430" height="518" rx="28" fill="none" stroke="rgba(12,13,22,0.08)" stroke-width="2"/>
   <g transform="translate(39.10 -209.10) scale(0.32)">${b.name}</g>
   <text x="72" y="196" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(t.kicker.toUpperCase())}</text>
   ${title}
