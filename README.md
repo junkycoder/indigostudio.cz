@@ -25,6 +25,7 @@ public/            statika (servíruje asset binding)
   vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); klik na větev pustí Tichou noc z desky
   snih.js          sníh (načítá ho vanoce.js): v pozadí, z kurzoru a kliknutím, závěje na horních hranách prvků
   og-vanoce*.png, og-tynecko*.png  vánoční share preview (do 6. 1. 2027)
+  og-prani*.png, prani/  vánoční přání na odkazu ?prani (náhled pro sdílení, fotka do karty)
   apple-touch-icon.png
   robots.txt, sitemap.xml
   team/            fotky týmu (info.jpg / veronika.jpg / daniel.jpg) — viz team/README.txt
@@ -133,11 +134,16 @@ Po úpravě `scripts/og.svg` (a jazykových kopií `og-en.svg`, `og-vi.svg`):
 for f in og og-en og-vi; do node -e "const s=require('sharp');s(require('fs').readFileSync('scripts/$f.svg')).png().toFile('public/$f.png')"; done
 ```
 
-Vánoční varianty (`public/og-vanoce*.png` pro celý web, `public/og-tynecko*.png` pro /tynecko)
-skládá `scripts/og-vanoce.mjs` z loga ve `scripts/og*.svg` a motivů v `public/vanoce/`.
+Vánoční varianty (`public/og-vanoce*.png` pro celý web, `public/og-tynecko*.png` pro /tynecko,
+`public/og-prani*.png` pro odkaz s vánočním přáním `?prani`) skládá `scripts/og-vanoce.mjs` z loga
+ve `scripts/og*.svg`, motivů v `public/vanoce/` a fotky v `public/prani/`.
 Renderuje je headless Chrome, protože sharp webp ve SVG nevykreslí:
 ```bash
 node scripts/og-vanoce.mjs
+```
+Jen jedna sada (`vanoce`, `tynecko` nebo `prani`):
+```bash
+node scripts/og-vanoce.mjs prani
 ```
 Po 6. 1. 2027 vrátit `og:image` a `twitter:image` na `og.png` / `og-en.png` / `og-vi.png`
 (i na /tynecko) a odpojit `vanoce.js`.

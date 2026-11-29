@@ -1,6 +1,7 @@
 // Vánoční share preview (OG 1200×630) — sezónní, do 6. 1. 2027
 //   og-vanoce(-en|-vi).png  = celý web: běžný OG obrázek + větev s baňkou
 //   og-tynecko(-en|-vi).png = /tynecko: nabídka „dárek k Vánocům" + větev, visačka, linka se srdcem
+//   og-prani(-en|-vi).png   = vánoční přání (odkaz s ?prani): fotka Daniela a Veroniky + větev
 // Motivy z public/vanoce/ se jen umisťují (dodané, neupravovat). Logo = cesty ze scripts/og*.svg.
 // sharp (librsvg) obrázky webp ve SVG nevykreslí, proto se renderuje headless Chromem.
 // Spuštění: node scripts/og-vanoce.mjs
@@ -110,7 +111,39 @@ function tyneckoSvg(lang) {
     `Share preview /tynecko (${lang}).`);
 }
 
+// ---- vánoční přání (odkaz s ?prani): fotka Daniela a Veroniky, přes její roh větev ----
+const PHOTO = { href: "../public/prani/daniel-veronika.webp" };
+const PRANI = {
+  cs: { kicker: "PF 2027", title: ["Veselé", "Vánoce"], sub: "a šťastný nový rok 2027", sign: "Daniel a Veronika" },
+  en: { kicker: "Happy 2027", title: ["Merry", "Christmas"], sub: "and a happy new year 2027", sign: "Daniel and Veronika" },
+  vi: { kicker: "Chúc mừng năm mới", title: ["Chúc mừng", "Giáng sinh"], sub: "và năm mới 2027 an khang", sign: "Daniel và Veronika" },
+};
+
+function praniSvg(lang) {
+  const t = PRANI[lang];
+  const b = brandParts(lang);
+  const title = t.title.map((line, i) =>
+    `<text x="72" y="${284 + i * 88}" font-family="${FONT}" font-size="84" font-weight="700" letter-spacing="-2" fill="${INK}">${esc(line)}</text>`).join("\n  ");
+  return svg(`  <rect width="1200" height="630" fill="#fbf7f0"/>
+  <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
+  <clipPath id="photo"><rect x="660" y="56" width="400" height="518" rx="28"/></clipPath>
+  <image href="${PHOTO.href}" x="660" y="56" width="400" height="518" preserveAspectRatio="xMidYMin slice" clip-path="url(#photo)"/>
+  <rect x="660" y="56" width="400" height="518" rx="28" fill="none" stroke="rgba(12,13,22,0.08)" stroke-width="2"/>
+  ${branch(380)}
+  <g transform="translate(39.10 -209.10) scale(0.32)">${b.name}</g>
+  <text x="72" y="196" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(t.kicker.toUpperCase())}</text>
+  ${title}
+  <text x="72" y="436" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub)}</text>
+  <text x="72" y="512" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="38" fill="${INDIGO}">${esc(t.sign)}</text>
+  <text x="72" y="572" font-family="${FONT}" font-size="24" font-weight="600" fill="${INDIGO}">indigostudio.cz</text>`,
+    `Share preview vánočního přání ?prani (${lang}).`);
+}
+
+// node scripts/og-vanoce.mjs [vanoce|tynecko|prani] = jen obrázky s tímhle názvem (bez argumentu všechny)
+const ONLY = process.argv[2];
+
 function render(name, content) {
+  if (ONLY && !name.startsWith(`og-${ONLY}`)) return;
   const src = join(ROOT, "scripts", `${name}.svg`);
   writeFileSync(src, content);
   const out = join(ROOT, "public", `${name}.png`);
@@ -126,4 +159,5 @@ for (const lang of ["cs", "en", "vi"]) {
   const sfx = lang === "cs" ? "" : `-${lang}`;
   render(`og-vanoce${sfx}`, webSvg(lang));
   render(`og-tynecko${sfx}`, tyneckoSvg(lang));
+  render(`og-prani${sfx}`, praniSvg(lang));
 }

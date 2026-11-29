@@ -83,7 +83,58 @@
     html.xmas-music .xmas-deco { animation: none; }
     .xmas-play path { transform: none !important; transition: opacity 0.25s ease; }
   }
-  @media print { .xmas-deco, .xmas-play { display: none; } }
+  /* ---- Vánoční přání (?prani): karta v modálním okně nad stránkou ---- */
+  html:has(.xmas-greeting[open]) { overflow: hidden; }
+  .xmas-greeting {
+    width: min(100% - 32px, 460px); max-width: none; max-height: calc(100% - 32px); margin: auto;
+    padding: 0; border: 0; background: transparent; color: var(--fg, #0c0d16); overflow: auto;
+  }
+  .xmas-greeting::backdrop { background: rgba(10, 6, 28, 0.62); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .xg-card {
+    position: relative; overflow: hidden; text-align: center;
+    background: var(--surface, #fff); border: 1px solid var(--border, rgba(12, 13, 22, 0.1)); border-radius: 22px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  }
+  .xmas-greeting[open] .xg-card { animation: xg-in 0.6s var(--ease, ease) both; }
+  @keyframes xg-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+  .xg-branch { position: absolute; z-index: 1; top: 0; right: 0; width: 40%; height: auto; pointer-events: none; user-select: none; }
+  /* fotka: na telefonu čtverec nahoře, na širší obrazovce levý sloupec na celou výšku karty */
+  .xg-pic { position: relative; aspect-ratio: 1; }
+  .xg-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .xg-mark { display: block; width: 72px; height: auto; margin: 2.2rem auto 0; }
+  .xg-body { padding: 1.3rem 1.7rem 1.7rem; }
+  .xmas-greeting.has-photo { width: min(100% - 32px, 780px); }
+  @media (min-width: 700px) {
+    .has-photo .xg-card { display: grid; grid-template-columns: 42% 1fr; text-align: left; }
+    .has-photo .xg-pic { aspect-ratio: auto; min-height: 100%; }
+    .has-photo .xg-pic img { object-position: 50% 30%; }
+    .has-photo .xg-branch { width: 30%; }
+    .has-photo .xg-body { padding: 5.4rem 2.4rem 2.2rem 2.2rem; }
+    .has-photo .xg-actions { justify-content: flex-start; }
+  }
+  .xg-kicker { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #2a018a); }
+  .xg-title { margin-top: 0.35rem; font-size: clamp(1.9rem, 7vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .xg-text { margin-top: 0.85rem; font-size: 1.04rem; line-height: 1.6; color: var(--fg-muted, #524f63); text-wrap: pretty; }
+  .xg-sign { margin-top: 1rem; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.3rem; color: var(--accent, #2a018a); }
+  .xg-sign span { display: block; margin-top: 0.1rem; font: 600 0.85rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--fg-muted, #524f63); }
+  .xg-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin-top: 1.4rem; }
+  .xg-actions button {
+    display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.68rem 1.15rem; border-radius: 999px;
+    font: inherit; font-size: 0.97rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .xg-actions button:focus-visible { outline: 2px solid var(--accent, #2a018a); outline-offset: 3px; }
+  /* tlačítko hudby = malá fialová baňka s play / pauzou */
+  .xg-play { background: transparent; color: var(--fg, #0c0d16); border: 1px solid var(--border-strong, rgba(12, 13, 22, 0.2)); }
+  .xg-play:hover { border-color: var(--accent, #2a018a); }
+  .xg-play svg { width: 1.45em; height: 1.45em; padding: 0.3em; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #5b2fd6, #2a018a 70%); }
+  .xg-play path { fill: #fff; stroke: #fff; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+  .xg-play .i-pause { fill: none; stroke-width: 28; }
+  .xg-play .i-pause, .xg-play.is-playing .i-play { display: none; }
+  .xg-play.is-playing .i-pause { display: inline; }
+  .xg-go { background: var(--cta-bg, #2a018a); color: var(--on-accent, #fff); border: 1px solid transparent; }
+  .xg-go:hover { background: var(--cta-bg-hover, #3b12b0); }
+  @media (prefers-reduced-motion: reduce) { .xmas-greeting[open] .xg-card { animation: none; } }
+  @media print { .xmas-deco, .xmas-play, .xmas-greeting { display: none; } }
   `;
 
   function decorate() {
@@ -340,7 +391,7 @@
   // ---- Kde hudba reaguje ----
   // jen na neprůhledných místech motivu, kde je větev opravdu vidět: ne nad lištou, odkazem, tlačítkem,
   // formulářem ani kartou a ne pod prvkem s vlastním pozadím (větev je pod obsahem, ten ji tam zakrývá)
-  var CONTROLS = 'a, button, input, select, textarea, label, summary, details, form, [role="button"], [role="link"], ' +
+  var CONTROLS = 'a, button, input, select, textarea, label, summary, details, form, dialog, [role="button"], [role="link"], ' +
     '[tabindex]:not([tabindex="-1"]), [contenteditable], .site-header, .card, .cap-block, .offer, .closing, .item';
 
   function covered(el) {
@@ -467,7 +518,10 @@
     window.addEventListener("scroll", function () { if (mx >= 0) recheck(); }, { passive: true });
 
     // Escape a skrytá karta = pauza (na pozadí prohlížeč brzdí časovače a hudba by drhla)
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") music.pause(); });
+    // (Escape v otevřeném přání jen zavře přání, hudba hraje dál)
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !document.querySelector(".xmas-greeting[open]")) music.pause();
+    });
     document.addEventListener("visibilitychange", function () { if (document.hidden) music.pause(); });
     window.addEventListener("pagehide", music.pause);
   }
@@ -569,6 +623,110 @@
     else img.addEventListener("load", paint, { once: true });
   }
 
+  // ---- Vánoční přání ----
+  // Odkaz pro partnery a přátele: indigostudio.cz/?prani (také ?pf, zkratka indg.cz/pf), funguje na každé
+  // stránce a v každém jazyce. Nejdřív se ukáže přání, „Pokračovat na web" ho zavře a parametr z adresy
+  // zmizí (obnovení stránky už přání neukáže). Koledu tu pustí tlačítko — klik prohlížeč dovolí.
+  // Náhled odkazu pro sdílení (titulek, popis, obrázek og-prani*.png) dosazuje Worker (GREETING_META).
+  // fotka do přání (900 × 1200, bez metadat; prázdné = místo ní srdce z loga)
+  var GREETING_PHOTO = "/prani/daniel-veronika.webp";
+  var GREETING = {
+    cs: {
+      kicker: "PF 2027",
+      title: "Veselé Vánoce",
+      text: "Děkujeme vám za letošní rok, za důvěru, spolupráci i přátelství. Přejeme klidné svátky " +
+        "v kruhu blízkých a do roku 2027 hodně zdraví, radosti a dobrých nápadů.",
+      sign: "Daniel a Veronika",
+      photo: "Daniel a Veronika",
+      play: "Pustit koledu",
+      pause: "Pozastavit koledu",
+      go: "Pokračovat na web",
+    },
+    en: {
+      kicker: "Happy 2027",
+      title: "Merry Christmas",
+      text: "Thank you for this year, for your trust, collaboration and friendship. We wish you a peaceful " +
+        "holiday season with the people you love, and plenty of health, joy and good ideas in 2027.",
+      sign: "Daniel and Veronika",
+      photo: "Daniel and Veronika",
+      play: "Play a carol",
+      pause: "Pause the carol",
+      go: "Continue to the website",
+    },
+    vi: {
+      kicker: "Chúc mừng năm mới 2027",
+      title: "Chúc mừng Giáng sinh",
+      text: "Cảm ơn Quý vị đã đồng hành cùng chúng tôi trong năm qua, vì sự tin tưởng, hợp tác và tình bạn. " +
+        "Kính chúc Quý vị mùa lễ bình an bên những người thân yêu, cùng nhiều sức khỏe, niềm vui " +
+        "và ý tưởng tốt đẹp trong năm 2027.",
+      sign: "Daniel và Veronika",
+      photo: "Daniel và Veronika",
+      play: "Bật nhạc Giáng sinh",
+      pause: "Tạm dừng nhạc",
+      go: "Tiếp tục vào trang web",
+    },
+  };
+
+  function greeting(music, onMusic) {
+    var query = new URLSearchParams(location.search);
+    if (!query.has("prani") && !query.has("pf")) return;
+    var t = GREETING[(document.documentElement.lang || "cs").slice(0, 2)] || GREETING.cs;
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "xmas-greeting" + (GREETING_PHOTO ? " has-photo" : "");
+    dialog.setAttribute("aria-labelledby", "xg-title");
+    dialog.setAttribute("aria-describedby", "xg-text");
+    dialog.innerHTML =
+      '<div class="xg-card">' +
+        '<img class="xg-branch" src="/vanoce/vetev-roh-ozdoba.webp" alt="" width="1448" height="1086">' +
+        (GREETING_PHOTO
+          ? '<div class="xg-pic"><img src="' + GREETING_PHOTO + '" alt="' + t.photo + '" width="900" height="1200"></div>'
+          : '<picture><source media="(prefers-color-scheme: dark)" srcset="/logo-mark-dark.svg">' +
+            '<img class="xg-mark" src="/logo-mark.svg" alt="" width="72" height="72"></picture>') +
+        '<div class="xg-body">' +
+          '<p class="xg-kicker">' + t.kicker + "</p>" +
+          '<h2 class="xg-title" id="xg-title">' + t.title + "</h2>" +
+          '<p class="xg-text" id="xg-text">' + t.text + "</p>" +
+          '<p class="xg-sign">' + t.sign + "<span>Indigo Studio</span></p>" +
+          '<div class="xg-actions">' +
+            (music
+              ? '<button type="button" class="xg-play"><svg viewBox="0 0 200 200" aria-hidden="true">' +
+                '<path class="i-play" d="M78 56v88l76-44z"/><path class="i-pause" d="M76 64v72M124 64v72"/></svg>' +
+                "<span></span></button>"
+              : "") +
+            '<button type="button" class="xg-go" autofocus>' + t.go + "</button>" +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(dialog);
+
+    var close = function () { dialog.close(); };
+    dialog.querySelector(".xg-go").addEventListener("click", close);
+    // klik vedle karty (na ztmavené pozadí) přání také zavře
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) close(); });
+    dialog.addEventListener("close", function () {
+      query.delete("prani");
+      query.delete("pf");
+      var rest = query.toString();
+      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+    });
+
+    if (music) {
+      var button = dialog.querySelector(".xg-play"), label = button.querySelector("span");
+      var show = function (on) {
+        label.textContent = on ? t.pause : t.play;
+        button.classList.toggle("is-playing", on);
+      };
+      show(music.playing());
+      onMusic.push(show);
+      button.addEventListener("click", function () {
+        if (music.playing()) music.pause();
+        else music.start();
+      });
+    }
+    dialog.showModal();
+  }
+
   function mount() {
     var style = document.createElement("style");
     style.textContent = CSS;
@@ -576,8 +734,13 @@
 
     var own = document.querySelector(".xmas");
     var imgs = own ? [].slice.call(document.querySelectorAll("img.xmas")) : [decorate()];
-    var music = musicBox(function (on) { document.documentElement.classList.toggle("xmas-music", on); });
+    var onMusic = [];
+    var music = musicBox(function (on) {
+      document.documentElement.classList.toggle("xmas-music", on);
+      onMusic.forEach(function (f) { f(on); });
+    });
     if (music && imgs.length) listen(imgs, music);
+    if (window.HTMLDialogElement) greeting(music, onMusic);
     // play / pauza na baňce jen tam, kde se dá najet myší (dotyk najetí nemá)
     if (music && window.matchMedia && matchMedia("(hover: hover)").matches) {
       imgs.forEach(function (img) { if (/vetev-roh-ozdoba/.test(img.getAttribute("src"))) playBadge(img); });

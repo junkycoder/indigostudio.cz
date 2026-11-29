@@ -53,7 +53,52 @@ const SHORT_HOSTS = ["indg.cz", "www.indg.cz"];
 const SHORT_LINKS = {
   // kampaň Týnecko (plakáty, vizitky)
   "/t": "https://indigostudio.cz/tynecko",
+  // vánoční přání pro partnery a přátele (jazyk podle prohlížeče zařídí přesměrování české adresy)
+  "/pf": "https://indigostudio.cz/?prani",
 };
+
+// ----- Vánoční přání (do 6. 1. 2027, končí s vánoční výzdobou) -----
+// Odkaz s ?prani (nebo ?pf) na kterékoli stránce ukáže nejdřív přání (public/vanoce.js). Náhled odkazu
+// pro sdílení tu dostane vlastní titulek, popis a obrázek (og-prani*.png ze scripts/og-vanoce.mjs);
+// og:url míří na adresu s ?prani, jinak by si Facebook načetl náhled stránky bez přání.
+const GREETING_END = Date.UTC(2027, 0, 7);
+const GREETING_META = {
+  cs: {
+    title: "Veselé Vánoce a PF 2027 | Indigo Studio",
+    description: "Vánoční přání od Daniela a Veroniky z Indigo Studia.",
+    image: "og-prani.png",
+    alt: "Veselé Vánoce a PF 2027 od Daniela a Veroniky, Indigo Studio",
+  },
+  en: {
+    title: "Merry Christmas and Happy 2027 | Indigo Studio",
+    description: "A Christmas greeting from Daniel and Veronika at Indigo Studio.",
+    image: "og-prani-en.png",
+    alt: "Merry Christmas and Happy 2027 from Daniel and Veronika, Indigo Studio",
+  },
+  vi: {
+    title: "Chúc mừng Giáng sinh và năm mới 2027 | Indigo Studio",
+    description: "Lời chúc Giáng sinh từ Daniel và Veronika, Indigo Studio.",
+    image: "og-prani-vi.png",
+    alt: "Chúc mừng Giáng sinh và năm mới 2027 từ Daniel và Veronika, Indigo Studio",
+  },
+};
+const isGreeting = (url) => Date.now() < GREETING_END && (url.searchParams.has("prani") || url.searchParams.has("pf"));
+
+function greetingRewriter(url) {
+  const m = GREETING_META[pathLang(url.pathname)];
+  const image = `https://indigostudio.cz/${m.image}`;
+  const content = (value) => ({ element(el) { el.setAttribute("content", value); } });
+  return new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(m.title); } })
+    .on('meta[property="og:title"]', content(m.title))
+    .on('meta[name="twitter:title"]', content(m.title))
+    .on('meta[property="og:description"]', content(m.description))
+    .on('meta[name="twitter:description"]', content(m.description))
+    .on('meta[property="og:image"]', content(image))
+    .on('meta[name="twitter:image"]', content(image))
+    .on('meta[property="og:image:alt"]', content(m.alt))
+    .on('meta[property="og:url"]', content(`https://indigostudio.cz${url.pathname}?prani`));
+}
 
 // roboti a náhledy odkazů dostanou vždy adresu, na kterou se ptají (indexace jde přes hreflang)
 const BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|whatsapp|telegram|discord|slack|linkedin|lighthouse|headless/i;
@@ -183,6 +228,12 @@ export default {
     if (res.status === 307) return new Response(null, { status: 301, headers });
 
     const isPage = res.status === 200 && (headers.get("Content-Type") || "").startsWith("text/html");
+    // vánoční přání: jiný náhled pro sdílení než stejná stránka bez parametru → bez společných validátorů
+    const greet = isPage && isGreeting(url);
+    if (greet) {
+      headers.delete("ETag");
+      headers.delete("Last-Modified");
+    }
     if (view && isPage) {
       // obsah se mění s každou návštěvou — bez validátorů, prohlížeč si vždy řekne o čerstvý
       headers.delete("ETag");
@@ -194,11 +245,13 @@ export default {
         headers.set("Content-Security-Policy", "frame-ancestors 'self'");
       }
       const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-      return knihaRewriter(knihaData, pathLang(url.pathname), view, url).transform(out);
+      const page = knihaRewriter(knihaData, pathLang(url.pathname), view, url).transform(out);
+      return greet ? greetingRewriter(url).transform(page) : page;
     }
     // počítadlo návštěvníků: ostatní stránky webu se jen započtou na pozadí
     if (isPage && countable) ctx.waitUntil(countVisit(env, request));
-    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+    return greet ? greetingRewriter(url).transform(out) : out;
   },
 };
 
