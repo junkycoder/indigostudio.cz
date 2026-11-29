@@ -69,6 +69,13 @@ binding = "ODBER"
 database_name = "indigostudio-odber"
 database_id = "50c6d658-e8c2-4584-98c8-ca20f68c5a94"
 
+# Kniha návštěv a počítadlo návštěvníků (src/kniha.js). Samostatná databáze: veřejné zápisy
+# a denní otisky návštěvníků se nemíchají s ostatními daty. Schéma: migrations/kniha/
+[[d1_databases]]
+binding = "KNIHA"
+database_name = "indigostudio-kniha"
+database_id = "94696ab8-558a-4609-871c-c56e6947ef55"
+
 # Stránka statusboardu se importuje do Workeru jako text — schválně NENÍ v `public/`,
 # aby ji nešlo stáhnout mimo přihlášení (assets se servírují bez kontroly session).
 [[rules]]

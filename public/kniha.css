@@ -1,0 +1,99 @@
+/* Kniha návštěv a počítadlo — sdílené pro úvod (/, /en/, /vi/) a stránku knihy (/kniha-navstev…).
+   Čísla a zápisy vkládá Worker (src/kniha.js) do prvků s data-kniha; bez databáze zůstane počítadlo skryté.
+   Používá tokeny stránky (--accent, --surface…), připojit v <head> za inline <style>. */
+
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- Počítadlo: válečky jako u starého mechanického počítadla ---- */
+.counter { display: flex; flex-direction: column; gap: 0.75rem; }
+.counter-label { font-size: 0.92rem; font-weight: 600; color: var(--fg); letter-spacing: -0.01em; }
+.odo { font: 650 clamp(1.8rem, 4vw, 2.3rem) / 1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.odo-digits { display: inline-flex; gap: 3px; }
+.odo .d {
+  --h: 1.4em;
+  position: relative; display: block; width: 1em; height: var(--h); overflow: hidden;
+  border: 1px solid var(--border-strong); border-radius: 5px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface) 50%, var(--surface-2));
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+  color: var(--fg);
+}
+/* svislý pás číslic 0–9 posunutý na hodnotu (--v); při načtení se dotočí (--i = pořadí) */
+.odo .d::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  white-space: pre; position: absolute; inset: 0 0 auto; text-align: center; line-height: var(--h);
+  transform: translateY(calc(var(--v) * var(--h) * -1));
+  animation: odo-roll 1.6s var(--ease, ease-out) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+/* dělicí linka uprostřed válečku */
+.odo .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: color-mix(in srgb, var(--bg) 55%, transparent); }
+.odo .d.z { color: var(--fg-faint); }
+.odo .d.z::before { opacity: 0.45; }
+.odo .d:not(.z):last-child { color: var(--accent); }
+.odo .d.g { margin-left: 0.25em; }
+@keyframes odo-roll { from { transform: translateY(0); } }
+.counter-note { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.counter-note a { color: var(--fg-muted); text-underline-offset: 0.18em; }
+.counter-note a:hover { color: var(--accent); }
+
+/* ---- Zápisy ---- */
+.entries { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.entries:empty { display: none; }
+.entry {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: var(--shadow); padding: 1rem 1.15rem;
+}
+.entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-size: 0.82rem; color: var(--fg-faint); margin-bottom: 0.35rem; }
+.entry-name { color: var(--fg); font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
+.entry-place { overflow-wrap: anywhere; }
+.entry-head time { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry-text { color: var(--fg-muted); line-height: 1.6; overflow-wrap: anywhere; }
+.entry-reply { margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; background: var(--accent-soft); }
+.entry-reply-by { font-size: 0.76rem; font-weight: 650; letter-spacing: 0.02em; color: var(--accent); margin-bottom: 0.15rem; }
+.entry-reply p + p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; overflow-wrap: anywhere; }
+.entry-empty { font-size: 0.92rem; color: var(--fg-faint); padding: 0.5rem 0; }
+/* vlastní zápis hned po odeslání (jen u autora, kniha.js) */
+.entry.is-pending { border-style: dashed; box-shadow: none; }
+.entry.is-pending .entry-text { white-space: pre-line; }
+.entry-badge { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: 0.1rem 0.45rem; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
+.pager:empty { display: none; }
+.pager a { color: var(--accent); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
+.pager a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.pager-older { margin-left: auto; }
+.pager-newer::before { content: "← "; }
+.pager-older::after { content: " →"; }
+
+/* ---- Tlačítko a formulář ---- */
+.gb-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font: inherit; font-size: 0.92rem; font-weight: 600; text-decoration: none;
+  color: var(--on-accent); background: var(--accent-strong); border: 0; border-radius: 6px;
+  padding: 0.7rem 1.1rem; cursor: pointer; transition: filter 0.2s var(--ease, ease);
+}
+.gb-button:hover { filter: brightness(1.08); }
+.gb-button:disabled { opacity: 0.6; cursor: progress; }
+.gb-form { display: grid; gap: 0.9rem; }
+.field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; }
+.field .opt { font-weight: 400; color: var(--fg-faint); }
+.field input, .field textarea {
+  width: 100%; font: inherit; font-size: 16px; /* méně → iOS při fokusu zvětší stránku */
+  color: var(--fg); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0.65rem 0.8rem;
+  transition: border-color 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
+}
+.field textarea { min-height: 8rem; resize: vertical; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: var(--fg-faint); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field-count { font-size: 0.76rem; color: var(--fg-faint); text-align: right; margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+.field-count:empty { display: none; }
+.gb-msg { font-size: 0.88rem; }
+.gb-msg:empty { display: none; }
+.gb-msg.ok { color: var(--accent); }
+.gb-msg.err { color: #e5484d; }
+.gb-note { font-size: 0.8rem; color: var(--fg-faint); line-height: 1.5; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .odo .d::before { animation: none; }
+}
+@media print { .counter, .gb-form { display: none; } }

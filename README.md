@@ -17,6 +17,7 @@ public/            statika (servíruje asset binding)
   logo.png         logo 1024×1024 na bílé (JSON-LD pro vyhledávače)
   favicon.svg      značka, v tmavém režimu prohlížeče světlejší
   media.html       pro média: logo ke stažení, barvy, pravidla použití (+ en/, vi/)
+  kniha-navstev.html  kniha návštěv a počítadlo (en/vi: guestbook.html); kniha.css a kniha.js sdílí s úvodem
   podklady/        PNG loga ve vysokém rozlišení a ZIP se vším pro /media
   vanoce/          vánoční motivy (dodané webp, neupravovat) pro vanoce.js a /tynecko
   vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027)
@@ -27,6 +28,7 @@ public/            statika (servíruje asset binding)
   en/, vi/         anglická a vietnamská verze všech stránek (/en/training, /vi/training …)
 src/worker.js      Worker: servíruje public/ + bezpečnostní hlavičky + POST /api/poptavka
                    + přesměrování podle jazyka
+src/kniha.js       kniha návštěv (POST /api/kniha, moderace) + počítadlo návštěvníků (D1 KNIHA)
 scripts/og.svg     zdroj pro og.png (regenerace viz níž)
 scripts/logo-zdroj.png  předloha loga od Veroniky (rastr), z ní vektorizované public/logo*.svg
 wrangler.toml      Worker config (route, send_email binding)
@@ -63,6 +65,33 @@ npm run deploy     # wrangler deploy
 spadne na Cloudflare `send_email` fallback (`hromada.dan@gmail.com`). Honeypot
 pole `company` + validace proti spamu. Adresy se mění v `src/worker.js`
 (`MAIL_FROM` / `MAIL_TO` / `MAIL_TO_FALLBACK`). Nastavení mailu viz níž.
+
+## Kniha návštěv a počítadlo
+
+Stránka `/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) a sekce „Kniha návštěv" na úvodu.
+Logika v `src/kniha.js`, data v D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`).
+
+- **Zápis:** `POST /api/kniha` (jméno, nepovinně odkud, vzkaz, honeypot `company`). Uloží se jako
+  neschválený a na `info@indigostudio.cz` přijde přes Resend e-mail s odkazem na moderaci
+  (`/api/kniha/moderace?t=…`): Zveřejnit, odpověď studia, Skrýt, Smazat. GET odkazu nic nemění.
+  Neschválené zápisy se po 30 dnech samy smažou. Brzdy: 3 zápisy z připojení za den, 20 neschválených
+  za hodinu celkem. Formulář funguje i bez JS (303 zpět s `?kniha=<stav>`), `public/kniha.js` ho
+  odesílá na pozadí.
+- **Počítadlo:** unikátní návštěvníci za den napříč webem. Počítá Worker jen skutečné otevření stránky
+  (`Sec-Fetch-Dest: document`, bez robotů a přednačítání). Bez cookies a bez IP: otisk
+  `sha256(denní sůl | IP | User-Agent)`, sůl i otisky se další den mažou. Den = pražský čas.
+- **Zobrazení:** číslo a zápisy vkládá Worker do HTML (HTMLRewriter) do prvků s `data-kniha`,
+  úvod a kniha proto jdou bez `ETag` s `Cache-Control: private, no-cache`. Pomalá nebo nedostupná
+  databáze stránku nezdrží (1,5 s), počítadlo pak zůstane skryté.
+
+Schéma (jednou, nová databáze):
+
+```bash
+npx wrangler d1 execute indigostudio-kniha --remote --file=migrations/kniha/0001_kniha.sql
+```
+
+Lokálně stejný příkaz s `--local`. Zápis přes web lokálně skončí hláškou „nejde uložit" (bez
+`RESEND_API_KEY`); moderaci jde zkoušet na zápisu vloženém rovnou do lokální D1.
 
 ## Logo a barvy
 

@@ -32,6 +32,12 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.
+- Kniha návštěv a počítadlo: `public/kniha-navstev.html` (`/en/guestbook`, `/vi/guestbook`) + sekce
+  „Kniha návštěv" na úvodu; logika `src/kniha.js`, D1 `indigostudio-kniha` (binding `KNIHA`, schéma
+  `migrations/kniha/`). Zápisy jdou na web až po schválení odkazem z e-mailu na info@ (Resend).
+  Počítadlo = unikátní návštěvníci za den bez cookies (denní sůl, nic se neukládá do prohlížeče).
+  Číslo a zápisy vkládá Worker do prvků s `data-kniha` (HTMLRewriter), sdílené `public/kniha.css`
+  a `public/kniha.js` (odeslání formuláře). Odkaz „Kniha návštěv" je v patičce všech stránek.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)
 - `public/sluzby.html` (`/en/services`, `/vi/services`) — přehled šesti služeb v kartách
@@ -58,7 +64,7 @@ Jedna stránka, žádný build step, žádné frameworky.
   (`logo-mark-mono*.svg`, generuje `marketing/logo-animace/mono.mjs`), barvy, pravidla použití, kontakt; odkaz „Pro média" je v patičce všech stránek
 - `public/team/` — fotky (`info.jpg`/`veronika.jpg`/`daniel.jpg`); chybí-li, web zobrazí iniciály
 - `public/en/`, `public/vi/` — anglická a vietnamská kopie každé stránky (i `404.html`)
-- `src/worker.js` — servíruje `public/` + bezpečnostní hlavičky + `POST /api/poptavka`
+- `src/worker.js` — servíruje `public/` + bezpečnostní hlavičky + `POST /api/poptavka` + `/api/kniha`
   + přesměrování podle jazyka (`PAGES`, `languageRedirect`)
 - Zkracovač `indg.cz` (+ `www.`, zóna ve stejném CF účtu, registrace Subreg): stejný Worker,
   `indg.cz/<cesta>` → 302 na `indigostudio.cz/<cesta>`; vlastní zkratky v `SHORT_LINKS` (`src/worker.js`)

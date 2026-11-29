@@ -4,6 +4,7 @@
 import { EmailMessage } from "cloudflare:email";
 import { handleStatusboard } from "./statusboard.js";
 import { handleOdber } from "./odber.js";
+import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -38,6 +39,8 @@ const PAGES = {
   "/cookies": "/cookies",
   // pro média: logo, barvy, pravidla použití (podklady v /podklady/)
   "/media": "/media",
+  // kniha návštěv + počítadlo (src/kniha.js)
+  "/kniha-navstev": "/guestbook",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
   "/tynecko": "/tynecko",
 };
@@ -63,7 +66,7 @@ const json = (obj, status = 200) =>
   });
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     // zkracovač: vlastní zkratka, jinak stejná cesta na indigostudio.cz
@@ -108,6 +111,11 @@ export default {
       return handleOdber(request, env, url);
     }
 
+    // kniha návštěv: zápis, moderace odkazem z e-mailu
+    if (url.pathname === "/api/kniha" || url.pathname.startsWith("/api/kniha/")) {
+      return handleKniha(request, env, url);
+    }
+
     if (url.pathname === "/api/poptavka") {
       if (request.method !== "POST") return json({ error: "Method Not Allowed" }, 405);
       return handlePoptavka(request, env);
@@ -146,6 +154,19 @@ export default {
       assetRequest = new Request(assetUrl, request);
     }
 
+    // Úvod a kniha návštěv dostanou do HTML počítadlo a zápisy. Data se načítají souběžně se statikou;
+    // podmíněné hlavičky pryč, jinak by assets vrátily 304 a prohlížeč ukázal staré číslo.
+    const view = request.method === "GET" || request.method === "HEAD" ? knihaView(url.pathname) : null;
+    const countable = isPageView(request);
+    let knihaData = null;
+    if (view) {
+      knihaData = loadKniha(env, ctx, request, url, view, countable);
+      const h = new Headers(request.headers);
+      h.delete("If-None-Match");
+      h.delete("If-Modified-Since");
+      assetRequest = new Request(assetRequest, { headers: h });
+    }
+
     // statika + bezpečnostní hlavičky
     const res = await env.ASSETS.fetch(assetRequest);
     const headers = new Headers(res.headers);
@@ -160,9 +181,31 @@ export default {
     }
     // Assets kanonizují adresy (/hosting.html, /hosting/) přes 307; vyhledávačům patří trvalé 301.
     if (res.status === 307) return new Response(null, { status: 301, headers });
+
+    const isPage = res.status === 200 && (headers.get("Content-Type") || "").startsWith("text/html");
+    if (view && isPage) {
+      // obsah se mění s každou návštěvou — bez validátorů, prohlížeč si vždy řekne o čerstvý
+      headers.delete("ETag");
+      headers.delete("Last-Modified");
+      headers.set("Cache-Control", "private, no-cache");
+      const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      return knihaRewriter(knihaData, pathLang(url.pathname), view, url).transform(out);
+    }
+    // počítadlo návštěvníků: ostatní stránky webu se jen započtou na pozadí
+    if (isPage && countable) ctx.waitUntil(countVisit(env, request));
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
 };
+
+// Skutečné otevření stránky v prohlížeči: navigace na dokument, ne robot ani přednačtení.
+// Sec-Fetch-Dest posílají všechny současné prohlížeče, jednoduché roboty a skripty ne.
+function isPageView(request) {
+  if (request.method !== "GET") return false;
+  const h = request.headers;
+  if (h.get("Sec-Fetch-Dest") !== "document") return false;
+  if (h.get("Sec-Purpose") || /prefetch|prerender/i.test(h.get("Purpose") || "")) return false;
+  return !BOTS.test(h.get("User-Agent") || "");
+}
 
 // jazyk stránky podle předpony adresy
 function pathLang(pathname) {
