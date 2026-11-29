@@ -28,7 +28,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   `migrations/odber/`, potvrzovací e-mail přes Resend)
 - `public/vanoce.js` — sezónní vánoční výzdoba všech stránek (motivy v `public/vanoce/` jsou
   dodané, neupravovat), připojená za doodles.js; po 6. 1. 2027 nic nevloží, pak ji ze stránek odpojit;
-  stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí
+  stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Klik/klepnutí na viditelnou část větve
+  (na telefonu baňky) mimo ovládací prvky, karty a plochy s pozadím potichu pustí „Tichou noc"
+  (hrací strojek syntetizovaný ve Web Audio, žádný zvukový soubor); kurzor/prst na větvi ji pomalu
+  zesiluje, po odchodu dohraje a ztichne, Escape utlumí. Hraje i z vlastní větve na /tynecko.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.

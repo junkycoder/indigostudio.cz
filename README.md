@@ -20,7 +20,7 @@ public/            statika (servíruje asset binding)
   kniha-navstev.html  kniha návštěv a počítadlo (en/vi: guestbook.html); kniha.css a kniha.js sdílí s úvodem
   podklady/        PNG loga ve vysokém rozlišení a ZIP se vším pro /media
   vanoce/          vánoční motivy (dodané webp, neupravovat) pro vanoce.js a /tynecko
-  vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027)
+  vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); klik na větev pustí Tichou noc
   og-vanoce*.png, og-tynecko*.png  vánoční share preview (do 6. 1. 2027)
   apple-touch-icon.png
   robots.txt, sitemap.xml
