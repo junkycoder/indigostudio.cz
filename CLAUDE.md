@@ -73,7 +73,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   tlačítka, formuláře, stahování a výzdobu. Připojit `<link rel="stylesheet" href="/print.css" media="print">`
   na konec `<head>` (nová stránka taky). Třídy `.print-only` / `.no-print`. Na úvodu se místo hledání vypíše
   nabídka služeb (`.cap-print` skládá skript z `CAPS`) a sekce Kontakty se tiskne jako vizitky 90×50 mm
-  s ořezovými značkami (`.bc-sheet` v sekci, dvě vedle sebe); kniha návštěv se na úvodu netiskne.
+  s ořezovými značkami (`.bc-sheet` v sekci, 2×2: Office, Veronika, Daniel a Klement, jehož vizitka je jen
+  na papíře, s e-mailem a bez telefonu); kniha návštěv se na úvodu netiskne.
 - `public/nav.js` — zavírá rozbalovací nabídky (služby, jazyk) kliknutím mimo a Escapem,
   bez skriptu fungují dál
 - `public/cursors.js` — kurzory jen nad kartami: klasická šipka / ruka s kulatým odznakem
