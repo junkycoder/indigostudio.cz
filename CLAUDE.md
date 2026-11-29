@@ -52,7 +52,7 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Vánoční přání pro partnery a přátele (do 6. 1. 2027): `indigostudio.cz/?prani` (i `?pf`, na kterékoli
   stránce a v každém jazyce; zkratka `indg.cz/pf`). Nejdřív se ukáže karta s přáním (`GREETING` ve
   vanoce.js: fotka `public/prani/daniel-veronika.webp`, text cs/en/vi, tlačítko koledy, „Pokračovat na web"
-  zavře a parametr z adresy zmizí). Náhled odkazu (titulek, popis, `og-prani(-en|-vi).png`) dosazuje
+  zavře a parametr z adresy zmizí). Náhled odkazu (titulek, popis, `og-prani(-en|-vi).jpg`) dosazuje
   Worker (`GREETING_META`), po 6. 1. sám přestane. Fotka do webu vždy bez metadat (iPhone ukládá GPS).
 - Kniha návštěv a počítadlo = staré chatovací okno (IRC, XChat): lišta s místností (`#kniha-navstev`,
   en `#guestbook`, vi `#so-luu-but`), téma, log, vpravo počítadlo a „V místnosti", dole přezdívka + zpráva

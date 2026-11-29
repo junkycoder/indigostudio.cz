@@ -25,7 +25,7 @@ public/            statika (servíruje asset binding)
   vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); klik na větev pustí Tichou noc z desky
   snih.js          sníh (načítá ho vanoce.js): v pozadí, z kurzoru a kliknutím, závěje na horních hranách prvků
   og-vanoce*.png, og-tynecko*.png  vánoční share preview (do 6. 1. 2027)
-  og-prani*.png, prani/  vánoční přání na odkazu ?prani (náhled pro sdílení, fotka do karty)
+  og-prani*.jpg, prani/  vánoční přání na odkazu ?prani (náhled pro sdílení, fotka do karty)
   apple-touch-icon.png
   robots.txt, sitemap.xml
   team/            fotky týmu (info.jpg / veronika.jpg / daniel.jpg) — viz team/README.txt
@@ -135,7 +135,7 @@ for f in og og-en og-vi; do node -e "const s=require('sharp');s(require('fs').re
 ```
 
 Vánoční varianty (`public/og-vanoce*.png` pro celý web, `public/og-tynecko*.png` pro /tynecko,
-`public/og-prani*.png` pro odkaz s vánočním přáním `?prani`) skládá `scripts/og-vanoce.mjs` z loga
+`public/og-prani*.jpg` pro odkaz s vánočním přáním `?prani`) skládá `scripts/og-vanoce.mjs` z loga
 ve `scripts/og*.svg`, motivů v `public/vanoce/` a fotky v `public/prani/`.
 Renderuje je headless Chrome, protože sharp webp ve SVG nevykreslí:
 ```bash

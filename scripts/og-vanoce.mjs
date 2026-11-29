@@ -1,11 +1,11 @@
 // Vánoční share preview (OG 1200×630) — sezónní, do 6. 1. 2027
 //   og-vanoce(-en|-vi).png  = celý web: běžný OG obrázek + větev s baňkou
 //   og-tynecko(-en|-vi).png = /tynecko: nabídka „dárek k Vánocům" + větev, visačka, linka se srdcem
-//   og-prani(-en|-vi).png   = vánoční přání (odkaz s ?prani): fotka Daniela a Veroniky + větev
+//   og-prani(-en|-vi).jpg   = vánoční přání (odkaz s ?prani): fotka Daniela a Veroniky + větev
 // Motivy z public/vanoce/ se jen umisťují (dodané, neupravovat). Logo = cesty ze scripts/og*.svg.
 // sharp (librsvg) obrázky webp ve SVG nevykreslí, proto se renderuje headless Chromem.
 // Spuštění: node scripts/og-vanoce.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -142,22 +142,26 @@ function praniSvg(lang) {
 // node scripts/og-vanoce.mjs [vanoce|tynecko|prani] = jen obrázky s tímhle názvem (bez argumentu všechny)
 const ONLY = process.argv[2];
 
-function render(name, content) {
+// jpeg = obrázek s fotkou: PNG by měl přes 500 kB a WhatsApp větší náhledy (zhruba nad 300 kB) nezobrazí
+function render(name, content, jpeg = false) {
   if (ONLY && !name.startsWith(`og-${ONLY}`)) return;
   const src = join(ROOT, "scripts", `${name}.svg`);
   writeFileSync(src, content);
-  const out = join(ROOT, "public", `${name}.png`);
+  const png = join(ROOT, "public", `${name}.png`);
   execFileSync(CHROME, [
     "--headless", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
     "--allow-file-access-from-files", "--window-size=1200,630", "--virtual-time-budget=3000",
-    `--screenshot=${out}`, pathToFileURL(src).href,
+    `--screenshot=${png}`, pathToFileURL(src).href,
   ], { stdio: "ignore" });
-  console.log("public/" + name + ".png");
+  if (!jpeg) return console.log(`public/${name}.png`);
+  execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "85", png, "--out", join(ROOT, "public", `${name}.jpg`)], { stdio: "ignore" });
+  unlinkSync(png);
+  console.log(`public/${name}.jpg`);
 }
 
 for (const lang of ["cs", "en", "vi"]) {
   const sfx = lang === "cs" ? "" : `-${lang}`;
   render(`og-vanoce${sfx}`, webSvg(lang));
   render(`og-tynecko${sfx}`, tyneckoSvg(lang));
-  render(`og-prani${sfx}`, praniSvg(lang));
+  render(`og-prani${sfx}`, praniSvg(lang), true);
 }

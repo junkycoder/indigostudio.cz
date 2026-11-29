@@ -59,26 +59,26 @@ const SHORT_LINKS = {
 
 // ----- Vánoční přání (do 6. 1. 2027, končí s vánoční výzdobou) -----
 // Odkaz s ?prani (nebo ?pf) na kterékoli stránce ukáže nejdřív přání (public/vanoce.js). Náhled odkazu
-// pro sdílení tu dostane vlastní titulek, popis a obrázek (og-prani*.png ze scripts/og-vanoce.mjs);
+// pro sdílení tu dostane vlastní titulek, popis a obrázek (og-prani*.jpg ze scripts/og-vanoce.mjs);
 // og:url míří na adresu s ?prani, jinak by si Facebook načetl náhled stránky bez přání.
 const GREETING_END = Date.UTC(2027, 0, 7);
 const GREETING_META = {
   cs: {
     title: "Veselé Vánoce a PF 2027 | Indigo Studio",
     description: "Vánoční přání od Daniela a Veroniky z Indigo Studia.",
-    image: "og-prani.png",
+    image: "og-prani.jpg",
     alt: "Veselé Vánoce a PF 2027 od Daniela a Veroniky, Indigo Studio",
   },
   en: {
     title: "Merry Christmas and Happy 2027 | Indigo Studio",
     description: "A Christmas greeting from Daniel and Veronika at Indigo Studio.",
-    image: "og-prani-en.png",
+    image: "og-prani-en.jpg",
     alt: "Merry Christmas and Happy 2027 from Daniel and Veronika, Indigo Studio",
   },
   vi: {
     title: "Chúc mừng Giáng sinh và năm mới 2027 | Indigo Studio",
     description: "Lời chúc Giáng sinh từ Daniel và Veronika, Indigo Studio.",
-    image: "og-prani-vi.png",
+    image: "og-prani-vi.jpg",
     alt: "Chúc mừng Giáng sinh và năm mới 2027 từ Daniel và Veronika, Indigo Studio",
   },
 };
