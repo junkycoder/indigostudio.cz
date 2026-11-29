@@ -8,12 +8,12 @@
    Hudba z větve: klik nebo klepnutí na větev tam, kde není jiný ovládací prvek,
    potichu spustí „Tichou noc" jako hrací strojek z gramofonové desky — syntéza ve Web Audio, žádný
    zvukový soubor. Celou dobu je slyšet deska: praskání prachu, šum, škrábanec při každé otáčce
-   a lehké kolísání otáček. Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje.
-   Jakmile kurzor z větve odjede, talíř se během chvilky zabrzdí a kousek couvne (škrábnutí)
-   a hudba plynule ztichne. Na dotyku hraje dál po zvednutí prstu a zastaví ji dotyk jinde
-   na stránce. Escape nebo přepnutí karty ji zastaví také.
+   a lehké kolísání otáček. Hraje dokola, dokud ji další klik (klepnutí) na větev nepozastaví:
+   talíř se během chvilky zabrzdí a kousek couvne (škrábnutí) a hudba plynule ztichne.
+   Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje. Escape nebo přepnutí karty
+   ji pozastaví také.
    Najetím myši hudbu pustit nejde (prohlížeč čeká na klik), proto se při najetí na větev vločka
-   na fialové baňce promění v ikonu play; po spuštění hudby se vločka vrátí. */
+   na fialové baňce promění v ikonu play, a když hudba hraje, v ikonu pauzy. */
 (function () {
   // poslední den výzdoby je 6. 1. (Tři králové), od 7. 1. 2027 nic
   var END = new Date(2027, 0, 7);
@@ -59,25 +59,29 @@
   html.xmas-hover { cursor: pointer; }
   html.xmas-music .xmas-deco { animation: xmas-sway ${(3 * BEAT).toFixed(3)}s ease-in-out infinite alternate; }
   @keyframes xmas-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
-  /* play na baňce: výřez koule bez vločky (kreslí ho skript) a bílý trojúhelník; při najetí
-     se výřez prolne přes vločku a trojúhelník se do ní dotočí. Kruhová maska = žádný šev. */
+  /* play / pauza na baňce: výřez koule bez vločky (kreslí ho skript) a bílá ikona; při najetí
+     se výřez prolne přes vločku a ikona se do ní dotočí (play, při hraní pauza).
+     Kruhová maska = žádný šev. */
   .xmas-play {
     position: absolute; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
     -webkit-mask-image: radial-gradient(closest-side, #000 92%, transparent);
     mask-image: radial-gradient(closest-side, #000 92%, transparent);
   }
   .xmas-play canvas, .xmas-play svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .xmas-play svg {
-    fill: #f3efff; stroke: #f3efff; stroke-width: 14; stroke-linejoin: round;
-    filter: drop-shadow(0 1px 2px rgba(20, 0, 60, 0.5));
-    transform: rotate(-60deg) scale(0.4); transition: transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+  .xmas-play svg { filter: drop-shadow(0 1px 2px rgba(20, 0, 60, 0.5)); }
+  .xmas-play path {
+    fill: #f3efff; stroke: #f3efff; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round;
+    transform-box: fill-box; transform-origin: center; opacity: 0; transform: rotate(-60deg) scale(0.4);
+    transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
   }
-  html.xmas-hover:not(.xmas-music) .xmas-play { opacity: 1; }
-  html.xmas-hover:not(.xmas-music) .xmas-play svg { transform: none; }
+  .xmas-play .i-pause { fill: none; stroke-width: 28; }
+  html.xmas-hover .xmas-play { opacity: 1; }
+  html.xmas-hover:not(.xmas-music) .xmas-play .i-play,
+  html.xmas-hover.xmas-music .xmas-play .i-pause { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     .xmas-deco img { transition: none; }
     html.xmas-music .xmas-deco { animation: none; }
-    .xmas-play svg, html.xmas-hover:not(.xmas-music) .xmas-play svg { transform: none; transition: none; }
+    .xmas-play path { transform: none !important; transition: opacity 0.25s ease; }
   }
   @media print { .xmas-deco, .xmas-play { display: none; } }
   `;
@@ -259,9 +263,9 @@
       if (p && p.catch) p.catch(function () {});
     }
 
-    // zastavení: talíř během STOP s zabrzdí a nakonec kousek couvne (škrábnutí), hlasitost plynule k nule.
+    // pauza: talíř během STOP s zabrzdí a nakonec kousek couvne (škrábnutí), hlasitost plynule k nule.
     // Rychlost talíře 1 − 1,6·u² (u = 0…1) odpovídá zpoždění 1,6·u³/3·STOP; co je slyšet, se tím zpomalí.
-    function leave() {
+    function pause() {
       if (!playing) return;
       clearInterval(timer);
       playing = false;
@@ -292,7 +296,7 @@
       last = now;
       // zvuk ještě neodemčený (na dotyku až zvednutím prstu); když se neodemkne, potichu skončit
       if (ctx.state !== "running") {
-        if (!engaged && (wait += dt) > 2) leave();
+        if (!engaged && (wait += dt) > 2) pause();
         return;
       }
 
@@ -328,7 +332,7 @@
       },
       resume: function () { if (ctx) resume(); },
       engage: function (on) { engaged = on; },
-      leave: leave,
+      pause: pause,
       playing: function () { return playing; },
     };
   }
@@ -375,7 +379,7 @@
     AROUND.push([ax / 2, ay / 2], [ax, ay]);
   }
 
-  // je bod (x, y) na motivu, s tolerancí reach px kolem? (mezery mezi jehličím se nepočítají jako odchod)
+  // je bod (x, y) na motivu, s tolerancí reach px kolem? (aby se dalo trefit i mezi jehličí)
   function hit(img, x, y, reach) {
     var r = img.getBoundingClientRect();
     if (!img.naturalWidth || x < r.left - reach || x >= r.right + reach || y < r.top - reach || y >= r.bottom + reach) return false;
@@ -390,60 +394,65 @@
     return false;
   }
 
+  // tolerance zásahu větve v px; klepnutí kratší než TAP ms na hrající větev = pauza
+  var REACH = 6, TAP = 350;
+
   function listen(imgs, music) {
     var root = document.documentElement;
-    var hover = false, hold = null, mouse = false, mx = -1, my = -1, frame = 0, away = 0;
+    var hover = false, hold = null, held = 0, toggle = false, mx = -1, my = -1, frame = 0;
 
-    var onImg = function (x, y, reach) {
-      for (var i = 0; i < imgs.length; i++) if (hit(imgs[i], x, y, reach)) return true;
+    var onImg = function (x, y) {
+      for (var i = 0; i < imgs.length; i++) if (hit(imgs[i], x, y, REACH)) return true;
       return false;
     };
     var sync = function () {
       music.engage(hover || hold !== null);
       root.classList.toggle("xmas-hover", hover);
-      // myš z větve odjela → deska se hned zastaví (80 ms na přejetí mezery mezi větvičkami)
-      if (mouse && !hover && music.playing()) {
-        if (!away) away = setTimeout(function () { away = 0; if (!hover) music.leave(); }, 80);
-      } else if (away) {
-        clearTimeout(away);
-        away = 0;
-      }
     };
-    // myš: po pohybu nebo posunu stránky v nejbližším snímku zjistit, jestli je kurzor nad větví;
-    // při hraní s větší tolerancí než pro samotné kliknutí
+    // myš: po pohybu nebo posunu stránky v nejbližším snímku zjistit, jestli je kurzor nad větví
     var recheck = function () {
       if (frame) return;
       frame = requestAnimationFrame(function () {
         frame = 0;
-        hover = mx >= 0 && onImg(mx, my, music.playing() ? 14 : 3) && !covered(document.elementFromPoint(mx, my));
+        hover = mx >= 0 && onImg(mx, my) && !covered(document.elementFromPoint(mx, my));
         sync();
       });
     };
+    // prst z větve: krátké klepnutí na už hrající větev ji pozastaví, delší držení jen zesilovalo
     var letGo = function (e) {
       if (e.pointerId !== hold) return;
       hold = null;
+      if (toggle && performance.now() - held < TAP) music.pause();
       sync();
     };
+    var slipOff = function (e) {
+      toggle = false;
+      letGo(e);
+    };
 
+    // klik na větev: hraje → pauza, nehraje → hraj
     document.addEventListener("pointerdown", function (e) {
-      if (e.isPrimary && e.button === 0 && onImg(e.clientX, e.clientY, 3) && !covered(e.target)) {
-        mouse = e.pointerType !== "touch";
-        if (mouse) hover = true;
-        else hold = e.pointerId;
-        music.start();
-        sync();
-      } else if (e.pointerType === "touch") {
-        // dotyk jinde na stránce = odchod od větve
-        music.leave();
+      if (!e.isPrimary || e.button !== 0 || !onImg(e.clientX, e.clientY) || covered(e.target)) return;
+      if (e.pointerType === "touch") {
+        hold = e.pointerId;
+        held = performance.now();
+        toggle = music.playing();
+        if (!toggle) music.start();
+      } else {
+        hover = true;
+        if (music.playing()) music.pause();
+        else music.start();
       }
+      sync();
     });
-    // na dotyku smí zvuk začít až zvednutím prstu (dřív to prohlížeč nepovolí); deska pak hraje dál
+    // na dotyku smí zvuk začít až zvednutím prstu (dřív to prohlížeč nepovolí)
     document.addEventListener("pointerup", function (e) { letGo(e); music.resume(); });
     document.addEventListener("touchend", music.resume, { passive: true });
-    document.addEventListener("pointercancel", letGo);
+    // posun stránky prstem nebo sjetí z větve není klepnutí
+    document.addEventListener("pointercancel", slipOff);
     document.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") {
-        if (e.pointerId === hold && !onImg(e.clientX, e.clientY, 14)) letGo(e);
+        if (e.pointerId === hold && !onImg(e.clientX, e.clientY)) slipOff(e);
         return;
       }
       mx = e.clientX;
@@ -457,14 +466,15 @@
     });
     window.addEventListener("scroll", function () { if (mx >= 0) recheck(); }, { passive: true });
 
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") music.leave(); });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) music.leave(); });
-    window.addEventListener("pagehide", music.leave);
+    // Escape a skrytá karta = pauza (na pozadí prohlížeč brzdí časovače a hudba by drhla)
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") music.pause(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) music.pause(); });
+    window.addEventListener("pagehide", music.pause);
   }
 
-  // ---- Play na baňce ----
+  // ---- Play / pauza na baňce ----
   // Motiv se neupravuje: přes baňku se položí její výřez, ve kterém je vločka dopočítaná z okolní
-  // barvy koule, a přes něj bílý trojúhelník. Souřadnice jsou v px motivu vetev-roh-ozdoba.webp.
+  // barvy koule, a přes něj bílá ikona. Souřadnice jsou v px motivu vetev-roh-ozdoba.webp.
   var MOTIF_W = 1448;
   var FLAKE = { x: 1027, y: 572, r: 100 }; // střed vločky a poloměr výřezu (koule: střed 1022,577, r 130)
 
@@ -532,8 +542,9 @@
     var badge = document.createElement("span");
     badge.className = "xmas-play";
     badge.setAttribute("aria-hidden", "true");
-    // trojúhelník posunutý trochu doprava, aby opticky seděl na střed koule
-    badge.innerHTML = '<svg viewBox="0 0 200 200"><path d="M78 56v88l76-44z"/></svg>';
+    // play = trojúhelník posunutý trochu doprava (opticky na střed koule), pauza = dvě svislé čáry
+    badge.innerHTML = '<svg viewBox="0 0 200 200"><path class="i-play" d="M78 56v88l76-44z"/>' +
+      '<path class="i-pause" d="M76 64v72M124 64v72"/></svg>';
     img.insertAdjacentElement("afterend", badge);
 
     var place = function () {
@@ -567,7 +578,7 @@
     var imgs = own ? [].slice.call(document.querySelectorAll("img.xmas")) : [decorate()];
     var music = musicBox(function (on) { document.documentElement.classList.toggle("xmas-music", on); });
     if (music && imgs.length) listen(imgs, music);
-    // play na baňce jen tam, kde se dá najet myší (na dotyku hraje rovnou klepnutí)
+    // play / pauza na baňce jen tam, kde se dá najet myší (dotyk najetí nemá)
     if (music && window.matchMedia && matchMedia("(hover: hover)").matches) {
       imgs.forEach(function (img) { if (/vetev-roh-ozdoba/.test(img.getAttribute("src"))) playBadge(img); });
     }

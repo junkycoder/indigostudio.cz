@@ -32,11 +32,12 @@ Jedna stránka, žádný build step, žádné frameworky.
   klidně pod kartami a textem; `banka.webp` se nepoužívá). Klik/klepnutí na viditelnou část větve
   mimo ovládací prvky, karty a plochy s pozadím potichu pustí „Tichou noc"
   (hrací strojek z gramofonové desky syntetizovaný ve Web Audio, žádný zvukový soubor: praskání,
-  šum, škrábanec každou otáčku, kolísání otáček); kurzor/prst na větvi ji pomalu zesiluje. Odjetí
-  kurzoru z větve (na dotyku dotyk jinde), Escape i přepnutí karty desku hned zastaví: talíř
-  dobrzdí a kousek couvne, hudba plynule ztichne. Hraje i z vlastní větve na /tynecko.
-  Najetím myši na větev se vločka na baňce prolne do ikony play (přes baňku se položí její výřez,
-  ve kterém skript vločku dopočítá z barvy koule; souřadnice baňky `FLAKE` ve vanoce.js).
+  šum, škrábanec každou otáčku, kolísání otáček); kurzor/prst na větvi ji pomalu zesiluje. Hraje
+  dokola, dokud ji další klik (krátké klepnutí) na větev nepozastaví; pauza = talíř dobrzdí a kousek
+  couvne, hudba plynule ztichne. Escape a přepnutí karty pozastaví také. Hraje i z vlastní větve
+  na /tynecko. Najetím myši na větev se vločka na baňce prolne do ikony play, při hraní pauzy
+  (přes baňku se položí její výřez, ve kterém skript vločku dopočítá z barvy koule; souřadnice
+  baňky `FLAKE` ve vanoce.js).
 - `public/snih.js` — sníh, načítá ho vanoce.js (končí s ním, do stránek se nepřipojuje). Dvě plátna:
   pozadí (z-index -1, nad malůvkami, pod obsahem; vločky s hloubkou a paralaxou) a popředí
   (z-index 4, nad obsahem, pod nabídkami a bublinami). Z kurzoru sněží (pohybem víc), klik kamkoliv
