@@ -224,9 +224,10 @@ mrtvá (pošta na Cloudflare nedojde), nechávám je jen pro případ návratu.
    npx wrangler secret put RESEND_API_KEY
    ```
    (V Cloudflare Workers Builds nastavit tentýž secret v dashboardu Workeru.)
-4. Hotovo: `src/worker.js` pošle poptávku přes Resend na `info@indigostudio.cz`.
-   Bez nastaveného `RESEND_API_KEY` spadne na CF `send_email` fallback
-   (`hromada.dan@gmail.com`) — žádný výpadek během migrace.
+4. Hotovo: `src/mail.js` pošle poptávku i moderaci knihy návštěv přes Resend na `info@indigostudio.cz`.
+   Když Resend selže (chybí klíč, doména v Resendu není ověřená, výpadek), spadne na CF
+   `send_email` (`hromada.dan@gmail.com`), takže se poptávka neztratí; v logu Workeru je
+   pak `resend error`. Potvrzení odběru (`src/odber.js`) jde cizím lidem, a proto jen přes Resend.
 
 ## Weed (weed.indigostudio.cz)
 

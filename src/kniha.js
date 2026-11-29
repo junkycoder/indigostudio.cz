@@ -14,12 +14,13 @@
 // Log, lidi i počítadlo vkládá Worker do HTML (HTMLRewriter), takže úvod a stránka knihy fungují
 // i bez JavaScriptu; bez databáze zůstane statická záloha ze stránky.
 
+import { sendToTeam } from "./mail.js";
+
 export const KNIHA_PAGES = { cs: "/kniha-navstev", en: "/en/guestbook", vi: "/vi/guestbook" };
 const HOMES = { "/": "cs", "/en/": "en", "/vi/": "vi" };
 const LANGS = ["cs", "en", "vi"];
 
 const MAIL_FROM = "kniha@indigostudio.cz";
-const MAIL_TO = "info@indigostudio.cz";
 const MAX = { name: 60, place: 60, message: 1000, reply: 1000 };
 const HOME_ENTRIES = 8;
 const PAGE_ENTRIES = 30;
@@ -119,7 +120,7 @@ async function submit(request, env, url) {
   const message = clean(body?.message, MAX.message, true);
   if (!name || !message) return respond("missing", 400);
 
-  if (!env.KNIHA || !env.RESEND_API_KEY) return respond("unavailable", 503);
+  if (!env.KNIHA || !(env.RESEND_API_KEY || env.SEB)) return respond("unavailable", 503);
   const db = env.KNIHA;
 
   const visitor = await visitorHash(db, today(), request, false);
@@ -173,20 +174,7 @@ async function sendModeration(env, { name, place, message, lang, link }) {
     `Vzkaz:\n${message}\n\n` +
     `Zveřejnit, odpovědět nebo smazat:\n${link}\n\n` +
     `—\nBez schválení se zápis na webu neukáže a po ${PENDING_DAYS} dnech se sám smaže.\n`;
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: `Indigo Studio <${MAIL_FROM}>`,
-      to: [MAIL_TO],
-      subject: `Kniha návštěv — ${name}`,
-      text,
-    }),
-  });
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`Resend ${res.status}: ${detail.slice(0, 300)}`);
-  }
+  await sendToTeam(env, { from: MAIL_FROM, subject: `Kniha návštěv — ${name}`, text, tag: "kniha" });
 }
 
 // ---------- Moderace (jen pro tým, odkaz z e-mailu) ----------

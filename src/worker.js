@@ -1,9 +1,9 @@
 // Indigo Studio — jeden Worker servuje statickou vizitku indigostudio.cz
 // a obsluhuje poptávkový formulář (POST /api/poptavka → e-mail přes Email Routing).
 
-import { EmailMessage } from "cloudflare:email";
 import { handleStatusboard } from "./statusboard.js";
 import { handleOdber } from "./odber.js";
+import { sendToTeam } from "./mail.js";
 import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
 
 const SECURITY_HEADERS = {
@@ -14,12 +14,8 @@ const SECURITY_HEADERS = {
   "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
 };
 
-// odesílatel — adresa v naší doméně, ověřená v Resendu (DKIM)
+// odesílatel poptávky — adresa v naší doméně; příjemce a záložní cesta v src/mail.js
 const MAIL_FROM = "poptavka@indigostudio.cz";
-// příjemce poptávek přes Resend — reálná schránka v Zoho
-const MAIL_TO = "info@indigostudio.cz";
-// fallback příjemce pro Cloudflare send_email — musí být ověřená destinace v Email Routingu
-const MAIL_TO_FALLBACK = "hromada.dan@gmail.com";
 
 // ----- Jazykové verze -----
 // Čeština žije na kořeni (/hosting), angličtina a vietnamština pod /en/ a /vi/ se společnými
@@ -381,14 +377,13 @@ async function handlePoptavka(request, env) {
   const ip = request.headers.get("CF-Connecting-IP") || "neznámá";
 
   try {
-    // primární cesta: Resend HTTP API (nezávislé na MX → funguje i když poštu drží Zoho)
-    if (env.RESEND_API_KEY) {
-      await sendViaResend(env.RESEND_API_KEY, { name, email, message, ip, lang });
-    } else {
-      // fallback: Cloudflare send_email binding na ověřenou destinaci v Email Routingu
-      const raw = buildEmail({ name, email, message, ip, lang, to: MAIL_TO_FALLBACK });
-      await env.SEB.send(new EmailMessage(MAIL_FROM, MAIL_TO_FALLBACK, raw));
-    }
+    await sendToTeam(env, {
+      from: MAIL_FROM,
+      replyTo: `${name.replace(/[\r\n]/g, "")} <${email}>`,
+      subject: buildSubject(name, lang),
+      text: buildText({ name, email, message, ip, lang }),
+      tag: "poptavka",
+    });
   } catch (err) {
     console.log("poptavka send error:", err && err.message);
     return json({ error: t.failed }, 502);
@@ -397,29 +392,7 @@ async function handlePoptavka(request, env) {
   return json({ ok: true });
 }
 
-// --- odeslání přes Resend (https://resend.com) ---
-async function sendViaResend(apiKey, { name, email, message, ip, lang }) {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: `Indigo Studio <${MAIL_FROM}>`,
-      to: [MAIL_TO],
-      reply_to: `${name.replace(/[\r\n]/g, "")} <${email}>`,
-      subject: buildSubject(name, lang),
-      text: buildText({ name, email, message, ip, lang }),
-    }),
-  });
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(`Resend ${res.status}: ${detail.slice(0, 300)}`);
-  }
-}
-
-// --- text zprávy (sdílí Resend i CF fallback) ---
+// --- text poptávky ---
 function buildSubject(name, lang) {
   return `Poptávka z webu — ${name}` + (lang === "cs" ? "" : ` [${lang.toUpperCase()}]`);
 }
@@ -433,35 +406,4 @@ function buildText({ name, email, message, ip, lang }) {
     `Zpráva:\n${message}\n\n` +
     `—\nOdesláno z webového formuláře, IP: ${ip}\n`
   );
-}
-
-// --- sestavení RFC822 zprávy pro CF send_email (UTF-8 bezpečně přes base64) ---
-function buildEmail({ name, email, message, ip, lang, to }) {
-  const subject = buildSubject(name, lang);
-  const text = buildText({ name, email, message, ip, lang });
-
-  const headers = [
-    `From: Indigo Studio <${MAIL_FROM}>`,
-    `To: ${to}`,
-    `Reply-To: ${name.replace(/[\r\n]/g, "")} <${email}>`,
-    `Subject: =?UTF-8?B?${b64Utf8(subject)}?=`,
-    `Message-ID: <${crypto.randomUUID()}@indigostudio.cz>`,
-    `Date: ${new Date().toUTCString()}`,
-    `MIME-Version: 1.0`,
-    `Content-Type: text/plain; charset=utf-8`,
-    `Content-Transfer-Encoding: base64`,
-  ];
-
-  return headers.join("\r\n") + "\r\n\r\n" + wrap76(b64Utf8(text)) + "\r\n";
-}
-
-function b64Utf8(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-
-function wrap76(s) {
-  return s.replace(/.{1,76}/g, "$&\r\n").replace(/\r\n$/, "");
 }
