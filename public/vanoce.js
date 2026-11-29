@@ -97,7 +97,6 @@
   }
   .xmas-greeting[open] .xg-card { animation: xg-in 0.6s var(--ease, ease) both; }
   @keyframes xg-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
-  .xg-branch { position: absolute; z-index: 1; top: 0; right: 0; width: 40%; height: auto; pointer-events: none; user-select: none; }
   /* fotka: na telefonu čtverec nahoře, na širší obrazovce levý sloupec na celou výšku karty */
   .xg-pic { position: relative; overflow: hidden; aspect-ratio: 1; background: #3b3640; --pos: 50% 12%; }
   /* rozmazaný náhled (inline base64) hned, pod ním šedá; okraje rozmazání schované za overflow */
@@ -111,8 +110,7 @@
     .has-photo .xg-card { display: grid; grid-template-columns: 42% 1fr; text-align: left; }
     .has-photo .xg-pic { aspect-ratio: auto; min-height: 100%; }
     .has-photo .xg-pic { --pos: 50% 30%; }
-    .has-photo .xg-branch { width: 30%; }
-    .has-photo .xg-body { padding: 5.4rem 2.4rem 2.2rem 2.2rem; }
+    .has-photo .xg-body { align-self: center; padding: 2.4rem 2.4rem 2.2rem 2.2rem; }
     .has-photo .xg-actions { justify-content: flex-start; }
   }
   .xg-kicker { font-size: 0.78rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent, #2a018a); }
@@ -684,7 +682,6 @@
     dialog.setAttribute("aria-describedby", "xg-text");
     dialog.innerHTML =
       '<div class="xg-card">' +
-        '<img class="xg-branch" src="/vanoce/vetev-roh-ozdoba.webp" alt="" width="1448" height="1086">' +
         (GREETING_PHOTO
           ? '<div class="xg-pic" style="--blur: url(' + GREETING_PHOTO_BLUR + ')"><img src="' + GREETING_PHOTO + '" alt="' +
             t.photo + '" width="750" height="1000" fetchpriority="high"></div>'
