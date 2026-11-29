@@ -73,7 +73,7 @@ pole `company` + validace proti spamu. Adresy se mění v `src/worker.js`
 ## Kniha návštěv a počítadlo
 
 Kniha vypadá jako staré chatovací okno (IRC, XChat): lišta s názvem místnosti, téma, log zpráv
-(čas, `<přezdívka>`, oddělovač dne, odpovědi studia od `@IndigoStudio`, dole váš příchod do místnosti),
+(čas, `<přezdívka>`, oddělovač dne, odpovědi studia od `@indg.cz`, dole váš příchod do místnosti),
 vpravo počítadlo a lidé v místnosti, dole řádek pro psaní s emoji. Je na úvodu a na stránce
 `/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) s delší historií po 30 zprávách. Odkaz „Celá historie ↗"
 z úvodu ji otevře v menším samostatném okně: v Chromu a Edge okno „obraz v obraze" (Document Picture-in-Picture,

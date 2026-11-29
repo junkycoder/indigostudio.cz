@@ -61,7 +61,7 @@ Jedna stránka, žádný build step, žádné frameworky.
   otevře knihu v menším samostatném okně (Chrome/Edge „obraz v obraze" bez adresního řádku, jinde popup;
   `?okno=1`: jen chat přes celé okno, smí se vložit do rámu z vlastního webu). Logika `src/kniha.js`,
   D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`). Zprávy jdou na web až po schválení
-  odkazem z e-mailu na info@ (Resend); odpověď studia píše `@IndigoStudio`. Počítadlo = unikátní návštěvníci
+  odkazem z e-mailu na info@ (Resend); odpověď studia píše `@indg.cz`. Počítadlo = unikátní návštěvníci
   za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),
   sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
   jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek.

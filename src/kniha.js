@@ -31,7 +31,7 @@ const DB_TIMEOUT = 1500; // stránka nikdy nečeká na databázi déle
 
 // texty pro návštěvníky podle jazyka stránky
 const ROOMS = { cs: "#kniha-navstev", en: "#guestbook", vi: "#so-luu-but" };
-const OP = "IndigoStudio"; // odpovědi studia píše „operátor místnosti"
+const OP = "indg.cz"; // odpovědi studia píše „operátor místnosti"
 const T = {
   cs: {
     locale: "cs-CZ",
@@ -403,7 +403,7 @@ function odometer(total, num) {
   return `<span class="odo-digits" aria-hidden="true">${cells}</span><span class="vh">${esc(num.format(total))}</span>`;
 }
 
-// Log jako v IRC: čas, <přezdívka>, zpráva; odpověď studia píše @IndigoStudio hned pod zprávou,
+// Log jako v IRC: čas, <přezdívka>, zpráva; odpověď studia píše @indg.cz hned pod zprávou,
 // den odděluje řádek s datem a dole je váš příchod do místnosti. Log má flex-direction: column-reverse
 // (drží se dole jako chat i bez JS), proto je v HTML nejnovější řádek první.
 function logHtml({ entries, stats, page, more }, t, lang, view, num, okno) {
