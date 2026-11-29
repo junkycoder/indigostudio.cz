@@ -3,6 +3,7 @@
    Motivy v /vanoce/ jsou dodané hotové (webp s průhledností) — neupravovat, jen umisťovat.
    Po skončení sezóny (END) skript nic nevloží — stačí ho pak odpojit ze stránek.
    Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí, hudba ale hraje i z její větve.
+   Sníh (pozadí, z kurzoru, závěje na hranách) je zvlášť v snih.js a načítá ho tenhle skript.
 
    Hudba z větve: klik nebo klepnutí na větev tam, kde není jiný ovládací prvek,
    potichu spustí „Tichou noc" jako hrací strojek z gramofonové desky — syntéza ve Web Audio, žádný
@@ -570,6 +571,11 @@
     if (music && window.matchMedia && matchMedia("(hover: hover)").matches) {
       imgs.forEach(function (img) { if (/vetev-roh-ozdoba/.test(img.getAttribute("src"))) playBadge(img); });
     }
+
+    // sníh má vlastní skript (snih.js); načtený odsud skončí spolu s výzdobou
+    var snow = document.createElement("script");
+    snow.src = "/snih.js";
+    document.head.appendChild(snow);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);

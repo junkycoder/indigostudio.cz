@@ -37,6 +37,14 @@ Jedna stránka, žádný build step, žádné frameworky.
   dobrzdí a kousek couvne, hudba plynule ztichne. Hraje i z vlastní větve na /tynecko.
   Najetím myši na větev se vločka na baňce prolne do ikony play (přes baňku se položí její výřez,
   ve kterém skript vločku dopočítá z barvy koule; souřadnice baňky `FLAKE` ve vanoce.js).
+- `public/snih.js` — sníh, načítá ho vanoce.js (končí s ním, do stránek se nepřipojuje). Dvě plátna:
+  pozadí (z-index -1, nad malůvkami, pod obsahem; vločky s hloubkou a paralaxou) a popředí
+  (z-index 4, nad obsahem, pod nabídkami a bublinami). Z kurzoru sněží (pohybem víc), klik kamkoliv
+  vyhodí hrst vloček, držené tlačítko sype dál; na dotyku klepnutí a tažení prstem. Vločky se usazují
+  na horních hranách „krabic" (viditelný horní rámeček, vlastní pozadí, stín, tlačítka a pole),
+  sesouvají se a přes okraje přepadají hroudy na hrany níž; klik na krabici sníh setřese, rychlý
+  průjezd kurzorem ho rozhrne. Ladění (hustota, strop závěje, sypný úhel…) v konstantách nahoře.
+  Vypnuto pro `prefers-reduced-motion`.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.

@@ -21,6 +21,7 @@ public/            statika (servíruje asset binding)
   podklady/        PNG loga ve vysokém rozlišení a ZIP se vším pro /media
   vanoce/          vánoční motivy (dodané webp, neupravovat) pro vanoce.js a /tynecko
   vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); klik na větev pustí Tichou noc z desky
+  snih.js          sníh (načítá ho vanoce.js): v pozadí, z kurzoru a kliknutím, závěje na horních hranách prvků
   og-vanoce*.png, og-tynecko*.png  vánoční share preview (do 6. 1. 2027)
   apple-touch-icon.png
   robots.txt, sitemap.xml
