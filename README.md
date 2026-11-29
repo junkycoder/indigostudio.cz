@@ -140,8 +140,9 @@ hlavní správce `daniel@`. Poptávkový formulář dál posílá přes **Resend
 | `klement@` | uživatel Klement Pešek (AI agent studia) |
 | `info@` | skupina „Info Indigo Studio“: členové všichni tři, psát smí kdokoli zvenku, konverzace vidí jen firma |
 
-Neznámé adresy se vracejí odesílateli (dřívější catch-all v Cloudflare už nefunguje,
-ve Workspace není nastavený). Gmail `indigostudio.cz@gmail.com` (totéž co
+Catch-all: pošta na neznámé adresy `@indigostudio.cz` chodí do `info@` (admin konzole →
+Aplikace → Gmail → Výchozí směrování, pravidlo „Všichni příjemci“, jen nerozpoznané adresy,
+s hlavičkou `X-Gm-Original-To` s původní adresou). Gmail `indigostudio.cz@gmail.com` (totéž co
 `indigo.studio.cz@gmail.com`, Gmail tečky ignoruje) už není firemní, je to Klementův osobní účet.
 
 ### DNS v Cloudflare
