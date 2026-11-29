@@ -126,50 +126,52 @@ curl -sI -H "Accept-Language: vi" http://localhost:8787/skoleni | grep -i locati
 2. Route na Worker drží `wrangler.toml` (`custom_domain = true`) — po prvním
    `wrangler deploy` se v zóně vytvoří automaticky.
 
-## Email (Zoho Mail + Resend)
+## Email (Google Workspace + Resend)
 
-Cíl: reálné schránky `info@` / `veronika@` / `daniel@` s webmailem, příjmem
-i **odesíláním z pravé adresy** (IMAP/SMTP). Poštu drží **Zoho Mail (EU DC,
-free tier)**, poptávkový formulář posílá přes **Resend** (HTTP API, zdarma).
+Od 29. 11. 2026 drží poštu `@indigostudio.cz` **Google Workspace Business Starter**
+(měsíční tarif, 8,10 € za uživatele a měsíc bez DPH, zkušební období do 13. 12. 2026,
+fakturace na Indigo Studio s.r.o. s DIČ). Správa: [admin.google.com](https://admin.google.com),
+hlavní správce `daniel@`. Poptávkový formulář dál posílá přes **Resend** (níž).
 
-> **Důležité:** Cloudflare Email Routing a Zoho si nemůžou vládnout MX zároveň.
-> Zapnutí Email Routingu přepíše MX na Cloudflare; pro Zoho je nutné Email
-> Routing **vypnout** a nastavit MX na Zoho. Proto poptávka už nejede přes
-> CF `send_email` (závisí na Email Routingu), ale přes Resend — nezávislé na MX.
+| Adresa | Co to je |
+|--------|----------|
+| `daniel@` | uživatel Daniel Hromada, hlavní správce Workspace |
+| `veronika@` | uživatel Veronika Hallerová |
+| `klement@` | uživatel Klement Pešek (AI agent studia) |
+| `info@` | skupina „Info Indigo Studio“: členové všichni tři, psát smí kdokoli zvenku, konverzace vidí jen firma |
 
-### 1) Zoho Mail — schránky a webmail
+Neznámé adresy se vracejí odesílateli (dřívější catch-all v Cloudflare už nefunguje,
+ve Workspace není nastavený). Gmail `indigostudio.cz@gmail.com` (totéž co
+`indigo.studio.cz@gmail.com`, Gmail tečky ignoruje) už není firemní, je to Klementův osobní účet.
 
-1. Registrace na **zoho.com/mail** → Mail Free Plan → **EU data center**
-   (DC se po registraci nemění; EU kvůli GDPR).
-2. Add domain `indigostudio.cz` → ověření domény (TXT `zoho-verification=…`,
-   přesnou hodnotu dá Zoho admin) v Cloudflare DNS.
-3. Vytvořit schránky: `info@`, `veronika@`, `daniel@` (free tier: až 5 schránek).
-4. Webmail: **mail.zoho.eu**. IMAP/SMTP (`imap.zoho.eu` / `smtp.zoho.eu`,
-   port 465 SSL) pro připojení do Gmailu/Apple Mail/Outlooku přes app-specific
-   heslo.
-
-### 2) DNS v Cloudflare (po vypnutí Email Routingu)
-
-Nejdřív v dashboardu → **Email** → **Email Routing** → **Disable** (uvolní MX).
-Pak v **DNS** přidat (přesné hodnoty vždy ověř v Zoho adminu → *Tools & Config*):
+### DNS v Cloudflare
 
 | Typ | Name | Hodnota | Pozn. |
 |-----|------|---------|-------|
-| MX  | `@`  | `mx.zoho.eu`  | priorita 10 |
-| MX  | `@`  | `mx2.zoho.eu` | priorita 20 |
-| MX  | `@`  | `mx3.zoho.eu` | priorita 50 |
-| TXT | `@`  | `v=spf1 include:zoho.eu ~all` | SPF |
-| TXT | `zmail._domainkey` | (DKIM klíč z Zoho adminu) | DKIM |
-| TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:dmarc@indigostudio.cz` | DMARC |
+| MX  | `@`  | `smtp.google.com` | priorita 1 |
+| TXT | `@`  | `v=spf1 include:_spf.google.com include:_spf.mx.cloudflare.net ~all` | SPF (Cloudflare kvůli `send_email`) |
+| TXT | `google._domainkey` | DKIM klíč (2048 bit) | admin konzole → Aplikace → Gmail → Ověřit e-mail |
+| TXT | `@`  | `google-site-verification=…` | ověření domény pro Google, nemazat |
+| TXT | `_dmarc` | `v=DMARC1; p=none;` | beze změny |
 
-MX nech **DNS only** (šedý mráček). Pozor: pokud v zóně zůstaly staré MX od
-Email Routingu (`*.mx.cloudflare.net`), smazat je.
+### Cloudflare Email Routing zůstává zapnutý
+
+Nesmí se vypnout. Drží:
+- `podniky.indigostudio.cz` (`pho999@` → Worker `podniky`). Subdoména závisí na doméně:
+  vypnutí Email Routingu by vypnulo i ji;
+- fallback `send_email` ve Workeru a magic linky statusboardu (ověřené cílové adresy).
+
+Záznamy kořenové domény jsou v **Email Routing → Settings** odemčené (Unlock), MX vede na Google.
+Cloudflare proto hlásí „Email DNS records misconfigured“ a u MX „Conflicting“. To je v pořádku.
+**Neklikat „Add missing records“ ani „Lock“**, vrátilo by to MX na Cloudflare.
+Pravidla pro `daniel@`, `veronika@`, `info@` a catch-all v Email Routingu jsou od přepnutí
+mrtvá (pošta na Cloudflare nedojde), nechávám je jen pro případ návratu.
 
 ### 3) Resend — poptávkový formulář
 
 1. Účet na **resend.com** → **Domains** → add `indigostudio.cz`.
 2. Resend dá DKIM/SPF záznamy (typicky na subdoménu `send.` / `resend._domainkey`)
-   — přidat do Cloudflare DNS. **Nekoliduje** se Zoho DKIM (jiné selektory).
+   — přidat do Cloudflare DNS. **Nekoliduje** s Google DKIM (jiné selektory).
 3. API klíč → uložit jako secret Workeru:
    ```bash
    npx wrangler secret put RESEND_API_KEY

@@ -81,9 +81,11 @@ Jedna stránka, žádný build step, žádné frameworky.
 - BÚ: 2802169026/2010 (Fio)
 - Telefon (firemní, i WhatsApp): +420 777 407 690; Daniel +420 604 690 539,
   Veronika +420 737 176 622
-- Kontakty: info@ / veronika@ / daniel@ — reálné schránky v Zoho Mail (EU DC, free).
-  Webmail mail.zoho.eu, IMAP/SMTP smtp.zoho.eu. (Dřív forwarding přes CF Email
-  Routing — nahrazeno, viz README „Email".)
+- Kontakty: daniel@ / veronika@ / klement@ (Klement Pešek, AI agent studia) jsou uživatelé
+  Google Workspace (Business Starter, od 29. 11. 2026, správce daniel@), info@ je skupina
+  všech tří. MX vede na Google, CF Email Routing ale zůstává zapnutý kvůli podniky.
+  (vypnutí by shodilo i subdoménu); detaily a co v CF neklikat v README „Email".
+  `indigostudio.cz@gmail.com` už není firemní, je to Klementův osobní účet.
 
 ## Jazykové verze
 
@@ -118,12 +120,8 @@ Jedna stránka, žádný build step, žádné frameworky.
 ## TODO od zadavatele
 
 - Dodat fotky do `public/team/` (info/veronika/daniel.jpg).
-- Mail (Zoho + Resend) — runbook v README „Email (Zoho Mail + Resend)":
-  1. Zoho Mail (EU DC, free): ověřit doménu, založit schránky info@/veronika@/daniel@.
-  2. Vypnout CF Email Routing → nastavit MX na Zoho (mx*.zoho.eu) + SPF/DKIM/DMARC.
-  3. Resend: ověřit doménu (DKIM CNAME na subdoméně) + `wrangler secret put RESEND_API_KEY`.
-  Worker už je připraven: s RESEND_API_KEY posílá poptávku přes Resend, jinak
-  fallback na CF send_email (bez výpadku během migrace).
+- Google Workspace: do 13. 12. 2026 (konec zkušebního období) rozhodnout, jestli zůstává
+  Business Starter; Veronika a Klement se poprvé přihlásí a nastaví si heslo.
 
 ## Záloha
 
