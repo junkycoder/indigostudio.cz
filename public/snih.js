@@ -11,6 +11,8 @@
       rozích sníh sedí níž po oblouku. Sesouvá se podle sypného úhlu, výš než strop se neudrží
       a přepadá přes okraje — hroudy padají na další hrany níž. Kliknutí na krabici z ní sníh
       setřese, rychlý průjezd kurzorem závějí ho rozhrne.
+   Závěje si pamatuje karta prohlížeče (sessionStorage, pro každou stránku zvlášť, nic se
+   neposílá), takže vydrží obnovení stránky i přechod jinam a zpět.
    Vypnuto pro prefers-reduced-motion; když vykreslování nestíhá, vloček se samo ubere. */
 (function () {
   var END = new Date(2027, 0, 7);
@@ -32,6 +34,7 @@
   var BURST = 70;           // vloček na kliknutí (na dotyku 45)
   var HOLD = 130;           // vloček/s, dokud se drží tlačítko myši
   var MAX = 1100;           // nejvíc vloček v popředí naráz
+  var KEEP = 30;            // pro kolik posledních stránek si karta pamatuje závěje
 
   var root = document.documentElement;
   var touch = mq("(hover: none)").matches;
@@ -292,7 +295,7 @@
 
   // hrana = sloupce po COL px v souřadnicích stránky; na zaobleném rohu klesá základna po oblouku
   // a kde je oblouk strmější než 45°, sníh už neleží
-  function makeLedge(el, s, r, outer) {
+  function makeLedge(el, s, r, outer, key) {
     var left = r.left + sx, rl = radius(s.borderTopLeftRadius, r), rr = radius(s.borderTopRightRadius, r);
     var x = left + rl * 0.29, w = r.width - rl * 0.29 - rr * 0.29;
     var n = Math.max(2, Math.floor(w / COL));
@@ -304,7 +307,7 @@
       else if (r.width - cx < rr) { d = rr - (r.width - cx); off[i] = rr - Math.sqrt(Math.max(0, rr * rr - d * d)); }
     }
     return {
-      el: el, left: left, w: r.width, x: x, y: r.top + sy, n: n, off: off, h: new Float32Array(n),
+      el: el, key: key, left: left, w: r.width, x: x, y: r.top + sy, n: n, off: off, h: new Float32Array(n),
       cap: Math.min(CAP, Math.max(3, n * COL * 0.06)), spill: [0, 0], next: [3, 3], awake: 0, outer: outer,
     };
   }
@@ -315,9 +318,14 @@
     sx = window.scrollX;
     sy = window.scrollY;
     var pageBg = getComputedStyle(document.body).backgroundColor, found = [];
-    (function walk(parent, inside) {
+    (function walk(parent, inside, path) {
+      var seen = {};
       for (var el = parent.firstElementChild; el; el = el.nextElementSibling) {
         if (el instanceof SVGElement || SKIP.test(el.tagName) || el.matches(IGNORE)) continue;
+        // klíč pro paměť: id, jinak značka a pořadí mezi stejnými sourozenci (bez skriptů a výzdoby,
+        // které se vkládají až za běhu); počítá se i se skrytými, aby se pořadí neměnilo
+        var tag = el.tagName.toLowerCase(), nth = seen[tag] = (seen[tag] || 0) + 1;
+        var key = el.id ? "#" + el.id : path + ">" + tag + ":" + nth;
         var s = getComputedStyle(el);
         // pevně umístěné prvky se s posunem stránky nehýbou; nabídky a bubliny nad plátnem přeskočit
         if (s.display === "none" || s.position === "fixed" || s.position === "sticky") continue;
@@ -328,7 +336,7 @@
           if (kind) {
             var r = el.getBoundingClientRect();
             if (r.width >= 28 && r.height >= (kind === 2 ? 1 : 12) && r.top + sy > 30) {
-              found.push(makeLedge(el, s, r, !inside));
+              found.push(makeLedge(el, s, r, !inside, key));
               ledge = true;
             }
           }
@@ -336,9 +344,9 @@
         // obsah posuvného okna (např. log knihy návštěv) se hýbe nezávisle na stránce
         var scrolls = /auto|scroll/.test(s.overflowX + s.overflowY) &&
           (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
-        if (!scrolls && el.firstElementChild) walk(el, inside || ledge);
+        if (!scrolls && el.firstElementChild) walk(el, inside || ledge, key);
       }
-    })(document.body, false);
+    })(document.body, false, "");
 
     // stejná hrana dvakrát (karta a její první prvek) → nechat širší
     found.sort(function (a, b) { return a.y - b.y; });
@@ -357,13 +365,18 @@
     }
     if (keep.length > 250) keep.length = 250;
 
-    // napadaný sníh zůstává na svých prvcích, i když se změnila šířka
+    // napadaný sníh zůstává na svých prvcích, i když se změnila šířka; uložený z minula
+    // se vrátí na prvek, jakmile se poprvé objeví
     var map = new Map();
     keep.forEach(function (L) {
       var old = byEl.get(L.el);
       if (old) {
         for (var k = 0; k < L.n; k++) L.h[k] = old.h[Math.min(old.n - 1, Math.floor(k * old.n / L.n))];
         L.spill = old.spill;
+        L.awake = 30;
+      } else if (saved && saved[L.key]) {
+        restore(L, saved[L.key]);
+        delete saved[L.key];
         L.awake = 30;
       }
       map.set(L.el, L);
@@ -517,6 +530,51 @@
         p.age = 1;
       }
     }
+  }
+
+  // ---- Paměť: závěje přežijí obnovení stránky i přechod jinam a zpět ----
+  // sessionStorage["snih"] = { "/cesta": { t: čas uložení, d: { klíč hrany: výšky sloupců } } }
+  var saved = null;   // uložené závěje této stránky, které ještě nenašly svůj prvek
+
+  function readAll() {
+    try { return JSON.parse(sessionStorage.getItem("snih")) || {}; } catch (e) { return {}; }
+  }
+
+  function load() {
+    var p = readAll()[location.pathname];
+    saved = p && p.d || null;
+  }
+
+  // výška sloupce po čtvrt pixelu jako jeden znak: "0" = nic, "X" = 10 px
+  function encode(h) {
+    var s = "", any = false;
+    for (var i = 0; i < h.length; i++) {
+      var q = Math.min(40, Math.round(h[i] * 4));
+      if (q) any = true;
+      s += String.fromCharCode(48 + q);
+    }
+    return any ? s : null;
+  }
+
+  // jiná šířka prvku (jiné okno) → výšky se rozprostřou na nový počet sloupců
+  function restore(L, str) {
+    var m = str.length;
+    for (var k = 0; k < L.n; k++) L.h[k] = Math.max(0, str.charCodeAt(Math.min(m - 1, Math.floor(k * m / L.n))) - 48) / 4;
+  }
+
+  function save() {
+    var d = {}, k, any = false;
+    if (saved) for (k in saved) { d[k] = saved[k]; any = true; }
+    for (var i = 0; i < ledges.length; i++) {
+      var e = encode(ledges[i].h);
+      if (e) { d[ledges[i].key] = e; any = true; }
+    }
+    var all = readAll();
+    if (any) all[location.pathname] = { t: Date.now(), d: d };
+    else delete all[location.pathname];
+    var pages = Object.keys(all).sort(function (a, b) { return all[b].t - all[a].t; });
+    for (k = KEEP; k < pages.length; k++) delete all[pages[k]];
+    try { sessionStorage.setItem("snih", JSON.stringify(all)); } catch (e) {}
   }
 
   // ---- Kreslení ----
@@ -749,6 +807,10 @@
       finger.d %= 14;
     }, { passive: true });
 
+    // uložit závěje při odchodu (přechod, obnovení, zavření) i při schování karty
+    window.addEventListener("pagehide", save);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) save(); });
+
     window.addEventListener("resize", function () { size(); scheduleScan(250); });
     var scheme = mq("(prefers-color-scheme: light)");
     if (scheme.addEventListener) scheme.addEventListener("change", palette);
@@ -780,6 +842,7 @@
     if (!bg || !fg) return;
     palette();
     size();
+    load();
     listen();
     scheduleScan(150);
     last = performance.now();

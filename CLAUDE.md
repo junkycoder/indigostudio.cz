@@ -44,7 +44,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   vyhodí hrst vloček, držené tlačítko sype dál; na dotyku klepnutí a tažení prstem. Vločky se usazují
   na horních hranách „krabic" (viditelný horní rámeček, vlastní pozadí, stín, tlačítka a pole),
   sesouvají se a přes okraje přepadají hroudy na hrany níž; klik na krabici sníh setřese, rychlý
-  průjezd kurzorem ho rozhrne. Ladění (hustota, strop závěje, sypný úhel…) v konstantách nahoře.
+  průjezd kurzorem ho rozhrne. Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
+  stránkách, klíč hrany = cesta v DOM), takže vydrží obnovení i přechod jinam a zpět; zavřením karty
+  zmizí. Ladění (hustota, strop závěje, sypný úhel…) v konstantách nahoře.
   Vypnuto pro `prefers-reduced-motion`.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
