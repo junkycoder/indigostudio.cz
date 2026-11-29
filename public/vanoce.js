@@ -4,7 +4,7 @@
    Po skončení sezóny (END) skript nic nevloží — stačí ho pak odpojit ze stránek.
    Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí, hudba ale hraje i z její větve.
 
-   Hudba z větve: klik nebo klepnutí na větev (na telefonu na baňku) tam, kde není jiný ovládací prvek,
+   Hudba z větve: klik nebo klepnutí na větev tam, kde není jiný ovládací prvek,
    potichu spustí „Tichou noc" jako hrací strojek z gramofonové desky — syntéza ve Web Audio, žádný
    zvukový soubor. Celou dobu je slyšet deska: praskání prachu, šum, škrábanec při každé otáčce
    a lehké kolísání otáček. Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje.
@@ -16,14 +16,12 @@
   var END = new Date(2027, 0, 7);
   if (new Date() >= END) return;
 
-  // větev v pravém horním rohu; na telefonu místo ní jen baňka zavěšená pod lištou
-  // (<picture> → prohlížeč stáhne jen jeden z obou souborů)
+  // větev v pravém horním rohu, na telefonu menší (klidně zajede pod karty a text)
   var PHONE = "(max-width: 560px)";
   var HTML =
-    '<picture class="xmas-deco" aria-hidden="true">' +
-      '<source media="' + PHONE + '" srcset="/vanoce/banka.webp" width="1254" height="1254">' +
+    '<div class="xmas-deco" aria-hidden="true">' +
       '<img src="/vanoce/vetev-roh-ozdoba.webp" alt="" width="1448" height="1086" decoding="async" fetchpriority="low">' +
-    "</picture>";
+    "</div>";
 
   // ---- Noty: Tichá noc (F. X. Gruber, 1818, volné dílo), C dur, 3/4 ----
   // melodie = dvojice „tón délka v dobách"
@@ -52,18 +50,12 @@
   .xmas-deco { position: absolute; z-index: -1; top: 0; right: 0; pointer-events: none; user-select: none; }
   .xmas-deco img { display: block; width: min(30vw, 380px); height: auto; opacity: 0; transition: opacity 0.8s ease; transform-origin: 100% 0; }
   .xmas-deco.is-loaded img { opacity: 1; }
-  @media ${PHONE} {
-    /* baňka visí za poutko z dolní hrany lišty */
-    .xmas-deco { margin-top: -14px; right: 14px; }
-    .xmas-deco img { width: 64px; transform-origin: 50% 0; }
-  }
+  @media ${PHONE} { .xmas-deco img { width: 50vw; } }
   /* hudba z větve: nad větví kurzor ruky (skript ví, kde má motiv neprůhledná místa);
-     při hraní se větev pohupuje do taktu, baňka na telefonu se houpe */
+     při hraní se větev pohupuje do taktu */
   html.xmas-hover { cursor: pointer; }
   html.xmas-music .xmas-deco img { animation: xmas-sway ${(3 * BEAT).toFixed(3)}s ease-in-out infinite alternate; }
-  @media ${PHONE} { html.xmas-music .xmas-deco img { animation-name: xmas-swing; } }
   @keyframes xmas-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
-  @keyframes xmas-swing { from { rotate: -7deg; } to { rotate: 7deg; } }
   @media (prefers-reduced-motion: reduce) { .xmas-deco img { transition: none; } html.xmas-music .xmas-deco img { animation: none; } }
   @media print { .xmas-deco { display: none; } }
   `;
@@ -419,7 +411,7 @@
         music.start();
         sync();
       } else if (e.pointerType === "touch") {
-        // dotyk jinde na stránce = odchod od baňky
+        // dotyk jinde na stránce = odchod od větve
         music.leave();
       }
     });

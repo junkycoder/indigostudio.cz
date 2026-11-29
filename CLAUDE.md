@@ -28,8 +28,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   `migrations/odber/`, potvrzovací e-mail přes Resend)
 - `public/vanoce.js` — sezónní vánoční výzdoba všech stránek (motivy v `public/vanoce/` jsou
   dodané, neupravovat), připojená za doodles.js; po 6. 1. 2027 nic nevloží, pak ji ze stránek odpojit;
-  stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Klik/klepnutí na viditelnou část větve
-  (na telefonu baňky) mimo ovládací prvky, karty a plochy s pozadím potichu pustí „Tichou noc"
+  stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Větev je v rohu i na telefonu (50vw,
+  klidně pod kartami a textem; `banka.webp` se nepoužívá). Klik/klepnutí na viditelnou část větve
+  mimo ovládací prvky, karty a plochy s pozadím potichu pustí „Tichou noc"
   (hrací strojek z gramofonové desky syntetizovaný ve Web Audio, žádný zvukový soubor: praskání,
   šum, škrábanec každou otáčku, kolísání otáček); kurzor/prst na větvi ji pomalu zesiluje. Odjetí
   kurzoru z větve (na dotyku dotyk jinde), Escape i přepnutí karty desku hned zastaví: talíř
