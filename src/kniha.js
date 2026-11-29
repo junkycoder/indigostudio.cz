@@ -40,7 +40,6 @@ const T = {
     empty: "Zatím tu nikdo není. Zapište se jako první.",
     newer: "Novější zápisy",
     older: "Starší zápisy",
-    visitor: (n) => `Jste návštěvník číslo ${n}`,
   },
   en: {
     locale: "en-US",
@@ -55,7 +54,6 @@ const T = {
     empty: "No entries yet. Be the first to sign.",
     newer: "Newer entries",
     older: "Older entries",
-    visitor: (n) => `You are visitor number ${n}`,
   },
   vi: {
     locale: "vi-VN",
@@ -70,7 +68,6 @@ const T = {
     empty: "Chưa có lời nhắn nào. Quý khách hãy là người đầu tiên.",
     newer: "Lời nhắn mới hơn",
     older: "Lời nhắn cũ hơn",
-    visitor: (n) => `Quý khách là vị khách thứ ${n}`,
   },
 };
 // stavy formuláře (JSON i ?kniha= po odeslání bez JS)
@@ -373,7 +370,7 @@ export function knihaRewriter(dataPromise, lang, view, url) {
   });
   return new HTMLRewriter()
     .on("[data-kniha-show]", fill((el) => el.removeAttribute("hidden")))
-    .on('[data-kniha="counter"]', fill((el, d) => el.setInnerContent(odometer(d.stats.total, num, t), { html: true })))
+    .on('[data-kniha="counter"]', fill((el, d) => el.setInnerContent(odometer(d.stats.total, num), { html: true })))
     .on('[data-kniha="today"]', fill((el, d) => el.setInnerContent(num.format(d.stats.today))))
     .on('[data-kniha="since"]', fill((el, d) => d.stats.since && el.setInnerContent(formatDate(`${d.stats.since}T12:00:00Z`, t))))
     .on('[data-kniha="entries"]', fill((el, d) => el.setInnerContent(entriesHtml(d.entries, t, lang), { html: true })))
@@ -389,7 +386,7 @@ export function knihaRewriter(dataPromise, lang, view, url) {
 }
 
 // klasické počítadlo jako válečky: číslice se dotočí na svou hodnotu, úvodní nuly jsou tlumené
-function odometer(total, num, t) {
+function odometer(total, num) {
   const digits = String(Math.max(0, total | 0)).padStart(6, "0");
   const firstReal = digits.search(/[1-9]/);
   const cells = [...digits]
@@ -400,7 +397,8 @@ function odometer(total, num, t) {
       return `<span class="${cls.join(" ")}" style="--v:${d};--i:${i}"></span>`;
     })
     .join("");
-  return `<span class="odo-digits" aria-hidden="true">${cells}</span><span class="vh">${esc(t.visitor(num.format(total)))}</span>`;
+  // čtečka přečte viditelný popisek nad počítadlem a pak jen číslo
+  return `<span class="odo-digits" aria-hidden="true">${cells}</span><span class="vh">${esc(num.format(total))}</span>`;
 }
 
 function entriesHtml(entries, t, lang) {
