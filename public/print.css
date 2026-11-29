@@ -1,4 +1,6 @@
 /* Tisk (Ctrl/Cmd+P): obsah aktuální stránky jako čistý dokument A4, vždy ve světlých barvách.
+   Šetří barvu: plochy (pozadí, tlačítka) se netisknou, jen text, linky a obrázky;
+   výjimka jsou ukázky barev a tmavá pozadí loga na /media, kde je barva obsahem.
    Připojit do <head> každé stránky za inline styly:
      <link rel="stylesheet" href="/print.css" media="print">
    Pomocné třídy: .print-only (jen na papíře), .no-print (jen na obrazovce).
@@ -18,16 +20,16 @@
   --border-strong: rgba(12, 13, 22, 0.28) !important;
   --accent: #2a018a !important;
   --accent-strong: #2a018a !important;
-  --on-accent: #ffffff !important;
+  --on-accent: #0c0d16 !important;
   --accent-soft: rgba(42, 1, 138, 0.07) !important;
-  --cta-bg: #2a018a !important;
+  --cta-bg: transparent !important;
   --shadow: none !important;
   --wa: #16a34a !important;
   --wa-soft: rgba(22, 163, 74, 0.1) !important;
   /* 404 má vlastní názvy proměnných */
   --indigo: #2a018a !important;
   --indigo-2: #2a018a !important;
-  --on-indigo: #ffffff !important;
+  --on-indigo: #0c0d16 !important;
   --indigo-soft: rgba(42, 1, 138, 0.07) !important;
   --bg-top: transparent !important;
   --bg-elev: transparent !important;
@@ -35,9 +37,11 @@
 
 html {
   font-size: 10pt;
-  -webkit-print-color-adjust: exact;
-  print-color-adjust: exact;
+  -webkit-print-color-adjust: economy;
+  print-color-adjust: economy;
 }
+/* /media: barva je tu obsahem (vzorník, logo pro tmavé pozadí) */
+.swatch-color, .asset-preview.on-dark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body { background: #ffffff !important; color: var(--fg); }
 body { display: block !important; min-height: 0 !important; overflow: visible !important; }
 *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
@@ -74,7 +78,7 @@ a { color: var(--accent); }
 h1, h2, h3, h4, .section-label, .eyebrow { break-after: avoid; page-break-after: avoid; }
 p, li { orphans: 3; widows: 3; }
 .panel, .card, .item, .stat, .cta, .offer, .closing, .signup, .module, .step, .price, .col, .asset,
-.swatch, .note, .past, .tip-row,
+.swatch, .note, .past, .tip-row, .svc, article,
 .cap-row, figure, table, pre { break-inside: avoid; page-break-inside: avoid; }
 .tip { text-decoration: none !important; }
 .hero { padding-block: 2mm 6mm !important; }
@@ -87,6 +91,21 @@ p, li { orphans: 3; widows: 3; }
 .cap-print li { break-inside: avoid; }
 .cap-print strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--fg); }
 .cap-print span { display: block; font-size: 0.85rem; line-height: 1.45; color: var(--fg-muted); }
+
+/* Poptávka na úvodu: místo tlačítek kontakt textem („Napsat e-mail: info@…") */
+.cta-group { gap: 1mm !important; }
+.cta {
+  display: block !important; min-height: 0 !important; padding: 0 !important;
+  background: none !important; border: 0 !important; border-radius: 0 !important; color: var(--fg) !important;
+}
+.cta-ico, .cta svg { display: none !important; }
+.cta-text { display: block !important; }
+.cta-title, .cta-desc { display: inline !important; font-size: 0.95rem !important; color: var(--fg) !important; }
+.cta-title { font-weight: 400 !important; }
+.cta-title::after { content: ": "; }
+.cta-desc { font-weight: 600 !important; }
+.cta-note::before { display: none !important; }
+.cta-call { margin-left: 0 !important; }
 
 /* ---- Vizitky 90×50 mm (sekce Kontakty na úvodu) ---- */
 /* vizitky nahradí obrazovkové karty kontaktů */

@@ -69,7 +69,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   stránce zvlášť mezi komentáři `MENU-SLUZBY:START/END`; liší se jen `aria-current="page"`
   u aktuální položky. Změna menu = stejná úprava ve všech stránkách daného jazyka.
 - `public/print.css` — tisk (Ctrl/Cmd+P) každé stránky: obsah aktuální stránky jako dokument A4, vždy světle
-  (přebije barevné proměnné i tmavé logo), hlavička s kontaktem, patička s firemními údaji; skrývá navigaci,
+  (přebije barevné proměnné i tmavé logo) a úsporně: plochy barev se netisknou (kromě vzorníku a tmavých
+  dlaždic na /media), Poptávka na úvodu je místo tlačítek kontakt textem; hlavička s kontaktem, patička
+  s firemními údaji; skrývá navigaci,
   tlačítka, formuláře, stahování a výzdobu. Připojit `<link rel="stylesheet" href="/print.css" media="print">`
   na konec `<head>` (nová stránka taky). Třídy `.print-only` / `.no-print`. Na úvodu se místo hledání vypíše
   nabídka služeb (`.cap-print` skládá skript z `CAPS`) a sekce Kontakty se tiskne jako vizitky 90×50 mm
