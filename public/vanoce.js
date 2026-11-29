@@ -5,9 +5,12 @@
    Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí, hudba ale hraje i z její větve.
 
    Hudba z větve: klik nebo klepnutí na větev (na telefonu na baňku) tam, kde není jiný ovládací prvek,
-   potichu spustí „Tichou noc" jako hrací strojek — syntéza ve Web Audio, žádný zvukový soubor.
-   Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje; po odchodu chvíli hraje dál
-   a pak sama ztichne. Escape nebo přepnutí karty ji utlumí hned. */
+   potichu spustí „Tichou noc" jako hrací strojek z gramofonové desky — syntéza ve Web Audio, žádný
+   zvukový soubor. Celou dobu je slyšet deska: praskání prachu, šum, škrábanec při každé otáčce
+   a lehké kolísání otáček. Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje.
+   Jakmile kurzor z větve odjede, talíř se během chvilky zabrzdí a kousek couvne (škrábnutí)
+   a hudba plynule ztichne. Na dotyku hraje dál po zvednutí prstu a zastaví ji dotyk jinde
+   na stránce. Escape nebo přepnutí karty ji zastaví také. */
 (function () {
   // poslední den výzdoby je 6. 1. (Tři králové), od 7. 1. 2027 nic
   var END = new Date(2027, 0, 7);
@@ -35,10 +38,12 @@
   var BEAT = 60 / 84;   // tempo 84 dob za minutu
   var LOOP = 25 * 3;    // 24 taktů + takt ticha, pak znovu od začátku
 
-  // ---- Hlasitost ----
-  // START = podíl plné hlasitosti hned po spuštění, za RISE s držení na větvi hraje naplno;
-  // po odchodu ještě LINGER s hraje stejně, pak za FADE s ztichne. VOLUME = plná hlasitost (0–1).
-  var START = 0.3, RISE = 12, LINGER = 8, FADE = 6, VOLUME = 0.55;
+  // ---- Hlasitost a deska ----
+  // START = podíl plné hlasitosti hned po spuštění, za RISE s držení na větvi hraje naplno,
+  // VOLUME = plná hlasitost (0–1). Deska: 33⅓ otáčky za minutu = REV s na otáčku,
+  // LEAD = s úvodní drážky (jen praskání) před první notou, STOP = s, za které se talíř zastaví.
+  var START = 0.3, RISE = 12, VOLUME = 0.55;
+  var REV = 1.8, LEAD = 0.7, STOP = 0.7;
 
   var CSS = `
   /* ---- Vánoční výzdoba (vanoce.js) ----
@@ -84,7 +89,7 @@
     return img;
   }
 
-  // ---- Hrací strojek (Web Audio) ----
+  // ---- Hrací strojek na gramofonu (Web Audio) ----
   function midi(note) {
     return 12 * (+note[1] + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[note[0]];
   }
@@ -111,22 +116,27 @@
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
 
-    var ctx, bus, out, events, timer;
-    var playing = false, engaged = false, quick = false;
-    var idx, loop, t0, last, level, fade, idle;
+    var ctx, bus, music, surface, events, timer, deck;
+    var playing = false, engaged = false, stopping = 0;
+    var idx, loop, t0, last, level, volume, wait;
 
     function init() {
       ctx = new AC();
-      out = ctx.createGain();
-      out.gain.value = 0;
-      out.connect(ctx.destination);
-      // omezovač, aby se při plné hlasitosti a dozvuku nic nepřebudilo
-      var limit = ctx.createDynamicsCompressor();
-      limit.threshold.value = -10;
-      limit.ratio.value = 8;
-      limit.connect(out);
+      // zvuk desky: bez nejhlubších basů a ostrých výšek
       bus = ctx.createGain();
-      bus.connect(limit);
+      var low = ctx.createBiquadFilter();
+      low.type = "highpass";
+      low.frequency.value = 60;
+      var high = ctx.createBiquadFilter();
+      high.type = "lowpass";
+      high.frequency.value = 5500;
+      bus.connect(low);
+      low.connect(high);
+      // omezovač, aby se při plné hlasitosti a dozvuku nic nepřebudilo
+      music = ctx.createDynamicsCompressor();
+      music.threshold.value = -10;
+      music.ratio.value = 8;
+      high.connect(music);
       // dozvuk: konvoluce s uměle vyrobenou ozvěnou (šum s doznívající obálkou), ztlumené výšky
       var len = Math.floor(ctx.sampleRate * 2.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
       for (var c = 0; c < 2; c++) {
@@ -140,11 +150,43 @@
       tone.frequency.value = 3200;
       var wet = ctx.createGain();
       wet.gain.value = 0.3;
-      bus.connect(verb);
+      high.connect(verb);
       verb.connect(tone);
       tone.connect(wet);
-      wet.connect(limit);
+      wet.connect(music);
+      surface = vinyl();
       events = score();
+    }
+
+    // povrch desky, 4 otáčky ve smyčce: tichý šum, praskání prachu, občas větší lupnutí
+    // a škrábanec, který cvakne na stejném místě při každé otáčce
+    function vinyl() {
+      var rate = ctx.sampleRate, ms = rate / 1000, len = Math.floor(rate * REV * 4);
+      var buf = ctx.createBuffer(2, len, rate);
+      var crack = function (d, amp, tau) {
+        var at = Math.floor(Math.random() * len), sign = Math.random() < 0.5 ? -1 : 1;
+        for (var k = 0, n = Math.min(len - at, Math.ceil(tau * 6)); k < n; k++) {
+          d[at + k] += amp * Math.exp(-k / tau) * (k ? (Math.random() * 2 - 1) * 0.7 + sign * 0.3 : sign);
+        }
+      };
+      var scratch = new Float32Array(Math.ceil(4 * ms)), k, c, i;
+      for (k = 0; k < scratch.length; k++) scratch[k] = 0.25 * Math.exp(-k / (0.8 * ms)) * (k ? Math.random() * 2 - 1 : 1);
+
+      for (c = 0; c < 2; c++) {
+        var d = buf.getChannelData(c), h = 0;
+        for (i = 0; i < len; i++) {
+          h = h * 0.7 + (Math.random() * 2 - 1) * 0.3;
+          d[i] = h * 0.025;
+        }
+        // drobný prach ~18 za sekundu, větší lupnutí ~1 za sekundu (v každém kanálu jinde)
+        for (i = 0; i < REV * 4 * 18; i++) crack(d, 0.015 + Math.pow(Math.random(), 3) * 0.1, (0.15 + Math.random() * 0.45) * ms);
+        for (i = 0; i < REV * 4 * 0.9; i++) crack(d, 0.12 + Math.random() * 0.15, (1 + Math.random() * 2) * ms);
+        for (var r = 0; r < 4; r++) {
+          var at = Math.floor((r + 0.37) * REV * rate);
+          for (k = 0; k < scratch.length; k++) d[at + k] += scratch[k] * (c ? 0.8 : 1);
+        }
+      }
+      return buf;
     }
 
     function pluck(note, t, velocity) {
@@ -162,20 +204,73 @@
       });
     }
 
+    // jedno puštění desky: talíř (zpoždění = jeho rychlost, kolísání otáček), praskání povrchu,
+    // dosednutí jehly a vlastní hlasitost — každé puštění má svoje, aby dobíhající zastavení
+    // předchozího nepřekáželo novému
+    function drop() {
+      var t = ctx.currentTime;
+      var d = { delay: ctx.createDelay(1), out: ctx.createGain(), wow: ctx.createOscillator(), noise: ctx.createBufferSource() };
+      d.delay.delayTime.value = 0.003;
+      d.out.gain.value = volume;
+      d.delay.connect(d.out);
+      d.out.connect(ctx.destination);
+      // wow: zpoždění se jednou za otáčku nepatrně natáhne a zkrátí → tóny lehce plavou
+      var depth = ctx.createGain();
+      depth.gain.value = 0.0006;
+      d.wow.frequency.value = 1 / REV;
+      d.wow.connect(depth);
+      depth.connect(d.delay.delayTime);
+      d.wow.start(t);
+      d.noise.buffer = surface;
+      d.noise.loop = true;
+      d.noise.connect(d.delay);
+      d.noise.start(t, Math.random() * surface.duration);
+      // dosednutí jehly: tlumené žuchnutí
+      var thump = ctx.createOscillator(), env = ctx.createGain();
+      thump.frequency.setValueAtTime(70, t);
+      thump.frequency.exponentialRampToValueAtTime(35, t + 0.15);
+      env.gain.setValueAtTime(0.35, t);
+      env.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      thump.connect(env);
+      env.connect(d.delay);
+      thump.start(t);
+      thump.stop(t + 0.2);
+      music.connect(d.delay);
+      return d;
+    }
+
     function resume() {
       if (!playing || ctx.state === "running") return;
       var p = ctx.resume();
       if (p && p.catch) p.catch(function () {});
     }
 
-    function stop() {
+    // zastavení: talíř během STOP s zabrzdí a nakonec kousek couvne (škrábnutí), hlasitost plynule k nule.
+    // Rychlost talíře 1 − 1,6·u² (u = 0…1) odpovídá zpoždění 1,6·u³/3·STOP; co je slyšet, se tím zpomalí.
+    function leave() {
       if (!playing) return;
       clearInterval(timer);
       playing = false;
-      out.gain.cancelScheduledValues(ctx.currentTime);
-      out.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
-      setTimeout(function () { if (!playing) ctx.suspend(); }, 400);
       onChange(false);
+      var d = deck, t = ctx.currentTime, n = 64, lag = new Float32Array(n), fade = new Float32Array(n);
+      for (var i = 0; i < n; i++) {
+        var u = i / (n - 1);
+        lag[i] = 0.003 + STOP * 1.6 * u * u * u / 3;
+        fade[i] = volume * Math.pow(1 - u, 1.5);
+      }
+      d.delay.delayTime.cancelScheduledValues(t);
+      d.delay.delayTime.setValueCurveAtTime(lag, t, STOP);
+      d.out.gain.cancelScheduledValues(t);
+      d.out.gain.setValueCurveAtTime(fade, t, STOP);
+      stopping++;
+      setTimeout(function () {
+        try { music.disconnect(d.delay); } catch (err) { /* starší prohlížeč: uzel prostě zůstane potichu */ }
+        d.noise.stop();
+        d.wow.stop();
+        d.out.disconnect();
+        // uspat zvuk, až nic nehraje a ani nedobíhá žádné jiné zastavení
+        if (!--stopping && !playing) ctx.suspend();
+      }, STOP * 1000 + 150);
     }
 
     function tick() {
@@ -183,22 +278,18 @@
       last = now;
       // zvuk ještě neodemčený (na dotyku až zvednutím prstu); když se neodemkne, potichu skončit
       if (ctx.state !== "running") {
-        if (!engaged && (idle += dt) > 2) stop();
+        if (!engaged && (wait += dt) > 2) leave();
         return;
       }
 
-      if (engaged) { level = Math.min(1, level + dt / RISE); idle = 0; }
-      else idle += dt;
-      var up = !quick && idle < LINGER;
-      fade = up ? Math.min(1, fade + dt / 1.2) : Math.max(0, fade - dt / (quick ? 0.5 : FADE));
-      if (!up && !fade) return stop();
-      var volume = VOLUME * fade * fade * (START + (1 - START) * level * level);
-      out.gain.setTargetAtTime(volume, ctx.currentTime, 0.06);
+      if (engaged) level = Math.min(1, level + dt / RISE);
+      volume = VOLUME * (START + (1 - START) * level * level);
+      deck.out.gain.setTargetAtTime(volume, ctx.currentTime, 0.06);
 
       // noty na nejbližších 0,3 s dopředu, přesné načasování obstará zvukové vlákno;
       // co se kvůli zaseknuté stránce nestihlo, se přeskočí (žádné hromadné dohánění)
       var ahead = ctx.currentTime + 0.3;
-      if (!t0) t0 = ctx.currentTime + 0.05;
+      if (!t0) t0 = ctx.currentTime + LEAD;
       for (;;) {
         var e = events[idx], t = t0 + (loop * LOOP + e[0]) * BEAT;
         if (t > ahead) break;
@@ -210,11 +301,11 @@
     return {
       start: function () {
         if (!ctx) init();
-        quick = false;
-        idle = 0;
         if (!playing) {
           playing = true;
-          idx = loop = t0 = level = fade = 0;
+          idx = loop = t0 = level = wait = 0;
+          volume = VOLUME * START;
+          deck = drop();
           last = performance.now();
           timer = setInterval(tick, 50);
           onChange(true);
@@ -223,8 +314,8 @@
       },
       resume: function () { if (ctx) resume(); },
       engage: function (on) { engaged = on; },
-      hush: function () { quick = true; },
-      stop: stop,
+      leave: leave,
+      playing: function () { return playing; },
     };
   }
 
@@ -243,71 +334,102 @@
     return false;
   }
 
-  // průhlednost motivu: obrázek zmenšený do malého plátna, alfa podle polohy kurzoru
+  // průhlednost motivu: obrázek zmenšený do malého plátna (null = nejde přečíst → bere se celý obdélník)
   var masks = new WeakMap();
-  function opaque(img, x, y) {
-    var r = img.getBoundingClientRect();
-    if (x < r.left || x >= r.right || y < r.top || y >= r.bottom || !img.naturalWidth) return false;
+  function mask(img) {
     var src = img.currentSrc || img.src, m = masks.get(img);
-    if (!m || m.src !== src) {
-      try {
-        var w = Math.min(160, img.naturalWidth), h = Math.round(w * img.naturalHeight / img.naturalWidth);
-        var canvas = document.createElement("canvas");
-        canvas.width = w;
-        canvas.height = h;
-        var g = canvas.getContext("2d");
-        g.drawImage(img, 0, 0, w, h);
-        m = { src: src, w: w, h: h, alpha: g.getImageData(0, 0, w, h).data };
-        masks.set(img, m);
-      } catch (err) {
-        return true;
-      }
+    if (m && m.src === src) return m;
+    try {
+      var w = Math.min(160, img.naturalWidth), h = Math.round(w * img.naturalHeight / img.naturalWidth);
+      var canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      var g = canvas.getContext("2d");
+      g.drawImage(img, 0, 0, w, h);
+      m = { src: src, w: w, h: h, alpha: g.getImageData(0, 0, w, h).data };
+    } catch (err) {
+      m = { src: src, w: 0 };
     }
-    var px = Math.floor((x - r.left) / r.width * m.w), py = Math.floor((y - r.top) / r.height * m.h);
-    return m.alpha[(py * m.w + px) * 4 + 3] > 32;
+    masks.set(img, m);
+    return m;
+  }
+
+  // body kolem kurzoru: střed a dva kruhy (v polovině a na okraji dosahu)
+  var AROUND = [[0, 0]];
+  for (var a = 0; a < 8; a++) {
+    var ax = Math.cos(a * Math.PI / 4), ay = Math.sin(a * Math.PI / 4);
+    AROUND.push([ax / 2, ay / 2], [ax, ay]);
+  }
+
+  // je bod (x, y) na motivu, s tolerancí reach px kolem? (mezery mezi jehličím se nepočítají jako odchod)
+  function hit(img, x, y, reach) {
+    var r = img.getBoundingClientRect();
+    if (!img.naturalWidth || x < r.left - reach || x >= r.right + reach || y < r.top - reach || y >= r.bottom + reach) return false;
+    var m = mask(img);
+    if (!m.w) return true;
+    for (var i = 0; i < AROUND.length; i++) {
+      var px = x + AROUND[i][0] * reach, py = y + AROUND[i][1] * reach;
+      if (px < r.left || px >= r.right || py < r.top || py >= r.bottom) continue;
+      var u = Math.floor((px - r.left) / r.width * m.w), v = Math.floor((py - r.top) / r.height * m.h);
+      if (m.alpha[(v * m.w + u) * 4 + 3] > 32) return true;
+    }
+    return false;
   }
 
   function listen(imgs, music) {
     var root = document.documentElement;
-    var hover = false, hold = null, mx = -1, my = -1, frame = 0;
+    var hover = false, hold = null, mouse = false, mx = -1, my = -1, frame = 0, away = 0;
 
-    var onImg = function (x, y) {
-      for (var i = 0; i < imgs.length; i++) if (opaque(imgs[i], x, y)) return true;
+    var onImg = function (x, y, reach) {
+      for (var i = 0; i < imgs.length; i++) if (hit(imgs[i], x, y, reach)) return true;
       return false;
     };
-    var update = function () {
+    var sync = function () {
       music.engage(hover || hold !== null);
       root.classList.toggle("xmas-hover", hover);
+      // myš z větve odjela → deska se hned zastaví (80 ms na přejetí mezery mezi větvičkami)
+      if (mouse && !hover && music.playing()) {
+        if (!away) away = setTimeout(function () { away = 0; if (!hover) music.leave(); }, 80);
+      } else if (away) {
+        clearTimeout(away);
+        away = 0;
+      }
     };
-    // myš: po pohybu nebo posunu stránky v nejbližším snímku zjistit, jestli je kurzor nad větví
+    // myš: po pohybu nebo posunu stránky v nejbližším snímku zjistit, jestli je kurzor nad větví;
+    // při hraní s větší tolerancí než pro samotné kliknutí
     var recheck = function () {
       if (frame) return;
       frame = requestAnimationFrame(function () {
         frame = 0;
-        hover = mx >= 0 && onImg(mx, my) && !covered(document.elementFromPoint(mx, my));
-        update();
+        hover = mx >= 0 && onImg(mx, my, music.playing() ? 14 : 3) && !covered(document.elementFromPoint(mx, my));
+        sync();
       });
     };
     var letGo = function (e) {
       if (e.pointerId !== hold) return;
       hold = null;
-      update();
+      sync();
     };
 
     document.addEventListener("pointerdown", function (e) {
-      if (!e.isPrimary || e.button !== 0 || !onImg(e.clientX, e.clientY) || covered(e.target)) return;
-      if (e.pointerType === "touch") hold = e.pointerId;
-      else hover = true;
-      music.start();
-      update();
+      if (e.isPrimary && e.button === 0 && onImg(e.clientX, e.clientY, 3) && !covered(e.target)) {
+        mouse = e.pointerType !== "touch";
+        if (mouse) hover = true;
+        else hold = e.pointerId;
+        music.start();
+        sync();
+      } else if (e.pointerType === "touch") {
+        // dotyk jinde na stránce = odchod od baňky
+        music.leave();
+      }
     });
-    // na dotyku smí zvuk začít až zvednutím prstu (dřív to prohlížeč nepovolí)
+    // na dotyku smí zvuk začít až zvednutím prstu (dřív to prohlížeč nepovolí); deska pak hraje dál
     document.addEventListener("pointerup", function (e) { letGo(e); music.resume(); });
     document.addEventListener("touchend", music.resume, { passive: true });
     document.addEventListener("pointercancel", letGo);
     document.addEventListener("pointermove", function (e) {
       if (e.pointerType === "touch") {
-        if (e.pointerId === hold && !onImg(e.clientX, e.clientY)) letGo(e);
+        if (e.pointerId === hold && !onImg(e.clientX, e.clientY, 14)) letGo(e);
         return;
       }
       mx = e.clientX;
@@ -321,9 +443,9 @@
     });
     window.addEventListener("scroll", function () { if (mx >= 0) recheck(); }, { passive: true });
 
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") music.hush(); });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) music.stop(); });
-    window.addEventListener("pagehide", music.stop);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") music.leave(); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) music.leave(); });
+    window.addEventListener("pagehide", music.leave);
   }
 
   function mount() {
