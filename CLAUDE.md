@@ -35,12 +35,15 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.
-- Kniha návštěv a počítadlo: `public/kniha-navstev.html` (`/en/guestbook`, `/vi/guestbook`) + sekce
-  „Kniha návštěv" na úvodu; logika `src/kniha.js`, D1 `indigostudio-kniha` (binding `KNIHA`, schéma
-  `migrations/kniha/`). Zápisy jdou na web až po schválení odkazem z e-mailu na info@ (Resend).
-  Počítadlo = unikátní návštěvníci za den bez cookies (denní sůl, nic se neukládá do prohlížeče).
-  Číslo a zápisy vkládá Worker do prvků s `data-kniha` (HTMLRewriter), sdílené `public/kniha.css`
-  a `public/kniha.js` (odeslání formuláře). Odkaz „Kniha návštěv" je v patičce všech stránek.
+- Kniha návštěv a počítadlo = staré chatovací okno (IRC, XChat): lišta s místností (`#kniha-navstev`,
+  en `#guestbook`, vi `#so-luu-but`), téma, log, vpravo počítadlo a „V místnosti", dole přezdívka + zpráva
+  + emoji. Je na úvodu (sekce `#kniha`) a na `public/kniha-navstev.html` (`/en/guestbook`, `/vi/guestbook`),
+  HTML okna je na všech šesti místech stejné (liší se texty, `from` a výška logu). Logika `src/kniha.js`,
+  D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`). Zprávy jdou na web až po schválení
+  odkazem z e-mailu na info@ (Resend); odpověď studia píše `@IndigoStudio`. Počítadlo = unikátní návštěvníci
+  za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),
+  sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
+  jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)
 - `public/sluzby.html` (`/en/services`, `/vi/services`) — přehled šesti služeb v kartách

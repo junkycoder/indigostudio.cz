@@ -1,41 +1,34 @@
-/* Kniha návštěv: odeslání zápisu bez opuštění stránky a počet znaků vzkazu.
+/* Kniha návštěv jako chat: odeslání zprávy bez opuštění stránky a výběr emoji.
    Bez JS formulář funguje dál (POST /api/kniha → 303 zpět s ?kniha=, hlášku vloží Worker).
    Texty v jazyce stránky bere z data-* atributů formuláře, skript je pro všechny jazyky stejný.
    Připojit: <script src="/kniha.js" defer></script> */
 (function () {
-  var form = document.querySelector(".gb-form");
-  if (!form) return;
+  var EMOJI = ["👋", "😊", "😄", "😂", "😉", "😍", "🥰", "🤔", "😎", "🙏", "👍", "👏", "🙌", "💜",
+    "❤️", "🔥", "✨", "🎉", "🚀", "💡", "☕", "🍻", "🎄", "🎁", "❄️", "💻", "📱", "🤖"];
+
+  var chat = document.querySelector(".chat");
+  if (!chat) return;
+  var form = chat.querySelector(".chat-form");
+  var log = chat.querySelector(".chat-log");
+  var msg = chat.querySelector(".gb-msg");
+  var send = form.querySelector(".chat-send");
   var f = form.elements;
-  var msg = form.querySelector(".gb-msg");
-  var btn = form.querySelector('button[type="submit"]');
-  var count = form.querySelector("[data-count]");
 
   function say(text, kind) {
     msg.textContent = text;
     msg.className = "gb-msg" + (kind ? " " + kind : "");
   }
-  function left() {
-    if (count) count.textContent = f.message.value.length + " / " + f.message.maxLength;
-  }
-  f.message.addEventListener("input", left);
-  left();
 
   // hláška po odeslání bez JS zůstane, parametr z adresy ale uklidíme, ať se po obnovení neukazuje znovu
   if (/[?&]kniha=/.test(location.search)) {
-    history.replaceState(null, "", location.pathname + "#zapsat");
+    history.replaceState(null, "", location.pathname + location.hash);
   }
 
   form.addEventListener("submit", function (e) {
     if (!window.fetch || !window.JSON) return;
     e.preventDefault();
-    var data = {
-      lang: f.lang.value,
-      name: f.name.value,
-      place: f.place.value,
-      message: f.message.value,
-      company: f.company.value
-    };
-    btn.disabled = true;
+    var data = { lang: f.lang.value, from: f.from.value, name: f.name.value, message: f.message.value, company: f.company.value };
+    send.disabled = true;
     say(form.dataset.sending, "");
     fetch(form.getAttribute("action"), {
       method: "POST",
@@ -47,35 +40,86 @@
         if (d.ok) {
           say(d.message, "ok");
           showPending(data);
-          form.reset();
-          left();
+          f.message.value = "";
+          f.message.focus();
         } else {
           say(d.error || form.dataset.offline, "err");
         }
       })
       .catch(function () { say(form.dataset.offline, "err"); })
-      .then(function () { btn.disabled = false; });
+      .then(function () { send.disabled = false; });
   });
 
-  // vlastní zápis je hned vidět s poznámkou, že čeká na schválení (jen u autora, do obnovení stránky)
+  // stejný výpočet barvy přezdívky jako na serveru (src/kniha.js → hue)
+  function hue(name) {
+    var h = 0;
+    for (var i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+    return h % 360;
+  }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
-    n.className = cls;
+    if (cls) n.className = cls;
     if (text) n.textContent = text;
     return n;
   }
+
+  // vlastní zpráva je hned vidět s poznámkou, že čeká na schválení (jen u autora, do obnovení stránky)
   function showPending(d) {
-    var list = document.querySelector(".gb-list .entries");
-    if (!list || d.company) return;
-    var li = el("li", "entry is-pending");
-    var head = el("p", "entry-head");
-    head.appendChild(el("strong", "entry-name", d.name.trim()));
-    if (d.place.trim()) head.appendChild(el("span", "entry-place", d.place.trim()));
-    head.appendChild(el("span", "entry-badge", form.dataset.pending));
-    li.appendChild(head);
-    li.appendChild(el("p", "entry-text", d.message.trim()));
-    var empty = list.querySelector(".entry-empty");
+    if (!log || d.company) return;
+    var name = d.name.trim().replace(/\s+/g, " ");
+    var li = el("li", "line msg pending");
+    var time = el("time", "time", new Date().toLocaleTimeString(document.documentElement.lang, { hour: "2-digit", minute: "2-digit", hour12: false }));
+    var nick = el("span", "nick");
+    nick.style.setProperty("--h", hue(name));
+    nick.appendChild(el("span", "", name));
+    var text = el("span", "text", d.message.trim());
+    text.appendChild(el("span", "pending-tag", form.dataset.pending));
+    li.appendChild(time);
+    li.appendChild(nick);
+    li.appendChild(text);
+    var empty = log.querySelector(".line.empty");
     if (empty) empty.remove();
-    list.insertBefore(li, list.firstChild);
+    // log je column-reverse: první v HTML = dole
+    log.insertBefore(li, log.firstChild);
+    log.scrollTop = 0;
   }
+
+  // ---- výběr emoji ----
+  var toggle = form.querySelector(".chat-emoji-toggle");
+  var panel = form.querySelector(".chat-emoji");
+  if (!toggle || !panel) return;
+  EMOJI.forEach(function (ch) {
+    var b = el("button", "", ch);
+    b.type = "button";
+    b.setAttribute("aria-label", ch);
+    // fokus zůstane v poli zprávy, ať jde psát dál
+    b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    b.addEventListener("click", function () {
+      var input = f.message;
+      var start = input.selectionStart == null ? input.value.length : input.selectionStart;
+      var end = input.selectionEnd == null ? start : input.selectionEnd;
+      if (input.value.length + ch.length <= input.maxLength) input.setRangeText(ch, start, end, "end");
+      close();
+      input.focus();
+    });
+    panel.appendChild(b);
+  });
+  toggle.hidden = false;
+
+  function open() {
+    panel.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+  }
+  function close() {
+    panel.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+  }
+  toggle.addEventListener("mousedown", function (e) { e.preventDefault(); });
+  toggle.addEventListener("click", function () { panel.hidden ? open() : close(); });
+  document.addEventListener("click", function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== toggle) close();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { close(); f.message.focus(); }
+  });
 })();

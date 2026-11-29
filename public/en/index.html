@@ -479,16 +479,6 @@
   /* datová schránka: jen kód, vysvětlení v tooltipu (lidi ten formát znají) */
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; }
 
-  /* ---- Kniha návštěv: počítadlo + poslední zápisy (sdílené styly v /kniha.css, data vkládá Worker) ---- */
-  .guest { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.75rem; align-items: start; }
-  .guest:has(> .counter[hidden]) { grid-template-columns: 1fr; }
-  .guest-main { display: flex; flex-direction: column; gap: 0.75rem; }
-  .guest-intro { font-size: 0.92rem; color: var(--fg-muted); }
-  .guest-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
-  .guest-cta .guest-all { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .guest-cta .guest-all:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .counter-note .sep { opacity: 0.5; padding: 0 0.4rem; }
-
   /* ---- Patička: firemní údaje + odkazy ---- */
   /* průsvitné pozadí — malůvky prosvítají */
   .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
@@ -506,7 +496,6 @@
   .footer-links svg { width: 14px; height: 14px; }
 
   @media (max-width: 880px) {
-    .guest { grid-template-columns: 1fr; }
     .hero { grid-template-columns: 1fr; }
     .hero h1 { max-width: 20ch; }
     .contacts { grid-template-columns: 1fr; max-width: 520px; }
@@ -566,6 +555,7 @@
 <script src="/vanoce.js" defer></script>
 <script src="/cursors.js"></script>
 <script src="/nav.js" defer></script>
+<script src="/kniha.js" defer></script>
 </head>
 <body>
 
@@ -743,21 +733,48 @@
       </div>
     </nav>
   </div>
-  <!-- Kniha návštěv: počítadlo a poslední zápisy vkládá Worker (src/kniha.js) do prvků s data-kniha -->
   <div class="container section">
     <h2 class="section-label" id="kniha">Guestbook</h2>
-    <div class="guest">
-      <div class="panel counter" data-kniha-show hidden>
-        <p class="counter-label">You are visitor number</p>
-        <p class="odo" data-kniha="counter"></p>
-        <p class="counter-note">Today <span data-kniha="today">0</span><span class="sep">·</span>counting since <span data-kniha="since"></span><span class="sep">·</span><a href="/en/guestbook#jak-pocitame">no cookies</a></p>
+    <!-- Kniha návštěv jako chat (IRC, XChat). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
+         s data-kniha; bez databáze zůstane tato záloha. Styly /kniha.css, odeslání a emoji /kniha.js. -->
+    <section class="chat" id="chat" aria-label="Guestbook as a chat room">
+      <div class="chat-bar">
+        <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h3 class="chat-room">#guestbook</h3>
+        <a class="chat-link" href="/en/guestbook#chat">Full history →</a>
       </div>
-      <div class="guest-main">
-        <ol class="entries" data-kniha="entries"></ol>
-        <p class="guest-intro">A good old guestbook: leave us a greeting, a message or feedback on the website.</p>
-        <p class="guest-cta"><a class="gb-button" href="/en/guestbook#zapsat">Sign the guestbook</a><a class="guest-all" href="/en/guestbook#zapisy">All entries →</a></p>
+      <p class="chat-topic"><b>Topic:</b>A good old guestbook. Say hello, leave a message or feedback on the website. We read every message before it is published.</p>
+      <div class="chat-body">
+        <ol class="chat-log" role="log" aria-label="Messages" tabindex="0" data-kniha="log"><li class="line sys"><span class="time"></span><span class="nick"><span>*</span></span><span class="text">Messages could not be loaded right now. Please refresh the page.</span></li></ol>
+        <aside class="chat-side" aria-label="Visitors and people in the room">
+          <div class="chat-counter" data-kniha-show hidden>
+            <p class="chat-side-title">Visitor no.</p>
+            <p class="odo" data-kniha="counter"></p>
+            <p class="counter-note">today <span data-kniha="today">0</span><span class="sep">·</span>since <span data-kniha="since"></span><br><a href="/en/guestbook#jak-pocitame">no cookies</a></p>
+          </div>
+          <div class="chat-people">
+            <p class="chat-side-title">In the room</p>
+            <ul class="chat-nicks" data-kniha="nicks"><li class="op">@IndigoStudio</li></ul>
+          </div>
+        </aside>
       </div>
-    </div>
+      <form class="chat-form" method="post" action="/api/kniha" data-sending="Sending…" data-offline="Sending failed. Check your connection and try again." data-pending="⏳ awaiting approval">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="from" value="home">
+        <label class="vh" for="chat-nick">Your nickname</label>
+        <input class="chat-nick" id="chat-nick" name="name" type="text" required maxlength="60" autocomplete="nickname" placeholder="Nickname">
+        <div class="chat-compose">
+          <label class="vh" for="chat-msg">Message</label>
+          <input class="chat-msg" id="chat-msg" name="message" type="text" required maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Type a message…">
+          <button class="chat-emoji-toggle" type="button" aria-label="Insert emoji" aria-expanded="false" aria-controls="chat-emoji" hidden>😊</button>
+          <div class="chat-emoji" id="chat-emoji" role="group" aria-label="Emoji" hidden></div>
+        </div>
+        <!-- honeypot: člověk nevidí, bot vyplní -->
+        <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="chat-send" type="submit">Send</button>
+      </form>
+      <p class="chat-status"><span class="gb-msg" role="status" aria-live="polite" data-kniha="msg"></span><span class="chat-note">We read messages before publishing them, usually the same day. No email, no cookies.</span></p>
+    </section>
   </div>
 </main>
 

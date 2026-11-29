@@ -232,22 +232,9 @@
   .prose p strong { color: var(--fg); font-weight: 600; }
 
 
-  /* ---- Kniha návštěv: vlevo počítadlo a formulář, vpravo zápisy (sdílené styly v /kniha.css) ---- */
-  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.4rem 1.5rem; }
-  .panel h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 1rem; }
-  .gb { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.25rem clamp(1.5rem, 4vw, 3rem); align-items: start; padding-bottom: clamp(2.5rem, 6vh, 3.5rem); }
-  .gb-side { display: flex; flex-direction: column; gap: 0.75rem; position: sticky; top: 1rem; }
-  #zapsat, #zapisy { scroll-margin-top: 1rem; }
-  .section-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 1rem; }
-  .counter-note .sep { opacity: 0.5; padding: 0 0.4rem; }
+  /* ---- Kniha návštěv jako chat (sdílené styly v /kniha.css) ---- */
+  .chat { margin-bottom: clamp(2.5rem, 6vh, 3.5rem); }
   .prose a { color: var(--accent); text-underline-offset: 0.18em; }
-  @media (max-width: 880px) {
-    .gb { grid-template-columns: 1fr; }
-    .gb-side { position: static; }
-  }
-  @media (max-width: 560px) {
-    .panel { padding: 1.2rem; }
-  }
 
   /* ---- Patička ---- */
   /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
@@ -360,48 +347,46 @@
       <p class="lead">Một cuốn sổ lưu bút quen thuộc như trên các trang web thập niên 90, chỉ là không còn những hình ảnh nhấp nháy. Quý khách có thể để lại lời chào, lời nhắn hoặc góp ý về trang web. Chúng tôi đọc từng lời nhắn trước khi đăng.</p>
     </header>
 
-    <!-- Počítadlo a zápisy vkládá Worker (src/kniha.js) do prvků s data-kniha; bez databáze zůstane tato záloha. -->
-    <div class="gb">
-      <div class="gb-side">
-        <section class="panel counter" aria-labelledby="pocitadlo" data-kniha-show hidden>
-          <h2 class="counter-label" id="pocitadlo">Quý khách là vị khách thứ</h2>
-          <p class="odo" data-kniha="counter"></p>
-          <p class="counter-note">Hôm nay <span data-kniha="today">0</span><span class="sep">·</span>đếm từ <span data-kniha="since"></span><span class="sep">·</span><a href="#jak-pocitame">không dùng cookie</a></p>
-        </section>
-
-        <section class="panel" id="zapsat" aria-labelledby="zapsat-title">
-          <h2 id="zapsat-title">Để lại lời nhắn</h2>
-          <!-- Bez JS klasický POST (303 zpět s ?kniha=), s JS odeslání na pozadí (/kniha.js) -->
-          <form class="gb-form" method="post" action="/api/kniha" data-sending="Đang gửi…" data-offline="Gửi không thành công. Vui lòng kiểm tra kết nối và thử lại." data-pending="Đang chờ duyệt">
-            <input type="hidden" name="lang" value="vi">
-            <div class="field">
-              <label for="gb-name">Họ tên hoặc biệt danh</label>
-              <input id="gb-name" name="name" type="text" required maxlength="60" autocomplete="nickname">
-            </div>
-            <div class="field">
-              <label for="gb-place">Quý khách đến từ đâu <span class="opt">(không bắt buộc)</span></label>
-              <input id="gb-place" name="place" type="text" maxlength="60" autocomplete="address-level2" placeholder="Praha, Hà Nội, Brno…">
-            </div>
-            <div class="field">
-              <label for="gb-message">Lời nhắn</label>
-              <textarea id="gb-message" name="message" required maxlength="1000" rows="5"></textarea>
-              <p class="field-count" data-count aria-hidden="true"></p>
-            </div>
-            <!-- honeypot: člověk nevidí, bot vyplní -->
-            <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div><button class="gb-button" type="submit">Ghi sổ lưu bút</button></div>
-            <p class="gb-msg" role="status" aria-live="polite" data-kniha="msg"></p>
-            <p class="gb-note">Chúng tôi đăng lời nhắn sau khi duyệt, thường ngay trong ngày. Chúng tôi không yêu cầu email và không lưu địa chỉ IP. Theo yêu cầu của Quý khách, chúng tôi sẽ xóa lời nhắn.</p>
-          </form>
-        </section>
+    <!-- Kniha návštěv jako chat (IRC, XChat). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
+         s data-kniha; bez databáze zůstane tato záloha. Styly /kniha.css, odeslání a emoji /kniha.js. -->
+    <section class="chat" id="chat" aria-label="Sổ lưu bút dưới dạng phòng chat" style="--chat-h: 30rem">
+      <div class="chat-bar">
+        <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 class="chat-room">#so-luu-but</h2>
+        <span class="chat-host">indigostudio.cz</span>
       </div>
-
-      <section class="gb-list" id="zapisy" aria-labelledby="zapisy-title">
-        <h2 class="section-label" id="zapisy-title">Lời nhắn</h2>
-        <ol class="entries" data-kniha="entries"><li class="entry-empty">Hiện không tải được lời nhắn. Vui lòng tải lại trang.</li></ol>
-        <nav class="pager" data-kniha="pager" aria-label="Thêm lời nhắn"></nav>
-      </section>
-    </div>
+      <p class="chat-topic"><b>Chủ đề:</b>Sổ lưu bút quen thuộc ngày nào. Quý khách có thể gửi lời chào, lời nhắn hoặc góp ý về trang web. Chúng tôi đọc từng tin nhắn trước khi đăng.</p>
+      <div class="chat-body">
+        <ol class="chat-log" role="log" aria-label="Tin nhắn" tabindex="0" data-kniha="log"><li class="line sys"><span class="time"></span><span class="nick"><span>*</span></span><span class="text">Hiện không tải được tin nhắn. Vui lòng tải lại trang.</span></li></ol>
+        <aside class="chat-side" aria-label="Lượt truy cập và người trong phòng">
+          <div class="chat-counter" data-kniha-show hidden>
+            <p class="chat-side-title">Vị khách thứ</p>
+            <p class="odo" data-kniha="counter"></p>
+            <p class="counter-note">hôm nay <span data-kniha="today">0</span><span class="sep">·</span>từ <span data-kniha="since"></span><br><a href="/vi/guestbook#jak-pocitame">không dùng cookie</a></p>
+          </div>
+          <div class="chat-people">
+            <p class="chat-side-title">Trong phòng</p>
+            <ul class="chat-nicks" data-kniha="nicks"><li class="op">@IndigoStudio</li></ul>
+          </div>
+        </aside>
+      </div>
+      <form class="chat-form" method="post" action="/api/kniha" data-sending="Đang gửi…" data-offline="Gửi không thành công. Vui lòng kiểm tra kết nối và thử lại." data-pending="⏳ đang chờ duyệt">
+        <input type="hidden" name="lang" value="vi">
+        <input type="hidden" name="from" value="book">
+        <label class="vh" for="chat-nick">Biệt danh của Quý khách</label>
+        <input class="chat-nick" id="chat-nick" name="name" type="text" required maxlength="60" autocomplete="nickname" placeholder="Biệt danh">
+        <div class="chat-compose">
+          <label class="vh" for="chat-msg">Tin nhắn</label>
+          <input class="chat-msg" id="chat-msg" name="message" type="text" required maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Nhập tin nhắn…">
+          <button class="chat-emoji-toggle" type="button" aria-label="Chèn emoji" aria-expanded="false" aria-controls="chat-emoji" hidden>😊</button>
+          <div class="chat-emoji" id="chat-emoji" role="group" aria-label="Emoji" hidden></div>
+        </div>
+        <!-- honeypot: člověk nevidí, bot vyplní -->
+        <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="chat-send" type="submit">Gửi</button>
+      </form>
+      <p class="chat-status"><span class="gb-msg" role="status" aria-live="polite" data-kniha="msg"></span><span class="chat-note">Chúng tôi đọc tin nhắn trước khi đăng, thường ngay trong ngày. Không cần email, không dùng cookie.</span></p>
+    </section>
 
     <section class="block" id="jak-pocitame" aria-labelledby="jak-pocitame-title">
       <h2 id="jak-pocitame-title">Cách chúng tôi đếm lượt truy cập</h2>

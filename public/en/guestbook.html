@@ -232,22 +232,9 @@
   .prose p strong { color: var(--fg); font-weight: 600; }
 
 
-  /* ---- Kniha návštěv: vlevo počítadlo a formulář, vpravo zápisy (sdílené styly v /kniha.css) ---- */
-  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.4rem 1.5rem; }
-  .panel h2 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 1rem; }
-  .gb { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.25rem clamp(1.5rem, 4vw, 3rem); align-items: start; padding-bottom: clamp(2.5rem, 6vh, 3.5rem); }
-  .gb-side { display: flex; flex-direction: column; gap: 0.75rem; position: sticky; top: 1rem; }
-  #zapsat, #zapisy { scroll-margin-top: 1rem; }
-  .section-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 1rem; }
-  .counter-note .sep { opacity: 0.5; padding: 0 0.4rem; }
+  /* ---- Kniha návštěv jako chat (sdílené styly v /kniha.css) ---- */
+  .chat { margin-bottom: clamp(2.5rem, 6vh, 3.5rem); }
   .prose a { color: var(--accent); text-underline-offset: 0.18em; }
-  @media (max-width: 880px) {
-    .gb { grid-template-columns: 1fr; }
-    .gb-side { position: static; }
-  }
-  @media (max-width: 560px) {
-    .panel { padding: 1.2rem; }
-  }
 
   /* ---- Patička ---- */
   /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
@@ -360,48 +347,46 @@
       <p class="lead">A good old guestbook like the websites of the nineties, minus the blinking images. Leave us a greeting, a message or feedback on the website. We read every entry before it is published.</p>
     </header>
 
-    <!-- Počítadlo a zápisy vkládá Worker (src/kniha.js) do prvků s data-kniha; bez databáze zůstane tato záloha. -->
-    <div class="gb">
-      <div class="gb-side">
-        <section class="panel counter" aria-labelledby="pocitadlo" data-kniha-show hidden>
-          <h2 class="counter-label" id="pocitadlo">You are visitor number</h2>
-          <p class="odo" data-kniha="counter"></p>
-          <p class="counter-note">Today <span data-kniha="today">0</span><span class="sep">·</span>counting since <span data-kniha="since"></span><span class="sep">·</span><a href="#jak-pocitame">no cookies</a></p>
-        </section>
-
-        <section class="panel" id="zapsat" aria-labelledby="zapsat-title">
-          <h2 id="zapsat-title">Leave an entry</h2>
-          <!-- Bez JS klasický POST (303 zpět s ?kniha=), s JS odeslání na pozadí (/kniha.js) -->
-          <form class="gb-form" method="post" action="/api/kniha" data-sending="Sending…" data-offline="Sending failed. Check your connection and try again." data-pending="Awaiting approval">
-            <input type="hidden" name="lang" value="en">
-            <div class="field">
-              <label for="gb-name">Name or nickname</label>
-              <input id="gb-name" name="name" type="text" required maxlength="60" autocomplete="nickname">
-            </div>
-            <div class="field">
-              <label for="gb-place">Where are you from <span class="opt">(optional)</span></label>
-              <input id="gb-place" name="place" type="text" maxlength="60" autocomplete="address-level2" placeholder="Prague, Hanoi, Austin…">
-            </div>
-            <div class="field">
-              <label for="gb-message">Message</label>
-              <textarea id="gb-message" name="message" required maxlength="1000" rows="5"></textarea>
-              <p class="field-count" data-count aria-hidden="true"></p>
-            </div>
-            <!-- honeypot: člověk nevidí, bot vyplní -->
-            <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <div><button class="gb-button" type="submit">Sign the guestbook</button></div>
-            <p class="gb-msg" role="status" aria-live="polite" data-kniha="msg"></p>
-            <p class="gb-note">We publish entries once they are approved, usually the same day. We do not ask for your email and do not store your IP address. We will delete your entry on request.</p>
-          </form>
-        </section>
+    <!-- Kniha návštěv jako chat (IRC, XChat). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
+         s data-kniha; bez databáze zůstane tato záloha. Styly /kniha.css, odeslání a emoji /kniha.js. -->
+    <section class="chat" id="chat" aria-label="Guestbook as a chat room" style="--chat-h: 30rem">
+      <div class="chat-bar">
+        <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 class="chat-room">#guestbook</h2>
+        <span class="chat-host">indigostudio.cz</span>
       </div>
-
-      <section class="gb-list" id="zapisy" aria-labelledby="zapisy-title">
-        <h2 class="section-label" id="zapisy-title">Entries</h2>
-        <ol class="entries" data-kniha="entries"><li class="entry-empty">Entries could not be loaded right now. Please refresh the page.</li></ol>
-        <nav class="pager" data-kniha="pager" aria-label="More entries"></nav>
-      </section>
-    </div>
+      <p class="chat-topic"><b>Topic:</b>A good old guestbook. Say hello, leave a message or feedback on the website. We read every message before it is published.</p>
+      <div class="chat-body">
+        <ol class="chat-log" role="log" aria-label="Messages" tabindex="0" data-kniha="log"><li class="line sys"><span class="time"></span><span class="nick"><span>*</span></span><span class="text">Messages could not be loaded right now. Please refresh the page.</span></li></ol>
+        <aside class="chat-side" aria-label="Visitors and people in the room">
+          <div class="chat-counter" data-kniha-show hidden>
+            <p class="chat-side-title">Visitor no.</p>
+            <p class="odo" data-kniha="counter"></p>
+            <p class="counter-note">today <span data-kniha="today">0</span><span class="sep">·</span>since <span data-kniha="since"></span><br><a href="/en/guestbook#jak-pocitame">no cookies</a></p>
+          </div>
+          <div class="chat-people">
+            <p class="chat-side-title">In the room</p>
+            <ul class="chat-nicks" data-kniha="nicks"><li class="op">@IndigoStudio</li></ul>
+          </div>
+        </aside>
+      </div>
+      <form class="chat-form" method="post" action="/api/kniha" data-sending="Sending…" data-offline="Sending failed. Check your connection and try again." data-pending="⏳ awaiting approval">
+        <input type="hidden" name="lang" value="en">
+        <input type="hidden" name="from" value="book">
+        <label class="vh" for="chat-nick">Your nickname</label>
+        <input class="chat-nick" id="chat-nick" name="name" type="text" required maxlength="60" autocomplete="nickname" placeholder="Nickname">
+        <div class="chat-compose">
+          <label class="vh" for="chat-msg">Message</label>
+          <input class="chat-msg" id="chat-msg" name="message" type="text" required maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Type a message…">
+          <button class="chat-emoji-toggle" type="button" aria-label="Insert emoji" aria-expanded="false" aria-controls="chat-emoji" hidden>😊</button>
+          <div class="chat-emoji" id="chat-emoji" role="group" aria-label="Emoji" hidden></div>
+        </div>
+        <!-- honeypot: člověk nevidí, bot vyplní -->
+        <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="chat-send" type="submit">Send</button>
+      </form>
+      <p class="chat-status"><span class="gb-msg" role="status" aria-live="polite" data-kniha="msg"></span><span class="chat-note">We read messages before publishing them, usually the same day. No email, no cookies.</span></p>
+    </section>
 
     <section class="block" id="jak-pocitame" aria-labelledby="jak-pocitame-title">
       <h2 id="jak-pocitame-title">How we count visits</h2>

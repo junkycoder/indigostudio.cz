@@ -68,21 +68,25 @@ pole `company` + validace proti spamu. Adresy se mění v `src/worker.js`
 
 ## Kniha návštěv a počítadlo
 
-Stránka `/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) a sekce „Kniha návštěv" na úvodu.
+Kniha vypadá jako staré chatovací okno (IRC, XChat): lišta s názvem místnosti, téma, log zpráv
+(čas, `<přezdívka>`, oddělovač dne, odpovědi studia od `@IndigoStudio`, dole váš příchod do místnosti),
+vpravo počítadlo a lidé v místnosti, dole řádek pro psaní s emoji. Je na úvodu a na stránce
+`/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) s delší historií po 30 zprávách.
 Logika v `src/kniha.js`, data v D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`).
 
-- **Zápis:** `POST /api/kniha` (jméno, nepovinně odkud, vzkaz, honeypot `company`). Uloží se jako
-  neschválený a na `info@indigostudio.cz` přijde přes Resend e-mail s odkazem na moderaci
+- **Zpráva:** `POST /api/kniha` (přezdívka, zpráva, `from` = home | book, honeypot `company`). Uloží se jako
+  neschválená a na `info@indigostudio.cz` přijde přes Resend e-mail s odkazem na moderaci
   (`/api/kniha/moderace?t=…`): Zveřejnit, odpověď studia, Skrýt, Smazat. GET odkazu nic nemění.
-  Neschválené zápisy se po 30 dnech samy smažou. Brzdy: 3 zápisy z připojení za den, 20 neschválených
-  za hodinu celkem. Formulář funguje i bez JS (303 zpět s `?kniha=<stav>`), `public/kniha.js` ho
-  odesílá na pozadí.
+  Neschválené zprávy se po 30 dnech samy smažou. Brzdy: 10 zpráv z připojení za den, 20 neschválených
+  za hodinu celkem. Formulář funguje i bez JS (303 zpět s `?kniha=<stav>#chat`), `public/kniha.js` ho
+  odesílá na pozadí, přidává výběr emoji a vlastní zprávu ukáže hned s poznámkou „čeká na schválení".
 - **Počítadlo:** unikátní návštěvníci za den napříč webem. Počítá Worker jen skutečné otevření stránky
   (`Sec-Fetch-Dest: document`, bez robotů a přednačítání). Bez cookies a bez IP: otisk
   `sha256(denní sůl | IP | User-Agent)`, sůl i otisky se další den mažou. Den = pražský čas.
-- **Zobrazení:** číslo a zápisy vkládá Worker do HTML (HTMLRewriter) do prvků s `data-kniha`,
-  úvod a kniha proto jdou bez `ETag` s `Cache-Control: private, no-cache`. Pomalá nebo nedostupná
-  databáze stránku nezdrží (1,5 s), počítadlo pak zůstane skryté.
+- **Zobrazení:** log, lidi a čísla vkládá Worker do HTML (HTMLRewriter) do prvků s `data-kniha`,
+  úvod a kniha proto jdou bez `ETag` s `Cache-Control: private, no-cache`. Log má
+  `flex-direction: column-reverse` (drží se dole i bez JS), proto je v HTML nejnovější řádek první.
+  Pomalá nebo nedostupná databáze stránku nezdrží (1,5 s), počítadlo pak zůstane skryté.
 
 Schéma (jednou, nová databáze):
 

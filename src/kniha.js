@@ -1,15 +1,18 @@
 // Kniha návštěv a počítadlo návštěvníků (D1 indigostudio-kniha, binding KNIHA).
 //
-//   POST /api/kniha              { name, place, message, lang, company(honeypot) } → zápis čeká na schválení
+//   POST /api/kniha              { name, message, lang, from, company(honeypot) } → zpráva čeká na schválení
 //                                a na info@ odejde e-mail s odkazem na moderaci. Bez JS jde o obyčejný
-//                                formulář: odpovědí je 303 zpět na stránku knihy s ?kniha=<stav>#zapsat.
+//                                formulář: odpovědí je 303 zpět (from = home | book) s ?kniha=<stav>#chat.
 //   GET  /api/kniha/moderace?t=  stránka pro tým: náhled zápisu, odpověď, Zveřejnit / Uložit / Smazat
 //   POST /api/kniha/moderace     provede akci; GET nic nemění, poštovní skenery odkazy z e-mailů otevírají
 //
 // Počítadlo: unikátní návštěvníci za den napříč celým webem (jen skutečné otevření stránky v prohlížeči,
 // bez robotů a přednačítání). Bez cookies a bez ukládání IP: otisk = sha256(denní sůl + IP + prohlížeč),
-// sůl i otisky se další den mažou. Číslo i zápisy vkládá Worker do HTML (HTMLRewriter), takže úvod
-// a stránka knihy fungují i bez JavaScriptu; bez databáze zůstane statická záloha ze stránky.
+// sůl i otisky se další den mažou.
+//
+// Kniha vypadá jako staré chatovací okno (IRC, XChat): místnost, téma, log zpráv, lidé, řádek pro psaní.
+// Log, lidi i počítadlo vkládá Worker do HTML (HTMLRewriter), takže úvod a stránka knihy fungují
+// i bez JavaScriptu; bez databáze zůstane statická záloha ze stránky.
 
 export const KNIHA_PAGES = { cs: "/kniha-navstev", en: "/en/guestbook", vi: "/vi/guestbook" };
 const HOMES = { "/": "cs", "/en/": "en", "/vi/": "vi" };
@@ -18,56 +21,55 @@ const LANGS = ["cs", "en", "vi"];
 const MAIL_FROM = "kniha@indigostudio.cz";
 const MAIL_TO = "info@indigostudio.cz";
 const MAX = { name: 60, place: 60, message: 1000, reply: 1000 };
-const HOME_ENTRIES = 2;
-const PAGE_ENTRIES = 20;
-const PER_VISITOR_DAY = 3; // zápisů z jednoho připojení za den
+const HOME_ENTRIES = 8;
+const PAGE_ENTRIES = 30;
+const PER_VISITOR_DAY = 10; // zpráv z jednoho připojení za den
 const PENDING_HOUR = 20; // neschválených zápisů za hodinu celkem (brzda proti zahlcení schránky)
 const PENDING_DAYS = 30; // neschválené zápisy se pak samy smažou
 const DB_TIMEOUT = 1500; // stránka nikdy nečeká na databázi déle
 
 // texty pro návštěvníky podle jazyka stránky
+const ROOMS = { cs: "#kniha-navstev", en: "#guestbook", vi: "#so-luu-but" };
+const OP = "IndigoStudio"; // odpovědi studia píše „operátor místnosti"
 const T = {
   cs: {
     locale: "cs-CZ",
-    date: { day: "numeric", month: "numeric", year: "numeric" },
-    ok: "Děkujeme. Zápis zveřejníme po schválení, obvykle ještě týž den.",
-    missing: "Vyplňte prosím jméno a vzkaz.",
+    ok: "Děkujeme. Zprávu zveřejníme po schválení, obvykle ještě týž den.",
+    missing: "Vyplňte prosím přezdívku a zprávu.",
     invalid: "Neplatný požadavek.",
-    toomany: "Z vašeho připojení dnes už přišlo zápisů dost. Zkuste to prosím zítra.",
-    busy: "Kniha je teď zahlcená. Zkuste to prosím za hodinu.",
-    unavailable: "Zápis teď nejde uložit. Napište nám prosím na info@indigostudio.cz.",
-    reply: "Odpověď Indigo Studia",
-    empty: "Zatím tu nikdo není. Zapište se jako první.",
-    newer: "Novější zápisy",
-    older: "Starší zápisy",
+    toomany: "Z vašeho připojení dnes už přišlo zpráv dost. Zkuste to prosím zítra.",
+    busy: "Místnost je teď zahlcená. Zkuste to prosím za hodinu.",
+    unavailable: "Zprávu teď nejde uložit. Napište nám prosím na info@indigostudio.cz.",
+    join: (room, n) => `👋 Vstoupili jste do místnosti ${room}` + (n ? `. Jste návštěvník číslo ${n}.` : "."),
+    empty: "Zatím tu nikdo nic nenapsal. Buďte první.",
+    newer: "Novější zprávy",
+    older: "Starší zprávy",
   },
   en: {
     locale: "en-US",
-    date: { month: "short", day: "numeric", year: "numeric" },
-    ok: "Thank you. We will publish your entry once it is approved, usually the same day.",
-    missing: "Please fill in your name and message.",
+    ok: "Thank you. We will publish your message once it is approved, usually the same day.",
+    missing: "Please fill in your nickname and message.",
     invalid: "Invalid request.",
-    toomany: "Enough entries have come from your connection today. Please try again tomorrow.",
-    busy: "The guestbook is busy right now. Please try again in an hour.",
-    unavailable: "Your entry cannot be saved right now. Please write to info@indigostudio.cz.",
-    reply: "Reply from Indigo Studio",
-    empty: "No entries yet. Be the first to sign.",
-    newer: "Newer entries",
-    older: "Older entries",
+    toomany: "Enough messages have come from your connection today. Please try again tomorrow.",
+    busy: "The room is busy right now. Please try again in an hour.",
+    unavailable: "Your message cannot be saved right now. Please write to info@indigostudio.cz.",
+    join: (room, n) => `👋 You joined ${room}` + (n ? `. You are visitor number ${n}.` : "."),
+    empty: "Nobody has written here yet. Be the first.",
+    newer: "Newer messages",
+    older: "Older messages",
   },
   vi: {
     locale: "vi-VN",
-    date: { day: "2-digit", month: "2-digit", year: "numeric" },
-    ok: "Cảm ơn Quý khách. Chúng tôi sẽ đăng lời nhắn sau khi duyệt, thường ngay trong ngày.",
-    missing: "Vui lòng điền tên và lời nhắn.",
+    ok: "Cảm ơn Quý khách. Chúng tôi sẽ đăng tin nhắn sau khi duyệt, thường ngay trong ngày.",
+    missing: "Vui lòng điền biệt danh và tin nhắn.",
     invalid: "Yêu cầu không hợp lệ.",
-    toomany: "Hôm nay đã có đủ lời nhắn từ kết nối của Quý khách. Vui lòng thử lại vào ngày mai.",
-    busy: "Sổ lưu bút đang quá tải. Vui lòng thử lại sau một giờ.",
-    unavailable: "Hiện không thể lưu lời nhắn. Vui lòng viết thư tới info@indigostudio.cz.",
-    reply: "Trả lời từ Indigo Studio",
-    empty: "Chưa có lời nhắn nào. Quý khách hãy là người đầu tiên.",
-    newer: "Lời nhắn mới hơn",
-    older: "Lời nhắn cũ hơn",
+    toomany: "Hôm nay đã có đủ tin nhắn từ kết nối của Quý khách. Vui lòng thử lại vào ngày mai.",
+    busy: "Phòng đang quá tải. Vui lòng thử lại sau một giờ.",
+    unavailable: "Hiện không thể lưu tin nhắn. Vui lòng viết thư tới info@indigostudio.cz.",
+    join: (room, n) => `👋 Quý khách đã vào phòng ${room}` + (n ? `. Quý khách là vị khách thứ ${n}.` : "."),
+    empty: "Chưa có ai viết gì ở đây. Quý khách hãy là người đầu tiên.",
+    newer: "Tin nhắn mới hơn",
+    older: "Tin nhắn cũ hơn",
   },
 };
 // stavy formuláře (JSON i ?kniha= po odeslání bez JS)
@@ -102,12 +104,12 @@ async function submit(request, env, url) {
   try {
     body = isJson ? await request.json() : Object.fromEntries(await request.formData());
   } catch {
-    return isJson ? json({ error: T.cs.invalid }, 400) : back(url, "cs", "invalid");
+    return isJson ? json({ error: T.cs.invalid }, 400) : back(url, "cs", "book", "invalid");
   }
   const lang = pickLang(body?.lang);
   const t = T[lang];
   const respond = (code, status = 200) =>
-    isJson ? json(code === "ok" ? { ok: true, message: t.ok } : { error: t[code] }, status) : back(url, lang, code);
+    isJson ? json(code === "ok" ? { ok: true, message: t.ok } : { error: t[code] }, status) : back(url, lang, body?.from, code);
 
   // honeypot — bot vyplní skryté pole; tváříme se, že je odesláno
   if (typeof body?.company === "string" && body.company.trim() !== "") return respond("ok");
@@ -148,16 +150,18 @@ async function submit(request, env, url) {
   return respond("ok");
 }
 
-// formulář bez JS: zpět na stránku knihy, výsledek ukáže Worker podle ?kniha=
-function back(url, lang, code) {
-  return Response.redirect(new URL(`${KNIHA_PAGES[lang]}?kniha=${code}#zapsat`, url.origin), 303);
+// formulář bez JS: zpět na úvod nebo stránku knihy, výsledek ukáže Worker podle ?kniha=
+function back(url, lang, from, code) {
+  const page = from === "home" ? Object.keys(HOMES).find((p) => HOMES[p] === lang) : KNIHA_PAGES[lang];
+  return Response.redirect(new URL(`${page}?kniha=${code}#chat`, url.origin), 303);
 }
 
-// jeden řádek bez řídicích znaků; vzkaz smí mít zalomení, ale nejvýš jeden prázdný řádek za sebou
+// jeden řádek bez řídicích znaků; vzkaz smí mít zalomení, ale nejvýš jeden prázdný řádek za sebou.
+// Spojovače ZWJ/ZWNJ zůstávají, jinak by se rozpadla skládaná emoji (👩‍💻).
 function clean(value, max, multiline) {
   let s = String(value ?? "").normalize("NFC").replace(/\r\n?/g, "\n");
   s = multiline ? s.replace(/[^\S\n]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n") : s.replace(/\s+/g, " ");
-  return s.replace(/[\u0000-\u0009\u000b-\u001f\u007f​-‏‪-‮⁦-⁩]/g, "").trim().slice(0, max).trim();
+  return s.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, max).trim();
 }
 
 async function sendModeration(env, { name, place, message, lang, link }) {
@@ -339,7 +343,7 @@ export function loadKniha(env, ctx, request, url, view, countable) {
         .bind(day),
       db
         .prepare(
-          `SELECT name, place, message, lang, reply, created_at FROM entries
+          `SELECT name, place, message, lang, reply, created_at, published_at FROM entries
             WHERE status = 'published' ORDER BY id DESC LIMIT ?1 OFFSET ?2`
         )
         // o jeden víc, ať víme, jestli existuje další strana
@@ -372,9 +376,9 @@ export function knihaRewriter(dataPromise, lang, view, url) {
     .on("[data-kniha-show]", fill((el) => el.removeAttribute("hidden")))
     .on('[data-kniha="counter"]', fill((el, d) => el.setInnerContent(odometer(d.stats.total, num), { html: true })))
     .on('[data-kniha="today"]', fill((el, d) => el.setInnerContent(num.format(d.stats.today))))
-    .on('[data-kniha="since"]', fill((el, d) => d.stats.since && el.setInnerContent(formatDate(`${d.stats.since}T12:00:00Z`, t))))
-    .on('[data-kniha="entries"]', fill((el, d) => el.setInnerContent(entriesHtml(d.entries, t, lang), { html: true })))
-    .on('[data-kniha="pager"]', fill((el, d) => el.setInnerContent(view === "book" ? pagerHtml(d, t, lang) : "", { html: true })))
+    .on('[data-kniha="since"]', fill((el, d) => d.stats.since && el.setInnerContent(formatDay(`${d.stats.since}T12:00:00Z`, t))))
+    .on('[data-kniha="log"]', fill((el, d) => el.setInnerContent(logHtml(d, t, lang, view, num), { html: true })))
+    .on('[data-kniha="nicks"]', fill((el, d) => el.setInnerContent(nicksHtml(d.entries), { html: true })))
     .on('[data-kniha="msg"]', {
       // výsledek formuláře bez JS (303 z /api/kniha)
       element(el) {
@@ -401,37 +405,86 @@ function odometer(total, num) {
   return `<span class="odo-digits" aria-hidden="true">${cells}</span><span class="vh">${esc(num.format(total))}</span>`;
 }
 
-function entriesHtml(entries, t, lang) {
-  if (!entries.length) return `<li class="entry-empty">${esc(t.empty)}</li>`;
-  return entries
-    .map((e) => {
-      const when = new Date(`${e.created_at.replace(" ", "T")}Z`);
-      const place = e.place ? `<span class="entry-place">${esc(e.place)}</span>` : "";
-      const other = e.lang !== lang ? ` lang="${e.lang}"` : "";
-      const reply = e.reply
-        ? `<div class="entry-reply"><p class="entry-reply-by">${esc(t.reply)}</p><p${other}>${multiline(e.reply)}</p></div>`
-        : "";
-      return (
-        `<li class="entry"><p class="entry-head"><strong class="entry-name">${esc(e.name)}</strong>${place}` +
-        `<time datetime="${when.toISOString()}">${esc(formatDate(when, t))}</time></p>` +
-        `<p class="entry-text"${other}>${multiline(e.message)}</p>${reply}</li>`
-      );
-    })
-    .join("");
-}
-
-function pagerHtml({ page, more }, t, lang) {
+// Log jako v IRC: čas, <přezdívka>, zpráva; odpověď studia píše @IndigoStudio hned pod zprávou,
+// den odděluje řádek s datem a dole je váš příchod do místnosti. Log má flex-direction: column-reverse
+// (drží se dole jako chat i bez JS), proto je v HTML nejnovější řádek první.
+function logHtml({ entries, stats, page, more }, t, lang, view, num) {
+  const out = [];
   const base = KNIHA_PAGES[lang];
-  const link = (p) => (p === 1 ? `${base}#zapisy` : `${base}?strana=${p}#zapisy`);
-  const parts = [];
-  if (page > 1) parts.push(`<a class="pager-newer" href="${link(page - 1)}">${esc(t.newer)}</a>`);
-  if (more) parts.push(`<a class="pager-older" href="${link(page + 1)}">${esc(t.older)}</a>`);
-  return parts.join("");
+  if (page > 1) {
+    out.push(`<li class="line more"><a href="${page === 2 ? base : `${base}?strana=${page - 1}`}#chat">${esc(t.newer)}</a></li>`);
+  } else {
+    out.push(sysLine("join", new Date(), t.join(ROOMS[lang], stats.total ? num.format(stats.total) : ""), t, "→"));
+  }
+  if (!entries.length) out.push(sysLine("empty", null, t.empty, t, "*"));
+  entries.forEach((e, i) => {
+    const when = utc(e.created_at);
+    const other = e.lang !== lang ? ` lang="${e.lang}"` : "";
+    if (e.reply) {
+      const at = e.published_at ? utc(e.published_at) : when;
+      out.push(
+        `<li class="line msg op">${timeTag(at, t)}<span class="nick"><span>@${OP}</span></span>` +
+          `<span class="text"${other}>${multiline(e.reply)}</span></li>`
+      );
+    }
+    const where = e.place ? ` title="${esc(e.place)}"` : "";
+    out.push(
+      `<li class="line msg">${timeTag(when, t)}<span class="nick" style="--h:${hue(e.name)}"${where}><span>${esc(e.name)}</span></span>` +
+        `<span class="text"${other}>${multiline(e.message)}</span></li>`
+    );
+    // nový den nad první zprávou dne (v HTML za ní)
+    const next = entries[i + 1];
+    if (!next || dayKey(utc(next.created_at)) !== dayKey(when)) {
+      out.push(`<li class="line day" role="separator"><span>${esc(formatDayLong(when, t))}</span></li>`);
+    }
+  });
+  if (view === "book" && more) {
+    out.push(`<li class="line more"><a href="${base}?strana=${page + 1}#chat">${esc(t.older)}</a></li>`);
+  }
+  return out.join("");
 }
 
-function formatDate(value, t) {
-  return new Intl.DateTimeFormat(t.locale, { ...t.date, timeZone: "Europe/Prague" }).format(new Date(value));
+function sysLine(kind, when, text, t, mark) {
+  const time = when ? timeTag(when, t) : `<span class="time"></span>`;
+  return `<li class="line sys ${kind}">${time}<span class="nick"><span>${mark}</span></span><span class="text">${esc(text)}</span></li>`;
 }
+
+// Lidé v místnosti: operátor a autoři zobrazených zpráv (bez opakování)
+function nicksHtml(entries) {
+  const seen = new Set();
+  const nicks = [`<li class="op">@${OP}</li>`];
+  for (const e of entries) {
+    const key = e.name.toLocaleLowerCase();
+    if (seen.has(key) || seen.size >= 12) continue;
+    seen.add(key);
+    nicks.push(`<li style="--h:${hue(e.name)}">${esc(e.name)}</li>`);
+  }
+  return nicks.join("");
+}
+
+// barva přezdívky odvozená ze jména (stejný výpočet má public/kniha.js pro čerstvě odeslanou zprávu)
+function hue(name) {
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return h % 360;
+}
+
+const utc = (sqlTime) => new Date(`${sqlTime.replace(" ", "T")}Z`);
+const dayKey = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(date);
+
+function timeTag(date, t) {
+  const hm = new Intl.DateTimeFormat(t.locale, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Prague" }).format(date);
+  return `<time class="time" datetime="${date.toISOString()}" title="${esc(formatDay(date, t))}">${hm}</time>`;
+}
+
+function formatDay(value, t) {
+  return new Intl.DateTimeFormat(t.locale, { dateStyle: "medium", timeZone: "Europe/Prague" }).format(new Date(value));
+}
+
+function formatDayLong(value, t) {
+  return new Intl.DateTimeFormat(t.locale, { dateStyle: "full", timeZone: "Europe/Prague" }).format(new Date(value));
+}
+
 
 // ---------- Otisk návštěvníka ----------
 

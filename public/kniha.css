@@ -1,18 +1,84 @@
-/* Kniha návštěv a počítadlo — sdílené pro úvod (/, /en/, /vi/) a stránku knihy (/kniha-navstev…).
-   Čísla a zápisy vkládá Worker (src/kniha.js) do prvků s data-kniha; bez databáze zůstane počítadlo skryté.
-   Používá tokeny stránky (--accent, --surface…), připojit v <head> za inline <style>. */
+/* Kniha návštěv jako staré chatovací okno (IRC, XChat) — sdílené pro úvod (/, /en/, /vi/)
+   a stránku knihy (/kniha-navstev…). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
+   s data-kniha; bez databáze zůstane statická záloha. Používá tokeny stránky (--accent, --surface…),
+   připojit v <head> za inline <style>. Výška logu: --chat-h na .chat. */
 
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.chat {
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --join: #3fb950;
+  --nick-l: 74%;
+  position: relative; scroll-margin-top: 1rem;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28), var(--shadow);
+  overflow: hidden;
+}
+@media (prefers-color-scheme: light) {
+  .chat { --join: #1a7f37; --nick-l: 36%; box-shadow: 0 24px 60px rgba(16, 18, 32, 0.12), var(--shadow); }
+}
+
+/* ---- Lišta okna: semafor, název místnosti, odkaz na historii ---- */
+.chat-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.6rem 0.9rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.chat-dots { display: flex; gap: 6px; }
+.chat-dots i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.chat-dots i:nth-child(2) { background: #febc2e; }
+.chat-dots i:nth-child(3) { background: #28c840; }
+.chat-room { font: 650 0.92rem / 1.3 var(--mono); letter-spacing: 0; color: var(--fg); white-space: nowrap; }
+.chat-room span { color: var(--fg-faint); font-weight: 400; }
+.chat-link { margin-left: auto; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.chat-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.chat-host { margin-left: auto; font: 0.78rem var(--mono); color: var(--fg-faint); }
+
+/* ---- Téma místnosti ---- */
+.chat-topic { padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface)); font-size: 0.86rem; line-height: 1.5; color: var(--fg-muted); }
+.chat-topic b { font-weight: 650; color: var(--accent); margin-right: 0.3rem; }
+
+/* ---- Log a postranní panel ---- */
+.chat-body { display: grid; grid-template-columns: minmax(0, 1fr) 13.5rem; }
+/* column-reverse: log se drží dole jako v chatu i bez JS; v HTML je nejnovější řádek první */
+.chat-log {
+  list-style: none; margin: 0;
+  display: flex; flex-direction: column-reverse; gap: 0.2rem;
+  height: var(--chat-h, 21rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  padding: 0.8rem 0.9rem; font-size: 0.9rem; line-height: 1.5;
+}
+.chat-log:focus-visible { outline-offset: -3px; }
+.line { display: grid; grid-template-columns: 3rem 8.5rem minmax(0, 1fr); column-gap: 0.6rem; align-items: baseline; }
+.line .time { font: 0.75rem var(--mono); color: var(--fg-faint); font-variant-numeric: tabular-nums; }
+.line .nick { display: flex; justify-content: flex-end; min-width: 0; font: 600 0.85rem var(--mono); color: hsl(var(--h, 265) 70% var(--nick-l)); }
+.line .nick > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.line.msg .nick::before { content: "<"; color: var(--fg-faint); font-weight: 400; }
+.line.msg .nick::after { content: ">"; color: var(--fg-faint); font-weight: 400; }
+.line .text { color: var(--fg); overflow-wrap: anywhere; }
+.line.op .nick { color: var(--accent); }
+.line.sys .nick { justify-content: flex-end; font-weight: 700; color: var(--fg-faint); }
+.line.sys .text { font-size: 0.84rem; color: var(--fg-faint); }
+.line.join .nick { color: var(--join); }
+.line.join .text { color: var(--fg-muted); }
+.line.day { display: flex; align-items: center; gap: 0.75rem; margin: 0.55rem 0 0.35rem; font-size: 0.74rem; color: var(--fg-faint); }
+.line.day::before, .line.day::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.line.more { display: block; text-align: center; padding: 0.3rem 0; font-size: 0.82rem; }
+.line.more a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.line.more a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* vlastní zpráva hned po odeslání (jen u autora, kniha.js) */
+.line.pending .text { color: var(--fg-muted); }
+.pending-tag { display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 3px; background: var(--accent-soft); color: var(--accent); font-size: 0.72rem; white-space: nowrap; }
+
+.chat-side { display: flex; flex-direction: column; gap: 1.2rem; padding: 0.9rem; border-left: 1px solid var(--border); background: color-mix(in srgb, var(--surface-2) 55%, var(--surface)); overflow: hidden; }
+.chat-side-title { font-size: 0.68rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); margin-bottom: 0.5rem; }
+.chat-nicks { list-style: none; display: flex; flex-direction: column; gap: 0.15rem; font: 0.84rem / 1.45 var(--mono); }
+.chat-nicks li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: hsl(var(--h, 265) 70% var(--nick-l)); }
+.chat-nicks .op { color: var(--accent); font-weight: 650; }
 
 /* ---- Počítadlo: válečky jako u starého mechanického počítadla ---- */
-.counter { display: flex; flex-direction: column; gap: 0.75rem; }
-.counter-label { font-size: 0.92rem; font-weight: 600; color: var(--fg); letter-spacing: -0.01em; }
-.odo { font: 650 clamp(1.8rem, 4vw, 2.3rem) / 1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.odo-digits { display: inline-flex; gap: 3px; }
+.odo { font: 650 1.3rem / 1 var(--mono, ui-monospace, monospace); }
+.odo-digits { display: inline-flex; gap: 2px; }
 .odo .d {
-  --h: 1.4em;
+  --h: 1.45em;
   position: relative; display: block; width: 1em; height: var(--h); overflow: hidden;
-  border: 1px solid var(--border-strong); border-radius: 5px;
+  border: 1px solid var(--border-strong); border-radius: 4px;
   background: linear-gradient(180deg, var(--surface-2), var(--surface) 50%, var(--surface-2));
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
   color: var(--fg);
@@ -25,75 +91,78 @@
   animation: odo-roll 1.6s var(--ease, ease-out) both;
   animation-delay: calc(var(--i) * 80ms);
 }
-/* dělicí linka uprostřed válečku */
 .odo .d::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: color-mix(in srgb, var(--bg) 55%, transparent); }
 .odo .d.z { color: var(--fg-faint); }
 .odo .d.z::before { opacity: 0.45; }
 .odo .d:not(.z):last-child { color: var(--accent); }
-.odo .d.g { margin-left: 0.25em; }
+.odo .d.g { margin-left: 0.2em; }
 @keyframes odo-roll { from { transform: translateY(0); } }
-.counter-note { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.counter-note { margin-top: 0.5rem; font-size: 0.76rem; line-height: 1.55; color: var(--fg-faint); font-variant-numeric: tabular-nums; }
+.counter-note .sep { opacity: 0.5; padding: 0 0.35rem; }
 .counter-note a { color: var(--fg-muted); text-underline-offset: 0.18em; }
 .counter-note a:hover { color: var(--accent); }
 
-/* ---- Zápisy ---- */
-.entries { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
-.entries:empty { display: none; }
-.entry {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
-  box-shadow: var(--shadow); padding: 1rem 1.15rem;
-}
-.entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; font-size: 0.82rem; color: var(--fg-faint); margin-bottom: 0.35rem; }
-.entry-name { color: var(--fg); font-size: 0.95rem; font-weight: 600; overflow-wrap: anywhere; }
-.entry-place { overflow-wrap: anywhere; }
-.entry-head time { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.entry-text { color: var(--fg-muted); line-height: 1.6; overflow-wrap: anywhere; }
-.entry-reply { margin-top: 0.75rem; padding: 0.6rem 0.85rem; border-left: 2px solid var(--accent); border-radius: 0 6px 6px 0; background: var(--accent-soft); }
-.entry-reply-by { font-size: 0.76rem; font-weight: 650; letter-spacing: 0.02em; color: var(--accent); margin-bottom: 0.15rem; }
-.entry-reply p + p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; overflow-wrap: anywhere; }
-.entry-empty { font-size: 0.92rem; color: var(--fg-faint); padding: 0.5rem 0; }
-/* vlastní zápis hned po odeslání (jen u autora, kniha.js) */
-.entry.is-pending { border-style: dashed; box-shadow: none; }
-.entry.is-pending .entry-text { white-space: pre-line; }
-.entry-badge { font-size: 0.72rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 3px; padding: 0.1rem 0.45rem; }
-.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1rem; }
-.pager:empty { display: none; }
-.pager a { color: var(--accent); font-size: 0.9rem; font-weight: 600; text-decoration: none; }
-.pager a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.pager-older { margin-left: auto; }
-.pager-newer::before { content: "← "; }
-.pager-older::after { content: " →"; }
-
-/* ---- Tlačítko a formulář ---- */
-.gb-button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  font: inherit; font-size: 0.92rem; font-weight: 600; text-decoration: none;
-  color: var(--on-accent); background: var(--accent-strong); border: 0; border-radius: 6px;
-  padding: 0.7rem 1.1rem; cursor: pointer; transition: filter 0.2s var(--ease, ease);
-}
-.gb-button:hover { filter: brightness(1.08); }
-.gb-button:disabled { opacity: 0.6; cursor: progress; }
-.gb-form { display: grid; gap: 0.9rem; }
-.field label { display: block; font-size: 0.86rem; font-weight: 600; margin-bottom: 0.35rem; }
-.field .opt { font-weight: 400; color: var(--fg-faint); }
-.field input, .field textarea {
-  width: 100%; font: inherit; font-size: 16px; /* méně → iOS při fokusu zvětší stránku */
-  color: var(--fg); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0.65rem 0.8rem;
+/* ---- Řádek pro psaní ---- */
+.chat-form { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem; border-top: 1px solid var(--border); background: var(--surface-2); }
+.chat-form input[type="text"] {
+  min-width: 0; font: inherit; font-size: 16px; /* méně → iOS při fokusu zvětší stránku */
+  color: var(--fg); background: var(--bg); border: 1px solid var(--border-strong); border-radius: 8px; padding: 0.6rem 0.75rem;
   transition: border-color 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
 }
-.field textarea { min-height: 8rem; resize: vertical; line-height: 1.5; }
-.field input::placeholder, .field textarea::placeholder { color: var(--fg-faint); }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.field-count { font-size: 0.76rem; color: var(--fg-faint); text-align: right; margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
-.field-count:empty { display: none; }
-.gb-msg { font-size: 0.88rem; }
+.chat-form input[type="text"]::placeholder { color: var(--fg-faint); }
+.chat-form input[type="text"]:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.chat-nick { flex: 0 0 9.5rem; font-family: var(--mono) !important; }
+.chat-compose { position: relative; flex: 1; display: flex; min-width: 0; }
+.chat-msg { flex: 1; padding-right: 2.7rem !important; }
+.chat-emoji-toggle {
+  position: absolute; right: 0.3rem; top: 50%; translate: 0 -50%;
+  width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
+  font-size: 1.15rem; line-height: 1; background: none; border: 0; border-radius: 6px; cursor: pointer;
+  filter: grayscale(0.6); transition: filter 0.2s var(--ease, ease), background-color 0.2s var(--ease, ease);
+}
+.chat-emoji-toggle:hover, .chat-emoji-toggle[aria-expanded="true"] { filter: none; background: var(--accent-soft); }
+.chat-emoji {
+  position: absolute; z-index: 5; right: 0; bottom: calc(100% + 0.5rem);
+  display: grid; grid-template-columns: repeat(7, 2.3rem); gap: 0.1rem; padding: 0.45rem;
+  background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+.chat-emoji button { width: 2.3rem; height: 2.3rem; font-size: 1.25rem; line-height: 1; background: none; border: 0; border-radius: 6px; cursor: pointer; }
+.chat-emoji button:hover, .chat-emoji button:focus-visible { background: var(--surface-2); }
+.chat-send {
+  flex: 0 0 auto; font: inherit; font-size: 0.9rem; font-weight: 600;
+  color: var(--on-accent); background: var(--accent-strong); border: 0; border-radius: 8px;
+  padding: 0.62rem 1rem; cursor: pointer; transition: filter 0.2s var(--ease, ease);
+}
+.chat-send:hover { filter: brightness(1.08); }
+.chat-send:disabled { opacity: 0.6; cursor: progress; }
+.chat-status { padding: 0 0.9rem 0.6rem; background: var(--surface-2); font-size: 0.78rem; line-height: 1.5; color: var(--fg-faint); }
 .gb-msg:empty { display: none; }
 .gb-msg.ok { color: var(--accent); }
 .gb-msg.err { color: #e5484d; }
-.gb-note { font-size: 0.8rem; color: var(--fg-faint); line-height: 1.5; }
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.gb-msg:not(:empty) + .chat-note { display: none; }
+
+/* ---- Telefon: počítadlo nad logem, bez seznamu lidí, řádky bez sloupců ---- */
+@media (max-width: 720px) {
+  .chat-body { grid-template-columns: minmax(0, 1fr); }
+  .chat-side { order: -1; flex-direction: row; align-items: center; padding: 0.6rem 0.9rem; border-left: 0; border-bottom: 1px solid var(--border); }
+  .chat-people { display: none; }
+  .chat-counter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; }
+  .chat-counter .chat-side-title { margin: 0; }
+  .chat-counter .counter-note { margin: 0; flex-basis: 100%; }
+  .chat-counter .counter-note br { display: none; }
+  .chat-counter .counter-note a::before { content: "·"; display: inline-block; padding: 0 0.35rem; opacity: 0.5; text-decoration: none; }
+  .line { display: block; }
+  .line .time { margin-right: 0.45rem; }
+  .line .nick { display: inline; margin-right: 0.35rem; }
+  .line .nick > span { white-space: normal; overflow-wrap: anywhere; }
+  .chat-host { display: none; }
+  .line.day { display: flex; }
+  .chat-form { flex-wrap: wrap; }
+  .chat-nick { flex: 1 1 100%; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .odo .d::before { animation: none; }
 }
-@media print { .counter, .gb-form { display: none; } }
+@media print { .chat-form, .chat-status { display: none; } }

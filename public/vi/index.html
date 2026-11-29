@@ -479,16 +479,6 @@
   /* datová schránka: jen kód, vysvětlení v tooltipu (lidi ten formát znají) */
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; }
 
-  /* ---- Kniha návštěv: počítadlo + poslední zápisy (sdílené styly v /kniha.css, data vkládá Worker) ---- */
-  .guest { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.75rem; align-items: start; }
-  .guest:has(> .counter[hidden]) { grid-template-columns: 1fr; }
-  .guest-main { display: flex; flex-direction: column; gap: 0.75rem; }
-  .guest-intro { font-size: 0.92rem; color: var(--fg-muted); }
-  .guest-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; }
-  .guest-cta .guest-all { font-size: 0.9rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .guest-cta .guest-all:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-  .counter-note .sep { opacity: 0.5; padding: 0 0.4rem; }
-
   /* ---- Patička: firemní údaje + odkazy ---- */
   /* průsvitné pozadí — malůvky prosvítají */
   .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
@@ -506,7 +496,6 @@
   .footer-links svg { width: 14px; height: 14px; }
 
   @media (max-width: 880px) {
-    .guest { grid-template-columns: 1fr; }
     .hero { grid-template-columns: 1fr; }
     .hero h1 { max-width: 20ch; }
     .contacts { grid-template-columns: 1fr; max-width: 520px; }
@@ -566,6 +555,7 @@
 <script src="/vanoce.js" defer></script>
 <script src="/cursors.js"></script>
 <script src="/nav.js" defer></script>
+<script src="/kniha.js" defer></script>
 </head>
 <body>
 
@@ -743,21 +733,48 @@
       </div>
     </nav>
   </div>
-  <!-- Kniha návštěv: počítadlo a poslední zápisy vkládá Worker (src/kniha.js) do prvků s data-kniha -->
   <div class="container section">
     <h2 class="section-label" id="kniha">Sổ lưu bút</h2>
-    <div class="guest">
-      <div class="panel counter" data-kniha-show hidden>
-        <p class="counter-label">Quý khách là vị khách thứ</p>
-        <p class="odo" data-kniha="counter"></p>
-        <p class="counter-note">Hôm nay <span data-kniha="today">0</span><span class="sep">·</span>đếm từ <span data-kniha="since"></span><span class="sep">·</span><a href="/vi/guestbook#jak-pocitame">không dùng cookie</a></p>
+    <!-- Kniha návštěv jako chat (IRC, XChat). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
+         s data-kniha; bez databáze zůstane tato záloha. Styly /kniha.css, odeslání a emoji /kniha.js. -->
+    <section class="chat" id="chat" aria-label="Sổ lưu bút dưới dạng phòng chat">
+      <div class="chat-bar">
+        <span class="chat-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h3 class="chat-room">#so-luu-but</h3>
+        <a class="chat-link" href="/vi/guestbook#chat">Toàn bộ lịch sử →</a>
       </div>
-      <div class="guest-main">
-        <ol class="entries" data-kniha="entries"></ol>
-        <p class="guest-intro">Một cuốn sổ lưu bút quen thuộc: Quý khách có thể để lại lời chào, lời nhắn hoặc góp ý về trang web.</p>
-        <p class="guest-cta"><a class="gb-button" href="/vi/guestbook#zapsat">Ghi sổ lưu bút</a><a class="guest-all" href="/vi/guestbook#zapisy">Tất cả lời nhắn →</a></p>
+      <p class="chat-topic"><b>Chủ đề:</b>Sổ lưu bút quen thuộc ngày nào. Quý khách có thể gửi lời chào, lời nhắn hoặc góp ý về trang web. Chúng tôi đọc từng tin nhắn trước khi đăng.</p>
+      <div class="chat-body">
+        <ol class="chat-log" role="log" aria-label="Tin nhắn" tabindex="0" data-kniha="log"><li class="line sys"><span class="time"></span><span class="nick"><span>*</span></span><span class="text">Hiện không tải được tin nhắn. Vui lòng tải lại trang.</span></li></ol>
+        <aside class="chat-side" aria-label="Lượt truy cập và người trong phòng">
+          <div class="chat-counter" data-kniha-show hidden>
+            <p class="chat-side-title">Vị khách thứ</p>
+            <p class="odo" data-kniha="counter"></p>
+            <p class="counter-note">hôm nay <span data-kniha="today">0</span><span class="sep">·</span>từ <span data-kniha="since"></span><br><a href="/vi/guestbook#jak-pocitame">không dùng cookie</a></p>
+          </div>
+          <div class="chat-people">
+            <p class="chat-side-title">Trong phòng</p>
+            <ul class="chat-nicks" data-kniha="nicks"><li class="op">@IndigoStudio</li></ul>
+          </div>
+        </aside>
       </div>
-    </div>
+      <form class="chat-form" method="post" action="/api/kniha" data-sending="Đang gửi…" data-offline="Gửi không thành công. Vui lòng kiểm tra kết nối và thử lại." data-pending="⏳ đang chờ duyệt">
+        <input type="hidden" name="lang" value="vi">
+        <input type="hidden" name="from" value="home">
+        <label class="vh" for="chat-nick">Biệt danh của Quý khách</label>
+        <input class="chat-nick" id="chat-nick" name="name" type="text" required maxlength="60" autocomplete="nickname" placeholder="Biệt danh">
+        <div class="chat-compose">
+          <label class="vh" for="chat-msg">Tin nhắn</label>
+          <input class="chat-msg" id="chat-msg" name="message" type="text" required maxlength="1000" autocomplete="off" enterkeyhint="send" placeholder="Nhập tin nhắn…">
+          <button class="chat-emoji-toggle" type="button" aria-label="Chèn emoji" aria-expanded="false" aria-controls="chat-emoji" hidden>😊</button>
+          <div class="chat-emoji" id="chat-emoji" role="group" aria-label="Emoji" hidden></div>
+        </div>
+        <!-- honeypot: člověk nevidí, bot vyplní -->
+        <input class="hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="chat-send" type="submit">Gửi</button>
+      </form>
+      <p class="chat-status"><span class="gb-msg" role="status" aria-live="polite" data-kniha="msg"></span><span class="chat-note">Chúng tôi đọc tin nhắn trước khi đăng, thường ngay trong ngày. Không cần email, không dùng cookie.</span></p>
+    </section>
   </div>
 </main>
 
