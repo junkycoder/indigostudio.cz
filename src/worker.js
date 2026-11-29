@@ -84,12 +84,22 @@ const GREETING_META = {
 };
 const isGreeting = (url) => Date.now() < GREETING_END && (url.searchParams.has("prani") || url.searchParams.has("pf"));
 
+// fotka do karty s přáním (stejná cesta jako GREETING_PHOTO ve vanoce.js): přednačte se hned z hlavičky,
+// jinak by se začala stahovat až po skriptu, který kartu skládá
+const GREETING_PHOTO = "/prani/daniel-veronika.webp";
+
 function greetingRewriter(url) {
   const m = GREETING_META[pathLang(url.pathname)];
   const image = `https://indigostudio.cz/${m.image}`;
   const content = (value) => ({ element(el) { el.setAttribute("content", value); } });
+  const preload = `<link rel="preload" as="image" href="${GREETING_PHOTO}" type="image/webp" fetchpriority="high">`;
   return new HTMLRewriter()
-    .on("title", { element(el) { el.setInnerContent(m.title); } })
+    .on("title", {
+      element(el) {
+        el.setInnerContent(m.title);
+        el.after(preload, { html: true });
+      },
+    })
     .on('meta[property="og:title"]', content(m.title))
     .on('meta[name="twitter:title"]', content(m.title))
     .on('meta[property="og:description"]', content(m.description))

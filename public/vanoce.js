@@ -99,15 +99,18 @@
   @keyframes xg-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
   .xg-branch { position: absolute; z-index: 1; top: 0; right: 0; width: 40%; height: auto; pointer-events: none; user-select: none; }
   /* fotka: na telefonu čtverec nahoře, na širší obrazovce levý sloupec na celou výšku karty */
-  .xg-pic { position: relative; aspect-ratio: 1; }
-  .xg-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+  .xg-pic { position: relative; overflow: hidden; aspect-ratio: 1; background: #3b3640; --pos: 50% 12%; }
+  /* rozmazaný náhled (inline base64) hned, pod ním šedá; okraje rozmazání schované za overflow */
+  .xg-pic::before { content: ""; position: absolute; inset: -24px; background: var(--blur) var(--pos) / cover no-repeat; filter: blur(14px); }
+  .xg-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); opacity: 0; transition: opacity 0.5s ease; }
+  .xg-pic img.is-loaded { opacity: 1; }
   .xg-mark { display: block; width: 72px; height: auto; margin: 2.2rem auto 0; }
   .xg-body { padding: 1.3rem 1.7rem 1.7rem; }
   .xmas-greeting.has-photo { width: min(100% - 32px, 780px); }
   @media (min-width: 700px) {
     .has-photo .xg-card { display: grid; grid-template-columns: 42% 1fr; text-align: left; }
     .has-photo .xg-pic { aspect-ratio: auto; min-height: 100%; }
-    .has-photo .xg-pic img { object-position: 50% 30%; }
+    .has-photo .xg-pic { --pos: 50% 30%; }
     .has-photo .xg-branch { width: 30%; }
     .has-photo .xg-body { padding: 5.4rem 2.4rem 2.2rem 2.2rem; }
     .has-photo .xg-actions { justify-content: flex-start; }
@@ -627,9 +630,12 @@
   // Odkaz pro partnery a přátele: indigostudio.cz/?prani (také ?pf, zkratka indg.cz/pf), funguje na každé
   // stránce a v každém jazyce. Nejdřív se ukáže přání, „Pokračovat na web" ho zavře a parametr z adresy
   // zmizí (obnovení stránky už přání neukáže). Koledu tu pustí tlačítko — klik prohlížeč dovolí.
-  // Náhled odkazu pro sdílení (titulek, popis, obrázek og-prani*.png) dosazuje Worker (GREETING_META).
-  // fotka do přání (900 × 1200, bez metadat; prázdné = místo ní srdce z loga)
+  // Náhled odkazu pro sdílení (titulek, popis, obrázek og-prani*.jpg) dosazuje Worker (GREETING_META).
+  // Fotka do přání (750 × 1000, bez metadat; prázdné = místo ní srdce z loga). Worker ji při ?prani
+  // přednačte z hlavičky stránky (GREETING_PHOTO ve workeru, držet stejnou cestu). Než dorazí, je
+  // vidět rozmazaný náhled té samé fotky (15 × 20 px, webp v base64) a fotka se přes něj prolne.
   var GREETING_PHOTO = "/prani/daniel-veronika.webp";
+  var GREETING_PHOTO_BLUR = "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABQBACdASoPABQAPt1apkyopSOiMAgBEBuJYwCdACIdxQdNEnZwVYU6OBWAAP4JCMw1HfmT1BVmyJfHN7XC2tDywssToxrQPdaX8zU9UzrtsFCxzqmm+q8F9hN0Em4SVNBmIkD3W0udXP7rffrV4cGuegP61wbzgEyoQ3OtoWNL4g8o6kkdb1fUAAA=";
   var GREETING = {
     cs: {
       kicker: "PF 2027",
@@ -680,7 +686,8 @@
       '<div class="xg-card">' +
         '<img class="xg-branch" src="/vanoce/vetev-roh-ozdoba.webp" alt="" width="1448" height="1086">' +
         (GREETING_PHOTO
-          ? '<div class="xg-pic"><img src="' + GREETING_PHOTO + '" alt="' + t.photo + '" width="900" height="1200"></div>'
+          ? '<div class="xg-pic" style="--blur: url(' + GREETING_PHOTO_BLUR + ')"><img src="' + GREETING_PHOTO + '" alt="' +
+            t.photo + '" width="750" height="1000" fetchpriority="high"></div>'
           : '<picture><source media="(prefers-color-scheme: dark)" srcset="/logo-mark-dark.svg">' +
             '<img class="xg-mark" src="/logo-mark.svg" alt="" width="72" height="72"></picture>') +
         '<div class="xg-body">' +
@@ -699,6 +706,14 @@
         "</div>" +
       "</div>";
     document.body.appendChild(dialog);
+
+    // fotka se prolne přes rozmazaný náhled, až je celá načtená (z mezipaměti hned)
+    var photo = dialog.querySelector(".xg-pic img");
+    if (photo) {
+      var shown = function () { photo.classList.add("is-loaded"); };
+      if (photo.complete && photo.naturalWidth) shown();
+      else photo.addEventListener("load", shown);
+    }
 
     var close = function () { dialog.close(); };
     dialog.querySelector(".xg-go").addEventListener("click", close);
