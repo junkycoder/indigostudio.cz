@@ -366,18 +366,26 @@ export function knihaRewriter(dataPromise, lang, view, url) {
   const t = T[lang];
   const num = new Intl.NumberFormat(t.locale);
   const state = url.searchParams.get("kniha");
+  // ?okno=1: kniha v samostatném menším okně (otevírá ho „Celá historie" z úvodu) — jen chat přes celé okno
+  const okno = view === "book" && url.searchParams.has("okno");
   const fill = (render) => ({
     async element(el) {
       const data = await dataPromise;
       if (data) render(el, data);
     },
   });
-  return new HTMLRewriter()
+  const rw = new HTMLRewriter();
+  if (okno) {
+    rw.on("html", { element: (el) => el.setAttribute("class", `${el.getAttribute("class") || ""} okno`.trim()) })
+      .on("title", { element: (el) => el.setInnerContent(`${ROOMS[lang]} — Indigo Studio`) })
+      .on("head", { element: (el) => el.append('<meta name="robots" content="noindex">', { html: true }) });
+  }
+  return rw
     .on("[data-kniha-show]", fill((el) => el.removeAttribute("hidden")))
     .on('[data-kniha="counter"]', fill((el, d) => el.setInnerContent(odometer(d.stats.total, num), { html: true })))
     .on('[data-kniha="today"]', fill((el, d) => el.setInnerContent(num.format(d.stats.today))))
     .on('[data-kniha="since"]', fill((el, d) => d.stats.since && el.setInnerContent(formatDay(`${d.stats.since}T12:00:00Z`, t))))
-    .on('[data-kniha="log"]', fill((el, d) => el.setInnerContent(logHtml(d, t, lang, view, num), { html: true })))
+    .on('[data-kniha="log"]', fill((el, d) => el.setInnerContent(logHtml(d, t, lang, view, num, okno), { html: true })))
     .on('[data-kniha="nicks"]', fill((el, d) => el.setInnerContent(nicksHtml(d.entries), { html: true })))
     .on('[data-kniha="msg"]', {
       // výsledek formuláře bez JS (303 z /api/kniha)
@@ -408,11 +416,16 @@ function odometer(total, num) {
 // Log jako v IRC: čas, <přezdívka>, zpráva; odpověď studia píše @IndigoStudio hned pod zprávou,
 // den odděluje řádek s datem a dole je váš příchod do místnosti. Log má flex-direction: column-reverse
 // (drží se dole jako chat i bez JS), proto je v HTML nejnovější řádek první.
-function logHtml({ entries, stats, page, more }, t, lang, view, num) {
+function logHtml({ entries, stats, page, more }, t, lang, view, num, okno) {
   const out = [];
   const base = KNIHA_PAGES[lang];
+  // odkazy na další strany zůstanou v režimu okna
+  const link = (p) => {
+    const q = [p > 1 ? `strana=${p}` : "", okno ? "okno=1" : ""].filter(Boolean).join("&");
+    return `${base}${q ? `?${q}` : ""}#chat`;
+  };
   if (page > 1) {
-    out.push(`<li class="line more"><a href="${page === 2 ? base : `${base}?strana=${page - 1}`}#chat">${esc(t.newer)}</a></li>`);
+    out.push(`<li class="line more"><a href="${link(page - 1)}">${esc(t.newer)}</a></li>`);
   } else {
     out.push(sysLine("join", new Date(), t.join(ROOMS[lang], stats.total ? num.format(stats.total) : ""), t, "→"));
   }
@@ -439,7 +452,7 @@ function logHtml({ entries, stats, page, more }, t, lang, view, num) {
     }
   });
   if (view === "book" && more) {
-    out.push(`<li class="line more"><a href="${base}?strana=${page + 1}#chat">${esc(t.older)}</a></li>`);
+    out.push(`<li class="line more"><a href="${link(page + 1)}">${esc(t.older)}</a></li>`);
   }
   return out.join("");
 }

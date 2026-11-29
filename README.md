@@ -71,7 +71,9 @@ pole `company` + validace proti spamu. Adresy se mění v `src/worker.js`
 Kniha vypadá jako staré chatovací okno (IRC, XChat): lišta s názvem místnosti, téma, log zpráv
 (čas, `<přezdívka>`, oddělovač dne, odpovědi studia od `@IndigoStudio`, dole váš příchod do místnosti),
 vpravo počítadlo a lidé v místnosti, dole řádek pro psaní s emoji. Je na úvodu a na stránce
-`/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) s delší historií po 30 zprávách.
+`/kniha-navstev` (`/en/guestbook`, `/vi/guestbook`) s delší historií po 30 zprávách. Odkaz „Celá historie ↗"
+z úvodu ji otevře v menším samostatném okně (`window.open`, `?okno=1` = jen chat přes celé okno, `noindex`);
+na telefonu a bez JS jako běžnou stránku.
 Logika v `src/kniha.js`, data v D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`).
 
 - **Zpráva:** `POST /api/kniha` (přezdívka, zpráva, `from` = home | book, honeypot `company`). Uloží se jako

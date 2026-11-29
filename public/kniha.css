@@ -162,6 +162,19 @@
   .chat-nick { flex: 1 1 100%; }
 }
 
+/* ---- Samostatné okno (?okno=1, otevírá „Celá historie" z úvodu): jen chat přes celé okno ---- */
+html.okno, html.okno body { height: 100%; min-height: 0; }
+html.okno body { overflow: hidden; }
+html.okno .site-header, html.okno .site-footer, html.okno .crumbs, html.okno .hero, html.okno #jak-pocitame,
+html.okno .doodles, html.okno .doodles-glow, html.okno .xmas-deco { display: none !important; }
+html.okno main, html.okno main > .container { display: flex; flex-direction: column; flex: 1; min-height: 0; max-width: none; padding: 0; }
+html.okno .chat { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0; border: 0; border-radius: 0; box-shadow: none; }
+html.okno .chat-body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+html.okno .chat-log { height: auto; }
+@media (max-width: 720px) {
+  html.okno .chat-body { grid-template-rows: auto minmax(0, 1fr); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .odo .d::before { animation: none; }
 }

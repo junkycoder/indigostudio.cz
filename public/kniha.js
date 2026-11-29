@@ -84,6 +84,25 @@
     log.scrollTop = 0;
   }
 
+  // ---- „Celá historie" z úvodu: menší samostatné okno jako u starých webových chatů ----
+  // Na telefonu, s modifikátorem (nová karta) nebo při zablokovaném okně se odkaz otevře normálně.
+  var popup = chat.querySelector(".chat-link[data-okno]");
+  if (popup) {
+    popup.addEventListener("click", function (e) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (window.matchMedia("(max-width: 760px)").matches) return;
+      var w = Math.min(880, screen.availWidth);
+      var h = Math.min(640, screen.availHeight);
+      var left = Math.round((screen.availLeft || 0) + (screen.availWidth - w) / 2);
+      var top = Math.round((screen.availTop || 0) + (screen.availHeight - h) / 3);
+      var win = window.open(popup.dataset.okno, "indigo-kniha", "popup,width=" + w + ",height=" + h + ",left=" + left + ",top=" + top);
+      if (win) {
+        e.preventDefault();
+        win.focus();
+      }
+    });
+  }
+
   // ---- výběr emoji ----
   var toggle = form.querySelector(".chat-emoji-toggle");
   var panel = form.querySelector(".chat-emoji");
