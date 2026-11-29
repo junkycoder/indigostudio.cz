@@ -18,6 +18,8 @@ public/            statika (servíruje asset binding)
   favicon.svg      značka, v tmavém režimu prohlížeče světlejší
   media.html       pro média: logo ke stažení, barvy, pravidla použití (+ en/, vi/)
   kniha-navstev.html  kniha návštěv a počítadlo (en/vi: guestbook.html); kniha.css a kniha.js sdílí s úvodem
+  print.css        tisk (Ctrl/Cmd+P) všech stránek: obsah jako dokument A4, vždy světle; na úvodu
+                   sekce Kontakty jako vizitky 90×50 mm s ořezovými značkami
   podklady/        PNG loga ve vysokém rozlišení a ZIP se vším pro /media
   vanoce/          vánoční motivy (dodané webp, neupravovat) pro vanoce.js a /tynecko
   vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); klik na větev pustí Tichou noc z desky

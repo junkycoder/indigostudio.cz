@@ -68,6 +68,12 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Menu „Naše služby" = panel ve dvou sloupcích (`<details class="nav-group mega">`), v každé
   stránce zvlášť mezi komentáři `MENU-SLUZBY:START/END`; liší se jen `aria-current="page"`
   u aktuální položky. Změna menu = stejná úprava ve všech stránkách daného jazyka.
+- `public/print.css` — tisk (Ctrl/Cmd+P) každé stránky: obsah aktuální stránky jako dokument A4, vždy světle
+  (přebije barevné proměnné i tmavé logo), hlavička s kontaktem, patička s firemními údaji; skrývá navigaci,
+  tlačítka, formuláře, stahování a výzdobu. Připojit `<link rel="stylesheet" href="/print.css" media="print">`
+  na konec `<head>` (nová stránka taky). Třídy `.print-only` / `.no-print`. Na úvodu se místo hledání vypíše
+  nabídka služeb (`.cap-print` skládá skript z `CAPS`) a sekce Kontakty se tiskne jako vizitky 90×50 mm
+  s ořezovými značkami (`.bc-sheet` v sekci, dvě vedle sebe); kniha návštěv se na úvodu netiskne.
 - `public/nav.js` — zavírá rozbalovací nabídky (služby, jazyk) kliknutím mimo a Escapem,
   bez skriptu fungují dál
 - `public/cursors.js` — kurzory jen nad kartami: klasická šipka / ruka s kulatým odznakem

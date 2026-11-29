@@ -1,0 +1,127 @@
+/* Tisk (Ctrl/Cmd+P): obsah aktuální stránky jako čistý dokument A4, vždy ve světlých barvách.
+   Připojit do <head> každé stránky za inline styly:
+     <link rel="stylesheet" href="/print.css" media="print">
+   Pomocné třídy: .print-only (jen na papíře), .no-print (jen na obrazovce).
+   Vizitky 90×50 mm s ořezovými značkami jsou jen v sekci Kontakty na úvodu (.bc-sheet). */
+
+@page { size: A4; margin: 12mm 10mm 14mm; }
+
+/* světlé barvy bez ohledu na tmavý režim systému (stránky mají tmavé jako výchozí) */
+:root {
+  --bg: #ffffff !important;
+  --surface: #ffffff !important;
+  --surface-2: #f7f6fb !important;
+  --fg: #0c0d16 !important;
+  --fg-muted: #45425a !important;
+  --fg-faint: #5f5c70 !important;
+  --border: rgba(12, 13, 22, 0.16) !important;
+  --border-strong: rgba(12, 13, 22, 0.28) !important;
+  --accent: #2a018a !important;
+  --accent-strong: #2a018a !important;
+  --on-accent: #ffffff !important;
+  --accent-soft: rgba(42, 1, 138, 0.07) !important;
+  --cta-bg: #2a018a !important;
+  --shadow: none !important;
+  --wa: #16a34a !important;
+  --wa-soft: rgba(22, 163, 74, 0.1) !important;
+  /* 404 má vlastní názvy proměnných */
+  --indigo: #2a018a !important;
+  --indigo-2: #2a018a !important;
+  --on-indigo: #ffffff !important;
+  --indigo-soft: rgba(42, 1, 138, 0.07) !important;
+  --bg-top: transparent !important;
+  --bg-elev: transparent !important;
+}
+
+html {
+  font-size: 10pt;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+html, body { background: #ffffff !important; color: var(--fg); }
+body { display: block !important; min-height: 0 !important; overflow: visible !important; }
+*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+.container { max-width: none !important; padding-left: 0 !important; padding-right: 0 !important; }
+
+.print-only { display: block !important; }
+.no-print,
+/* ovládání a navigace: tlačítka, formuláře, stahování (kontakt je v hlavičce dokumentu) */
+.site-nav, .nav-lang, .nav-group, .filters, button, form, .button, .actions, a[download], .copy, .vcf, .cta-arrow,
+.footer-logo, .footer-links, .site-footer p:has(> a),
+/* výzdoba (malůvky, sníh a vánoce mají vlastní pravidla, tady pro jistotu; .xmas a světýlka na /tynecko) */
+.doodles, .doodles-glow, .snih, .xmas-deco, .xmas-play, .xmas, .offer-lights, .glow { display: none !important; }
+
+/* Horní lišta = hlavička dokumentu: logo vlevo, kontakt vpravo */
+.site-header { border-bottom: 0.3mm solid var(--border-strong) !important; padding: 0 !important; margin-bottom: 6mm; }
+.site-header .container {
+  display: flex !important; justify-content: space-between !important; align-items: center !important;
+  min-height: 0 !important; padding: 0 0 3mm !important;
+}
+.site-header .container::after {
+  content: "indigostudio.cz\A info@indigostudio.cz · +420 777 407 690";
+  white-space: pre; text-align: right; font-size: 8.5pt; line-height: 1.5; color: var(--fg-muted);
+}
+.brand { margin: 0 !important; }
+/* v liště je animované logo přes <picture> (v tmavém režimu světlé na tmavou) → na papír statické tmavé */
+.brand img { content: url("/logo-horizontal.svg"); height: 11mm !important; width: auto !important; margin: 0 !important; }
+
+/* Patička = firemní údaje na konci dokumentu */
+.site-footer { border-top: 0.3mm solid var(--border-strong) !important; margin-top: 6mm; background: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; break-inside: avoid; }
+.site-footer .container { padding: 3mm 0 0 !important; font-size: 8.5pt !important; }
+
+/* Obsah: odkazy jako text značky; karty se nedělí přes stránky (celé sekce ano, jinak by zbylo prázdné místo) */
+a { color: var(--accent); }
+h1, h2, h3, h4, .section-label, .eyebrow { break-after: avoid; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.panel, .card, .item, .stat, .cta, .offer, .closing, .signup, .module, .step, .price, .col, .asset,
+.swatch, .note, .past, .tip-row,
+.cap-row, figure, table, pre { break-inside: avoid; page-break-inside: avoid; }
+.tip { text-decoration: none !important; }
+.hero { padding-block: 2mm 6mm !important; }
+/* kniha návštěv: celý log místo posuvného okna */
+.chat-log { height: auto !important; overflow: visible !important; }
+
+/* Úvod: místo vyhledávání vypsaná nabídka služeb (.cap-print skládá skript stránky) */
+.cap-search, .cap-answer, #capList { display: none !important; }
+.cap-print { list-style: none; margin: 0.6rem 0 0; padding: 0; display: grid !important; gap: 0.45rem; }
+.cap-print li { break-inside: avoid; }
+.cap-print strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--fg); }
+.cap-print span { display: block; font-size: 0.85rem; line-height: 1.45; color: var(--fg-muted); }
+
+/* ---- Vizitky 90×50 mm (sekce Kontakty na úvodu) ---- */
+/* vizitky nahradí obrazovkové karty kontaktů */
+.section:has(> .bc-sheet) > .contacts { display: none !important; }
+/* dvě vedle sebe; mezera 8 mm = místo na ořezové značky obou sousedů */
+.bc-sheet {
+  display: grid !important;
+  grid-template-columns: repeat(2, 90mm);
+  justify-content: center;
+  gap: 8mm;
+  padding: 3mm 0;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.business-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  width: 90mm; height: 50mm; padding: 5mm 6mm; box-sizing: border-box;
+  border: 0.15mm solid #e4e2ec;
+  color: #0c0d16;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.35;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.business-card .bc-logo { display: block; height: 8mm; width: auto; justify-self: start; }
+.business-card .bc-tagline { font-size: 2.6mm; color: #5a5b6a; margin-top: 1.2mm; }
+.business-card .bc-foot { align-self: end; display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; }
+.business-card .bc-web { font-size: 2.7mm; font-weight: 700; color: #0c0d16; }
+.business-card .bc-person { margin-top: 1.4mm; font-size: 3.2mm; font-weight: 700; color: #2a018a; letter-spacing: -0.01em; }
+.business-card .bc-role { font-size: 2.4mm; color: #5a5b6a; }
+.business-card :is(.bc-mail, .bc-tel) { font-size: 2.7mm; color: #0c0d16; }
+.business-card .bc-legal { font-size: 2.1mm; color: #6f7080; text-align: right; line-height: 1.5; white-space: nowrap; }
+/* ořezové značky v rozích, mimo vizitku */
+.business-card .crop { position: absolute; width: 3mm; height: 3mm; }
+.business-card .crop.tl { top: -3mm; left: -3mm; border-right: 0.2mm solid #0c0d16; border-bottom: 0.2mm solid #0c0d16; }
+.business-card .crop.tr { top: -3mm; right: -3mm; border-left: 0.2mm solid #0c0d16; border-bottom: 0.2mm solid #0c0d16; }
+.business-card .crop.bl { bottom: -3mm; left: -3mm; border-right: 0.2mm solid #0c0d16; border-top: 0.2mm solid #0c0d16; }
+.business-card .crop.br { bottom: -3mm; right: -3mm; border-left: 0.2mm solid #0c0d16; border-top: 0.2mm solid #0c0d16; }

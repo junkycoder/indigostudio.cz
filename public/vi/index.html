@@ -509,48 +509,11 @@
     * { transition: none !important; }
   }
 
-  /* ---- Tisk = vizitka 90×50 mm ---- */
-  .business-card { display: none; }
-  @media print {
-    /* Všechny tři vizitky na jeden list A4, pod sebou, vystřihnout podle značek */
-    @page { size: A4; margin: 12mm; }
-    html, body { background: #ffffff !important; min-height: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .site-header, main, .site-footer { display: none !important; }
-    .business-card {
-      display: grid !important;
-      place-items: center;
-      width: 98mm; height: 58mm; box-sizing: border-box;
-      margin: 0 auto 8mm;        /* vycentrovat + mezera mezi vizitkami */
-      break-inside: avoid;       /* vizitku nikdy nezalomit přes stránky */
-    }
-    .business-card:last-of-type { margin-bottom: 0; }
-    /* Vlastní vizitka 90×50 mm, vycentrovaná v okraji */
-    .business-card .bc-trim {
-      position: relative;
-      display: grid;
-      grid-template-rows: auto auto 1fr;
-      width: 90mm; height: 50mm; padding: 5mm 6mm; box-sizing: border-box;
-      color: #0c0d16;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    .business-card .bc-logo { display: block; height: 8mm; width: auto; }
-    .business-card .bc-tagline { font-size: 2.7mm; color: #5a5b6a; margin-top: 1mm; }
-    .business-card .bc-foot { align-self: end; display: flex; justify-content: space-between; align-items: flex-end; gap: 5mm; }
-    .business-card .bc-contacts { line-height: 1.4; }
-    .business-card .bc-contacts .bc-web { font-size: 2.7mm; font-weight: 700; color: #0c0d16; }
-    .business-card .bc-contacts .bc-person { margin-top: 1.4mm; font-size: 3.2mm; font-weight: 700; color: #2a018a; letter-spacing: -0.01em; }
-    .business-card .bc-contacts .bc-role { font-size: 2.4mm; color: #5a5b6a; }
-    .business-card .bc-contacts :is(.bc-mail, .bc-tel) { font-size: 2.7mm; color: #0c0d16; }
-    .business-card .bc-legal { font-size: 2.1mm; color: #9a9ba8; text-align: right; line-height: 1.45; white-space: nowrap; }
-    /* Ořezové značky v rozích — leží v okraji mimo vizitku, ať se snadno stříhá */
-    .business-card .crop { position: absolute; width: 3mm; height: 3mm; }
-    .business-card .crop.tl { top: -3mm; left: -3mm; border-right: 0.2mm solid #0c0d16; border-bottom: 0.2mm solid #0c0d16; }
-    .business-card .crop.tr { top: -3mm; right: -3mm; border-left: 0.2mm solid #0c0d16; border-bottom: 0.2mm solid #0c0d16; }
-    .business-card .crop.bl { bottom: -3mm; left: -3mm; border-right: 0.2mm solid #0c0d16; border-top: 0.2mm solid #0c0d16; }
-    .business-card .crop.br { bottom: -3mm; right: -3mm; border-left: 0.2mm solid #0c0d16; border-top: 0.2mm solid #0c0d16; }
-  }
+  /* ---- Tisk: společný /print.css (Ctrl/Cmd+P); na obrazovce se části pro papír skryjí ---- */
+  .print-only { display: none; }
 </style>
 <link rel="stylesheet" href="/kniha.css">
+<link rel="stylesheet" href="/print.css" media="print">
 <script src="/doodles.js"></script>
 <script src="/vanoce.js" defer></script>
 <script src="/cursors.js"></script>
@@ -732,8 +695,74 @@
         <a class="vcf" href="/team/daniel.vcf" download="Indigo Studio – Daniel Hromada.vcf" aria-label="Lưu liên hệ của Daniel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Lưu liên hệ</a>
       </div>
     </nav>
+    <!-- Jen na papíře (Ctrl/Cmd+P): kontakty jako vizitky 90×50 mm s ořezovými značkami, styl v /print.css -->
+    <div class="bc-sheet print-only" aria-hidden="true">
+      <div class="business-card">
+        <img class="bc-logo" src="/logo-horizontal.svg" alt="">
+        <div class="bc-tagline">Studio web · Tích hợp AI cho doanh nghiệp</div>
+        <div class="bc-foot">
+          <div class="bc-contacts">
+            <div class="bc-web">indigostudio.cz</div>
+            <div class="bc-person">Văn phòng</div>
+            <div class="bc-role">Câu hỏi chung và sửa lỗi</div>
+            <div class="bc-mail">info@indigostudio.cz</div>
+            <div class="bc-tel">+420 777 407 690</div>
+          </div>
+          <div class="bc-legal">
+            Indigo Studio s.r.o.<br>
+            Mã số doanh nghiệp 14389096<br>
+            Hộp dữ liệu fi4uxhj<br>
+            2802169026/2010
+          </div>
+        </div>
+        <span class="crop tl"></span><span class="crop tr"></span>
+        <span class="crop bl"></span><span class="crop br"></span>
+      </div>
+      <div class="business-card">
+        <img class="bc-logo" src="/logo-horizontal.svg" alt="">
+        <div class="bc-tagline">Studio web · Tích hợp AI cho doanh nghiệp</div>
+        <div class="bc-foot">
+          <div class="bc-contacts">
+            <div class="bc-web">indigostudio.cz</div>
+            <div class="bc-person">Veronika Hallerová</div>
+            <div class="bc-role">Hóa đơn và hỗ trợ</div>
+            <div class="bc-mail">veronika@indigostudio.cz</div>
+            <div class="bc-tel">+420 737 176 622</div>
+          </div>
+          <div class="bc-legal">
+            Indigo Studio s.r.o.<br>
+            Mã số doanh nghiệp 14389096<br>
+            Hộp dữ liệu fi4uxhj<br>
+            2802169026/2010
+          </div>
+        </div>
+        <span class="crop tl"></span><span class="crop tr"></span>
+        <span class="crop bl"></span><span class="crop br"></span>
+      </div>
+      <div class="business-card">
+        <img class="bc-logo" src="/logo-horizontal.svg" alt="">
+        <div class="bc-tagline">Studio web · Tích hợp AI cho doanh nghiệp</div>
+        <div class="bc-foot">
+          <div class="bc-contacts">
+            <div class="bc-web">indigostudio.cz</div>
+            <div class="bc-person">Daniel Hromada</div>
+            <div class="bc-role">Phát triển và DevOps</div>
+            <div class="bc-mail">daniel@indigostudio.cz</div>
+            <div class="bc-tel">+420 604 690 539</div>
+          </div>
+          <div class="bc-legal">
+            Indigo Studio s.r.o.<br>
+            Mã số doanh nghiệp 14389096<br>
+            Hộp dữ liệu fi4uxhj<br>
+            2802169026/2010
+          </div>
+        </div>
+        <span class="crop tl"></span><span class="crop tr"></span>
+        <span class="crop bl"></span><span class="crop br"></span>
+      </div>
+    </div>
   </div>
-  <div class="container section">
+  <div class="container section no-print">
     <h2 class="section-label" id="kniha">Sổ lưu bút</h2>
     <!-- Kniha návštěv jako chat (IRC, XChat). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
          s data-kniha; bez databáze zůstane tato záloha. Styly /kniha.css, odeslání a emoji /kniha.js. -->
@@ -804,76 +833,6 @@
   </div>
 </footer>
 
-<!-- Vytiskne se jen při tisku (Ctrl/Cmd+P) — 3 vizitky 90×50 mm, každá na své stránce -->
-<aside class="business-card" aria-hidden="true">
-  <div class="bc-trim">
-    <img class="bc-logo" src="/logo-horizontal.svg" alt="">
-    <div class="bc-tagline">Studio web · Tích hợp AI cho doanh nghiệp</div>
-    <div class="bc-foot">
-      <div class="bc-contacts">
-        <div class="bc-web">indigostudio.cz</div>
-        <div class="bc-person">Văn phòng</div>
-        <div class="bc-role">Câu hỏi chung và sửa lỗi</div>
-        <div class="bc-mail">info@indigostudio.cz</div>
-        <div class="bc-tel">+420 777 407 690</div>
-      </div>
-      <div class="bc-legal">
-        Indigo Studio s.r.o.<br>
-        Mã số doanh nghiệp 14389096<br>
-        Hộp dữ liệu fi4uxhj<br>
-        2802169026/2010
-      </div>
-    </div>
-    <span class="crop tl"></span><span class="crop tr"></span>
-    <span class="crop bl"></span><span class="crop br"></span>
-  </div>
-</aside>
-<aside class="business-card" aria-hidden="true">
-  <div class="bc-trim">
-    <img class="bc-logo" src="/logo-horizontal.svg" alt="">
-    <div class="bc-tagline">Studio web · Tích hợp AI cho doanh nghiệp</div>
-    <div class="bc-foot">
-      <div class="bc-contacts">
-        <div class="bc-web">indigostudio.cz</div>
-        <div class="bc-person">Veronika Hallerová</div>
-        <div class="bc-role">Hóa đơn và hỗ trợ</div>
-        <div class="bc-mail">veronika@indigostudio.cz</div>
-        <div class="bc-tel">+420 737 176 622</div>
-      </div>
-      <div class="bc-legal">
-        Indigo Studio s.r.o.<br>
-        Mã số doanh nghiệp 14389096<br>
-        Hộp dữ liệu fi4uxhj<br>
-        2802169026/2010
-      </div>
-    </div>
-    <span class="crop tl"></span><span class="crop tr"></span>
-    <span class="crop bl"></span><span class="crop br"></span>
-  </div>
-</aside>
-<aside class="business-card" aria-hidden="true">
-  <div class="bc-trim">
-    <img class="bc-logo" src="/logo-horizontal.svg" alt="">
-    <div class="bc-tagline">Studio web · Tích hợp AI cho doanh nghiệp</div>
-    <div class="bc-foot">
-      <div class="bc-contacts">
-        <div class="bc-web">indigostudio.cz</div>
-        <div class="bc-person">Daniel Hromada</div>
-        <div class="bc-role">Phát triển và DevOps</div>
-        <div class="bc-mail">daniel@indigostudio.cz</div>
-        <div class="bc-tel">+420 604 690 539</div>
-      </div>
-      <div class="bc-legal">
-        Indigo Studio s.r.o.<br>
-        Mã số doanh nghiệp 14389096<br>
-        Hộp dữ liệu fi4uxhj<br>
-        2802169026/2010
-      </div>
-    </div>
-    <span class="crop tl"></span><span class="crop tr"></span>
-    <span class="crop bl"></span><span class="crop br"></span>
-  </div>
-</aside>
 
 <script>
   // „Co umíme" — živé vyhledávání schopností + asertivní odpověď ano/ne
@@ -918,6 +877,21 @@
     var list = document.getElementById("capList");
     var answer = document.getElementById("capAnswer");
     if (!input || !list || !answer) return;
+
+    // Tisk: místo vyhledávání vypsaná nabídka (služby s popisem), na obrazovce skrytá (.print-only)
+    var printList = document.createElement("ul");
+    printList.className = "cap-print print-only";
+    CAPS.forEach(function (c) {
+      if (c.hidden) return;
+      var li = document.createElement("li");
+      var t = document.createElement("strong");
+      var d = document.createElement("span");
+      t.textContent = c.t;
+      d.textContent = c.d;
+      li.append(t, d);
+      printList.appendChild(li);
+    });
+    list.after(printList);
 
     function hl(text, q) {
       var i = norm(text).indexOf(q);
