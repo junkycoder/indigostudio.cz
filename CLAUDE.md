@@ -35,6 +35,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   šum, škrábanec každou otáčku, kolísání otáček); kurzor/prst na větvi ji pomalu zesiluje. Odjetí
   kurzoru z větve (na dotyku dotyk jinde), Escape i přepnutí karty desku hned zastaví: talíř
   dobrzdí a kousek couvne, hudba plynule ztichne. Hraje i z vlastní větve na /tynecko.
+  Najetím myši na větev se vločka na baňce prolne do ikony play (přes baňku se položí její výřez,
+  ve kterém skript vločku dopočítá z barvy koule; souřadnice baňky `FLAKE` ve vanoce.js).
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.

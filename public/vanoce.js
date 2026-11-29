@@ -10,7 +10,9 @@
    a lehké kolísání otáček. Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje.
    Jakmile kurzor z větve odjede, talíř se během chvilky zabrzdí a kousek couvne (škrábnutí)
    a hudba plynule ztichne. Na dotyku hraje dál po zvednutí prstu a zastaví ji dotyk jinde
-   na stránce. Escape nebo přepnutí karty ji zastaví také. */
+   na stránce. Escape nebo přepnutí karty ji zastaví také.
+   Najetím myši hudbu pustit nejde (prohlížeč čeká na klik), proto se při najetí na větev vločka
+   na fialové baňce promění v ikonu play; po spuštění hudby se vločka vrátí. */
 (function () {
   // poslední den výzdoby je 6. 1. (Tři králové), od 7. 1. 2027 nic
   var END = new Date(2027, 0, 7);
@@ -47,17 +49,36 @@
   /* ---- Vánoční výzdoba (vanoce.js) ----
      V pravém horním rohu stránky hned pod lištou (top nastavuje skript podle výšky lišty),
      pod obsahem (z-index -1 = nad malůvkami, pod kartami a textem), bez myši a bez čteček. */
-  .xmas-deco { position: absolute; z-index: -1; top: 0; right: 0; pointer-events: none; user-select: none; }
-  .xmas-deco img { display: block; width: min(30vw, 380px); height: auto; opacity: 0; transition: opacity 0.8s ease; transform-origin: 100% 0; }
+  .xmas-deco { position: absolute; z-index: -1; top: 0; right: 0; pointer-events: none; user-select: none; transform-origin: 100% 0; }
+  .xmas-deco img { display: block; width: min(30vw, 380px); height: auto; opacity: 0; transition: opacity 0.8s ease; }
   .xmas-deco.is-loaded img { opacity: 1; }
   @media ${PHONE} { .xmas-deco img { width: 50vw; } }
   /* hudba z větve: nad větví kurzor ruky (skript ví, kde má motiv neprůhledná místa);
-     při hraní se větev pohupuje do taktu */
+     při hraní se větev pohupuje do taktu (celý obal, aby se s ní hýbal i play na baňce) */
   html.xmas-hover { cursor: pointer; }
-  html.xmas-music .xmas-deco img { animation: xmas-sway ${(3 * BEAT).toFixed(3)}s ease-in-out infinite alternate; }
+  html.xmas-music .xmas-deco { animation: xmas-sway ${(3 * BEAT).toFixed(3)}s ease-in-out infinite alternate; }
   @keyframes xmas-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
-  @media (prefers-reduced-motion: reduce) { .xmas-deco img { transition: none; } html.xmas-music .xmas-deco img { animation: none; } }
-  @media print { .xmas-deco { display: none; } }
+  /* play na baňce: výřez koule bez vločky (kreslí ho skript) a bílý trojúhelník; při najetí
+     se výřez prolne přes vločku a trojúhelník se do ní dotočí. Kruhová maska = žádný šev. */
+  .xmas-play {
+    position: absolute; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+    -webkit-mask-image: radial-gradient(closest-side, #000 92%, transparent);
+    mask-image: radial-gradient(closest-side, #000 92%, transparent);
+  }
+  .xmas-play canvas, .xmas-play svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .xmas-play svg {
+    fill: #f3efff; stroke: #f3efff; stroke-width: 14; stroke-linejoin: round;
+    filter: drop-shadow(0 1px 2px rgba(20, 0, 60, 0.5));
+    transform: rotate(-60deg) scale(0.4); transition: transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+  }
+  html.xmas-hover:not(.xmas-music) .xmas-play { opacity: 1; }
+  html.xmas-hover:not(.xmas-music) .xmas-play svg { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .xmas-deco img { transition: none; }
+    html.xmas-music .xmas-deco { animation: none; }
+    .xmas-play svg, html.xmas-hover:not(.xmas-music) .xmas-play svg { transform: none; transition: none; }
+  }
+  @media print { .xmas-deco, .xmas-play { display: none; } }
   `;
 
   function decorate() {
@@ -440,6 +461,102 @@
     window.addEventListener("pagehide", music.leave);
   }
 
+  // ---- Play na baňce ----
+  // Motiv se neupravuje: přes baňku se položí její výřez, ve kterém je vločka dopočítaná z okolní
+  // barvy koule, a přes něj bílý trojúhelník. Souřadnice jsou v px motivu vetev-roh-ozdoba.webp.
+  var MOTIF_W = 1448;
+  var FLAKE = { x: 1027, y: 572, r: 100 }; // střed vločky a poloměr výřezu (koule: střed 1022,577, r 130)
+
+  // výřez koule (100 × 100 px) bez vločky: světlé body vločky + 3 px okolo (stín, vyhlazený okraj)
+  // se vyplní nejdřív lineárně v řádku mezi okolními body koule a pak opakovaným průměrováním
+  // se sousedy — vyjde hladké pokračování stínování koule
+  function eraseFlake(img) {
+    var n = 100, c = document.createElement("canvas");
+    c.width = c.height = n;
+    var g = c.getContext("2d");
+    g.drawImage(img, FLAKE.x - FLAKE.r, FLAKE.y - FLAKE.r, 2 * FLAKE.r, 2 * FLAKE.r, 0, 0, n, n);
+    var im = g.getImageData(0, 0, n, n), d = im.data, mask = new Uint8Array(n * n), i, j, x, y, k, ch;
+
+    // vločka = světlé body (fialová koule má zelenou složku skoro nulovou), jen uvnitř 92 % výřezu
+    for (y = 0; y < n; y++) {
+      for (x = 0; x < n; x++) {
+        i = y * n + x;
+        if (Math.pow(x - n / 2 + 0.5, 2) + Math.pow(y - n / 2 + 0.5, 2) < Math.pow(0.46 * n, 2) && d[i * 4 + 1] > 55) mask[i] = 1;
+      }
+    }
+    for (k = 0; k < 3; k++) {
+      var m = mask.slice();
+      for (y = 1; y < n - 1; y++) {
+        for (x = 1; x < n - 1; x++) {
+          i = y * n + x;
+          if (!m[i] && (m[i - 1] | m[i + 1] | m[i - n] | m[i + n] | m[i - n - 1] | m[i - n + 1] | m[i + n - 1] | m[i + n + 1])) mask[i] = 1;
+        }
+      }
+    }
+
+    var px = new Float32Array(n * n * 3), list = [];
+    for (i = 0; i < n * n; i++) {
+      for (ch = 0; ch < 3; ch++) px[i * 3 + ch] = d[i * 4 + ch];
+      if (mask[i]) list.push(i);
+    }
+    // maska nikdy nesahá k okraji výřezu, takže v řádku je vždy soused vlevo i vpravo
+    for (y = 0; y < n; y++) {
+      for (x = 0; x < n;) {
+        if (!mask[y * n + x]) { x++; continue; }
+        var a = y * n + x - 1, b = a + 1;
+        while (mask[b]) b++;
+        for (i = a + 1; i < b; i++) {
+          var t = (i - a) / (b - a);
+          for (ch = 0; ch < 3; ch++) px[i * 3 + ch] = px[a * 3 + ch] * (1 - t) + px[b * 3 + ch] * t;
+        }
+        x += b - a - 1;
+      }
+    }
+    for (k = 0; k < 200; k++) {
+      for (j = 0; j < list.length; j++) {
+        i = list[j];
+        for (ch = 0; ch < 3; ch++) px[i * 3 + ch] = (px[(i - 1) * 3 + ch] + px[(i + 1) * 3 + ch] + px[(i - n) * 3 + ch] + px[(i + n) * 3 + ch]) / 4;
+      }
+    }
+
+    for (j = 0; j < list.length; j++) {
+      i = list[j];
+      for (ch = 0; ch < 3; ch++) d[i * 4 + ch] = px[i * 3 + ch];
+    }
+    g.putImageData(im, 0, 0);
+    return c;
+  }
+
+  function playBadge(img) {
+    var badge = document.createElement("span");
+    badge.className = "xmas-play";
+    badge.setAttribute("aria-hidden", "true");
+    // trojúhelník posunutý trochu doprava, aby opticky seděl na střed koule
+    badge.innerHTML = '<svg viewBox="0 0 200 200"><path d="M78 56v88l76-44z"/></svg>';
+    img.insertAdjacentElement("afterend", badge);
+
+    var place = function () {
+      var k = img.offsetWidth / MOTIF_W;
+      badge.style.left = img.offsetLeft + (FLAKE.x - FLAKE.r) * k + "px";
+      badge.style.top = img.offsetTop + (FLAKE.y - FLAKE.r) * k + "px";
+      badge.style.width = badge.style.height = 2 * FLAKE.r * k + "px";
+    };
+    place();
+    window.addEventListener("resize", place);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(img);
+
+    // výřez bez vločky se počítá jednou, až má prohlížeč volno (desítky ms)
+    var paint = function () {
+      var later = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
+      later(function () {
+        try { badge.insertBefore(eraseFlake(img), badge.firstChild); }
+        catch (err) { badge.remove(); }
+      });
+    };
+    if (img.complete && img.naturalWidth) paint();
+    else img.addEventListener("load", paint, { once: true });
+  }
+
   function mount() {
     var style = document.createElement("style");
     style.textContent = CSS;
@@ -449,6 +566,10 @@
     var imgs = own ? [].slice.call(document.querySelectorAll("img.xmas")) : [decorate()];
     var music = musicBox(function (on) { document.documentElement.classList.toggle("xmas-music", on); });
     if (music && imgs.length) listen(imgs, music);
+    // play na baňce jen tam, kde se dá najet myší (na dotyku hraje rovnou klepnutí)
+    if (music && window.matchMedia && matchMedia("(hover: hover)").matches) {
+      imgs.forEach(function (img) { if (/vetev-roh-ozdoba/.test(img.getAttribute("src"))) playBadge(img); });
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
