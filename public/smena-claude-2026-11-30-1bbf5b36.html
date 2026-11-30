@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude na směny: návrh | Indigo Studio</title>
+<!-- unlisted: interní návrh fronty požadavků pro Clauda, neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  /* Interní návrh: text v jednom sloupci, diagramy přes celou šířku, na telefonu jdou posunout do strany. */
+  :root {
+    --bg: #f3f2f7; --card: #ffffff; --fg: #16141f; --muted: #5d5a6e; --line: #dcd9e6;
+    --accent: #2A018A; --accent-fg: #ffffff;
+    --warn-bg: #fff1d6; --warn-fg: #7a4a00; --info-bg: #ebe6fb; --info-fg: #2A018A;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121019; --card: #1c1a26; --fg: #f1effa; --muted: #a9a5bd; --line: #2f2c3d;
+      --accent: #B899FF; --accent-fg: #14102a;
+      --warn-bg: #3a2b10; --warn-fg: #ffd58a; --info-bg: #2a2342; --info-fg: #cdb9ff;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.5;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 780px; margin: 0 auto; display: grid; gap: 28px; }
+  .wrap > * { min-width: 0; } /* jinak by široký diagram roztáhl celý sloupec */
+  header { display: grid; gap: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-weight: 800; font-size: clamp(26px, 6vw, 34px); line-height: 1.1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .sum { color: var(--muted); font-size: 17px; margin: 0; max-width: 62ch; }
+  section > :last-child { margin-bottom: 0; }
+  ol, ul { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+  li::marker { color: var(--muted); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .88em; background: var(--info-bg); color: var(--info-fg); padding: 1px 5px; border-radius: 5px; }
+  figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 10px 10px; }
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll svg { display: block; width: 100%; min-width: 640px; height: auto; }
+  figcaption { font-size: 13px; color: var(--muted); padding: 10px 6px 2px; }
+  .swipe { display: none; }
+  @media (max-width: 680px) { .swipe { display: inline; } }
+  .ask { display: grid; gap: 10px; list-style: none; padding: 0; counter-reset: q; }
+  .ask li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; counter-increment: q; }
+  .ask li::before { content: counter(q) ". "; font-weight: 700; }
+  .ask .def { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .grid2 { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .card h3 { margin: 0 0 4px; font-size: 15px; }
+  .card p { margin: 0; font-size: 15px; }
+
+  /* Diagramy: barvy z proměnných stránky, takže fungují světle i tmavě. */
+  .sv text { fill: var(--fg); font-size: 12px; font-family: inherit; }
+  .sv .b { font-weight: 700; font-size: 13px; }
+  .sv .mut { fill: var(--muted); font-size: 11px; }
+  .sv .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; }
+  .sv .acct { fill: var(--accent); }
+  .sv .tw { fill: var(--accent-fg); font-weight: 600; }
+  .sv .box { fill: var(--card); stroke: var(--fg); stroke-width: 1.2; }
+  .sv .box.acc { fill: var(--info-bg); stroke: var(--accent); stroke-width: 1.6; }
+  .sv .ll { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+  .sv .msg { stroke: var(--fg); stroke-width: 1.4; fill: none; }
+  .sv .msg.acc { stroke: var(--accent); stroke-width: 1.8; }
+  .sv .ret { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 4; fill: none; }
+  .sv .act { fill: var(--info-bg); stroke: var(--accent); stroke-width: 1.2; }
+  .sv .frag { fill: none; stroke: var(--muted); stroke-width: 1.1; }
+  .sv .fragtab { fill: var(--bg); stroke: var(--muted); stroke-width: 1.1; }
+  .sv .note { fill: var(--warn-bg); stroke: var(--warn-fg); stroke-width: 1; }
+  .sv .note-t { fill: var(--warn-fg); font-size: 11.5px; }
+  .sv .dot { fill: var(--fg); }
+  .sv .ring { fill: none; stroke: var(--fg); stroke-width: 1.4; }
+  .sv .x { stroke: var(--fg); stroke-width: 2; }
+  .sv .wait { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+  .sv .band { fill: var(--info-bg); stroke: var(--accent); stroke-width: 1; }
+  .sv .task { fill: var(--accent); }
+  .sv .drain { fill: var(--warn-bg); stroke: var(--warn-fg); stroke-width: 1; }
+  .sv .end { stroke: var(--fg); stroke-width: 2.2; }
+  .sv .axis { stroke: var(--muted); stroke-width: 1; }
+  .mk { fill: var(--fg); }
+  .mka { fill: var(--accent); }
+  .mko { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+</style>
+</head>
+<body>
+<!-- Šipky sdílené všemi diagramy -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" class="mk"/></marker>
+    <marker id="a2" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L10 5 L1 9" class="mko"/></marker>
+    <marker id="a3" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" class="mka"/></marker>
+  </defs>
+</svg>
+
+<main class="wrap">
+  <header>
+    <span class="eyebrow">Návrh · 30. 11. 2026 · interní</span>
+    <h1>Claude na směny: fronta požadavků z&nbsp;aplikace</h1>
+    <p class="sum">Místo sdílení do Claude pošle ✨ požadavek do fronty na serveru. Na Macu každou hodinu nastoupí nová směna Claude Code, frontu hlídá, požadavky vyřídí a&nbsp;výsledek vrátí do aplikace.</p>
+  </header>
+
+  <section>
+    <h2>Princip</h2>
+    <ol>
+      <li><strong>Aplikace</strong> pošle požadavek z&nbsp;✨ (detail podniku, Návrh, Zadání) do fronty. <em>Sdílet</em> zůstává jako záloha.</li>
+      <li><strong>Worker podniky</strong> ho uloží do D1 (<code>ai_tasks</code>), přílohy do R2.</li>
+      <li><strong>Mac:</strong> plánovaná úloha v&nbsp;aplikaci Claude každou celou hodinu spustí novou session, směnu.</li>
+      <li><strong>Směna</strong> si vezme zámek, aby nikdy nepracovaly dvě naráz, a&nbsp;čeká. Nečeká ale Claude, čeká malý skript, který se API ptá každých 20&nbsp;s. Claude se probudí, až když je co dělat. Požadavek se tak začne vyřizovat do půl minuty a&nbsp;čekání nestojí tokeny.</li>
+      <li><strong>Vyřízení:</strong> změna v&nbsp;repu podniky (testy, commit, push, Cloudflare nasadí), úprava návrhu v&nbsp;iCloud složce Indigo (telefon ji uvidí sám), nebo připravená odpověď na zadání. Výsledek jde do D1 a&nbsp;do telefonu jako push.</li>
+      <li><strong>V&nbsp;:50</strong> směna už nic nového nebere, dokončí rozdělané, zapíše souhrn hodiny a&nbsp;skončí. V&nbsp;:00 nastoupí další s&nbsp;čistým kontextem.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Jedna směna (sekvenční diagram)</h2>
+    <figure>
+      <div class="scroll">
+        <svg class="sv" viewBox="0 0 730 720" role="img" aria-labelledby="d1t d1d">
+          <title id="d1t">Sekvenční diagram jedné směny</title>
+          <desc id="d1d">Směna na Macu převezme zámek u Workeru, ptá se na úkoly. Aplikace pošle požadavek, směna ho převezme, upraví repo nebo iCloud, nahlásí hotovo, Worker pošle push do telefonu. Na konci hodiny směna pustí zámek a skončí.</desc>
+
+          <!-- účastníci -->
+          <rect class="box" x="20" y="12" width="140" height="48" rx="10"/>
+          <text class="b" x="90" y="32" text-anchor="middle">iPhone</text>
+          <text class="mut" x="90" y="49" text-anchor="middle">aplikace Indigo</text>
+          <rect class="box" x="210" y="12" width="140" height="48" rx="10"/>
+          <text class="b" x="280" y="32" text-anchor="middle">Worker podniky</text>
+          <text class="mut" x="280" y="49" text-anchor="middle">API · D1 · R2 · push</text>
+          <rect class="box acc" x="400" y="12" width="140" height="48" rx="10"/>
+          <text class="b" x="470" y="32" text-anchor="middle">Směna Claude</text>
+          <text class="mut" x="470" y="49" text-anchor="middle">Claude Code na Macu</text>
+          <rect class="box" x="570" y="12" width="140" height="48" rx="10"/>
+          <text class="b" x="640" y="32" text-anchor="middle">Repo a iCloud</text>
+          <text class="mut" x="640" y="49" text-anchor="middle">podniky · složka Indigo</text>
+
+          <!-- čáry života -->
+          <line class="ll" x1="90" y1="60" x2="90" y2="704"/>
+          <line class="ll" x1="280" y1="60" x2="280" y2="704"/>
+          <line class="ll" x1="470" y1="60" x2="470" y2="704"/>
+          <line class="ll" x1="640" y1="60" x2="640" y2="704"/>
+
+          <!-- spouštěč -->
+          <path class="note" d="M572 76 H700 L712 88 V116 H572 Z"/>
+          <text class="note-t" x="580" y="93">spouští plánovač</text>
+          <text class="note-t" x="580" y="108">aplikace Claude, v :00</text>
+
+          <!-- začátek směny -->
+          <line class="msg" x1="470" y1="100" x2="280" y2="100" marker-end="url(#a1)"/>
+          <text class="mono" x="375" y="93" text-anchor="middle">POST /runner/start</text>
+          <text class="mut" x="375" y="115" text-anchor="middle">převezme zámek směny</text>
+          <line class="ret" x1="280" y1="140" x2="470" y2="140" marker-end="url(#a2)"/>
+          <text x="375" y="133" text-anchor="middle">run_id, konec za 55 min</text>
+
+          <!-- čekání -->
+          <rect class="frag" x="200" y="160" width="360" height="92" rx="2"/>
+          <path class="fragtab" d="M200 160 H254 V172 L246 180 H200 Z"/>
+          <text class="b" x="209" y="174" style="font-size:11px">loop</text>
+          <text class="mut" x="262" y="175">[každých 20 s; čeká skript, ne Claude]</text>
+          <line class="msg" x1="470" y1="204" x2="280" y2="204" marker-end="url(#a1)"/>
+          <text class="mono" x="375" y="197" text-anchor="middle">POST /ai-tasks/claim</text>
+          <line class="ret" x1="280" y1="240" x2="470" y2="240" marker-end="url(#a2)"/>
+          <text x="375" y="233" text-anchor="middle">204: nic nového</text>
+
+          <!-- požadavek z telefonu -->
+          <line class="msg acc" x1="90" y1="296" x2="280" y2="296" marker-end="url(#a3)"/>
+          <text class="mono acct" x="185" y="289" text-anchor="middle">POST /ai-tasks</text>
+          <text class="mut" x="185" y="312" text-anchor="middle">✨ Poslat Claudovi</text>
+          <line class="ret" x1="280" y1="336" x2="90" y2="336" marker-end="url(#a2)"/>
+          <text x="185" y="329" text-anchor="middle">uloženo, Claude má směnu</text>
+
+          <!-- vyřízení -->
+          <line class="msg" x1="470" y1="376" x2="280" y2="376" marker-end="url(#a1)"/>
+          <text class="mono" x="375" y="369" text-anchor="middle">POST /ai-tasks/claim</text>
+          <line class="ret" x1="280" y1="410" x2="464" y2="410" marker-end="url(#a2)"/>
+          <text x="372" y="403" text-anchor="middle">úkol + lease 5 min</text>
+          <rect class="act" x="464" y="410" width="12" height="136"/>
+          <line class="msg" x1="476" y1="448" x2="640" y2="448" marker-end="url(#a1)"/>
+          <text x="558" y="441" text-anchor="middle">upraví, otestuje</text>
+          <text class="mut" x="558" y="464" text-anchor="middle">commit + push / iCloud</text>
+          <path class="note" d="M572 480 H700 L712 492 V520 H572 Z"/>
+          <text class="note-t" x="580" y="497">Cloudflare nasadí,</text>
+          <text class="note-t" x="580" y="512">telefon vidí iCloud</text>
+          <line class="msg" x1="464" y1="486" x2="280" y2="486" marker-end="url(#a1)"/>
+          <text x="372" y="479" text-anchor="middle">průběh, prodlouží lease</text>
+          <line class="msg" x1="464" y1="530" x2="280" y2="530" marker-end="url(#a1)"/>
+          <text class="mono" x="372" y="523" text-anchor="middle">POST /ai-tasks/{id}/done</text>
+          <text class="mut" x="372" y="546" text-anchor="middle">shrnutí a odkazy</text>
+
+          <!-- výsledek do telefonu -->
+          <line class="msg acc" x1="280" y1="578" x2="90" y2="578" marker-end="url(#a3)"/>
+          <text class="acct" x="185" y="571" text-anchor="middle">push: Hotovo</text>
+          <text class="mut" x="185" y="594" text-anchor="middle">klepnutím detail výsledku</text>
+          <path class="note" d="M14 610 H174 L186 622 V654 H14 Z"/>
+          <text class="note-t" x="22" y="628">Zkontroluje a klepne:</text>
+          <text class="note-t" x="22" y="644">Schválit, nebo Vrátit</text>
+
+          <!-- konec směny -->
+          <line class="msg" x1="470" y1="672" x2="280" y2="672" marker-end="url(#a1)"/>
+          <text class="mono" x="375" y="665" text-anchor="middle">POST /runner/end</text>
+          <text class="mut" x="375" y="688" text-anchor="middle">souhrn hodiny, pustí zámek</text>
+          <line class="x" x1="462" y1="696" x2="478" y2="712"/>
+          <line class="x" x1="478" y1="696" x2="462" y2="712"/>
+        </svg>
+      </div>
+      <figcaption>Plné šipky jsou volání, čárkované odpovědi, fialově nová cesta telefon → fronta → telefon. Křížek dole = konec směny.<span class="swipe"> Diagram jde posunout do strany.</span></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Hodina směny</h2>
+    <figure>
+      <div class="scroll">
+        <svg class="sv" viewBox="0 0 720 210" role="img" aria-labelledby="d2t d2d">
+          <title id="d2t">Časová osa jedné hodiny</title>
+          <desc id="d2d">Směna 14:00 startuje s několikaminutovým zpožděním plánovače, do 14:50 čeká a vyřizuje úkoly, 14:50 až 14:55 dobíhá, v 14:55 zapíše souhrn a skončí. V 15:00 začíná další směna s čistým kontextem.</desc>
+          <!-- 14:00 = x 60, 15:10 = x 700, 9,14 px za minutu -->
+          <text class="b" x="52" y="76" text-anchor="end">14:00</text>
+          <rect class="wait" x="60" y="56" width="27.4" height="30" rx="3"/>
+          <rect class="band" x="87.4" y="56" width="429.7" height="30"/>
+          <rect class="task" x="169.7" y="56" width="64" height="30"/>
+          <text class="tw" x="201.7" y="75" text-anchor="middle">úkol</text>
+          <rect class="task" x="343.4" y="56" width="118.9" height="30"/>
+          <text class="tw" x="402.9" y="75" text-anchor="middle">úkol</text>
+          <rect class="drain" x="517.1" y="56" width="45.8" height="30"/>
+          <line class="end" x1="562.9" y1="50" x2="562.9" y2="92"/>
+          <text x="87.4" y="45">start, zámek</text>
+          <text x="300" y="45" text-anchor="middle">skript se ptá API každých 20 s</text>
+          <text x="517.1" y="45">:50 nebere nové</text>
+          <text class="mut" x="60" y="105">zpoždění plánovače</text>
+          <text x="568" y="105">:55 souhrn, konec</text>
+
+          <text class="b" x="52" y="148" text-anchor="end">15:00</text>
+          <rect class="wait" x="608.6" y="128" width="27.4" height="30" rx="3"/>
+          <rect class="band" x="636" y="128" width="64" height="30"/>
+          <text class="mut" x="600" y="148" text-anchor="end">další směna, čistý kontext</text>
+
+          <line class="axis" x1="60" y1="180" x2="700" y2="180"/>
+          <g class="mut">
+            <line class="axis" x1="60" y1="176" x2="60" y2="184"/><text class="mut" x="60" y="198" text-anchor="middle">14:00</text>
+            <line class="axis" x1="151.4" y1="176" x2="151.4" y2="184"/><text class="mut" x="151.4" y="198" text-anchor="middle">:10</text>
+            <line class="axis" x1="242.9" y1="176" x2="242.9" y2="184"/><text class="mut" x="242.9" y="198" text-anchor="middle">:20</text>
+            <line class="axis" x1="334.3" y1="176" x2="334.3" y2="184"/><text class="mut" x="334.3" y="198" text-anchor="middle">:30</text>
+            <line class="axis" x1="425.7" y1="176" x2="425.7" y2="184"/><text class="mut" x="425.7" y="198" text-anchor="middle">:40</text>
+            <line class="axis" x1="517.1" y1="176" x2="517.1" y2="184"/><text class="mut" x="517.1" y="198" text-anchor="middle">:50</text>
+            <line class="axis" x1="608.6" y1="176" x2="608.6" y2="184"/><text class="mut" x="608.6" y="198" text-anchor="middle">15:00</text>
+            <line class="axis" x1="700" y1="176" x2="700" y2="184"/><text class="mut" x="700" y="198" text-anchor="middle" style="text-anchor:end">:10</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Fialový pruh = směna čeká (Claude spí, ptá se skript), plné bloky = vyřizuje úkol, žlutě = dobíhá.</figcaption>
+    </figure>
+    <p style="margin-top:14px"><strong>Proč po hodinách:</strong></p>
+    <ul>
+      <li><strong>Čistý kontext.</strong> Každá hodina začíná od nuly, session nebobtná a&nbsp;nezpomaluje.</li>
+      <li><strong>Sama se opraví.</strong> Když směna spadne nebo Mac usne, úkolu vyprší lease (5&nbsp;min) a&nbsp;vezme ho další směna, nejvýš na 3&nbsp;pokusy.</li>
+      <li><strong>Přehled a&nbsp;náklady.</strong> Hodina = jeden záznam se souhrnem. Prázdná směna stojí jen start, konec a&nbsp;pár krátkých probuzení (skript čeká nejvýš 9&nbsp;minut, pak ho Claude spustí znovu).</li>
+      <li><strong>Jedna naráz.</strong> Zámek hlídá, aby dvě session nesahaly do jednoho repa. Úkol rozdělaný v&nbsp;:55 se dokončí a&nbsp;další směna počká, než se zámek uvolní.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Stavy požadavku (stavový diagram)</h2>
+    <figure>
+      <div class="scroll">
+        <svg class="sv" viewBox="0 0 720 470" role="img" aria-labelledby="d3t d3d">
+          <title id="d3t">Stavový diagram požadavku</title>
+          <desc id="d3d">Ve frontě, převzetím Pracuje se. Z Pracuje se: zpět do fronty po vypršení lease, Doptává se, Ke schválení, Hotovo nebo Chyba. Ke schválení: Schválit vede na Hotovo, Vrátit s poznámkou do fronty. Ve frontě lze zrušit.</desc>
+
+          <!-- počátek -->
+          <circle class="dot" cx="360" cy="22" r="7"/>
+          <line class="msg" x1="360" y1="29" x2="360" y2="44" marker-end="url(#a1)"/>
+
+          <!-- stavy -->
+          <rect class="box" x="290" y="44" width="140" height="48" rx="14"/>
+          <text class="b" x="360" y="64" text-anchor="middle">Ve frontě</text>
+          <text class="mut mono" x="360" y="81" text-anchor="middle">queued</text>
+
+          <rect class="box" x="60" y="44" width="140" height="48" rx="14"/>
+          <text class="b" x="130" y="64" text-anchor="middle">Zrušeno</text>
+          <text class="mut mono" x="130" y="81" text-anchor="middle">canceled</text>
+
+          <rect class="box acc" x="290" y="170" width="140" height="48" rx="14"/>
+          <text class="b" x="360" y="190" text-anchor="middle">Pracuje se</text>
+          <text class="mut mono" x="360" y="207" text-anchor="middle">running</text>
+
+          <rect class="box" x="560" y="170" width="140" height="48" rx="14"/>
+          <text class="b" x="630" y="190" text-anchor="middle">Doptává se</text>
+          <text class="mut mono" x="630" y="207" text-anchor="middle">needs_input</text>
+
+          <rect class="box" x="140" y="300" width="140" height="48" rx="14"/>
+          <text class="b" x="210" y="320" text-anchor="middle">Ke schválení</text>
+          <text class="mut mono" x="210" y="337" text-anchor="middle">review</text>
+
+          <rect class="box" x="560" y="300" width="140" height="48" rx="14"/>
+          <text class="b" x="630" y="320" text-anchor="middle">Chyba</text>
+          <text class="mut mono" x="630" y="337" text-anchor="middle">failed</text>
+
+          <rect class="box" x="290" y="410" width="140" height="48" rx="14"/>
+          <text class="b" x="360" y="430" text-anchor="middle">Hotovo</text>
+          <text class="mut mono" x="360" y="447" text-anchor="middle">done</text>
+
+          <!-- přechody -->
+          <line class="msg" x1="290" y1="68" x2="200" y2="68" marker-end="url(#a1)"/>
+          <text x="245" y="61" text-anchor="middle">Zrušit</text>
+
+          <line class="msg" x1="345" y1="92" x2="345" y2="170" marker-end="url(#a1)"/>
+          <text x="337" y="138" text-anchor="end">claim,</text>
+          <text x="337" y="152" text-anchor="end">lease 5 min</text>
+
+          <line class="msg" x1="375" y1="170" x2="375" y2="92" marker-end="url(#a1)"/>
+          <text x="383" y="138">lease vypršel</text>
+          <text class="mut" x="383" y="152">(pád, konec směny)</text>
+
+          <line class="msg" x1="430" y1="194" x2="560" y2="194" marker-end="url(#a1)"/>
+          <text x="495" y="187" text-anchor="middle">chce upřesnit</text>
+
+          <path class="msg" d="M630 170 V68 H430" marker-end="url(#a1)"/>
+          <text x="530" y="61" text-anchor="middle">odpověď z aplikace</text>
+
+          <line class="msg" x1="318" y1="218" x2="232" y2="300" marker-end="url(#a1)"/>
+          <text x="258" y="250" text-anchor="end">týká se klienta</text>
+          <text class="mut" x="258" y="264" text-anchor="end">(živý web, odpověď)</text>
+
+          <line class="msg" x1="360" y1="218" x2="360" y2="410" marker-end="url(#a1)"/>
+          <text x="368" y="300">jen návrh nebo</text>
+          <text x="368" y="314">interní změna</text>
+
+          <line class="msg" x1="420" y1="218" x2="585" y2="300" marker-end="url(#a1)"/>
+          <text x="530" y="250">3 pokusy</text>
+          <text x="530" y="264">nebo nejde to</text>
+
+          <path class="msg acc" d="M210 348 V434 H290" marker-end="url(#a3)"/>
+          <text class="acct" x="218" y="386" style="font-weight:700">Schválit</text>
+          <text class="mut" x="218" y="400">jedno klepnutí</text>
+
+          <path class="msg" d="M140 324 H30 V110 H305 V92" marker-end="url(#a1)"/>
+          <text x="38" y="200">Vrátit</text>
+          <text x="38" y="214">s poznámkou</text>
+
+          <!-- konce -->
+          <line class="msg" x1="60" y1="68" x2="42" y2="68" marker-end="url(#a1)"/>
+          <circle class="ring" cx="34" cy="68" r="8"/><circle class="dot" cx="34" cy="68" r="4.5"/>
+          <line class="msg" x1="630" y1="348" x2="630" y2="372" marker-end="url(#a1)"/>
+          <circle class="ring" cx="630" cy="380" r="8"/><circle class="dot" cx="630" cy="380" r="4.5"/>
+          <line class="msg" x1="430" y1="434" x2="462" y2="434" marker-end="url(#a1)"/>
+          <circle class="ring" cx="470" cy="434" r="8"/><circle class="dot" cx="470" cy="434" r="4.5"/>
+        </svg>
+      </div>
+      <figcaption>Pod názvem stavu je hodnota sloupce <code>status</code> v&nbsp;D1. Fialově krok, bez kterého nic nejde ke klientovi.</figcaption>
+    </figure>
+    <ul style="margin-top:14px">
+      <li><strong>Hotovo rovnou:</strong> návrhy (navrh.indigostudio.cz, iCloud složka Indigo) a&nbsp;interní věci.</li>
+      <li><strong>Ke schválení:</strong> všechno, co uvidí klient nebo jeho zákazníci. Klientům nic neodchází bez jednoho klepnutí, odpověď na zadání směna jen připraví a&nbsp;odeslání zůstává na obrazovce Odpovědět.</li>
+      <li><strong>Doptává se:</strong> Claude potřebuje upřesnit. Otázka přijde pushem, odpověď z&nbsp;aplikace vrátí úkol do fronty.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Co se kde přidá</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>D1 (podniky)</h3>
+        <p><code>ai_tasks</code>: druh (podnik, návrh, zadání), text, kontext z&nbsp;✨, přílohy, stav, pokusy, lease, výsledek s&nbsp;odkazy, kdo poslal. <code>runner_runs</code>: směny, poslední signál, počet vyřízených, souhrn.</p>
+      </div>
+      <div class="card">
+        <h3>Worker podniky</h3>
+        <p>Pro aplikaci <code>POST/GET /api/admin/ai-tasks</code>. Pro směnu <code>/api/runner/…</code> s&nbsp;vlastním tokenem, který neumí posílat e-maily ani měnit fáze podniků. Push <code>type: ai</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Mac</h3>
+        <p>Skill <code>/smena</code> v&nbsp;repu podniky (celý postup, verzovaný v&nbsp;gitu), skript <code>scripts/smena-cekej.sh</code> na čekání. Plánovaná úloha v&nbsp;aplikaci Claude jen spustí <code>/smena</code>.</p>
+      </div>
+      <div class="card">
+        <h3>Aplikace</h3>
+        <p>V&nbsp;✨ tlačítko <em>Poslat Claudovi</em> a&nbsp;u&nbsp;něj stav („Claude má směnu do 14:55“, nebo „další směna v&nbsp;15:00“). Seznam požadavků, detail výsledku s&nbsp;<em>Schválit</em> a&nbsp;<em>Vrátit s&nbsp;poznámkou</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Real time, nebo po 10 minutách?</h2>
+    <p>Kontrola po 10 minutách znamená v&nbsp;průměru 5&nbsp;minut čekání. Skript s&nbsp;dotazem každých 20&nbsp;s má odezvu pod půl minuty a&nbsp;stojí stejně: 180 dotazů do D1 za hodinu je v&nbsp;bezplatném limitu a&nbsp;Claude mezitím spí. D1 sama o&nbsp;změnách nedává vědět. Opravdový push na Mac (Durable Object a&nbsp;WebSocket) jde přidat později, pro začátek ho nepotřebujeme.</p>
+  </section>
+
+  <section>
+    <h2>Hranice</h2>
+    <ul>
+      <li>Mac musí být zapnutý a&nbsp;aplikace Claude otevřená. Jinak požadavky počkají ve frontě a&nbsp;aplikace ukáže, že Claude nemá směnu. Plánovač startuje pár minut po celé hodině.</li>
+      <li>Směna běží bez ptaní, proto jen s&nbsp;povolenými příkazy (git, npm test, wrangler <code>--dry-run</code>, volání API), ne s&nbsp;úplným vypnutím oprávnění.</li>
+      <li>Směna nic nemaže natrvalo a&nbsp;klientům nic neposílá.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Otázky (jedu podle výchozí volby)</h2>
+    <ol class="ask">
+      <li>Kdy směny? <span class="def">Výchozí: denně 7:00–22:00 (poslední v&nbsp;21:00), v&nbsp;noci ne.</span></li>
+      <li>Živé weby klientů: změnit rovnou, nebo přes Ke schválení? <span class="def">Výchozí: ke schválení, Schválit = sloučit větev a&nbsp;nasadit.</span></li>
+      <li>Kde seznam požadavků v&nbsp;aplikaci? <span class="def">Výchozí: v&nbsp;záložce Vývoj nad commity.</span></li>
+      <li>Komu push o&nbsp;výsledku? <span class="def">Výchozí: jen tomu, kdo požadavek poslal (tokeny jsou osobní).</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Postup</h2>
+    <ol>
+      <li><strong>Server:</strong> tabulky, API, token směny, testy.</li>
+      <li><strong>Mac:</strong> skill a&nbsp;skript, jedna směna ručně na zkoušku, pak plánovaná úloha.</li>
+      <li><strong>Aplikace:</strong> Poslat Claudovi, stav směny, seznam požadavků, push.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
