@@ -206,6 +206,12 @@
     .gift.is-open #reveal-steps { grid-column: 1; grid-row: 3; padding-top: 0; }
     .gift.is-open .message { animation: arrive .55s both; }
     .gift.is-open .phone { animation: arrive .65s both; }
+    .gift.is-open #demo { align-content: center; gap: 16px; }
+    .playlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 300px; margin: 0; padding: 0 12px; list-style: none; position: relative; z-index: 2; }
+    .playlist button { padding: 6px 11px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .8rem; cursor: pointer; }
+    .playlist button:hover { background: #bfd2ff17; }
+    .playlist button[aria-current] { border-color: var(--line); background: #bfd2ff14; color: var(--white); }
+    .playlist button:focus-visible { outline: 2px solid #edf4ff; outline-offset: 2px; }
     @keyframes arrive { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: translateY(0); } }
     .footer { margin-top: 25px; padding: 0 3px; color: var(--muted); font-size: .85rem; flex-wrap: wrap; }
     .footer .greeting { color: var(--frost); }
@@ -287,19 +293,15 @@
         <p>Vaše aplikace na iPhonu. Klepnete na ikonu, odemknete přes Face ID a můžete se pustit do práce.</p>
         <div class="actions">
           <a class="action" id="download" href="https://apps.apple.com/cz/app/mblue/id6840286997">Stáhnout v App Storu</a>
-          <button type="button" class="secondary" id="replay"><span aria-hidden="true">↻</span> Přehrát ukázku</button>
-          <button type="button" class="secondary" id="rewrap">Zabalit zpět</button>
           <button type="button" class="secondary" id="sound" hidden><span aria-hidden="true">♪</span> <span class="label">Vypnout zvuk</span></button>
         </div>
-        <p id="video-error" role="status" hidden>Ukázku se nepodařilo načíst. Zkuste ji přehrát znovu.</p>
       </section>
       <div class="scene" id="demo" hidden>
         <div class="orbit" aria-hidden="true"></div>
         <div class="phone">
-          <video id="film" playsinline muted controls preload="none" poster="/mblue/poster.jpg" aria-label="Ukázka otevření aplikace mBlue a odemčení přes Face ID">
-            <source src="/mblue/ukazka.mp4" type="video/mp4">
-          </video>
+          <video id="film" playsinline muted controls preload="none" src="/mblue/ukazka.mp4" poster="/mblue/poster.jpg" aria-label="Ukázka: Odemčení přes Face ID"></video>
         </div>
+        <ol class="playlist" id="playlist" aria-label="Ukázky" hidden></ol>
       </div>
       <div class="message" id="reveal-steps" hidden>
         <ol class="steps">
@@ -329,10 +331,8 @@
     const revealSteps = document.querySelector('#reveal-steps');
     const demo = document.querySelector('#demo');
     const unwrap = document.querySelector('#unwrap');
-    const replay = document.querySelector('#replay');
-    const rewrap = document.querySelector('#rewrap');
     const film = document.querySelector('#film');
-    const videoError = document.querySelector('#video-error');
+    const playlistNav = document.querySelector('#playlist');
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const particles = document.querySelector('#particles');
 
@@ -534,18 +534,63 @@
       particles.replaceChildren(flakes);
     }
 
-    async function playFilm() {
-      videoError.hidden = true;
-      if (film.error) film.load();
+    // Ukázky z aplikace; parametr ?role= vybere pořadí podle role uživatele v mBlue (User#role).
+    const clips = {
+      odemceni: { src: '/mblue/ukazka.mp4', poster: '/mblue/poster.jpg', title: 'Odemčení přes Face ID' },
+      nabor: { src: '/mblue/ukazka.mp4?b', title: 'TEST Nábor' },
+      firmy: { src: '/mblue/neni.mp4', title: 'TEST chybí' },
+    };
+    const playlists = {
+      senior_researcher: ['odemceni', 'kandidati', 'nabor', 'vykazy'],
+      researcher: ['odemceni', 'kandidati', 'nabor', 'vykazy'],
+      hrp: ['odemceni', 'nabor', 'firmy', 'obchod'],
+      head: ['odemceni', 'obchod', 'nabor', 'firmy'],
+      hrap: ['odemceni', 'vykazy', 'kandidati'],
+      other: ['odemceni', 'vykazy', 'kandidati'],
+      vse: ['odemceni', 'nabor', 'kandidati', 'firmy', 'obchod', 'vykazy'],
+    };
+    const role = (new URLSearchParams(location.search).get('role') || '').toLowerCase().replace(/[-\s]/g, '_');
+    const playlist = (playlists[role] || playlists.vse).filter((key) => clips[key]);
+    let current = 0;
+    let failures = 0;
+
+    function renderPlaylist() {
+      playlistNav.hidden = playlist.length < 2;
+      playlistNav.replaceChildren(...playlist.map((key, index) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = clips[key].title;
+        if (index === current) button.setAttribute('aria-current', 'true');
+        button.addEventListener('click', () => showClip(index, true));
+        item.append(button);
+        return item;
+      }));
+    }
+
+    async function showClip(index, autoplay) {
+      current = (index + playlist.length) % playlist.length;
+      const clip = clips[playlist[current]];
+      if (film.getAttribute('src') !== clip.src) {
+        film.src = clip.src;
+        film.poster = clip.poster || '';
+        film.setAttribute('aria-label', 'Ukázka: ' + clip.title);
+      }
       film.currentTime = 0;
+      renderPlaylist();
+      if (!autoplay) return;
       try {
         await film.play();
-      } catch (error) {
-        if (error.name !== 'AbortError' && error.name !== 'NotAllowedError' && !reveal.hidden) {
-          videoError.hidden = false;
-        }
-      }
+      } catch (error) {}
     }
+
+    film.addEventListener('playing', () => { failures = 0; });
+    film.addEventListener('ended', () => showClip(current + 1, true));
+    film.addEventListener('error', () => {
+      failures += 1;
+      if (failures < playlist.length) showClip(current + 1, true);
+    });
+    renderPlaylist();
 
     function open() {
       wrapping.hidden = true;
@@ -563,30 +608,15 @@
       sound.unwrapEffect();
       sound.startMusic();
       renderSoundToggle();
-      if (!motionPreference.matches) playFilm();
+      showClip(0, !motionPreference.matches);
     });
 
     // Odkaz na podporu (#podpora) i návrat ze stránky soukromí ukážou rovnou rozbalený dárek s odkazem ke stažení.
-    if (location.hash === '#podpora' || location.hash === '#stahnout') open();
+    if (location.hash === '#podpora' || location.hash === '#stahnout') {
+      open();
+      showClip(0, !motionPreference.matches);
+    }
 
-    replay.addEventListener('click', playFilm);
-    film.querySelector('source').addEventListener('error', () => { videoError.hidden = false; });
-    film.addEventListener('playing', () => { videoError.hidden = true; });
-
-    rewrap.addEventListener('click', () => {
-      sound.stopMusic();
-      film.pause();
-      film.currentTime = 0;
-      particles.replaceChildren();
-      gift.classList.remove('is-open');
-      reveal.hidden = true;
-      revealSteps.hidden = true;
-      demo.hidden = true;
-      wrapping.hidden = false;
-      cover.hidden = false;
-      unwrap.focus({ preventScroll: true });
-      window.scrollTo(0, 0);
-    });
   </script>
 </body>
 </html>
