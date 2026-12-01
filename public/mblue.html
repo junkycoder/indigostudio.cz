@@ -210,6 +210,7 @@
     .reel-caption { position: relative; z-index: 2; display: grid; justify-items: center; gap: 6px; text-align: center; }
     .reel-caption p { margin: 0; color: var(--white); font-size: 1.05rem; }
     .reel-caption strong { font-weight: 650; }
+    .reel-caption .reel-note { color: var(--muted); font-size: .8rem; }
     .playlist { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 300px; margin: 0; padding: 0 12px; list-style: none; position: relative; z-index: 2; }
     .playlist button { padding: 6px 11px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: .8rem; cursor: pointer; }
     .playlist button:hover { background: #bfd2ff17; }
@@ -305,6 +306,7 @@
         <div class="reel-caption">
           <div class="eyebrow"><span aria-hidden="true">✦</span> Tohle musíte vidět</div>
           <p>Ukázka: <strong id="clip-title">Face ID</strong></p>
+          <p class="reel-note">Data v ukázkách jsou smyšlená.</p>
         </div>
         <div class="phone">
           <video id="film" playsinline muted controls preload="none" src="/mblue/ukazka.mp4" poster="/mblue/poster.jpg" aria-label="Ukázka: Face ID"></video>
