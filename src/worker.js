@@ -234,6 +234,7 @@ export default {
     }
     // Assets kanonizují adresy (/hosting.html, /hosting/) přes 307; vyhledávačům patří trvalé 301.
     if (res.status === 307) return new Response(null, { status: 301, headers });
+    if (res.status === 200 && /\.mp4$/i.test(url.pathname)) return videoResponse(request, res, headers);
 
     const isPage = res.status === 200 && (headers.get("Content-Type") || "").startsWith("text/html");
     // vánoční přání: jiný náhled pro sdílení než stejná stránka bez parametru → bez společných validátorů
@@ -262,6 +263,33 @@ export default {
     return greet ? greetingRewriter(url).transform(out) : out;
   },
 };
+
+// Safari na iPhonu přehraje <video> jen ze serveru, který na Range odpoví výřezem (206).
+// Assets binding Range ignoruje a vrací celý soubor, proto výřez děláme tady (videa na webu mají jednotky MB).
+async function videoResponse(request, res, headers) {
+  headers.set("Accept-Ranges", "bytes");
+  const range = /^bytes=(\d*)-(\d*)$/.exec((request.headers.get("Range") || "").trim());
+  if (!range || (range[1] === "" && range[2] === "")) return new Response(res.body, { status: 200, headers });
+  const body = new Uint8Array(await res.arrayBuffer());
+  const size = body.length;
+  let start;
+  let end;
+  if (range[1] === "") {
+    start = Math.max(0, size - Number(range[2]));
+    end = size - 1;
+  } else {
+    start = Number(range[1]);
+    end = range[2] === "" ? size - 1 : Math.min(Number(range[2]), size - 1);
+  }
+  if (start > end || start >= size) {
+    headers.set("Content-Range", `bytes */${size}`);
+    headers.delete("Content-Length");
+    return new Response(null, { status: 416, headers });
+  }
+  headers.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  headers.set("Content-Length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : body.slice(start, end + 1), { status: 206, headers });
+}
 
 // Skutečné otevření stránky v prohlížeči: navigace na dokument, ne robot ani přednačtení.
 // Sec-Fetch-Dest posílají všechny současné prohlížeče, jednoduché roboty a skripty ne.

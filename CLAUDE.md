@@ -56,6 +56,12 @@ Jedna stránka, žádný build step, žádné frameworky.
   vanoce.js: fotka `public/prani/daniel-veronika.webp`, text cs/en/vi, tlačítko koledy, „Pokračovat na web"
   zavře a parametr z adresy zmizí). Náhled odkazu (titulek, popis, `og-prani(-en|-vi).jpg`) dosazuje
   Worker (`GREETING_META`), po 6. 1. sám přestane. Fotka do webu vždy bez metadat (iPhone ukládá GPS).
+- Vánoční dárek pro klienta mBlue (iOS aplikace mBlue, repo `~/mblue-ios`): `public/mblue.html` = `/mblue`
+  (zkratka `indg.cz/mblue` jde sama přes zkracovač), média v `public/mblue/` (dodané podklady, video bez
+  osobních údajů). Jen česky, `noindex`, mimo `PAGES` a `sitemap.xml`, bez vanoce.js. Odkaz ke stažení
+  je v HTML skrytý, dokud Apple aplikaci neschválí (návod v komentáři u `#download`). Sekce `#podpora`
+  je Support URL a `/mblue/soukromi` Privacy Policy URL aplikace v App Store Connect: neměnit adresy.
+  Videa (`*.mp4`) servíruje Worker s Range (206), jinak je Safari na iPhonu nepřehraje.
 - Kniha návštěv a počítadlo = staré chatovací okno (IRC, XChat): lišta s místností (`#kniha-navstev`,
   en `#guestbook`, vi `#so-luu-but`), téma, log, vpravo počítadlo a „V místnosti", dole přezdívka + zpráva
   + emoji. Je na úvodu (sekce `#kniha`) a na `public/kniha-navstev.html` (`/en/guestbook`, `/vi/guestbook`),
