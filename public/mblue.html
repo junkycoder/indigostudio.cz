@@ -279,6 +279,7 @@
           <a class="action" id="download" href="https://apps.apple.com/cz/app/mblue/id6840286997">Stáhnout v App Storu</a>
           <button type="button" class="secondary" id="replay"><span aria-hidden="true">↻</span> Přehrát ukázku</button>
           <button type="button" class="secondary" id="rewrap">Zabalit zpět</button>
+          <button type="button" class="secondary" id="sound" hidden><span aria-hidden="true">♪</span> <span class="label">Vypnout zvuk</span></button>
         </div>
         <ol class="steps">
           <li>Aplikaci stáhnete jen <strong>odkazem z této stránky</strong>. Vyhledávání v App Storu ji neukáže, je jen pro vás.</li>
@@ -321,6 +322,185 @@
     const videoError = document.querySelector('#video-error');
     const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const particles = document.querySelector('#particles');
+
+    // Zvuk dárku: šustění papíru, zvonkohra a tichá hudba, vše syntetizované přes Web Audio (bez souborů).
+    const sound = (() => {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const chords = [
+        [62, 66, 69, 74, 76, 81], [59, 62, 66, 71, 73, 78], [55, 59, 62, 67, 69, 74], [57, 61, 64, 69, 71, 76],
+        [62, 66, 69, 74, 76, 81], [54, 57, 61, 66, 68, 73], [55, 59, 62, 67, 69, 74], [57, 62, 64, 69, 71, 76],
+      ];
+      const patterns = [[0, 2, 4, 3, 5, 3, 4, 2], [3, 4, 2, 5, 4, 2, 3, 1]];
+      const beat = 60 / 72 / 2;
+      let ctx, master, wet, music, timer, nextTime = 0, step = 0, playing = false;
+      let enabled = true;
+      try { enabled = localStorage.getItem('mblue-zvuk') !== 'off'; } catch (error) {}
+
+      const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+
+      function setup() {
+        if (!AudioCtx) return false;
+        if (!ctx) {
+          ctx = new AudioCtx();
+          master = ctx.createGain();
+          master.gain.value = 0.8;
+          master.connect(ctx.destination);
+          const length = Math.floor(ctx.sampleRate * 2.8);
+          const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+          for (let channel = 0; channel < 2; channel += 1) {
+            const data = impulse.getChannelData(channel);
+            for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 3);
+          }
+          const reverb = ctx.createConvolver();
+          reverb.buffer = impulse;
+          wet = ctx.createGain();
+          wet.gain.value = 0.4;
+          wet.connect(reverb);
+          reverb.connect(master);
+          music = ctx.createGain();
+          music.gain.value = 0;
+          music.connect(master);
+          music.connect(wet);
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        return true;
+      }
+
+      function bell(time, freq, level, output, decay = 1.8) {
+        [[1, 1, decay], [2, 0.28, decay * 0.5], [3, 0.1, decay * 0.3]].forEach(([ratio, share, length]) => {
+          const osc = ctx.createOscillator();
+          const env = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq * ratio;
+          env.gain.setValueAtTime(0, time);
+          env.gain.linearRampToValueAtTime(level * share, time + 0.006);
+          env.gain.exponentialRampToValueAtTime(0.0001, time + length);
+          osc.connect(env);
+          env.connect(output);
+          osc.start(time);
+          osc.stop(time + length + 0.05);
+        });
+      }
+
+      function pad(time, notes, length) {
+        const filter = ctx.createBiquadFilter();
+        const env = ctx.createGain();
+        filter.type = 'lowpass';
+        filter.frequency.value = 900;
+        env.gain.setValueAtTime(0, time);
+        env.gain.linearRampToValueAtTime(0.035, time + 1.2);
+        env.gain.setValueAtTime(0.035, time + length - 0.4);
+        env.gain.linearRampToValueAtTime(0, time + length + 0.8);
+        filter.connect(env);
+        env.connect(music);
+        notes.forEach((midi, index) => {
+          [-4, 4].forEach((detune) => {
+            const osc = ctx.createOscillator();
+            osc.type = index ? 'sine' : 'triangle';
+            osc.frequency.value = hz(midi - 12);
+            osc.detune.value = detune;
+            osc.connect(filter);
+            osc.start(time);
+            osc.stop(time + length + 1);
+          });
+        });
+      }
+
+      function schedule() {
+        while (nextTime < ctx.currentTime + 0.4) {
+          const bar = Math.floor(step / 8) % chords.length;
+          const chord = chords[bar];
+          const index = step % 8;
+          if (index === 0) pad(nextTime, chord.slice(0, 3), beat * 8);
+          const note = chord[patterns[bar % 2][index]] + 12;
+          bell(nextTime, hz(note), index === 0 ? 0.075 : 0.05, music);
+          nextTime += beat;
+          step += 1;
+        }
+      }
+
+      function startMusic() {
+        if (playing || !enabled || !setup()) return;
+        playing = true;
+        step = 0;
+        nextTime = ctx.currentTime + 1.1;
+        music.gain.cancelScheduledValues(ctx.currentTime);
+        music.gain.setValueAtTime(music.gain.value, ctx.currentTime);
+        music.gain.linearRampToValueAtTime(1, ctx.currentTime + 3);
+        schedule();
+        timer = setInterval(schedule, 100);
+      }
+
+      function stopMusic() {
+        if (!playing) return;
+        playing = false;
+        clearInterval(timer);
+        music.gain.cancelScheduledValues(ctx.currentTime);
+        music.gain.setValueAtTime(music.gain.value, ctx.currentTime);
+        music.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2);
+      }
+
+      function unwrapEffect() {
+        if (!enabled || !setup()) return;
+        const now = ctx.currentTime + 0.02;
+        const length = Math.floor(ctx.sampleRate * 0.6);
+        const noise = ctx.createBuffer(1, length, ctx.sampleRate);
+        const data = noise.getChannelData(0);
+        for (let i = 0; i < length; i += 1) data[i] = (Math.random() * 2 - 1) * (0.55 + 0.45 * Math.random());
+        const rustle = ctx.createBufferSource();
+        const band = ctx.createBiquadFilter();
+        const env = ctx.createGain();
+        rustle.buffer = noise;
+        band.type = 'bandpass';
+        band.Q.value = 0.9;
+        band.frequency.setValueAtTime(1400, now);
+        band.frequency.exponentialRampToValueAtTime(5200, now + 0.5);
+        env.gain.setValueAtTime(0, now);
+        env.gain.linearRampToValueAtTime(0.22, now + 0.04);
+        env.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        rustle.connect(band);
+        band.connect(env);
+        env.connect(master);
+        rustle.start(now);
+        const sparkle = ctx.createGain();
+        sparkle.gain.value = 1;
+        sparkle.connect(master);
+        sparkle.connect(wet);
+        [81, 86, 90, 93, 98, 102].forEach((midi, index) => {
+          bell(now + 0.16 + index * 0.075, hz(midi), 0.11 - index * 0.008, sparkle, 2.4);
+        });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!ctx) return;
+        if (document.hidden) ctx.suspend();
+        else if (playing) ctx.resume();
+      });
+
+      return {
+        get playing() { return playing; },
+        setEnabled(value) {
+          enabled = value;
+          try { localStorage.setItem('mblue-zvuk', value ? 'on' : 'off'); } catch (error) {}
+          if (value) startMusic();
+          else stopMusic();
+        },
+        unwrapEffect,
+        startMusic,
+        stopMusic,
+      };
+    })();
+    const soundToggle = document.querySelector('#sound');
+
+    function renderSoundToggle() {
+      soundToggle.hidden = !(window.AudioContext || window.webkitAudioContext);
+      soundToggle.querySelector('.label').textContent = sound.playing ? 'Vypnout zvuk' : 'Zapnout zvuk';
+    }
+    renderSoundToggle();
+    soundToggle.addEventListener('click', () => {
+      sound.setEnabled(!sound.playing);
+      renderSoundToggle();
+    });
 
     function celebrate() {
       if (motionPreference.matches) return;
@@ -366,6 +546,9 @@
       open();
       document.querySelector('#reveal-heading').focus({ preventScroll: true });
       celebrate();
+      sound.unwrapEffect();
+      sound.startMusic();
+      renderSoundToggle();
       if (!motionPreference.matches) playFilm();
     });
 
@@ -377,6 +560,7 @@
     film.addEventListener('playing', () => { videoError.hidden = true; });
 
     rewrap.addEventListener('click', () => {
+      sound.stopMusic();
       film.pause();
       film.currentTime = 0;
       particles.replaceChildren();
