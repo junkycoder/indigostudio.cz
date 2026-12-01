@@ -171,16 +171,6 @@
       box-shadow: 0 0 0 26px #a5c4ff0b, 0 0 0 52px #a5c4ff07;
     }
     /* Ke stažení a první kroky pod odhaleným dárkem */
-    .pending {
-      margin-top: 22px !important;
-      padding: 13px 16px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: #0b1730;
-      font-size: .95rem !important;
-      line-height: 1.5 !important;
-      max-width: 36ch !important;
-    }
     .steps {
       margin: 26px 0 0;
       padding: 0;
@@ -285,17 +275,11 @@
         <div class="eyebrow"><span aria-hidden="true">✦</span> Vánoční dárek</div>
         <h1 id="reveal-heading" tabindex="-1">mBlue <em>do kapsy.</em></h1>
         <p>Vaše aplikace na iPhonu. Klepnete na ikonu, odemknete přes Face ID a můžete se pustit do práce.</p>
-        <!--
-          Odkaz ke stažení. Dokud Apple aplikaci neschválí, je odkaz skrytý (hidden) a místo něj svítí .pending.
-          Po schválení: odkaz odkrýt, .pending skrýt. App Store (Unlisted) = https://apps.apple.com/cz/app/mblue/id6840286997,
-          dřív schválený veřejný odkaz TestFlightu = https://testflight.apple.com/join/whMJ4W82 (text tlačítka pak „Stáhnout přes TestFlight“).
-        -->
         <div class="actions">
-          <a class="action" id="download" href="https://apps.apple.com/cz/app/mblue/id6840286997" hidden>Stáhnout v App Storu</a>
+          <a class="action" id="download" href="https://apps.apple.com/cz/app/mblue/id6840286997">Stáhnout v App Storu</a>
           <button type="button" class="secondary" id="replay"><span aria-hidden="true">↻</span> Přehrát ukázku</button>
           <button type="button" class="secondary" id="rewrap">Zabalit zpět</button>
         </div>
-        <p class="pending" id="pending">Aplikaci teď schvaluje Apple. Odkaz ke stažení přibude tady, jakmile ji schválí.</p>
         <ol class="steps">
           <li>Aplikaci stáhnete jen <strong>odkazem z této stránky</strong>. Vyhledávání v App Storu ji neukáže, je jen pro vás.</li>
           <li>Přihlásíte se <strong>e-mailem jako na webu</strong>. Rychlejší je QR kód: v aplikaci klepněte na Přihlásit QR kódem a namiřte iPhone na kód z mBlue na počítači (nabídka účtu: Nastavení → Přihlášení do aplikace).</li>
