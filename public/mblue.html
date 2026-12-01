@@ -199,6 +199,11 @@
       text-align: center;
     }
     .steps strong { color: var(--white); font-weight: 600; }
+    /* Rozbalený dárek: text a kroky vlevo nad sebou, ukázka vpravo přes celou výšku; na mobilu ukázka mezi nimi */
+    .gift.is-open { grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr); }
+    .gift.is-open #reveal { grid-column: 1; grid-row: 2; padding-bottom: 0; }
+    .gift.is-open #demo { grid-column: 2; grid-row: 1 / -1; }
+    .gift.is-open #reveal-steps { grid-column: 1; grid-row: 3; padding-top: 0; }
     .gift.is-open .message { animation: arrive .55s both; }
     .gift.is-open .phone { animation: arrive .65s both; }
     @keyframes arrive { from { opacity: 0; transform: translateY(11px); } to { opacity: 1; transform: translateY(0); } }
@@ -243,6 +248,11 @@
       .scene::before { background: linear-gradient(180deg, #0e1e37, transparent 28%, transparent 84%, #0b18305e); }
       .gift.is-open .scene { overflow: hidden; }
       .phone { width: min(208px, 61%); max-width: none; margin: 17px 0 28px; }
+      .gift.is-open { grid-template-rows: none; }
+      .gift.is-open #reveal, .gift.is-open #demo, .gift.is-open #reveal-steps { grid-column: auto; grid-row: auto; }
+      .gift.is-open #reveal { padding-bottom: 22px; }
+      #reveal-steps { padding-top: 0; }
+      #reveal-steps .steps { margin-top: 4px; }
       .footer { margin-top: 15px; }
       .support { margin-top: 26px; }
     }
@@ -281,11 +291,6 @@
           <button type="button" class="secondary" id="rewrap">Zabalit zpět</button>
           <button type="button" class="secondary" id="sound" hidden><span aria-hidden="true">♪</span> <span class="label">Vypnout zvuk</span></button>
         </div>
-        <ol class="steps">
-          <li>Aplikaci stáhnete jen <strong>odkazem z této stránky</strong>. Vyhledávání v App Storu ji neukáže, je jen pro vás.</li>
-          <li>Přihlásíte se <strong>e-mailem jako na webu</strong>. Rychlejší je QR kód: v aplikaci klepněte na Přihlásit QR kódem a namiřte iPhone na kód z mBlue na počítači (nabídka účtu: Nastavení → Přihlášení do aplikace).</li>
-          <li>Příště už stačí <strong>Face ID</strong>.</li>
-        </ol>
         <p id="video-error" role="status" hidden>Ukázku se nepodařilo načíst. Zkuste ji přehrát znovu.</p>
       </section>
       <div class="scene" id="demo" hidden>
@@ -295,6 +300,13 @@
             <source src="/mblue/ukazka.mp4" type="video/mp4">
           </video>
         </div>
+      </div>
+      <div class="message" id="reveal-steps" hidden>
+        <ol class="steps">
+          <li>Aplikaci stáhnete jen <strong>odkazem z této stránky</strong>. Vyhledávání v App Storu ji neukáže, je jen pro vás.</li>
+          <li>Přihlásíte se <strong>e-mailem jako na webu</strong>. Rychlejší je QR kód: v aplikaci klepněte na Přihlásit QR kódem a namiřte iPhone na kód z mBlue na počítači (nabídka účtu: Nastavení → Přihlášení do aplikace).</li>
+          <li>Příště už stačí <strong>Face ID</strong>.</li>
+        </ol>
       </div>
     </main>
     <footer class="footer">
@@ -314,6 +326,7 @@
     const wrapping = document.querySelector('#wrapping');
     const cover = document.querySelector('#gift-cover');
     const reveal = document.querySelector('#reveal');
+    const revealSteps = document.querySelector('#reveal-steps');
     const demo = document.querySelector('#demo');
     const unwrap = document.querySelector('#unwrap');
     const replay = document.querySelector('#replay');
@@ -538,6 +551,7 @@
       wrapping.hidden = true;
       cover.hidden = true;
       reveal.hidden = false;
+      revealSteps.hidden = false;
       demo.hidden = false;
       gift.classList.add('is-open');
     }
@@ -566,6 +580,7 @@
       particles.replaceChildren();
       gift.classList.remove('is-open');
       reveal.hidden = true;
+      revealSteps.hidden = true;
       demo.hidden = true;
       wrapping.hidden = false;
       cover.hidden = false;
