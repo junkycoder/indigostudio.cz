@@ -299,7 +299,7 @@
       <div class="scene" id="demo" hidden>
         <div class="orbit" aria-hidden="true"></div>
         <div class="phone">
-          <video id="film" playsinline muted controls preload="none" src="/mblue/ukazka.mp4" poster="/mblue/poster.jpg" aria-label="Ukázka: Odemčení přes Face ID"></video>
+          <video id="film" playsinline muted controls preload="none" src="/mblue/ukazka.mp4" poster="/mblue/poster.jpg" aria-label="Ukázka: Face ID"></video>
         </div>
         <ol class="playlist" id="playlist" aria-label="Ukázky" hidden></ol>
       </div>
@@ -536,7 +536,12 @@
 
     // Ukázky z aplikace; parametr ?role= vybere pořadí podle role uživatele v mBlue (User#role).
     const clips = {
-      odemceni: { src: '/mblue/ukazka.mp4', poster: '/mblue/poster.jpg', title: 'Odemčení přes Face ID' },
+      odemceni: { src: '/mblue/ukazka.mp4', poster: '/mblue/poster.jpg', title: 'Face ID' },
+      nabor: { src: '/mblue/nabor.mp4', poster: '/mblue/nabor.jpg', title: 'Nábor' },
+      kandidati: { src: '/mblue/kandidati.mp4', poster: '/mblue/kandidati.jpg', title: 'Kandidáti' },
+      firmy: { src: '/mblue/firmy.mp4', poster: '/mblue/firmy.jpg', title: 'Firmy' },
+      obchod: { src: '/mblue/obchod.mp4', poster: '/mblue/obchod.jpg', title: 'Obchod' },
+      vykazy: { src: '/mblue/vykazy.mp4', poster: '/mblue/vykazy.jpg', title: 'Zapsat čas' },
     };
     const playlists = {
       senior_researcher: ['odemceni', 'kandidati', 'nabor', 'vykazy'],
