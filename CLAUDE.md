@@ -84,7 +84,7 @@ Jedna stránka, žádný build step, žádné frameworky.
   jsou ve všech jazycích stejné. Není v menu služeb, odkaz je v patičce všech stránek.
 - `public/mrtvy-internet.html` (`/en/dead-internet`, `/vi/dead-internet`) — článek (Daniel Hromada): historie
   internetu v Česku, teorie mrtvého internetu, renesance vlastních webů („ostrůvek“). Odkaz vede z průvodce
-  (konec kapitoly 1), ne z patičky. Styly jako průvodce + časová osa `.timeline`.
+  (konec kapitoly 1), z menu Články a z patičky. Styly jako průvodce + časová osa `.timeline`.
 - `public/kariera.html` (`/en/careers`, `/vi/careers`) — otevřené pozice (obchodní partner na provizi 10 %,
   smlouva o obchodním zastoupení); otevřeně vysvětluje, proč bez fixního platu. JSON-LD `JobPosting`
   (`validThrough` hlídat). Odkaz „Kariéra“ v patičce všech stránek.
@@ -100,6 +100,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   nabídka služeb (`.cap-print` skládá skript z `CAPS`) a sekce Kontakty se tiskne jako vizitky 90×50 mm
   s ořezovými značkami (`.bc-sheet` v sekci, 2×2: Office, Veronika, Daniel a Klement, jehož vizitka je jen
   na papíře, s e-mailem a bez telefonu); kniha návštěv se na úvodu netiskne.
+- Menu „Články" (Průvodce internetem, Mrtvý internet) = `<details class="nav-group">` za menu služeb,
+  v každé stránce mezi komentáři `MENU-CLANKY:START/END`; nový článek = řádek ve všech stránkách daného jazyka.
+  Pod 420 px se z „Projekty a reference" schová `.nav-more`, aby se menu vešlo na jeden řádek.
+  V patičce je mrtvý internet česky záměrně jako „Mrtvej Internet" (přání zadavatele).
 - `public/nav.js` — zavírá rozbalovací nabídky (služby, jazyk) kliknutím mimo a Escapem,
   bez skriptu fungují dál
 - `public/cursors.js` — kurzory jen nad kartami: klasická šipka / ruka s kulatým odznakem
