@@ -391,4 +391,34 @@
     <changefreq>weekly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://indigostudio.cz/pruvodce</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/pruvodce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/pruvodce"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/en/guide</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/pruvodce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/pruvodce"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/vi/guide</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/pruvodce"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/guide"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/guide"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/pruvodce"/>
+    <lastmod>2026-12-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>

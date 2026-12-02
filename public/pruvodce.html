@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Průvodce internetem: prohlížeč, vyhledávač, SEO, AI a e-mail | Indigo Studio</title>
+<meta name="description" content="Srozumitelně a bez žargonu: co je internet, rozdíl mezi prohlížečem a vyhledávačem, jak funguje web, SEO na Googlu a Seznamu, AI modely, chatboti a agenti a automatizace e-mailu.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/pruvodce">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/pruvodce">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/guide">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/guide">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/pruvodce">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Internet, weby, vyhledávače a AI srozumitelně">
+<meta property="og:description" content="Prohlížeč vs. vyhledávač, doména a hosting, SEO, AI chatboti a agenti, automatizace e-mailu. Průvodce bez žargonu od Indigo Studio.">
+<meta property="og:url" content="https://indigostudio.cz/pruvodce">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Internet, weby, vyhledávače a AI srozumitelně">
+<meta name="twitter:description" content="Prohlížeč vs. vyhledávač, doména a hosting, SEO, AI chatboti a agenti, automatizace e-mailu. Průvodce bez žargonu od Indigo Studio.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Úvod",
+          "item": "https://indigostudio.cz/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Průvodce internetem",
+          "item": "https://indigostudio.cz/pruvodce"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Internet, weby, vyhledávače a AI srozumitelně",
+      "description": "Srozumitelně a bez žargonu: co je internet, rozdíl mezi prohlížečem a vyhledávačem, jak funguje web, SEO na Googlu a Seznamu, AI modely, chatboti a agenti a automatizace e-mailu.",
+      "inLanguage": "cs",
+      "url": "https://indigostudio.cz/pruvodce",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@id": "https://indigostudio.cz/#organization"
+      },
+      "publisher": {
+        "@id": "https://indigostudio.cz/#organization"
+      },
+      "about": [
+        "Internet",
+        "Webový prohlížeč",
+        "Vyhledávač",
+        "Webové stránky",
+        "SEO",
+        "Umělá inteligence",
+        "E-mail"
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Indigo Studio s. r. o. — úvod">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Naše služby</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <h3>Vývoj</h3>
+              <a class="mega-link" href="/sluzby#na-miru">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Software na&nbsp;míru</span>
+                <span class="d">Webové a&nbsp;mobilní aplikace, interní systémy</span>
+              </a>
+              <a class="mega-link" href="/sluzby#integrace">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrace a&nbsp;automatizace</span>
+                <span class="d">Propojení systémů, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/prevzeti-vyvoje">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Převzetí vývoje</span>
+                <span class="d">Po&nbsp;předchozím dodavateli, s&nbsp;revizí zdarma</span>
+              </a>
+            </div>
+            <div class="mega-col">
+              <h3>Provoz a&nbsp;rozvoj</h3>
+              <a class="mega-link" href="/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting a&nbsp;provoz</span>
+                <span class="d">Web, doména, firemní e-mail, správa</span>
+              </a>
+              <a class="mega-link" href="/sluzby#podniky">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Weby pro podniky</span>
+                <span class="d">Web s&nbsp;péčí, změny stačí poslat e-mailem</span>
+              </a>
+              <a class="mega-link" href="/skoleni">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Školení a&nbsp;konzultace</span>
+                <span class="d">Claude Code a&nbsp;Codex, workshopy pro firmy</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Odpovídáme nejpozději do&nbsp;několika hodin.</span>
+            <a href="/sluzby">Všechny služby na&nbsp;jedné stránce →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <a class="nav-link" href="/projekty">
+        Projekty a&nbsp;reference
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Jazyk: </span>Čeština
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/pruvodce" hreflang="cs" lang="cs" aria-current="true">Čeština</a>
+        <a class="nav-menu-link" href="/en/guide" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/guide" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <a href="/">Úvod</a><span class="sep">/</span><span aria-current="page">Průvodce internetem</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Průvodce internetem</p>
+      <h1>Internet, weby, vyhledávače a&nbsp;AI srozumitelně</h1>
+      <p class="lead">Co je prohlížeč a&nbsp;co vyhledávač, proč je web jinde než doména, jak se dostat výš ve&nbsp;výsledcích hledání a&nbsp;co dnes umí umělá inteligence. Bez odborných slov, ta vysvětlujeme, když jsou potřeba. Čtení zabere asi patnáct minut.</p>
+    </header>
+
+    <nav class="toc" aria-label="Obsah">
+      <ol>
+        <li><a href="#internet"><span class="n">1</span>Internet a&nbsp;jeho uživatelé</a></li>
+        <li><a href="#prohlizec"><span class="n">2</span>Prohlížeč, nebo vyhledávač?</a></li>
+        <li><a href="#web"><span class="n">3</span>Webové stránky</a></li>
+        <li><a href="#seo"><span class="n">4</span>Vyhledávače a&nbsp;SEO</a></li>
+        <li><a href="#ai"><span class="n">5</span>AI: modely, chatboti a&nbsp;agenti</a></li>
+        <li><a href="#email"><span class="n">6</span>E-mail a&nbsp;jeho automatizace</a></li>
+        <li><a href="#slovnicek"><span class="n">7</span>Slovníček pojmů</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <!-- 1 -->
+      <section class="chapter" id="internet" aria-labelledby="h-internet">
+        <p class="num">01</p>
+        <h2 id="h-internet">Internet a&nbsp;jeho uživatelé</h2>
+        <p>Internet je síť, která propojuje počítače, telefony a&nbsp;servery po&nbsp;celém světě. Sám o&nbsp;sobě nic neukazuje, jen přenáší data. Podobá se silniční síti: silnice samy nic neprodávají, ale vedou ke&nbsp;všem obchodům.</p>
+        <p>Po&nbsp;té síti jezdí různé služby: webové stránky, e-mail, videohovory, platby kartou nebo zprávy ve&nbsp;WhatsAppu. Když se řekne „být na&nbsp;internetu“, většinou se tím myslí mít web, profil na&nbsp;mapách nebo účet na&nbsp;sociální síti.</p>
+        <div class="facts">
+          <div class="fact"><strong>Kdo internet používá</strong><span>V&nbsp;Česku je online velká většina dospělých a&nbsp;většina z&nbsp;nich hlavně z&nbsp;telefonu. Váš web proto musí fungovat nejdřív na&nbsp;mobilu.</span></div>
+          <div class="fact"><strong>Jak lidé hledají</strong><span>Zákazník, který vás nezná, napíše do&nbsp;vyhledávače „kadeřnictví Benešov“ nebo se zeptá AI asistenta. Kdo se tam neukáže, jako by nebyl.</span></div>
+          <div class="fact"><strong>Co si ověřují</strong><span>Otevírací dobu, telefon, ceny, recenze a&nbsp;fotky. Pokud informace chybí nebo nesouhlasí, jdou jinam.</span></div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="chapter" id="prohlizec" aria-labelledby="h-prohlizec">
+        <p class="num">02</p>
+        <h2 id="h-prohlizec">Prohlížeč, nebo vyhledávač?</h2>
+        <p>Tohle se plete nejčastěji, a&nbsp;to i&nbsp;lidem, kteří internet používají denně.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Prohlížeč <span>(browser)</span></h3>
+            <p>Program ve&nbsp;vašem počítači nebo telefonu, kterým se díváte na&nbsp;weby. Je to „okno do&nbsp;internetu“.</p>
+            <p class="ex">Chrome, Safari, Edge, Firefox, Opera</p>
+          </div>
+          <div class="cmp">
+            <h3>Vyhledávač <span>(search engine)</span></h3>
+            <p>Web, který prohledává jiné weby a&nbsp;na&nbsp;dotaz vrátí seznam odkazů. Otevíráte ho v&nbsp;prohlížeči jako každý jiný web.</p>
+            <p class="ex">Google, Seznam.cz, Bing, DuckDuckGo</p>
+          </div>
+        </div>
+        <figure class="mock" aria-label="Ukázka okna prohlížeče s otevřeným vyhledávačem">
+          <div class="mock-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mock-url">seznam.cz</span>
+          </div>
+          <div class="mock-page">
+            <span class="mock-logo">Vyhledávač</span>
+            <span class="mock-search">kadeřnictví Benešov</span>
+          </div>
+          <figcaption>
+            <span><b class="k1">Horní lišta</b> patří prohlížeči: je to adresní řádek, kam patří adresa webu.</span>
+            <span><b class="k2">Políčko uprostřed</b> patří vyhledávači: je to stránka, kterou prohlížeč právě ukazuje.</span>
+          </figcaption>
+        </figure>
+        <p>Zmatek vzniká proto, že dnešní prohlížeče umí hledat přímo z&nbsp;adresního řádku. Napíšete-li do&nbsp;něj „seznam“, prohlížeč to pošle svému výchozímu vyhledávači, často Googlu. A&nbsp;Seznam.cz zase nabízí vlastní prohlížeč. Pořád ale platí: <strong>prohlížeč je program, vyhledávač je web</strong>.</p>
+        <div class="tip">
+          <strong>Praktický tip</strong>
+          <p>Znáte-li adresu, napište ji rovnou do&nbsp;adresního řádku, třeba <em>indigostudio.cz</em>. Je to rychlejší a&nbsp;bezpečnější než hledat ji přes vyhledávač, kde nahoře bývají placené odkazy a&nbsp;občas i&nbsp;podvodné napodobeniny.</p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="chapter" id="web" aria-labelledby="h-web">
+        <p class="num">03</p>
+        <h2 id="h-web">Webové stránky</h2>
+        <p>Web se skládá ze&nbsp;tří věcí, které se platí a&nbsp;spravují zvlášť. Hodí se je rozlišovat, hlavně když měníte dodavatele.</p>
+        <ol class="parts">
+          <li><h3>Doména</h3><p>Adresa webu, třeba <em>indigostudio.cz</em>. Pronajímá se na&nbsp;roky u&nbsp;registrátora. Doména by měla být vždy psaná na&nbsp;vás, ne na&nbsp;dodavatele.</p></li>
+          <li><h3>Hosting</h3><p>Počítač (server), na&nbsp;kterém web běží a&nbsp;odkud si ho prohlížeče stahují. Pozemek, na&nbsp;kterém stojí dům.</p></li>
+          <li><h3>Web</h3><p>Samotné stránky: texty, fotky, formuláře. Může být napsaný ručně, nebo běžet v&nbsp;redakčním systému jako WordPress.</p></li>
+        </ol>
+        <p>Doména se dá převést k&nbsp;jinému registrátorovi a&nbsp;web k&nbsp;jinému hostingu, aniž by návštěvníci cokoli poznali. Na&nbsp;doméně navíc visí i&nbsp;firemní e-mail, proto se s&nbsp;ní zachází opatrně.</p>
+        <h3 class="sub">Co dělá web dobrým</h3>
+        <ul class="list">
+          <li><strong>Funguje na&nbsp;telefonu.</strong> Většina návštěv přichází z&nbsp;mobilu.</li>
+          <li><strong>Načte se rychle.</strong> Co se nenačte do&nbsp;pár sekund, lidé zavřou.</li>
+          <li><strong>Odpoví hned.</strong> Co nabízíte, kde jste, kdy máte otevřeno a&nbsp;jak vás kontaktovat.</li>
+          <li><strong>Je aktuální.</strong> Stará otevírací doba nebo zrušené menu škodí víc, než když web nemáte.</li>
+          <li><strong>Má zabezpečené spojení.</strong> Zámek u&nbsp;adresy (HTTPS) je dnes samozřejmost, bez něj prohlížeč varuje.</li>
+        </ul>
+        <p class="more-line">Doménu, hosting i&nbsp;e-mail umíme převzít a&nbsp;spravovat. <a class="more" href="/hosting">Nabídka hostingu</a></p>
+      </section>
+
+      <!-- 4 -->
+      <section class="chapter" id="seo" aria-labelledby="h-seo">
+        <p class="num">04</p>
+        <h2 id="h-seo">Vyhledávače a&nbsp;SEO</h2>
+        <p>Vyhledávač má robota, který neustále prochází weby, čte je a&nbsp;ukládá do&nbsp;obřího rejstříku. Když něco hledáte, neprohledává internet v&nbsp;tu chvíli, ale svůj rejstřík, a&nbsp;výsledky seřadí podle toho, co považuje za&nbsp;nejužitečnější.</p>
+        <p>V&nbsp;Česku se hledá hlavně přes Google, menší část lidí používá Seznam.cz. Vyplatí se být vidět v&nbsp;obou.</p>
+        <h3 class="sub">Tři druhy výsledků</h3>
+        <ul class="list">
+          <li><strong>Placené odkazy</strong> nahoře, označené „Sponzorováno“ nebo „Reklama“. Pozice se kupuje za&nbsp;každý proklik a&nbsp;skončí s&nbsp;posledním zaplaceným dnem.</li>
+          <li><strong>Mapy</strong> s&nbsp;firmami v&nbsp;okolí, u&nbsp;místních služeb často úplně nahoře. Plní se z&nbsp;profilu firmy na&nbsp;Mapách Google a&nbsp;Mapy.cz, ne z&nbsp;webu.</li>
+          <li><strong>Neplacené (přirozené) výsledky</strong> pod nimi. O&nbsp;těch rozhoduje kvalita a&nbsp;užitečnost webu.</li>
+        </ul>
+        <h3 class="sub">SEO: jak se dostat výš zadarmo</h3>
+        <p>SEO (optimalizace pro vyhledávače) jsou úpravy, díky kterým vyhledávač váš web lépe pochopí a&nbsp;ukáže ho výš. Žádný trik ani zaručené první místo neexistují. Funguje tohle:</p>
+        <ul class="list">
+          <li>Píšete slovy, která lidé opravdu hledají, a&nbsp;každá služba má vlastní stránku.</li>
+          <li>Web je rychlý, funguje na&nbsp;mobilu a&nbsp;má správně vyplněné titulky a&nbsp;popisky stránek.</li>
+          <li>Profil na&nbsp;Mapách Google a&nbsp;Mapy.cz je úplný: otevírací doba včetně svátků, fotky, odpovědi na&nbsp;recenze.</li>
+          <li>Odkazují na&nbsp;vás jiné weby: obec, dodavatelé, katalogy, místní zpravodaj.</li>
+          <li>Obsah je aktuální. Vyhledávače si všímají, že se o&nbsp;web někdo stará.</li>
+        </ul>
+        <div class="tip">
+          <strong>Pozor na&nbsp;sliby</strong>
+          <p>Nabídka „první místo na&nbsp;Googlu do&nbsp;týdne“ je téměř vždy placená reklama vydávaná za&nbsp;SEO, nebo podvod. Výsledky poctivého SEO se projevují v&nbsp;řádu týdnů až měsíců.</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="chapter" id="ai" aria-labelledby="h-ai">
+        <p class="num">05</p>
+        <h2 id="h-ai">AI: modely, chatboti a&nbsp;agenti</h2>
+        <p>„Umělá inteligence“ se dnes říká hlavně jazykovým modelům. Jsou to programy, které se učily na&nbsp;obrovském množství textů a&nbsp;umí na&nbsp;jejich základě psát, shrnovat, překládat, odpovídat na&nbsp;otázky i&nbsp;programovat.</p>
+        <div class="layers">
+          <div class="layer"><h3>Model</h3><p>„Mozek“, který čte a&nbsp;píše text. Sám o&nbsp;sobě nikde nevisí, vyvíjí ho firma jako Anthropic, OpenAI nebo Google.</p><p class="ex">Claude, GPT, Gemini</p></div>
+          <div class="layer"><h3>Chatbot</h3><p>Aplikace, ve&nbsp;které si s&nbsp;modelem povídáte. Zeptáte se, odpoví. Nic dalšího sám neudělá.</p><p class="ex">Claude.ai, ChatGPT, chat na&nbsp;webu e-shopu</p></div>
+          <div class="layer"><h3>Agent</h3><p>Model, který smí používat nástroje: otevřít web, přečíst e-mail, vyplnit tabulku, zapsat do&nbsp;systému. Úkol dotáhne v&nbsp;několika krocích sám.</p><p class="ex">Asistent, který vyřídí poptávku od&nbsp;e-mailu po&nbsp;nabídku</p></div>
+        </div>
+        <h3 class="sub">Co AI zvládne dobře</h3>
+        <ul class="list">
+          <li>Návrh textu, e-mailu nebo odpovědi na&nbsp;recenzi, který pak člověk jen upraví.</li>
+          <li>Vytažení údajů z&nbsp;faktur, objednávek a&nbsp;formulářů.</li>
+          <li>Shrnutí dlouhých dokumentů a&nbsp;porad, překlady.</li>
+          <li>Roztřídění příchozí pošty a&nbsp;dotazů podle toho, kdo je má vyřídit.</li>
+        </ul>
+        <h3 class="sub">Na&nbsp;co si dát pozor</h3>
+        <ul class="list">
+          <li><strong>Může si vymýšlet.</strong> Model zní sebejistě, i&nbsp;když se mýlí. Čísla, jména a&nbsp;paragrafy je třeba ověřit.</li>
+          <li><strong>Citlivá data.</strong> Do&nbsp;bezplatných chatbotů nevkládejte osobní údaje klientů ani obchodní tajemství. Firemní verze nabízejí smluvní ochranu dat.</li>
+          <li><strong>Poslední slovo má člověk.</strong> Při&nbsp;automatizaci platí naše pravidlo: AI připraví, člověk jedním klepnutím potvrdí. Zákazníkovi nic neodejde bez vašeho souhlasu.</li>
+        </ul>
+        <p>AI asistenti dnes také hledají místo lidí. Když se někdo zeptá „kde v&nbsp;Týnci opraví kolo“, odpověď sestaví z&nbsp;webů a&nbsp;map. Přehledný web s&nbsp;jasnými informacemi tak pomáhá i&nbsp;tady.</p>
+      </section>
+
+      <!-- 6 -->
+      <section class="chapter" id="email" aria-labelledby="h-email">
+        <p class="num">06</p>
+        <h2 id="h-email">E-mail a&nbsp;jeho automatizace</h2>
+        <p>Firemní adresa na&nbsp;vlastní doméně, třeba <em>info@vasefirma.cz</em>, působí důvěryhodněji než adresa na&nbsp;Seznamu nebo Gmailu a&nbsp;zůstane vaše, i&nbsp;když změníte poskytovatele schránek. Schránky pak běží u&nbsp;služby jako Google Workspace, Microsoft 365 nebo Seznam, doména jen určuje, kam pošta chodí.</p>
+        <p>Aby vaše zprávy nekončily ve&nbsp;spamu, nastavují se k&nbsp;doméně tři ověřovací záznamy (SPF, DKIM a&nbsp;DMARC). Říkají ostatním serverům, kdo smí jménem vaší firmy posílat poštu.</p>
+        <h3 class="sub">Co se dá s&nbsp;e-mailem automatizovat</h3>
+        <div class="flow" aria-label="Příklad automatizace poptávky">
+          <div class="flow-step"><span>Přijde e-mail</span><small>poptávka, objednávka, faktura</small></div>
+          <div class="flow-step"><span>Automat ho přečte</span><small>pozná typ, vytáhne údaje</small></div>
+          <div class="flow-step"><span>Připraví další krok</span><small>zápis do&nbsp;tabulky, návrh odpovědi</small></div>
+          <div class="flow-step"><span>Vy potvrdíte</span><small>jedno klepnutí, odešle se</small></div>
+        </div>
+        <ul class="list">
+          <li><strong>Pravidla a&nbsp;filtry</strong> přímo ve&nbsp;schránce: třídění do&nbsp;složek, přeposlání kolegovi, automatická odpověď o&nbsp;dovolené.</li>
+          <li><strong>Formuláře z&nbsp;webu</strong>, které chodí rovnou na&nbsp;správnou adresu a&nbsp;zároveň se zapíšou do&nbsp;tabulky.</li>
+          <li><strong>Napojení na&nbsp;další systémy</strong>: faktura z&nbsp;e-mailu do&nbsp;účetnictví, objednávka do&nbsp;skladu, termín do&nbsp;kalendáře.</li>
+          <li><strong>AI asistent ve&nbsp;schránce</strong>, který rozpozná, co zpráva chce, a&nbsp;připraví odpověď k&nbsp;odsouhlasení.</li>
+        </ul>
+        <p class="more-line">Firemní e-mail i&nbsp;napojení pošty na&nbsp;vaše systémy pro vás nastavíme. <a class="more" href="/sluzby#integrace">Integrace a&nbsp;automatizace</a></p>
+      </section>
+
+      <!-- 7 -->
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">07</p>
+        <h2 id="h-slovnicek">Slovníček pojmů</h2>
+        <dl class="glossary">
+          <div><dt>Adresní řádek</dt><dd>Políčko nahoře v&nbsp;prohlížeči, kam se píše adresa webu.</dd></div>
+          <div><dt>Doména</dt><dd>Adresa webu (<em>firma.cz</em>), pronajímaná na&nbsp;roky. Visí na&nbsp;ní i&nbsp;e-mail.</dd></div>
+          <div><dt>DNS</dt><dd>„Telefonní seznam“ internetu: překládá doménu na&nbsp;adresu serveru a&nbsp;říká, kam chodí pošta.</dd></div>
+          <div><dt>Hosting</dt><dd>Pronájem místa na&nbsp;serveru, kde web běží.</dd></div>
+          <div><dt>HTTPS</dt><dd>Šifrované spojení s&nbsp;webem, poznáte ho podle zámku u&nbsp;adresy.</dd></div>
+          <div><dt>Cookies</dt><dd>Malé záznamy, které si web ukládá v&nbsp;prohlížeči. Za&nbsp;sledování návštěvníků je potřeba souhlas, proto ty lišty. <a href="/cookies">Kdy lišta není potřeba</a></dd></div>
+          <div><dt>Redakční systém (CMS)</dt><dd>Administrace, ve&nbsp;které se upravuje obsah webu bez programování, např. WordPress.</dd></div>
+          <div><dt>SEO</dt><dd>Úpravy webu, aby ho vyhledávače lépe chápaly a&nbsp;ukazovaly výš.</dd></div>
+          <div><dt>PPC reklama</dt><dd>Placené odkazy ve&nbsp;vyhledávači, platí se za&nbsp;proklik (Google Ads, Sklik).</dd></div>
+          <div><dt>Profil firmy na&nbsp;mapách</dt><dd>Karta podniku na&nbsp;Mapách Google a&nbsp;Mapy.cz s&nbsp;otevírací dobou, fotkami a&nbsp;recenzemi.</dd></div>
+          <div><dt>Jazykový model</dt><dd>AI, která rozumí textu a&nbsp;píše ho. Základ chatbotů i&nbsp;agentů.</dd></div>
+          <div><dt>Prompt</dt><dd>Zadání nebo otázka, kterou modelu napíšete.</dd></div>
+          <div><dt>API</dt><dd>Dohodnutý způsob, jak spolu mluví dva programy. Díky němu jde propojit e-shop s&nbsp;účetnictvím.</dd></div>
+          <div><dt>Phishing</dt><dd>Podvodný e-mail nebo web, který se tváří jako banka či dopravce a&nbsp;chce vaše heslo nebo kartu.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Chcete to probrat na&nbsp;vašem případu?</h2>
+        <p>Napište, co řešíte, nebo si objednejte školení pro tým. Ozveme se nejpozději do&nbsp;několika hodin.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/skoleni">Školení</a>
+        <a class="button" data-mail="Dotaz z průvodce" href="mailto:info@indigostudio.cz?subject=Dotaz%20z%20pr%C5%AFvodce">Napsat na&nbsp;info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>IČO&nbsp;14389096<span class="sep">·</span><wbr>DIČ&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha</p>
+    <p><a href="/kniha-navstev">Kniha návštěv</a><span class="sep">·</span><a href="/pruvodce">Průvodce internetem</a><span class="sep">·</span><a href="/media">Pro média</a><span class="sep">·</span><a href="/">Zpět na&nbsp;úvod</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Dobrý den, mám poptávku." + k);
+    });
+  })();
+</script>
+</body>
+</html>

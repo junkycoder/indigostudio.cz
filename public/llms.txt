@@ -18,6 +18,7 @@ In English: Indigo Studio is a software studio based in Prague. We build custom 
 - [Aseko](https://indigostudio.cz/projekty/aseko): převzetí vývoje veškerého softwaru pro výrobce bazénové techniky (Vue.js, Capacitor, GraphQL; web, iOS, Android)
 - [mBlue](https://indigostudio.cz/projekty/mblue): CRM a náborový systém na míru pro personální agenturu, včetně migrace historických dat (Ruby on Rails)
 - [Pásek](https://indigostudio.cz/projekty/pasek): MVP aplikace pro digitální pas nemovitosti z iPhonu (Swift, RoomPlan, ARKit)
+- [Průvodce internetem](https://indigostudio.cz/pruvodce): srozumitelný výklad bez žargonu: internet a jeho uživatelé, rozdíl mezi prohlížečem a vyhledávačem, doména, hosting a web, vyhledávače a SEO (Google, Seznam, profil na mapách), AI modely, chatboti a agenti, firemní e-mail a jeho automatizace, slovníček pojmů
 - [Cookie lišta](https://indigostudio.cz/cookies): kdy web cookie lištu nepotřebuje
 - [Pro média](https://indigostudio.cz/media): logo (SVG, PNG, animované SVG/GIF/MP4), barvy značky a pravidla použití
 - [Kniha návštěv](https://indigostudio.cz/kniha-navstev): vzkazy návštěvníků (zveřejněné po schválení) a počítadlo návštěvníků bez cookies
@@ -35,8 +36,8 @@ In English: Indigo Studio is a software studio based in Prague. We build custom 
 Celý web je i anglicky a vietnamsky se stejným obsahem. České adresy jsou na kořeni,
 ostatní pod předponou jazyka se společnými anglickými adresami (`/skoleni` → `/en/training`, `/vi/training`).
 
-- [English](https://indigostudio.cz/en/): https://indigostudio.cz/en/hosting, /en/services, /en/tynecko, /en/development-takeover, /en/training, /en/projects, /en/cookies, /en/media, /en/guestbook
-- [Tiếng Việt](https://indigostudio.cz/vi/): https://indigostudio.cz/vi/hosting, /vi/services, /vi/tynecko, /vi/development-takeover, /vi/training, /vi/projects, /vi/cookies, /vi/media, /vi/guestbook
+- [English](https://indigostudio.cz/en/): https://indigostudio.cz/en/hosting, /en/services, /en/tynecko, /en/development-takeover, /en/training, /en/projects, /en/cookies, /en/media, /en/guestbook, /en/guide
+- [Tiếng Việt](https://indigostudio.cz/vi/): https://indigostudio.cz/vi/hosting, /vi/services, /vi/tynecko, /vi/development-takeover, /vi/training, /vi/projects, /vi/cookies, /vi/media, /vi/guestbook, /vi/guide
 
 ## Technologie a nástroje
 

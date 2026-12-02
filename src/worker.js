@@ -37,6 +37,8 @@ const PAGES = {
   "/media": "/media",
   // kniha návštěv + počítadlo (src/kniha.js)
   "/kniha-navstev": "/guestbook",
+  // průvodce internetem: prohlížeč vs. vyhledávač, web, SEO, AI, e-mail
+  "/pruvodce": "/guide",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
   "/tynecko": "/tynecko",
 };

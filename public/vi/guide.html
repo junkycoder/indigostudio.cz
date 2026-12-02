@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Hướng dẫn về internet: trình duyệt, công cụ tìm kiếm, SEO, AI và e-mail | Indigo Studio</title>
+<meta name="description" content="Dễ hiểu và không dùng từ chuyên môn: internet là gì, khác biệt giữa trình duyệt và công cụ tìm kiếm, trang web hoạt động thế nào, SEO trên Google và Seznam, mô hình AI, chatbot, tác tử và tự động hóa e-mail.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/vi/guide">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/pruvodce">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/guide">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/guide">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/pruvodce">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Internet, trang web, công cụ tìm kiếm và AI một cách dễ hiểu">
+<meta property="og:description" content="Trình duyệt và công cụ tìm kiếm, tên miền và hosting, SEO, chatbot và tác tử AI, tự động hóa e-mail. Hướng dẫn không dùng từ chuyên môn từ Indigo Studio.">
+<meta property="og:url" content="https://indigostudio.cz/vi/guide">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Internet, trang web, công cụ tìm kiếm và AI một cách dễ hiểu">
+<meta name="twitter:description" content="Trình duyệt và công cụ tìm kiếm, tên miền và hosting, SEO, chatbot và tác tử AI, tự động hóa e-mail. Hướng dẫn không dùng từ chuyên môn từ Indigo Studio.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://indigostudio.cz/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hướng dẫn về internet",
+          "item": "https://indigostudio.cz/vi/guide"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Internet, trang web, công cụ tìm kiếm và AI một cách dễ hiểu",
+      "description": "Dễ hiểu và không dùng từ chuyên môn: internet là gì, khác biệt giữa trình duyệt và công cụ tìm kiếm, trang web hoạt động thế nào, SEO trên Google và Seznam, mô hình AI, chatbot, tác tử và tự động hóa e-mail.",
+      "inLanguage": "vi",
+      "url": "https://indigostudio.cz/vi/guide",
+      "datePublished": "2026-12-02",
+      "dateModified": "2026-12-02",
+      "author": {
+        "@id": "https://indigostudio.cz/#organization"
+      },
+      "publisher": {
+        "@id": "https://indigostudio.cz/#organization"
+      },
+      "about": [
+        "Internet",
+        "Trình duyệt web",
+        "Công cụ tìm kiếm",
+        "Trang web",
+        "SEO",
+        "Trí tuệ nhân tạo",
+        "E-mail"
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/vi/" aria-label="Indigo Studio s. r. o. — trang chủ">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Dịch vụ</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <h3>Phát triển</h3>
+              <a class="mega-link" href="/vi/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Phần mềm theo yêu cầu</span>
+                <span class="d">Ứng dụng web và di động, hệ thống nội bộ</span>
+              </a>
+              <a class="mega-link" href="/vi/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Tích hợp và tự động hóa</span>
+                <span class="d">Kết nối hệ thống, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/vi/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Tiếp quản phát triển</span>
+                <span class="d">Từ nhà cung cấp trước, đánh giá miễn phí</span>
+              </a>
+            </div>
+            <div class="mega-col">
+              <h3>Vận hành và hỗ trợ</h3>
+              <a class="mega-link" href="/vi/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting và vận hành</span>
+                <span class="d">Website, tên miền, email doanh nghiệp, bảo trì</span>
+              </a>
+              <a class="mega-link" href="/vi/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Website cho doanh nghiệp địa phương</span>
+                <span class="d">Chúng tôi chăm sóc, Quý khách gửi thay đổi qua email</span>
+              </a>
+              <a class="mega-link" href="/vi/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Đào tạo và tư vấn</span>
+                <span class="d">Claude Code và Codex, workshop cho doanh nghiệp</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Chúng tôi phản hồi trong vòng vài giờ.</span>
+            <a href="/vi/services">Tất cả dịch vụ trên một trang →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <a class="nav-link" href="/vi/projects">
+        Dự án và khách hàng
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Ngôn ngữ: </span>Tiếng Việt
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/pruvodce" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/guide" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/guide" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Đường dẫn điều hướng">
+      <a href="/vi/">Trang chủ</a><span class="sep">/</span><span aria-current="page">Hướng dẫn về internet</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Hướng dẫn về internet</p>
+      <h1>Internet, trang web, công cụ tìm kiếm và AI một cách dễ hiểu</h1>
+      <p class="lead">Trình duyệt là gì và công cụ tìm kiếm là gì, vì sao trang web nằm ở nơi khác với tên miền, làm sao để xuất hiện cao hơn trong kết quả tìm kiếm và trí tuệ nhân tạo ngày nay làm được những gì. Không dùng từ chuyên môn, khi cần thiết chúng tôi sẽ giải thích. Thời gian đọc khoảng mười lăm phút.</p>
+    </header>
+
+    <nav class="toc" aria-label="Mục lục">
+      <ol>
+        <li><a href="#internet"><span class="n">1</span>Internet và người dùng</a></li>
+        <li><a href="#prohlizec"><span class="n">2</span>Trình duyệt hay công cụ tìm kiếm?</a></li>
+        <li><a href="#web"><span class="n">3</span>Trang web</a></li>
+        <li><a href="#seo"><span class="n">4</span>Công cụ tìm kiếm và SEO</a></li>
+        <li><a href="#ai"><span class="n">5</span>AI: mô hình, chatbot và tác tử</a></li>
+        <li><a href="#email"><span class="n">6</span>E-mail và tự động hóa</a></li>
+        <li><a href="#slovnicek"><span class="n">7</span>Giải thích thuật ngữ</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <!-- 1 -->
+      <section class="chapter" id="internet" aria-labelledby="h-internet">
+        <p class="num">01</p>
+        <h2 id="h-internet">Internet và người dùng</h2>
+        <p>Internet là mạng lưới kết nối máy tính, điện thoại và máy chủ trên khắp thế giới. Bản thân nó không hiển thị gì, chỉ truyền dữ liệu. Nó giống như mạng lưới đường bộ: con đường tự nó không bán gì, nhưng dẫn đến mọi cửa hàng.</p>
+        <p>Trên mạng lưới đó có nhiều dịch vụ khác nhau: trang web, e-mail, gọi video, thanh toán bằng thẻ hay tin nhắn WhatsApp. Khi nói “có mặt trên internet”, người ta thường muốn nói đến việc có trang web, có hồ sơ trên bản đồ hoặc tài khoản mạng xã hội.</p>
+        <div class="facts">
+          <div class="fact"><strong>Ai dùng internet</strong><span>Tại Séc, phần lớn người trưởng thành dùng internet, và đa số chủ yếu dùng qua điện thoại. Vì vậy trang web của Quý khách trước hết phải hoạt động tốt trên điện thoại.</span></div>
+          <div class="fact"><strong>Mọi người tìm kiếm thế nào</strong><span>Khách hàng chưa biết Quý khách sẽ gõ vào công cụ tìm kiếm “kadeřnictví Benešov” (tiệm làm tóc ở Benešov) hoặc hỏi trợ lý AI. Ai không xuất hiện ở đó thì coi như không tồn tại.</span></div>
+          <div class="fact"><strong>Họ kiểm tra gì</strong><span>Giờ mở cửa, số điện thoại, giá cả, đánh giá và hình ảnh. Nếu thông tin thiếu hoặc không khớp, họ sẽ tìm nơi khác.</span></div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="chapter" id="prohlizec" aria-labelledby="h-prohlizec">
+        <p class="num">02</p>
+        <h2 id="h-prohlizec">Trình duyệt hay công cụ tìm kiếm?</h2>
+        <p>Đây là điều hay bị nhầm lẫn nhất, kể cả với những người dùng internet hằng ngày.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Trình duyệt <span>(browser)</span></h3>
+            <p>Chương trình trên máy tính hoặc điện thoại của Quý khách, dùng để xem các trang web. Nó là “cửa sổ nhìn ra internet”.</p>
+            <p class="ex">Chrome, Safari, Edge, Firefox, Opera</p>
+          </div>
+          <div class="cmp">
+            <h3>Công cụ tìm kiếm <span>(search engine)</span></h3>
+            <p>Một trang web chuyên tìm kiếm trong các trang web khác và trả về danh sách đường dẫn theo câu hỏi. Quý khách mở nó trong trình duyệt như mọi trang web khác.</p>
+            <p class="ex">Google, Seznam.cz (công cụ tìm kiếm của Séc), Bing, DuckDuckGo</p>
+          </div>
+        </div>
+        <figure class="mock" aria-label="Minh họa cửa sổ trình duyệt đang mở công cụ tìm kiếm">
+          <div class="mock-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="mock-url">seznam.cz</span>
+          </div>
+          <div class="mock-page">
+            <span class="mock-logo">Công cụ tìm kiếm</span>
+            <span class="mock-search">kadeřnictví Benešov</span>
+          </div>
+          <figcaption>
+            <span><b class="k1">Thanh trên cùng</b> thuộc về trình duyệt: đó là thanh địa chỉ, nơi gõ địa chỉ trang web.</span>
+            <span><b class="k2">Ô ở giữa</b> thuộc về công cụ tìm kiếm: đó là trang mà trình duyệt đang hiển thị.</span>
+          </figcaption>
+        </figure>
+        <p>Sự nhầm lẫn xảy ra vì trình duyệt ngày nay có thể tìm kiếm ngay từ thanh địa chỉ. Nếu Quý khách gõ “seznam” vào đó, trình duyệt sẽ gửi đến công cụ tìm kiếm mặc định của nó, thường là Google. Ngược lại, Seznam.cz cũng có trình duyệt riêng. Nhưng nguyên tắc vẫn vậy: <strong>trình duyệt là chương trình, công cụ tìm kiếm là trang web</strong>.</p>
+        <div class="tip">
+          <strong>Mẹo thực tế</strong>
+          <p>Nếu Quý khách biết địa chỉ, hãy gõ thẳng vào thanh địa chỉ, ví dụ <em>indigostudio.cz</em>. Cách này nhanh hơn và an toàn hơn so với tìm qua công cụ tìm kiếm, nơi phía trên thường là đường dẫn quảng cáo trả tiền và đôi khi cả trang giả mạo.</p>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section class="chapter" id="web" aria-labelledby="h-web">
+        <p class="num">03</p>
+        <h2 id="h-web">Trang web</h2>
+        <p>Một trang web gồm ba phần, được trả tiền và quản lý riêng. Nên phân biệt rõ, nhất là khi Quý khách đổi nhà cung cấp.</p>
+        <ol class="parts">
+          <li><h3>Tên miền</h3><p>Địa chỉ trang web, ví dụ <em>indigostudio.cz</em>. Được thuê theo năm tại nhà đăng ký tên miền. Tên miền luôn nên đứng tên Quý khách, không phải tên nhà cung cấp.</p></li>
+          <li><h3>Hosting</h3><p>Máy tính (máy chủ, server) nơi trang web chạy và trình duyệt tải về từ đó. Giống như mảnh đất mà ngôi nhà đứng trên đó.</p></li>
+          <li><h3>Trang web</h3><p>Bản thân các trang: nội dung chữ, hình ảnh, biểu mẫu. Có thể được viết thủ công, hoặc chạy trên hệ thống quản trị nội dung như WordPress.</p></li>
+        </ol>
+        <p>Tên miền có thể chuyển sang nhà đăng ký khác và trang web sang hosting khác mà khách truy cập không nhận ra điều gì. Ngoài ra, e-mail công ty cũng gắn với tên miền, vì vậy cần xử lý tên miền cẩn thận.</p>
+        <h3 class="sub">Điều gì làm nên một trang web tốt</h3>
+        <ul class="list">
+          <li><strong>Hoạt động tốt trên điện thoại.</strong> Phần lớn lượt truy cập đến từ điện thoại.</li>
+          <li><strong>Tải nhanh.</strong> Trang nào không tải xong trong vài giây, người ta sẽ đóng lại.</li>
+          <li><strong>Trả lời ngay.</strong> Quý khách cung cấp gì, ở đâu, giờ mở cửa và cách liên hệ.</li>
+          <li><strong>Luôn cập nhật.</strong> Giờ mở cửa cũ hay thực đơn đã bỏ còn gây hại hơn cả không có trang web.</li>
+          <li><strong>Có kết nối bảo mật.</strong> Biểu tượng ổ khóa cạnh địa chỉ (HTTPS) ngày nay là điều hiển nhiên, thiếu nó trình duyệt sẽ cảnh báo.</li>
+        </ul>
+        <p class="more-line">Chúng tôi có thể tiếp nhận và quản lý tên miền, hosting và e-mail. <a class="more" href="/vi/hosting">Dịch vụ hosting</a></p>
+      </section>
+
+      <!-- 4 -->
+      <section class="chapter" id="seo" aria-labelledby="h-seo">
+        <p class="num">04</p>
+        <h2 id="h-seo">Công cụ tìm kiếm và SEO</h2>
+        <p>Công cụ tìm kiếm có một robot liên tục đi qua các trang web, đọc và lưu chúng vào một kho chỉ mục khổng lồ. Khi Quý khách tìm kiếm, nó không lục tìm internet ngay lúc đó mà tìm trong kho chỉ mục của mình, rồi sắp xếp kết quả theo những gì nó cho là hữu ích nhất.</p>
+        <p>Tại Séc, mọi người chủ yếu tìm kiếm qua Google, một phần nhỏ hơn dùng Seznam.cz. Nên xuất hiện ở cả hai.</p>
+        <h3 class="sub">Ba loại kết quả</h3>
+        <ul class="list">
+          <li><strong>Đường dẫn trả tiền</strong> ở trên cùng, có ghi “Được tài trợ” (Sponzorováno) hoặc “Quảng cáo” (Reklama). Vị trí được mua theo mỗi lượt nhấp và kết thúc khi hết ngày đã trả tiền.</li>
+          <li><strong>Bản đồ</strong> với các doanh nghiệp xung quanh, với dịch vụ địa phương thường nằm ngay trên cùng. Thông tin lấy từ hồ sơ doanh nghiệp trên Google Maps và Mapy.cz (bản đồ của Séc), không phải từ trang web.</li>
+          <li><strong>Kết quả không trả tiền (tự nhiên)</strong> nằm bên dưới. Vị trí ở đây do chất lượng và mức độ hữu ích của trang web quyết định.</li>
+        </ul>
+        <h3 class="sub">SEO: cách lên cao hơn mà không mất tiền quảng cáo</h3>
+        <p>SEO (tối ưu hóa cho công cụ tìm kiếm) là những điều chỉnh giúp công cụ tìm kiếm hiểu trang web của Quý khách tốt hơn và hiển thị cao hơn. Không có mẹo nào hay vị trí số một được đảm bảo. Những điều sau thực sự có tác dụng:</p>
+        <ul class="list">
+          <li>Quý khách viết bằng những từ mà mọi người thực sự tìm kiếm, và mỗi dịch vụ có trang riêng.</li>
+          <li>Trang web nhanh, hoạt động tốt trên điện thoại và có tiêu đề, mô tả trang được điền đúng.</li>
+          <li>Hồ sơ trên Google Maps và Mapy.cz đầy đủ: giờ mở cửa kể cả ngày lễ, hình ảnh, trả lời đánh giá.</li>
+          <li>Các trang web khác dẫn đường đến Quý khách: xã, phường, nhà cung cấp, danh bạ, bản tin địa phương.</li>
+          <li>Nội dung luôn cập nhật. Công cụ tìm kiếm nhận ra khi có người chăm sóc trang web.</li>
+        </ul>
+        <div class="tip">
+          <strong>Cẩn thận với lời hứa</strong>
+          <p>Lời mời “lên vị trí số một trên Google trong một tuần” hầu như luôn là quảng cáo trả tiền đội lốt SEO, hoặc lừa đảo. Kết quả của SEO làm đúng cách thể hiện sau vài tuần đến vài tháng.</p>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section class="chapter" id="ai" aria-labelledby="h-ai">
+        <p class="num">05</p>
+        <h2 id="h-ai">AI: mô hình, chatbot và tác tử</h2>
+        <p>Ngày nay “trí tuệ nhân tạo” (AI) chủ yếu chỉ các mô hình ngôn ngữ. Đó là những chương trình đã học từ một lượng văn bản khổng lồ và dựa vào đó có thể viết, tóm tắt, dịch, trả lời câu hỏi và cả lập trình.</p>
+        <div class="layers">
+          <div class="layer"><h3>Mô hình (model)</h3><p>“Bộ não” đọc và viết văn bản. Tự nó không nằm ở đâu để dùng trực tiếp, được phát triển bởi các công ty như Anthropic, OpenAI hay Google.</p><p class="ex">Claude, GPT, Gemini</p></div>
+          <div class="layer"><h3>Chatbot</h3><p>Ứng dụng để Quý khách trò chuyện với mô hình. Quý khách hỏi, nó trả lời. Ngoài ra nó không tự làm gì thêm.</p><p class="ex">Claude.ai, ChatGPT, khung chat trên trang bán hàng</p></div>
+          <div class="layer"><h3>Tác tử (agent)</h3><p>Mô hình được phép dùng công cụ: mở trang web, đọc e-mail, điền bảng tính, ghi vào hệ thống. Nó tự hoàn thành công việc qua nhiều bước.</p><p class="ex">Trợ lý xử lý yêu cầu báo giá từ e-mail đến bản báo giá</p></div>
+        </div>
+        <h3 class="sub">AI làm tốt những gì</h3>
+        <ul class="list">
+          <li>Soạn nháp văn bản, e-mail hoặc câu trả lời đánh giá, sau đó người chỉ cần chỉnh sửa.</li>
+          <li>Lấy thông tin từ hóa đơn, đơn hàng và biểu mẫu.</li>
+          <li>Tóm tắt tài liệu dài và cuộc họp, dịch thuật.</li>
+          <li>Phân loại thư và câu hỏi đến theo người cần xử lý.</li>
+        </ul>
+        <h3 class="sub">Những điều cần lưu ý</h3>
+        <ul class="list">
+          <li><strong>Có thể bịa ra thông tin.</strong> Mô hình nói rất tự tin, kể cả khi sai. Số liệu, tên và điều luật cần được kiểm tra lại.</li>
+          <li><strong>Dữ liệu nhạy cảm.</strong> Không đưa thông tin cá nhân của khách hàng hay bí mật kinh doanh vào chatbot miễn phí. Các phiên bản dành cho doanh nghiệp có cam kết bảo vệ dữ liệu trong hợp đồng.</li>
+          <li><strong>Con người có tiếng nói cuối cùng.</strong> Khi tự động hóa, chúng tôi áp dụng nguyên tắc: AI chuẩn bị, con người xác nhận bằng một lần chạm. Không có gì được gửi đến khách hàng khi chưa có sự đồng ý của Quý khách.</li>
+        </ul>
+        <p>Ngày nay trợ lý AI cũng tìm kiếm thay cho con người. Khi ai đó hỏi “ở Týnec chỗ nào sửa xe đạp”, nó sẽ tổng hợp câu trả lời từ các trang web và bản đồ. Vì vậy, một trang web rõ ràng với thông tin cụ thể cũng giúp ích cả ở đây.</p>
+      </section>
+
+      <!-- 6 -->
+      <section class="chapter" id="email" aria-labelledby="h-email">
+        <p class="num">06</p>
+        <h2 id="h-email">E-mail và tự động hóa</h2>
+        <p>Địa chỉ công ty trên tên miền riêng, ví dụ <em>info@congtycuaban.cz</em>, tạo sự tin cậy hơn địa chỉ trên Seznam hay Gmail và vẫn là của Quý khách, kể cả khi Quý khách đổi nhà cung cấp hộp thư. Hộp thư khi đó chạy trên dịch vụ như Google Workspace, Microsoft 365 hoặc Seznam, còn tên miền chỉ xác định thư được gửi đến đâu.</p>
+        <p>Để thư của Quý khách không rơi vào thư rác (spam), tên miền cần được cài đặt ba bản ghi xác thực (SPF, DKIM và DMARC). Chúng cho các máy chủ khác biết ai được phép gửi thư thay mặt công ty Quý khách.</p>
+        <h3 class="sub">Có thể tự động hóa gì với e-mail</h3>
+        <div class="flow" aria-label="Ví dụ tự động hóa yêu cầu báo giá">
+          <div class="flow-step"><span>E-mail đến</span><small>yêu cầu báo giá, đơn hàng, hóa đơn</small></div>
+          <div class="flow-step"><span>Hệ thống tự đọc</span><small>nhận biết loại thư, lấy thông tin</small></div>
+          <div class="flow-step"><span>Chuẩn bị bước tiếp theo</span><small>ghi vào bảng tính, soạn nháp trả lời</small></div>
+          <div class="flow-step"><span>Quý khách xác nhận</span><small>một lần chạm, thư được gửi đi</small></div>
+        </div>
+        <ul class="list">
+          <li><strong>Quy tắc và bộ lọc</strong> ngay trong hộp thư: phân loại vào thư mục, chuyển tiếp cho đồng nghiệp, tự động trả lời khi đi nghỉ.</li>
+          <li><strong>Biểu mẫu trên trang web</strong> gửi thẳng đến đúng địa chỉ và đồng thời được ghi vào bảng tính.</li>
+          <li><strong>Kết nối với các hệ thống khác</strong>: hóa đơn từ e-mail vào kế toán, đơn hàng vào kho, lịch hẹn vào lịch.</li>
+          <li><strong>Trợ lý AI trong hộp thư</strong> nhận biết thư cần gì và soạn sẵn câu trả lời để Quý khách duyệt.</li>
+        </ul>
+        <p class="more-line">Chúng tôi sẽ cài đặt e-mail công ty và kết nối thư với các hệ thống của Quý khách. <a class="more" href="/vi/services#integrations">Kết nối và tự động hóa</a></p>
+      </section>
+
+      <!-- 7 -->
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">07</p>
+        <h2 id="h-slovnicek">Giải thích thuật ngữ</h2>
+        <dl class="glossary">
+          <div><dt>Thanh địa chỉ</dt><dd>Ô phía trên trong trình duyệt, nơi gõ địa chỉ trang web.</dd></div>
+          <div><dt>Tên miền (domain)</dt><dd>Địa chỉ trang web (<em>congty.cz</em>), được thuê theo năm. E-mail cũng gắn với nó.</dd></div>
+          <div><dt>DNS</dt><dd>“Danh bạ điện thoại” của internet: chuyển tên miền thành địa chỉ máy chủ và cho biết thư được gửi đến đâu.</dd></div>
+          <div><dt>Hosting</dt><dd>Thuê chỗ trên máy chủ, nơi trang web chạy.</dd></div>
+          <div><dt>HTTPS</dt><dd>Kết nối được mã hóa với trang web, nhận biết qua biểu tượng ổ khóa cạnh địa chỉ.</dd></div>
+          <div><dt>Cookies</dt><dd>Những bản ghi nhỏ mà trang web lưu trong trình duyệt. Muốn theo dõi khách truy cập thì cần có sự đồng ý, vì vậy mới có các thanh thông báo đó. <a href="/vi/cookies">Khi nào không cần thanh thông báo</a></dd></div>
+          <div><dt>Hệ thống quản trị nội dung (CMS)</dt><dd>Trang quản trị để sửa nội dung trang web mà không cần lập trình, ví dụ WordPress.</dd></div>
+          <div><dt>SEO</dt><dd>Điều chỉnh trang web để công cụ tìm kiếm hiểu rõ hơn và hiển thị cao hơn.</dd></div>
+          <div><dt>Quảng cáo PPC</dt><dd>Đường dẫn trả tiền trong công cụ tìm kiếm, trả tiền theo lượt nhấp (Google Ads, Sklik của Seznam).</dd></div>
+          <div><dt>Hồ sơ doanh nghiệp trên bản đồ</dt><dd>Thẻ thông tin của cơ sở kinh doanh trên Google Maps và Mapy.cz, có giờ mở cửa, hình ảnh và đánh giá.</dd></div>
+          <div><dt>Mô hình ngôn ngữ</dt><dd>AI hiểu và viết được văn bản. Là nền tảng của chatbot và tác tử.</dd></div>
+          <div><dt>Prompt</dt><dd>Yêu cầu hoặc câu hỏi mà Quý khách viết cho mô hình.</dd></div>
+          <div><dt>API</dt><dd>Cách thức đã thống nhất để hai chương trình trao đổi với nhau. Nhờ đó có thể kết nối cửa hàng trực tuyến với phần mềm kế toán.</dd></div>
+          <div><dt>Phishing</dt><dd>E-mail hoặc trang web lừa đảo, giả làm ngân hàng hay công ty vận chuyển để lấy mật khẩu hoặc thông tin thẻ của Quý khách.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Quý khách muốn trao đổi về trường hợp cụ thể của mình?</h2>
+        <p>Hãy cho chúng tôi biết Quý khách đang cần giải quyết điều gì, hoặc đặt khóa đào tạo cho đội ngũ. Chúng tôi sẽ phản hồi chậm nhất trong vòng vài giờ.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/vi/training">Đào tạo</a>
+        <a class="button" data-mail="Câu hỏi từ hướng dẫn" href="mailto:info@indigostudio.cz?subject=C%C3%A2u%20h%E1%BB%8Fi%20t%E1%BB%AB%20h%C6%B0%E1%BB%9Bng%20d%E1%BA%ABn">Viết cho info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha, Cộng hòa Séc</p>
+    <p><a href="/vi/guestbook">Sổ lưu bút</a><span class="sep">·</span><a href="/vi/guide">Hướng dẫn về internet</a><span class="sep">·</span><a href="/vi/media">Dành cho báo chí</a><span class="sep">·</span><a href="/vi/">Về trang chủ</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Xin chào, tôi muốn gửi yêu cầu báo giá." + k);
+    });
+  })();
+</script>
+</body>
+</html>
