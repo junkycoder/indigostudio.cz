@@ -85,6 +85,9 @@ Jedna stránka, žádný build step, žádné frameworky.
 - `public/mrtvy-internet.html` (`/en/dead-internet`, `/vi/dead-internet`) — článek (Daniel Hromada): historie
   internetu v Česku, teorie mrtvého internetu, renesance vlastních webů („ostrůvek“). Odkaz vede z průvodce
   (konec kapitoly 1), ne z patičky. Styly jako průvodce + časová osa `.timeline`.
+- `public/kariera.html` (`/en/careers`, `/vi/careers`) — otevřené pozice (obchodní partner na provizi 10 %,
+  smlouva o obchodním zastoupení); otevřeně vysvětluje, proč bez fixního platu. JSON-LD `JobPosting`
+  (`validThrough` hlídat). Odkaz „Kariéra“ v patičce všech stránek.
 - Menu „Naše služby" = panel ve dvou sloupcích (`<details class="nav-group mega">`), v každé
   stránce zvlášť mezi komentáři `MENU-SLUZBY:START/END`; liší se jen `aria-current="page"`
   u aktuální položky. Změna menu = stejná úprava ve všech stránkách daného jazyka.
