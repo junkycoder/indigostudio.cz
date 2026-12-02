@@ -39,6 +39,8 @@ const PAGES = {
   "/kniha-navstev": "/guestbook",
   // průvodce internetem: prohlížeč vs. vyhledávač, web, SEO, AI, e-mail
   "/pruvodce": "/guide",
+  // článek: mrtvý internet a vlastní ostrůvek (renesance osobních webů)
+  "/mrtvy-internet": "/dead-internet",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
   "/tynecko": "/tynecko",
 };

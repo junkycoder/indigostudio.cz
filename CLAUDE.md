@@ -82,6 +82,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   (internet, prohlížeč vs. vyhledávač, doména/hosting/web, SEO, AI modely/chatboti/agenti, e-mail
   a automatizace, slovníček); kotvy `#internet`, `#prohlizec`, `#web`, `#seo`, `#ai`, `#email`, `#slovnicek`
   jsou ve všech jazycích stejné. Není v menu služeb, odkaz je v patičce všech stránek.
+- `public/mrtvy-internet.html` (`/en/dead-internet`, `/vi/dead-internet`) — článek (Daniel Hromada): historie
+  internetu v Česku, teorie mrtvého internetu, renesance vlastních webů („ostrůvek“). Odkaz vede z průvodce
+  (konec kapitoly 1), ne z patičky. Styly jako průvodce + časová osa `.timeline`.
 - Menu „Naše služby" = panel ve dvou sloupcích (`<details class="nav-group mega">`), v každé
   stránce zvlášť mezi komentáři `MENU-SLUZBY:START/END`; liší se jen `aria-current="page"`
   u aktuální položky. Změna menu = stejná úprava ve všech stránkách daného jazyka.
