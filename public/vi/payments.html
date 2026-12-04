@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Cách nhận thanh toán: cổng thanh toán, QR, Apple Pay và trang thanh toán thuận tiện | Indigo Studio</title>
+<meta name="description" content="Doanh nghiệp tại Séc cần chuẩn bị gì để khách hàng thanh toán bằng thẻ, điện thoại hoặc mã QR, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/vi/payments">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/platby">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/payments">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/payments">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/platby">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Khách hàng thanh toán cho Quý khách như thế nào">
+<meta property="og:description" content="Cổng thanh toán, thanh toán QR, Apple Pay và Google Pay. Cần chuẩn bị gì, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu.">
+<meta property="og:url" content="https://indigostudio.cz/vi/payments">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Khách hàng thanh toán cho Quý khách như thế nào">
+<meta name="twitter:description" content="Cổng thanh toán, thanh toán QR, Apple Pay và Google Pay. Cần chuẩn bị gì, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://indigostudio.cz/vi/" },
+        { "@type": "ListItem", "position": 2, "name": "Nhận thanh toán", "item": "https://indigostudio.cz/vi/payments" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Khách hàng thanh toán cho Quý khách như thế nào",
+      "description": "Doanh nghiệp tại Séc cần chuẩn bị gì để khách hàng thanh toán bằng thẻ, điện thoại hoặc mã QR, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu.",
+      "inLanguage": "vi",
+      "url": "https://indigostudio.cz/vi/payments",
+      "datePublished": "2026-12-04",
+      "dateModified": "2026-12-04",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Cổng thanh toán", "Thanh toán QR", "Thanh toán tức thì", "Apple Pay", "Google Pay", "Thương mại điện tử", "Trang thanh toán"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/vi/" aria-label="Indigo Studio s. r. o. — trang chủ">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Dịch vụ</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <h3>Phát triển</h3>
+              <a class="mega-link" href="/vi/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Phần mềm theo yêu cầu</span>
+                <span class="d">Ứng dụng web và di động, hệ thống nội bộ</span>
+              </a>
+              <a class="mega-link" href="/vi/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Tích hợp và tự động hóa</span>
+                <span class="d">Kết nối hệ thống, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/vi/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Tiếp quản phát triển</span>
+                <span class="d">Từ nhà cung cấp trước, đánh giá miễn phí</span>
+              </a>
+            </div>
+            <div class="mega-col">
+              <h3>Vận hành và hỗ trợ</h3>
+              <a class="mega-link" href="/vi/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting và vận hành</span>
+                <span class="d">Website, tên miền, email doanh nghiệp, bảo trì</span>
+              </a>
+              <a class="mega-link" href="/vi/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Website cho doanh nghiệp địa phương</span>
+                <span class="d">Chúng tôi chăm sóc, Quý khách gửi thay đổi qua email</span>
+              </a>
+              <a class="mega-link" href="/vi/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Đào tạo và tư vấn</span>
+                <span class="d">Claude Code và Codex, workshop cho doanh nghiệp</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Chúng tôi phản hồi trong vòng vài giờ.</span>
+            <a href="/vi/services">Tất cả dịch vụ trên một trang →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Bài viết</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/vi/guide">Hướng dẫn về internet</a>
+          <a class="nav-menu-link" href="/vi/dead-internet">Internet đã chết</a>
+          <a class="nav-menu-link" href="/vi/payments" aria-current="page">Nhận thanh toán</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/vi/projects">
+        Dự án<span class="nav-more"> và khách hàng</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Ngôn ngữ: </span>Tiếng Việt
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/platby" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/payments" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/payments" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/vi/">Trang chủ</a><span class="sep">/</span><span aria-current="page">Nhận thanh toán</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Bài viết · 4 tháng 12, 2026</p>
+      <h1>Khách hàng thanh toán cho Quý khách như thế nào</h1>
+      <p class="lead">Mỗi khoản thanh toán có hai phía. Quý khách cần tiền về tài khoản an toàn và với chi phí thấp. Khách hàng cần thanh toán nhanh, theo cách quen thuộc và không phải qua những bước thừa. Bài viết đề cập cả hai: Quý khách cần chuẩn bị gì, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu. Nội dung mô tả tình hình tại Cộng hòa Séc.</p>
+      <p class="byline">Daniel Hromada, Indigo Studio · đọc trong mười hai phút</p>
+    </header>
+
+    <nav class="toc" aria-label="Mục lục">
+      <ol>
+        <li><a href="#jak-se-plati"><span class="n">1</span>Người Séc thanh toán ra sao</a></li>
+        <li><a href="#moznosti"><span class="n">2</span>Sáu cách nhận tiền</a></li>
+        <li><a href="#co-zvolit"><span class="n">3</span>Nên chọn gì</a></li>
+        <li><a href="#postup"><span class="n">4</span>Các bước chuẩn bị</a></li>
+        <li><a href="#cena"><span class="n">5</span>Chi phí</a></li>
+        <li><a href="#pokladna"><span class="n">6</span>Trang thanh toán từ phía khách hàng</a></li>
+        <li><a href="#pravidla"><span class="n">7</span>Quy định và thay đổi năm 2027</a></li>
+        <li><a href="#slovnicek"><span class="n">8</span>Thuật ngữ</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <section class="chapter" id="jak-se-plati" aria-labelledby="h-plati">
+        <p class="num">01</p>
+        <h2 id="h-plati">Người Séc thanh toán ra sao</h2>
+        <p>Vài năm gần đây, cách thanh toán đã thay đổi nhiều hơn cả thập kỷ trước đó. Thanh toán khi nhận hàng và tiền mặt đang giảm, điện thoại thay thế ví tiền, còn chuyển khoản giữa các ngân hàng đến nơi chỉ sau vài giây. Nếu chỉ cho phép chuyển khoản theo số tài khoản gửi qua e-mail, Quý khách đang bắt khách hàng làm việc mà ngày nay chỉ cần một lần chạm.</p>
+        <div class="facts">
+          <div class="fact"><strong>48 %</strong><span>người mua hàng trực tuyến đã thanh toán bằng thẻ trên web vào tháng 9 năm 2026. Đây là cách phổ biến nhất.</span></div>
+          <div class="fact"><strong>25 % và 16 %</strong><span>đã dùng Google Pay và Apple Pay. Đầu năm 2024 con số này là 13 % và 12 %.</span></div>
+          <div class="fact"><strong>32 %</strong><span>vẫn thanh toán khi nhận hàng ít nhất một lần, nhưng chỉ 13 % coi đó là cách thanh toán thường dùng nhất.</span></div>
+          <div class="fact"><strong>3 giây</strong><span>là thời gian trung bình của một khoản thanh toán tức thì giữa các ngân hàng Séc. Hơn 45 % mọi giao dịch chuyển khoản đã đi theo cách này.</span></div>
+          <div class="fact"><strong>60 %</strong><span>đơn hàng trực tuyến được đặt trên điện thoại. Trang thanh toán khó điền trên điện thoại sẽ bán được ít hơn.</span></div>
+          <div class="fact"><strong>1 trên 5</strong><span>doanh nghiệp nhỏ nhận thanh toán bằng mã QR tại cửa hàng. 98 % trong số đó hài lòng.</span></div>
+        </div>
+        <p class="src">Nguồn: <a href="https://data.apek.cz/mesicni-vyvoj" rel="noopener">khảo sát APEK</a> (2024–2026), <a href="https://www.ceska-ecommerce.cz/" rel="noopener">Thương mại điện tử Séc 2025</a>, <a href="https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Okamzite-platby-CNB-setri-podnikatelum-cas-i-penize-QR-kod-vmiste-prodeje-presto-zatim-vyuziva-jen-petina-znich" rel="noopener">Ngân hàng Quốc gia Séc</a> (tháng 4 năm 2026), <a href="https://www.ceskenoviny.cz/zpravy/2560749" rel="noopener">Upgates</a> (2024). Tỷ lệ của APEK không cộng lại thành 100 %, vì một người có thể dùng nhiều cách trong một tháng.</p>
+      </section>
+
+      <section class="chapter" id="moznosti" aria-labelledby="h-moznosti">
+        <p class="num">02</p>
+        <h2 id="h-moznosti">Sáu cách nhận tiền</h2>
+        <p>Quý khách không cần cửa hàng trực tuyến để nhận thanh toán bằng thẻ, và không cần máy POS để nhận thẻ tại chỗ. Phần lớn doanh nghiệp chỉ cần kết hợp hai hoặc ba cách sau.</p>
+        <ol class="parts parts-2">
+          <li><h3>Mã QR trên hóa đơn</h3><p>Khách hàng quét mã trong ứng dụng ngân hàng, số tiền, số tài khoản và mã thanh toán tự điền. Tiền thường đến sau vài giây. Không mất phí, phần mềm lập hóa đơn tự thêm mã QR.</p></li>
+          <li><h3>Cổng thanh toán</h3><p>Dịch vụ nhận thanh toán bằng thẻ, Apple Pay, Google Pay hoặc nút ngân hàng trên website và chuyển tiền vào tài khoản của Quý khách, thường vào ngày làm việc tiếp theo. Quý khách không bao giờ thấy hay lưu thông tin thẻ.</p></li>
+          <li><h3>Liên kết thanh toán</h3><p>Cổng thanh toán không cần cửa hàng trực tuyến. Quý khách gửi liên kết qua e-mail, SMS hoặc WhatsApp, khách hàng thanh toán thuận tiện như khi mua hàng online. Phù hợp cho tiền đặt cọc, đặt lịch, khóa học và dịch vụ.</p></li>
+          <li><h3>Máy POS hoặc điện thoại làm máy POS</h3><p>Tại cửa hàng, tại nhà khách hàng hay ở chợ. Ngày nay chỉ cần iPhone hoặc điện thoại Android: khách hàng chạm thẻ hoặc đồng hồ vào máy, không cần thiết bị riêng.</p></li>
+          <li><h3>Mã QR tại quầy</h3><p>Thanh toán tức thì từ ngân hàng của khách hàng vào tài khoản của Quý khách. Quý khách không mất phí thẻ, khách hàng không cần thẻ. Tuy nhiên khách hàng phải mở ứng dụng ngân hàng, nên chậm hơn chạm thẻ.</p></li>
+          <li><h3>Trả sau và thanh toán khi nhận hàng</h3><p>Khách hàng trả tiền khi nhận hàng hoặc sau vài tuần (Twisto, Skip Pay, Klarna và các dịch vụ khác). Đắt hơn và chậm hơn với Quý khách, nhưng một số người sẽ không mua nếu thiếu các lựa chọn này.</p></li>
+        </ol>
+      </section>
+
+      <section class="chapter" id="co-zvolit" aria-labelledby="h-zvolit">
+        <p class="num">03</p>
+        <h2 id="h-zvolit">Nên chọn gì theo loại hình kinh doanh</h2>
+        <ul class="list">
+          <li><strong>Dịch vụ thu tiền theo hóa đơn</strong> (thợ, tư vấn, agency): mã QR trên mọi hóa đơn. Khách muốn trả bằng thẻ sẽ nhận liên kết thanh toán. Một số phần mềm hóa đơn có thể kết nối trực tiếp với cổng thanh toán và tự đánh dấu hóa đơn đã thanh toán.</li>
+          <li><strong>Cửa hàng trực tuyến nhỏ trên nền tảng có sẵn</strong> (Shoptet, Upgates, WooCommerce): cổng thanh toán mà nền tảng hỗ trợ qua tiện ích bổ sung. Hãy bật Apple Pay, Google Pay và chuyển khoản qua mã QR hoặc nút ngân hàng.</li>
+          <li><strong>Website hoặc ứng dụng thiết kế riêng</strong>: cổng thanh toán kết nối qua API, ví dụ GoPay, Comgate, ThePay hoặc Stripe. Khách hàng thanh toán trên trang của cổng thanh toán hoặc trong cửa sổ của cổng trên website, không bao giờ trong biểu mẫu thẻ tự làm.</li>
+          <li><strong>Cửa hàng</strong> (quán cà phê, tiệm nail, cửa hàng): máy POS hoặc điện thoại làm máy POS, kèm mã QR tại quầy. Từ tháng 1 năm 2027 cần chuẩn bị cho việc khai báo doanh thu, kể cả thanh toán bằng thẻ (chương 7).</li>
+          <li><strong>Gói đăng ký và thanh toán định kỳ</strong>: cổng thanh toán hỗ trợ thanh toán định kỳ. Khách hàng xác minh thẻ một lần, các lần sau tự động.</li>
+          <li><strong>Bán hàng ra nước ngoài</strong>: cổng thanh toán hỗ trợ ngoại tệ và các phương thức phổ biến ở từng nước. Ở đây các nhà cung cấp quốc tế có lợi thế.</li>
+        </ul>
+        <div class="tip">
+          <strong>Cổng của ngân hàng hay cổng độc lập?</strong>
+          <p>Ngân hàng có cổng thanh toán riêng, thường với tỷ lệ phí thấp, nhưng thường chỉ khi có tài khoản tại ngân hàng đó và ít phương thức hơn. Cổng độc lập (GoPay, Comgate, ThePay và các cổng khác) hoạt động với tài khoản ở bất kỳ ngân hàng nào, có tiện ích cho các nền tảng phổ biến và ngoài thẻ còn hỗ trợ chuyển khoản, QR và trả sau.</p>
+        </div>
+      </section>
+
+      <section class="chapter" id="postup" aria-labelledby="h-postup">
+        <p class="num">04</p>
+        <h2 id="h-postup">Quý khách cần chuẩn bị gì, từng bước</h2>
+        <p>Với một website thông thường, từ lúc quyết định đến khoản thanh toán đầu tiên thường mất một đến hai tuần. Thời gian chủ yếu dành cho việc cổng thanh toán phê duyệt, phần kết nối kỹ thuật thường nhanh hơn.</p>
+        <div class="flow" aria-label="Các bước triển khai thanh toán">
+          <div class="flow-step"><span>Chuẩn bị website</span><small>thông tin liên hệ, mã số doanh nghiệp và địa chỉ, điều khoản, quy định khiếu nại, chính sách bảo mật, giá, kết nối bảo mật</small></div>
+          <div class="flow-step"><span>Chọn nhà cung cấp</span><small>so sánh tổng chi phí theo doanh thu của Quý khách, không chỉ tỷ lệ phần trăm</small></div>
+          <div class="flow-step"><span>Hợp đồng và giấy tờ</span><small>giấy tờ tùy thân, xác nhận tài khoản, chủ sở hữu thực, khoản thanh toán xác minh</small></div>
+          <div class="flow-step"><span>Kết nối</span><small>tiện ích trên nền tảng vài giờ, website riêng vài ngày, liên kết vài phút</small></div>
+          <div class="flow-step"><span>Apple Pay và Google Pay</span><small>bật trong cổng thanh toán; với Apple Pay cần xác minh tên miền bằng một tệp trên website</small></div>
+          <div class="flow-step"><span>Chạy thử</span><small>thanh toán thành công, bị từ chối, bị hủy, hoàn tiền</small></div>
+          <div class="flow-step"><span>Chạy chính thức</span><small>khóa truy cập thật, logo thẻ và phương thức thanh toán trên website</small></div>
+          <div class="flow-step"><span>Kế toán</span><small>ghi doanh thu đầy đủ, phí là chi phí, đối chiếu tiền về với bảng kê của cổng</small></div>
+        </div>
+        <p>Vì sao cổng thanh toán yêu cầu nhiều giấy tờ? Theo luật phòng chống rửa tiền, tổ chức thanh toán phải biết rõ đối tác của mình, và họ chịu trách nhiệm trước các tổ chức thẻ về những gì người bán của họ bán. Vì vậy họ kiểm tra cả website: nếu thiếu điều khoản hoặc thông tin liên hệ, hồ sơ sẽ không được duyệt.</p>
+        <h3 class="sub">Những lỗi thường gặp nhất</h3>
+        <ul class="list">
+          <li><strong>Website chưa hoàn thiện.</strong> Thiếu điều khoản, quy định khiếu nại và thông tin liên hệ thì cổng thanh toán không kích hoạt.</li>
+          <li><strong>Thông tin không khớp.</strong> Ngành nghề đăng ký không khớp với hàng hóa bán ra, hoặc thông tin chủ sở hữu thực chưa được cập nhật.</li>
+          <li><strong>Apple Pay không hiển thị.</strong> Tệp xác minh trên website không truy cập được hoặc nằm trên tên miền khác với nơi khách thanh toán.</li>
+          <li><strong>Ghi sổ sai tiền về.</strong> Cổng thanh toán chuyển tiền đã trừ phí. Nếu chỉ ghi số tiền về tài khoản, doanh thu trong sổ sách sẽ thấp hơn thực tế.</li>
+          <li><strong>Ưu đãi ban đầu kết thúc.</strong> Giá ưu đãi thường kéo dài nửa năm đến một năm, sau đó tự chuyển sang gói khác. Hãy kiểm tra trước là gói nào.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="cena" aria-labelledby="h-cena">
+        <p class="num">05</p>
+        <h2 id="h-cena">Chi phí</h2>
+        <p>Sau khi hết ưu đãi, cổng thanh toán của Séc thu khoảng <strong>1 % mỗi giao dịch</strong> với thẻ thông thường của Séc. Một đơn hàng 1 000 Kč khiến Quý khách tốn khoảng 10 Kč. Ngân hàng có mức phí còn thấp hơn, nhưng phần lớn chỉ khi có tài khoản tại đó. Điều quan trọng là tổng chi phí, không chỉ tỷ lệ phần trăm:</p>
+        <ul class="list">
+          <li><strong>Phí hằng tháng.</strong> Khi doanh thu thấp, một số cổng thu khoảng 80 đến 140 Kč mỗi tháng.</li>
+          <li><strong>Thẻ doanh nghiệp và thẻ nước ngoài</strong> đắt hơn, khoảng 2 đến 3,5 %.</li>
+          <li><strong>Tranh chấp thanh toán.</strong> Khi khách hàng khiếu nại giao dịch với ngân hàng của họ, cổng thu phí khoảng 500 đến 1 000 Kč bất kể số tiền.</li>
+          <li><strong>Hoàn tiền và chuyển tiền về</strong> tốn vài Kč hoặc miễn phí, tùy nhà cung cấp.</li>
+          <li><strong>Chuyển khoản qua QR</strong> miễn phí cho cả Quý khách và khách hàng. Vì vậy nên cung cấp song song với thẻ.</li>
+          <li><strong>Ưu đãi ban đầu.</strong> Đến tháng 3 năm 2028, chương trình Česko platí kartou cung cấp máy POS hoặc cổng thanh toán miễn phí tới một năm, trong giới hạn doanh thu, tại các nhà cung cấp tham gia.</li>
+        </ul>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Cổng của Séc <span>khoảng 1 %</span></h3>
+            <p>Doanh thu 100 000 Kč mỗi tháng, một trăm giao dịch 1 000 Kč: phí khoảng 1 000 Kč.</p>
+          </div>
+          <div class="cmp">
+            <h3>Cổng quốc tế <span>1,5 % + 6,50 Kč mỗi giao dịch</span></h3>
+            <p>Cùng doanh thu: khoảng 2 150 Kč. Đáng dùng nếu Quý khách bán ra nước ngoài hoặc cần gói đăng ký nâng cao.</p>
+          </div>
+        </div>
+        <p class="src">Giá theo bảng giá công bố của GoPay, Comgate, ThePay, Fio và Stripe ngày 4/12/2026, chưa gồm VAT. Bảng giá có thể thay đổi, hãy kiểm tra trước khi ký.</p>
+      </section>
+
+      <section class="chapter" id="pokladna" aria-labelledby="h-pokladna">
+        <p class="num">06</p>
+        <h2 id="h-pokladna">Trang thanh toán từ phía khách hàng</h2>
+        <p>Bây giờ là phía bên kia. Khách hàng đã quyết định mua. Mỗi bước giữa quyết định đó và lúc thanh toán là một cơ hội để họ đổi ý, hoãn lại hoặc bị một thông báo trên điện thoại làm xao nhãng. Trung bình, người mua bỏ dở <strong>bảy trên mười giỏ hàng</strong>. Một phần chỉ đang so sánh, nhưng phần lớn bị chính trang thanh toán đẩy đi:</p>
+        <ul class="list">
+          <li><strong>40 %</strong> rời đi vì chi phí bất ngờ, ví dụ phí vận chuyển, chỉ hiện ở bước cuối.</li>
+          <li><strong>19 %</strong> không đủ tin tưởng website để nhập thẻ.</li>
+          <li><strong>18 %</strong> ngại vì bắt buộc đăng ký tài khoản.</li>
+          <li><strong>17 %</strong> bỏ cuộc vì trang thanh toán quá dài hoặc phức tạp.</li>
+          <li><strong>9 %</strong> không tìm thấy phương thức thanh toán mình muốn.</li>
+        </ul>
+
+        <h3 class="sub">Apple Pay và Google Pay: cách thanh toán nhanh nhất</h3>
+        <p>Thẻ đã lưu sẵn trong điện thoại. Khách hàng bấm nút, xác nhận bằng khuôn mặt hoặc vân tay là xong. Không phải tìm ví, không phải gõ mười sáu chữ số, không phải chờ SMS từ ngân hàng. Điện thoại đảm nhận việc xác minh mà bình thường cần ứng dụng ngân hàng. Khi mua trên điện thoại, nơi phần lớn đơn hàng đến từ đó, khác biệt là hai lần chạm so với một phút gõ số.</p>
+        <p>Theo dữ liệu của cổng thanh toán Stripe, khách hàng thanh toán bằng Apple Pay hoặc Google Pay nhanh hơn khoảng <strong>ba lần</strong>, và những người bán đã thêm Apple Pay có số đơn hoàn tất tăng <strong>22 %</strong>. Đây là số liệu của chính nhà cung cấp, nhưng xu hướng rất rõ ràng.</p>
+        <p>Tốc độ quan trọng hơn ta tưởng. Nhiều đơn hàng xuất phát từ mong muốn trong khoảnh khắc. Khi thanh toán chỉ cần hai lần chạm, đơn hàng hoàn tất trước khi khách kịp cân nhắc mọi điều được và mất, mở trang so sánh giá hay đặt điện thoại xuống. Nghiên cứu của Đại học North Carolina cho thấy sau khi bắt đầu thanh toán bằng điện thoại, mọi người chi tiêu bằng thẻ nhiều hơn khoảng 9 %.</p>
+
+        <figure class="paymock" aria-label="Ví dụ trang thanh toán">
+          <div class="paymock-box">
+            <div class="paymock-total"><span>Tổng cộng kèm vận chuyển</span><b>1 290 Kč</b></div>
+            <div class="paymock-express">
+              <span class="pm-btn pm-apple">Apple&nbsp;Pay</span>
+              <span class="pm-btn pm-google">Google&nbsp;Pay</span>
+            </div>
+            <div class="paymock-or"><span>hoặc thanh toán cách khác</span></div>
+            <ul class="paymock-list">
+              <li class="on"><i></i>Thẻ</li>
+              <li><i></i>Chuyển khoản (mã QR)</li>
+              <li><i></i>Trả sau</li>
+              <li><i></i>Thanh toán khi nhận hàng</li>
+            </ul>
+            <span class="pm-pay">Thanh toán 1 290 Kč</span>
+          </div>
+          <figcaption>Thanh toán nhanh ở trên cùng, điện thoại hiển thị loại mà khách hàng có. Tổng tiền hiển thị ngay từ đầu. Các cách khác là lựa chọn hiển thị rõ, cách phổ biến nhất được chọn sẵn, nút bấm nói rõ điều sẽ xảy ra.</figcaption>
+        </figure>
+
+        <h3 class="sub">Cách xây dựng trang thanh toán</h3>
+        <ul class="list">
+          <li><strong>Thanh toán nhanh lên đầu.</strong> Apple Pay và Google Pay nên ở đầu trang thanh toán, tốt nhất là ngay trong giỏ hàng hoặc trang sản phẩm. Khách hàng sẽ thấy loại mà thiết bị của họ hỗ trợ.</li>
+          <li><strong>Mua không cần đăng ký.</strong> Chỉ đề nghị tạo tài khoản sau khi thanh toán, bằng một lần chạm.</li>
+          <li><strong>Tổng giá ngay từ đầu.</strong> Phí vận chuyển và mọi khoản phí phải hiển thị trước bước cuối cùng.</li>
+          <li><strong>Ba đến năm cách là đủ.</strong> Thẻ kèm Apple Pay và Google Pay, chuyển khoản qua QR hoặc nút ngân hàng, và tùy mặt hàng là trả sau hoặc thanh toán khi nhận hàng. Mỗi lựa chọn thêm chỉ khiến khách đọc lâu hơn.</li>
+          <li><strong>Lựa chọn hiển thị rõ, không dùng danh sách thả xuống.</strong> Chọn sẵn cách phổ biến nhất.</li>
+          <li><strong>Nút bấm nói rõ điều sẽ xảy ra.</strong> „Thanh toán 1 290 Kč“ hoặc „Tiếp tục đến ngân hàng“, không phải „Gửi“ chung chung.</li>
+          <li><strong>Khi thanh toán không thành công,</strong> cho khách thử cách khác mà không mất giỏ hàng, và gửi họ liên kết để hoàn tất sau.</li>
+          <li><strong>Biểu mẫu cho điện thoại.</strong> Ô nhập lớn, bàn phím phù hợp cho số và e-mail, tự động điền địa chỉ.</li>
+        </ul>
+        <div class="tip">
+          <strong>Thanh toán thuận tiện không có nghĩa là thúc ép</strong>
+          <p>Một doanh nghiệp trung thực không cần thuyết phục khách hàng. Chỉ cần không đặt những rào cản không liên quan đến quyết định của họ. Trả hàng dễ dàng cũng là một phần của mua hàng dễ dàng, giống như thanh toán nhanh.</p>
+        </div>
+        <p class="src">Nguồn: <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a> (2026, dữ liệu toàn cầu), <a href="https://stripe.com/blog/testing-the-conversion-impact-of-50-plus-global-payment-methods" rel="noopener">Stripe</a> (số liệu nhà cung cấp), <a href="https://www.npr.org/2024/04/07/1241841908/apple-pay-phone-credit-spending-frictionless-payments" rel="noopener">NPR về nghiên cứu UNC</a> (2024).</p>
+      </section>
+
+      <section class="chapter" id="pravidla" aria-labelledby="h-pravidla">
+        <p class="num">07</p>
+        <h2 id="h-pravidla">Quy định hiện hành và những thay đổi năm 2027</h2>
+        <ul class="list">
+          <li><strong>Xác minh thanh toán.</strong> Khách hàng xác nhận thanh toán thẻ trực tuyến trong ứng dụng ngân hàng (3-D Secure). Nếu giao dịch đã được xác minh mà sau đó khách nói không phải mình trả, thiệt hại thường do ngân hàng chịu, không phải Quý khách.</li>
+          <li><strong>Để thông tin thẻ cho cổng thanh toán.</strong> Khi chuyển hướng sang trang của cổng hoặc dùng cửa sổ của cổng trên website, Quý khách chỉ cần điền một bảng câu hỏi bảo mật ngắn. Biểu mẫu thẻ tự làm đồng nghĩa với hàng chục yêu cầu và kiểm tra định kỳ.</li>
+          <li><strong>Cấm thu phụ phí thẻ.</strong> Quý khách không được thu thêm tiền khi khách thanh toán bằng thẻ tiêu dùng thông thường.</li>
+          <li><strong>Hoàn tiền.</strong> Khi khách hàng hủy hợp đồng, hãy hoàn tiền trong vòng 14 ngày bằng chính cách họ đã thanh toán. Qua cổng thanh toán chỉ cần một cú bấm.</li>
+          <li><strong>Nút hủy hợp đồng.</strong> Từ ngày 1/1/2027, cửa hàng và dịch vụ trực tuyến phải có nút hiển thị rõ để khách hàng hủy hợp đồng dễ dàng như khi mua.</li>
+          <li><strong>Khai báo doanh thu (EET 2.0) từ tháng 1 năm 2027.</strong> Các khoản thanh toán trực tiếp tại cơ sở kinh doanh phải khai báo, nay gồm cả thẻ và mã QR. Thanh toán từ xa qua cổng hoặc chuyển khoản tại nhà không cần khai báo. Chi tiết tại <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" rel="noopener">eet.gov.cz</a>.</li>
+          <li><strong>Trả sau từ tháng 2 năm 2027.</strong> Quy định mới về tín dụng tiêu dùng: nhà cung cấp phải kiểm tra khả năng trả nợ của khách. Vì vậy lần mua trả sau đầu tiên có thể lâu hơn một chút.</li>
+          <li><strong>VAT với cổng nước ngoài.</strong> Nhà cung cấp nước ngoài xuất hóa đơn phí không kèm VAT của Séc. Người nộp VAT phải tự kê khai, và cả người không nộp VAT cũng có thể phải đăng ký VAT. Hãy hỏi kế toán trước khi chạy chính thức.</li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">08</p>
+        <h2 id="h-slovnicek">Thuật ngữ</h2>
+        <dl class="glossary">
+          <div><dt>Cổng thanh toán</dt><dd>Dịch vụ nhận thanh toán bằng thẻ hoặc qua ngân hàng trên website và chuyển tiền vào tài khoản người bán.</dd></div>
+          <div><dt>Liên kết thanh toán</dt><dd>Liên kết thanh toán một số tiền cụ thể mà Quý khách gửi cho khách hàng. Hoạt động không cần cửa hàng trực tuyến.</dd></div>
+          <div><dt>Thanh toán tức thì</dt><dd>Chuyển khoản giữa các ngân hàng Séc đến nơi trong vài giây, cả ban đêm và cuối tuần.</dd></div>
+          <div><dt>Thanh toán QR</dt><dd>Mã chứa thông tin chuyển khoản. Khách quét trong ứng dụng ngân hàng, không phải gõ gì.</dd></div>
+          <div><dt>Apple Pay và Google Pay</dt><dd>Thẻ lưu trong điện thoại hoặc đồng hồ. Thanh toán bằng một lần chạm, xác nhận bằng khuôn mặt hoặc vân tay.</dd></div>
+          <div><dt>Xác minh thanh toán (3-D Secure)</dt><dd>Xác nhận thanh toán thẻ trực tuyến trong ứng dụng ngân hàng hoặc bằng mã. Bảo vệ khỏi việc lạm dụng thẻ.</dd></div>
+          <div><dt>Tranh chấp thanh toán</dt><dd>Khách hàng khiếu nại giao dịch với ngân hàng của họ. Tiền sẽ được hoàn lại, trừ khi người bán chứng minh mình đúng.</dd></div>
+          <div><dt>Điện thoại làm máy POS</dt><dd>Ứng dụng giúp điện thoại nhận thanh toán thẻ bằng cách chạm. Không cần thiết bị riêng.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Quý khách muốn nhận thanh toán trên website?</h2>
+        <p>Chúng tôi sẽ chọn cổng thanh toán phù hợp với việc kinh doanh của Quý khách, kết nối, bật Apple Pay và Google Pay và thiết lập trang thanh toán để đơn hàng thành công ngay lần đầu.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/vi/services#custom">Phần mềm theo yêu cầu</a>
+        <a class="button" data-mail="Thanh toán trên website" href="mailto:info@indigostudio.cz?subject=Thanh%20to%C3%A1n%20tr%C3%AAn%20website">Viết thư đến info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha, Cộng hòa Séc</p>
+    <p><a href="/vi/guestbook">Sổ lưu bút</a><span class="sep">·</span><a href="/vi/guide">Hướng dẫn về internet</a><span class="sep">·</span><a href="/vi/dead-internet">Internet đã chết</a><span class="sep">·</span><a href="/vi/payments" aria-current="page">Nhận thanh toán</a><span class="sep">·</span><a href="/vi/careers">Tuyển dụng</a><span class="sep">·</span><a href="/vi/media">Dành cho báo chí</a><span class="sep">·</span><a href="/vi/">Về trang chủ</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Xin chào, tôi muốn gửi yêu cầu báo giá." + k);
+    });
+  })();
+</script>
+</body>
+</html>

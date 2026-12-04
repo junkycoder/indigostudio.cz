@@ -41,6 +41,8 @@ const PAGES = {
   "/pruvodce": "/guide",
   // článek: mrtvý internet a vlastní ostrůvek (renesance osobních webů)
   "/mrtvy-internet": "/dead-internet",
+  // článek: jak přijímat platby (brány, QR, Apple Pay, pokladna)
+  "/platby": "/payments",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
