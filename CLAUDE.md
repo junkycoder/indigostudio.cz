@@ -104,6 +104,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   v každé stránce mezi komentáři `MENU-CLANKY:START/END`; nový článek = řádek ve všech stránkách daného jazyka.
   Pod 420 px se z „Projekty a reference" schová `.nav-more`, aby se menu vešlo na jeden řádek.
   V patičce je mrtvý internet česky záměrně jako „Mrtvej Internet" (přání zadavatele).
+- Kopie hlavičky (menu služeb, článků, projekty, jazyk) a patičky je i na Záznamu práce (`log.indg.cz`,
+  repo `~/zaznam-prace`, `public/index.html` a `public/en/index.html`, odkazy absolutní na indigostudio.cz,
+  jen cs/en). Změna menu nebo patičky = stejná úprava i tam.
 - `public/nav.js` — zavírá rozbalovací nabídky (služby, jazyk) kliknutím mimo a Escapem,
   bez skriptu fungují dál
 - `public/cursors.js` — kurzory jen nad kartami: klasická šipka / ruka s kulatým odznakem
