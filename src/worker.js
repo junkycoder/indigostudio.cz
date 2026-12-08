@@ -45,6 +45,8 @@ const PAGES = {
   "/platby": "/payments",
   // článek: co je to PRD (zadání softwaru v době AI)
   "/prd": "/prd",
+  // článek: jak posílat zboží (Česko, EU, USA, svět)
+  "/doprava": "/shipping",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026

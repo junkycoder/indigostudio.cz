@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Jak posílat zboží zákazníkům: Česko, EU, USA a svět | Indigo Studio</title>
+<meta name="description" content="Box, výdejní místo, nebo kurýr? Kolik stojí doprava, jak nastavit dobírku a vratky a co zařídit při posílání do EU, USA a do světa: obaly, DPH, clo a celní papíry. Stav k prosinci 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/doprava">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/doprava">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/shipping">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/shipping">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/doprava">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Jak posílat zboží zákazníkům">
+<meta property="og:description" content="Doprava po Česku, do EU, USA a do světa. Kolik stojí, co zařídit a co se mění v roce 2027.">
+<meta property="og:url" content="https://indigostudio.cz/doprava">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jak posílat zboží zákazníkům">
+<meta name="twitter:description" content="Doprava po Česku, do EU, USA a do světa. Kolik stojí, co zařídit a co se mění v roce 2027.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Úvod", "item": "https://indigostudio.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Jak posílat zboží", "item": "https://indigostudio.cz/doprava" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Jak posílat zboží zákazníkům",
+      "description": "Box, výdejní místo, nebo kurýr? Kolik stojí doprava, jak nastavit dobírku a vratky a co zařídit při posílání do EU, USA a do světa: obaly, DPH, clo a celní papíry. Stav k prosinci 2026.",
+      "inLanguage": "cs",
+      "url": "https://indigostudio.cz/doprava",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Doprava zboží", "Výdejní box", "Zásilkovna", "Dobírka", "Vrácení zboží", "Clo", "OSS", "Nařízení o obalech PPWR", "E-shop"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Indigo Studio s. r. o. — úvod">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Naše služby</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <h3>Vývoj</h3>
+              <a class="mega-link" href="/sluzby#na-miru">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Software na&nbsp;míru</span>
+                <span class="d">Webové a&nbsp;mobilní aplikace, interní systémy</span>
+              </a>
+              <a class="mega-link" href="/sluzby#integrace">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrace a&nbsp;automatizace</span>
+                <span class="d">Propojení systémů, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/prevzeti-vyvoje">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Převzetí vývoje</span>
+                <span class="d">Po&nbsp;předchozím dodavateli, s&nbsp;revizí zdarma</span>
+              </a>
+            </div>
+            <div class="mega-col">
+              <h3>Provoz a&nbsp;rozvoj</h3>
+              <a class="mega-link" href="/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting a&nbsp;provoz</span>
+                <span class="d">Web, doména, firemní e-mail, správa</span>
+              </a>
+              <a class="mega-link" href="/sluzby#podniky">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Weby pro podniky</span>
+                <span class="d">Web s&nbsp;péčí, změny stačí poslat e-mailem</span>
+              </a>
+              <a class="mega-link" href="/skoleni">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Školení a&nbsp;konzultace</span>
+                <span class="d">Claude Code a&nbsp;Codex, workshopy pro firmy</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Odpovídáme nejpozději do&nbsp;několika hodin.</span>
+            <a href="/sluzby">Všechny služby na&nbsp;jedné stránce →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Články</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/pruvodce">Průvodce internetem</a>
+          <a class="nav-menu-link" href="/mrtvy-internet">Mrtvý internet</a>
+          <a class="nav-menu-link" href="/platby">Jak přijímat platby</a>
+          <a class="nav-menu-link" href="/prd">Co je to PRD?</a>
+          <a class="nav-menu-link" href="/doprava" aria-current="page">Jak posílat zboží</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/projekty">
+        Projekty<span class="nav-more"> a&nbsp;reference</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Jazyk: </span>Čeština
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/doprava" hreflang="cs" lang="cs" aria-current="true">Čeština</a>
+        <a class="nav-menu-link" href="/en/shipping" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/shipping" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <a href="/">Úvod</a><span class="sep">/</span><span aria-current="page">Jak posílat zboží</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Článek · 8. prosince 2026</p>
+      <h1>Jak posílat zboží zákazníkům</h1>
+      <p class="lead">Zákazník zaplatil a&nbsp;teď čeká na&nbsp;balík. Doma je doprava levná a&nbsp;vyřešená: box je skoro na&nbsp;každém rohu a&nbsp;štítek se&nbsp;vytiskne jedním klepnutím. Za hranicemi ale nestojí peníze hlavně doprava, nýbrž papíry, daně a&nbsp;clo. Projdeme, jak posílat po&nbsp;Česku, do&nbsp;Evropské unie, do&nbsp;USA a&nbsp;do&nbsp;zbytku světa, kolik to stojí a&nbsp;co se&nbsp;mění v&nbsp;roce 2027.</p>
+      <p class="byline">Daniel Hromada, Indigo Studio · čtení na&nbsp;čtrnáct minut</p>
+    </header>
+
+    <nav class="toc" aria-label="Obsah">
+      <ol>
+        <li><a href="#doprava-a-nakup"><span class="n">1</span>Doprava rozhoduje o&nbsp;nákupu</a></li>
+        <li><a href="#doma"><span class="n">2</span>Box, výdejní místo, nebo kurýr</a></li>
+        <li><a href="#cena"><span class="n">3</span>Kolik to stojí</a></li>
+        <li><a href="#dobirka"><span class="n">4</span>Dobírka</a></li>
+        <li><a href="#provoz"><span class="n">5</span>Štítky, balení a&nbsp;škody</a></li>
+        <li><a href="#pokladna"><span class="n">6</span>Doprava v&nbsp;pokladně a&nbsp;vratky</a></li>
+        <li><a href="#eu"><span class="n">7</span>Do&nbsp;Evropské unie</a></li>
+        <li><a href="#usa"><span class="n">8</span>Do&nbsp;USA</a></li>
+        <li><a href="#svet"><span class="n">9</span>Do&nbsp;zbytku světa</a></li>
+        <li><a href="#novinky"><span class="n">10</span>Co se&nbsp;mění v&nbsp;roce 2027</a></li>
+        <li><a href="#slovnicek"><span class="n">11</span>Slovníček</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <section class="chapter" id="doprava-a-nakup" aria-labelledby="h-nakup">
+        <p class="num">01</p>
+        <h2 id="h-nakup">Doprava rozhoduje o&nbsp;nákupu</h2>
+        <p>Doprava je poslední věc, kterou zákazník v&nbsp;e-shopu vidí, než zaplatí. Když je drahá, nejasná nebo pomalá, nákup často nedokončí. Za pět let se&nbsp;navíc v&nbsp;Česku obrátilo, jak lidé balíky přebírají: kurýra, na&nbsp;kterého se&nbsp;čeká doma, vystřídal box u&nbsp;obchodu nebo na&nbsp;zastávce.</p>
+        <div class="facts">
+          <div class="fact"><strong>56,6 %</strong><span>zásilek z&nbsp;e-shopů skončilo v&nbsp;roce 2026 ve&nbsp;výdejním boxu. V&nbsp;roce 2022 to bylo 13,3 %.</span></div>
+          <div class="fact"><strong>16,4 %</strong><span>zásilek se&nbsp;ještě doručuje domů. Před čtyřmi lety to byla skoro třetina.</span></div>
+          <div class="fact"><strong>18 000</strong><span>výdejních boxů je v&nbsp;Česku. V&nbsp;roce 2020 jich bylo asi 1 500.</span></div>
+          <div class="fact"><strong>85 Kč</strong><span>v&nbsp;průměru zaplatil zákazník za dopravu v&nbsp;říjnu 2026. O&nbsp;10 % víc než před rokem.</span></div>
+          <div class="fact"><strong>4 z&nbsp;10</strong><span>lidí, kteří opustí košík, vyžene cena dopravy a&nbsp;další poplatky, které uvidí až na&nbsp;konci.</span></div>
+          <div class="fact"><strong>66 %</strong><span>zásilek dorazí do&nbsp;dalšího pracovního dne. Datum doručení ale v&nbsp;košíku ukáže jen 45 % e-shopů.</span></div>
+        </div>
+        <p class="src">Zdroje: <a href="https://data.apek.cz/" rel="noopener">APEK</a> (2022–2026), <a href="https://www.systemylogistiky.cz/2026/11/18/black-friday-se-blizi-doruceni-z-e-shopu-v-rijnu-zdrazilo-na-8524-koruny/" rel="noopener">index Skip Pay</a> (listopad 2026), <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a> (celosvětová data), <a href="https://www.ecommercebridge.cz/dobirku-stale-nabizi-92-testovanych-ceskych-e-shopu-v-dorucovani-na-adresu-se-meni-lidr/" rel="noopener">Velký test e-shopů</a> (prosinec 2026).</p>
+      </section>
+
+      <section class="chapter" id="doma" aria-labelledby="h-doma">
+        <p class="num">02</p>
+        <h2 id="h-doma">Doma: box, výdejní místo, nebo kurýr</h2>
+        <p>V&nbsp;Česku dnes zákazník čeká tři možnosti. Nemusíte nabízet všechny dopravce, stačí, aby si zákazník vybral způsob, který mu vyhovuje.</p>
+        <ol class="parts">
+          <li><h3>Výdejní box</h3><p>Schránka u&nbsp;obchodu, na&nbsp;nádraží nebo u&nbsp;bytového domu. Zákazník si balík vyzvedne kdykoli kódem z&nbsp;telefonu. Nejlevnější a&nbsp;dnes nejoblíbenější volba: box chce mít k&nbsp;dispozici 83 % lidí.</p></li>
+          <li><h3>Výdejní místo</h3><p>Trafika, papírnictví, pošta nebo benzinka. Hodí se&nbsp;na&nbsp;větší balíky, které se&nbsp;do&nbsp;boxu nevejdou, a&nbsp;pro zákazníky, kteří chtějí zboží převzít od&nbsp;člověka. Cena je stejná jako u&nbsp;boxu.</p></li>
+          <li><h3>Kurýr domů</h3><p>O&nbsp;30 až 50 Kč dražší a&nbsp;zákazník musí být doma. Pořád je nutný pro velké a&nbsp;těžké zboží, pro starší zákazníky a&nbsp;pro firmy, které chtějí zboží na&nbsp;adresu.</p></li>
+        </ol>
+        <p>Velké sítě boxů se&nbsp;otevřely ostatním dopravcům. Zásilkovna má přes 6 700 Z-BOXů a&nbsp;doručují do&nbsp;nich i&nbsp;Balíkovna, DPD a&nbsp;DHL. Do&nbsp;více než 4 100 AlzaBoxů vozí všichni velcí dopravci včetně PPL. Výběr dopravce proto už tolik neurčuje, kde si zákazník balík vyzvedne.</p>
+        <div class="tip">
+          <strong>Rozumné minimum pro malý e-shop</strong>
+          <p>Zásilkovna (Z-BOX a&nbsp;výdejní místa) a&nbsp;k&nbsp;ní jeden dopravce na&nbsp;adresu: PPL, DPD, GLS nebo Česká pošta. Zásilkovnu nabízí 79 % velkých e-shopů, na&nbsp;adresu letos vede PPL. Od&nbsp;července 2026 můžete balíky podávat do&nbsp;kteréhokoli Z-BOXu nonstop a&nbsp;zdarma, takže nemusíte čekat na&nbsp;svoz ani chodit na&nbsp;depo.</p>
+        </div>
+        <p class="src">Zdroje: <a href="https://feedit.cz/2026/09/24/pruzkum-apek-uvadi-trendy-na-pravou-miru-jak-cesi-ve-skutecnosti-pri-online-nakupech-nereaguji-na-ai-influencery-a-dodani-do-boxu/" rel="noopener">APEK E-commerce Study 2026</a>, <a href="https://www.kupi.cz/magazin/clanek/50001-balikovna-dorucuje-nove-do-z-boxu" rel="noopener">Kupi.cz</a> (listopad 2026), <a href="https://cc.cz/jeden-alzabox-vladne-vsem-baliky-do-nej-uz-dorucuji-ppl-zasilkovna-ceska-posta-gls-dpd-wedo-i-dhl/" rel="noopener">CzechCrunch</a>, <a href="https://www.channeltrends.cz/clanky/zasilkovna-otrasa-ceskym-trhem-sve-schranky-otevre-pro-podani-vsem-e-shopum/" rel="noopener">Channeltrends</a>.</p>
+      </section>
+
+      <section class="chapter" id="cena" aria-labelledby="h-cena">
+        <p class="num">03</p>
+        <h2 id="h-cena">Kolik to stojí</h2>
+        <p>Malý balík po&nbsp;Česku stojí desítky korun. Ceníky se&nbsp;ale v&nbsp;roce 2026 měnily několikrát a&nbsp;k&nbsp;základní ceně se&nbsp;přidávají příplatky, proto uvádíme rozpětí. Konkrétní cenu si spočítejte v&nbsp;kalkulačce dopravce.</p>
+        <ul class="list">
+          <li><strong>Do&nbsp;boxu nebo na&nbsp;výdejní místo bez smlouvy:</strong> zhruba 76 až 89 Kč s&nbsp;DPH (PPL od&nbsp;76 Kč, Zásilkovna a&nbsp;Balíkovna 89 Kč).</li>
+          <li><strong>Domů bez smlouvy:</strong> zhruba 106 až 149 Kč s&nbsp;DPH (PPL od&nbsp;106 Kč, Zásilkovna 129 Kč, Balíkovna 139 Kč, Balík Do&nbsp;ruky 149 Kč).</li>
+          <li><strong>Se smlouvou pro e-shopy:</strong> u&nbsp;Zásilkovny 62 až 72 Kč bez DPH do&nbsp;boxu a&nbsp;89 až 99 Kč domů. DPD a&nbsp;GLS ceny pro e-shopy sjednávají individuálně, vyžádejte si nabídku.</li>
+          <li><strong>Palivový příplatek</strong> se&nbsp;počítá ze&nbsp;smluvní ceny a&nbsp;mění se&nbsp;každý měsíc. Na&nbsp;podzim 2026 byl kolem 19 až 21 %. K&nbsp;tomu u&nbsp;některých dopravců mýtné kolem korunu za kilogram.</li>
+          <li><strong>Dobírka</strong> stojí u&nbsp;dopravce dalších 19 až 21 Kč.</li>
+        </ul>
+        <p>Po&nbsp;započtení příplatků tak smluvní cena malého balíku do&nbsp;boxu vychází kolem 75 Kč bez DPH. Smlouva se&nbsp;proto nevyplácí jen kvůli ceně: dopravce balíky vyzvedne, peníze z&nbsp;dobírky pošle na&nbsp;účet a&nbsp;štítky tisknete přímo z&nbsp;e-shopu.</p>
+        <div class="tip">
+          <strong>Ceny na&nbsp;rok 2027</strong>
+          <p>Do&nbsp;8. prosince 2026 žádný velký domácí dopravce neohlásil nový ceník od&nbsp;ledna. Balíkovna zdražila už 1. listopadu, ostatní zvedají hlavně příplatky. Cenu dopravy na&nbsp;webu proto nastavte s&nbsp;rezervou a&nbsp;jednou za čtvrt roku ji porovnejte s&nbsp;fakturami od&nbsp;dopravce.</p>
+        </div>
+        <p class="src">Ceny podle souhrnů <a href="https://eshopradar.cz/blog/shoptet-baliky-doprava" rel="noopener">eshopradar.cz</a> (září 2026), <a href="https://www.arecenze.cz/clanky/balikovna-zdrazuje-doruceni-domu-na-139-kc-ppl-a-zasilkovna-nove-nabizeji-vic-volnosti-pri-vyzvedavani/" rel="noopener">aRecenze.cz</a> (říjen 2026), <a href="https://www.zasilkovna.cz/en/pricing" rel="noopener">ceníku Zásilkovny</a> a <a href="https://www.mesec.cz/aktuality/balikovna-zdrazila-zasilky-ostatni-prepravci-prozatim-vyckavaji-zvysuji-vsak-priplatky/" rel="noopener">Měšec.cz</a>, malý balík do&nbsp;5 kg. Ceníky se&nbsp;mění, před podpisem smlouvy si je ověřte.</p>
+      </section>
+
+      <section class="chapter" id="dobirka" aria-labelledby="h-dobirka">
+        <p class="num">04</p>
+        <h2 id="h-dobirka">Dobírka: ano, ale za poplatek</h2>
+        <p>Dobírkou chce platit už jen <strong>13 % zákazníků</strong>, přesto ji nabízí 92 % velkých e-shopů. Za dobírku si účtují v&nbsp;průměru <strong>40 Kč</strong>. Polovinu spolkne poplatek dopravce, zbytek kryje riziko, že si zákazník balík nevyzvedne a&nbsp;vy zaplatíte dopravu tam i&nbsp;zpět.</p>
+        <ul class="list">
+          <li><strong>Nechte ji jako volbu, ne jako výchozí.</strong> Část starších zákazníků bez ní nenakoupí, většina ale raději zaplatí kartou nebo telefonem předem.</li>
+          <li><strong>V&nbsp;boxu se&nbsp;dobírka platí kartou</strong> nebo telefonem přímo na&nbsp;boxu, hotovost většina boxů nebere.</li>
+          <li><strong>U&nbsp;drahého zboží a&nbsp;nových zákazníků</strong> můžete dobírku omezit, třeba jen do&nbsp;určité částky.</li>
+        </ul>
+        <p>Jak nastavit platbu předem, aby prošla napoprvé, popisujeme v&nbsp;článku <a href="/platby">Jak přijímat platby</a>.</p>
+        <p class="src">Zdroje: <a href="https://www.ecommercebridge.cz/dobirku-stale-nabizi-92-testovanych-ceskych-e-shopu-v-dorucovani-na-adresu-se-meni-lidr/" rel="noopener">Ecommerce Bridge</a> (prosinec 2026), <a href="https://www.vecerni-praha.cz/doruceni-z-e-shopu-zdrazilo-o-desetinu-e-shopy-prodelavaji-na-nevyzvednutych-zasilkach/" rel="noopener">Večerní Praha</a>.</p>
+      </section>
+
+      <section class="chapter" id="provoz" aria-labelledby="h-provoz">
+        <p class="num">05</p>
+        <h2 id="h-provoz">Štítky, balení a&nbsp;poškozené zásilky</h2>
+        <p>Každá objednávka znamená štítek, krabici a&nbsp;předání dopravci. U&nbsp;deseti balíků týdně to zvládnete ručně, u&nbsp;deseti denně už se&nbsp;vyplatí, aby se&nbsp;štítky tiskly samy.</p>
+        <div class="flow" aria-label="Cesta balíku od objednávky k zákazníkovi">
+          <div class="flow-step"><span>Objednávka</span><small>zákazník v&nbsp;košíku vybere box nebo adresu, e-shop si výběr uloží</small></div>
+          <div class="flow-step"><span>Štítek</span><small>e-shop pošle údaje dopravci a&nbsp;vytiskne štítek 100 × 150 mm</small></div>
+          <div class="flow-step"><span>Předání</span><small>svoz, depo, nebo podání do&nbsp;boxu</small></div>
+          <div class="flow-step"><span>Sledování</span><small>číslo zásilky zákazníkovi hned, zprávy o&nbsp;doručení posílá dopravce</small></div>
+        </div>
+        <ul class="list">
+          <li><strong>Hotová platforma</strong> (Shoptet, Upgates, WooCommerce): dopravci se&nbsp;připojují doplňkem a&nbsp;výběr boxu na&nbsp;mapě je v&nbsp;košíku hned. Shoptet má vlastní Shoptet Balíky se&nbsp;smluvními cenami.</li>
+          <li><strong>Více dopravců nebo web na&nbsp;míru:</strong> služby jako Balíkobot nebo Foxdeli napojí desítky dopravců přes jedno rozhraní a&nbsp;vy si ponecháte vlastní smlouvy. Platí se&nbsp;měsíčně, zhruba od&nbsp;dvou set korun.</li>
+          <li><strong>Termotiskárna štítků</strong> za pár tisíc korun ušetří papír, lepení i&nbsp;čas. Štítky na&nbsp;papír A4 jdou taky.</li>
+          <li><strong>Sklad a&nbsp;balení u&nbsp;externí firmy</strong> (fulfillment) se&nbsp;vyplácí až při stovkách objednávek měsíčně.</li>
+        </ul>
+
+        <h3 class="sub">Balení</h3>
+        <ul class="list">
+          <li><strong>Rozměr rozhoduje o&nbsp;ceně.</strong> Do&nbsp;Z-BOXu se&nbsp;vejde balík s&nbsp;nejdelší stranou do&nbsp;70 cm a&nbsp;součtem stran do&nbsp;120 cm. Nejmenší vhodná krabice šetří peníze.</li>
+          <li><strong>Krabice bez vlastního potisku.</strong> Neoznačené obaly od&nbsp;dodavatele, který platí za obaly do&nbsp;systému EKO-KOM, za vás vyřeší recyklační poplatky. Jakmile je na&nbsp;krabici vaše logo, povinnosti přecházejí na&nbsp;vás.</li>
+          <li><strong>Od&nbsp;roku 2030</strong> smí podle evropských pravidel tvořit prázdný prostor v&nbsp;balíku nejvýš polovinu, včetně výplně. Kdo si zvykne na&nbsp;menší krabice už teď, nebude nic měnit.</li>
+          <li><strong>Vyfoťte zboží a&nbsp;balík</strong> před odesláním. Při reklamaci u&nbsp;dopravce je to nejlepší důkaz.</li>
+        </ul>
+
+        <h3 class="sub">Kdo platí, když se&nbsp;balík rozbije</h3>
+        <p>Dokud zákazník balík nepřevezme, nese riziko poškození nebo ztráty e-shop. Zákazníkovi proto pošlete nové zboží nebo vrátíte peníze a&nbsp;škodu potom vymáháte po&nbsp;dopravci. U&nbsp;PPL a&nbsp;DPD je odpovědnost dopravce v&nbsp;ceně až do&nbsp;50 000 Kč, u&nbsp;Zásilkovny do&nbsp;20 000 Kč. Dražší zboží posílejte s&nbsp;připojištěním.</p>
+        <p class="src">Zdroje: <a href="https://www.epravo.cz/top/clanky/nebezpeci-skody-na-veci-poskozeni-zbozi-ze-zasilkoveho-prodeje-behem-prepravy-96920.html" rel="noopener">epravo.cz</a> (§ 2159 občanského zákoníku), podmínky <a href="https://www.ppl.cz/documents/20122/1825980/PPL_CZ_Ujednani_o_rozsahu_zodpovednosti_za_skodu_platny_od_2_1_2024.pdf/1107ba30-0cd6-4f17-61ec-83d5530056a4" rel="noopener">PPL</a> a <a href="https://www.dpd.com/wp-content/uploads/sites/226/2023/04/Hlavni-a-doplnkove-sluzby_5_2023_CZ.pdf" rel="noopener">DPD</a>, <a href="https://www.ekokom.cz/wp-content/uploads/2026/08/Informace-pro-vyrobce-dovozce-a-distributory-obalu-od-12.8.-2026.pdf" rel="noopener">EKO-KOM</a> (srpen 2026).</p>
+      </section>
+
+      <section class="chapter" id="pokladna" aria-labelledby="h-pokladna">
+        <p class="num">06</p>
+        <h2 id="h-pokladna">Doprava v&nbsp;pokladně a&nbsp;vratky</h2>
+        <p>Zákazník se&nbsp;o&nbsp;dopravě rozhoduje dřív, než se&nbsp;dostane k&nbsp;pokladně. Když cenu uvidí až v&nbsp;posledním kroku, bere ji jako nepříjemné překvapení.</p>
+
+        <figure class="paymock shipmock" aria-label="Ukázka výběru dopravy v košíku">
+          <div class="paymock-box">
+            <div class="paymock-total"><span>Způsob doručení</span><b>Zboží 1 190 Kč</b></div>
+            <ul class="paymock-list">
+              <li class="on"><i></i>Výdejní box<small>zítra</small><b>69 Kč</b></li>
+              <li><i></i>Výdejní místo<small>zítra</small><b>69 Kč</b></li>
+              <li><i></i>Kurýr na&nbsp;adresu<small>zítra</small><b>119 Kč</b></li>
+            </ul>
+            <p class="shipmock-free">Do&nbsp;dopravy zdarma zbývá 310 Kč</p>
+            <span class="pm-pay">Pokračovat k&nbsp;platbě · 1 259 Kč</span>
+          </div>
+          <figcaption>Nejlevnější volba předvybraná, u&nbsp;každé cena a&nbsp;den doručení. Zákazník vidí, kolik mu chybí do&nbsp;dopravy zdarma, a&nbsp;celková cena je jasná ještě před platbou.</figcaption>
+        </figure>
+
+        <ul class="list">
+          <li><strong>Cena dopravy už u&nbsp;produktu.</strong> Stačí „doprava od&nbsp;69 Kč, zítra u&nbsp;vás“.</li>
+          <li><strong>Box jako výchozí volba.</strong> Je nejlevnější a&nbsp;většina lidí ho stejně zvolí.</li>
+          <li><strong>Datum doručení.</strong> „Objednáte do&nbsp;14:00, máte zítra“ prodává. Slibte ale jen to, co dodržíte.</li>
+          <li><strong>Doprava zdarma od&nbsp;určité částky.</strong> Za přesvědčivý argument ji považuje 65 % Čechů a&nbsp;čekají ji zhruba od&nbsp;1 000 Kč. Hranici nastavte kousek nad svou průměrnou objednávku, ať zákazníka motivuje přidat ještě jednu věc. Spočítejte si, kolik vás to při vaší marži stojí.</li>
+          <li><strong>Číslo pro sledování hned po&nbsp;předání.</strong> Zprávy o&nbsp;tom, kde balík je, posílá zákazníkovi dopravce.</li>
+        </ul>
+
+        <h3 class="sub">Vratky</h3>
+        <ul class="list">
+          <li><strong>14 dní na&nbsp;rozmyšlenou.</strong> Zákazník může do&nbsp;14 dnů od&nbsp;převzetí odstoupit od&nbsp;smlouvy bez udání důvodu. Když ho o&nbsp;tom nepoučíte, lhůta se&nbsp;prodlouží o&nbsp;rok.</li>
+          <li><strong>Peníze do&nbsp;14 dnů,</strong> včetně ceny nejlevnější dopravy, kterou nabízíte. Zpáteční cestu platí zákazník, pokud jste ho na&nbsp;to předem upozornili.</li>
+          <li><strong>Tlačítko pro odstoupení.</strong> E-shop má mít viditelné tlačítko, kterým zákazník odstoupí od&nbsp;smlouvy stejně snadno, jako nakoupil. Evropská pravidla platí od&nbsp;června 2026, česká úprava míří na&nbsp;leden 2027. Mějte ho už teď.</li>
+          <li><strong>Štítek na&nbsp;vrácení.</strong> Zásilkovna, PPL i&nbsp;DPD umí kód nebo štítek, se&nbsp;kterým zákazník balík vrátí přes box nebo výdejní místo. Usnadní to vrácení vám i&nbsp;jemu.</li>
+        </ul>
+        <p class="src">Zdroje: <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a>, <a href="https://www.systemylogistiky.cz/2026/11/18/black-friday-se-blizi-doruceni-z-e-shopu-v-rijnu-zdrazilo-na-8524-koruny/" rel="noopener">Ipsos pro ui42</a> (2026), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32011L0083" rel="noopener">směrnice o&nbsp;právech spotřebitelů</a>, <a href="https://www.lupa.cz/clanky/konec-schovavani-formularu-od-19-cervna-ma-mit-kazdy-e-shop-tlacitko-pro-vraceni-zbozi/" rel="noopener">Lupa.cz</a> (červen 2026).</p>
+      </section>
+
+      <section class="chapter" id="eu" aria-labelledby="h-eu">
+        <p class="num">07</p>
+        <h2 id="h-eu">Do&nbsp;Evropské unie: doprava za stovku, papíry za tisíce eur</h2>
+        <p>Uvnitř Unie se&nbsp;neplatí clo a&nbsp;balík na&nbsp;Slovensko, do&nbsp;Polska nebo Německa dorazí za den až dva. Zásilkovna na&nbsp;výdejní místo v&nbsp;sousedních zemích stojí zhruba <strong>110 až 135 Kč</strong> bez DPH, domů kolem 200 Kč, k&nbsp;tomu palivový příplatek. Drahé jsou ale pravidla.</p>
+
+        <h3 class="sub">Obaly: největší překážka roku 2026</h3>
+        <p>Od&nbsp;12. srpna 2026 platí evropské nařízení o&nbsp;obalech. Kdo posílá zboží přímo zákazníkovi do&nbsp;jiného státu Unie, je tam podle něj výrobcem obalů. Musí se&nbsp;v&nbsp;tom státě zaregistrovat, platit tam poplatky za obaly a&nbsp;mít tam zástupce, který za něj povinnosti vyřizuje. <strong>Platí to od&nbsp;prvního balíku</strong>, výjimka pro malé objemy zatím není.</p>
+        <p>Zástupce stojí zhruba 150 až 600 eur ročně za každý stát a&nbsp;k&nbsp;tomu poplatky za obaly. Malý e-shop, který chce posílat do&nbsp;celé Unie, tak podle odhadu Lupy zaplatí <strong>200 až 600 tisíc korun ročně</strong>. Kvůli tomu už někteří malí čeští prodejci do&nbsp;zahraničí přestali posílat. Každý stát má navíc vlastní postup: v&nbsp;Německu se&nbsp;registrujete sami v&nbsp;registru LUCID, Francie chce zástupce se&nbsp;sídlem ve&nbsp;Francii.</p>
+        <div class="tip">
+          <strong>Úleva se&nbsp;projednává, zatím ale neplatí</strong>
+          <p>Evropský parlament i&nbsp;Rada na&nbsp;podzim 2026 navrhli malé firmy z&nbsp;těchto povinností vyjmout, každý trochu jinak. Dohoda zatím není. Do&nbsp;té doby máte tři možnosti: posílat jen do&nbsp;jedné či dvou zemí a&nbsp;zaplatit si tam zástupce, prodávat do&nbsp;zahraničí přes tržiště nebo sklad, který povinnosti vyřeší za vás, nebo s&nbsp;posíláním do&nbsp;Unie počkat.</p>
+        </div>
+
+        <h3 class="sub">DPH</h3>
+        <p>Dokud vaše prodeje spotřebitelům do&nbsp;ostatních států Unie nepřesáhnou <strong>10 000 eur ročně dohromady</strong>, účtujete českou DPH, případně jako neplátce žádnou. Nad tou hranicí účtujete DPH země zákazníka a&nbsp;odvádíte ji jednou za čtvrt roku přes jednotné kontaktní místo (OSS) u&nbsp;českého finančního úřadu. Nemusíte se&nbsp;tak registrovat v&nbsp;každé zemi zvlášť.</p>
+
+        <h3 class="sub">Co musí být na&nbsp;webu</h3>
+        <ul class="list">
+          <li><strong>Údaje o&nbsp;výrobku a&nbsp;výrobci.</strong> Od&nbsp;prosince 2024 musí každá nabídka uvádět výrobce s&nbsp;adresou, u&nbsp;zboží odjinud i&nbsp;odpovědnou osobu v&nbsp;Unii, označení výrobku a&nbsp;bezpečnostní upozornění v&nbsp;jazyce zákazníka.</li>
+          <li><strong>Stejné podmínky pro všechny.</strong> Nemusíte posílat do&nbsp;celé Unie, ale zákazníka z&nbsp;jiné země nesmíte odmítnout, když si zboží nechá poslat tam, kam běžně doručujete.</li>
+          <li><strong>Právo na&nbsp;vrácení</strong> platí v&nbsp;celé Unii stejně: 14 dní.</li>
+        </ul>
+        <p class="src">Zdroje: <a href="https://www.lupa.cz/clanky/chcete-prodavat-zbozi-do-eu-pripravte-si-ctvrt-milionu-rocne-nez-poslete-prvni-balik-nova-pravidla-zaviraji-zdejsi-e-shopy/" rel="noopener">Lupa.cz</a> (září 2026), <a href="https://verpackungsregister.org/themen/versand-und-onlinehandel" rel="noopener">německý registr obalů</a>, <a href="https://financnisprava.gov.cz/cs/mezinarodni-spoluprace/mezinarodni-spoluprace-a-dph/one-stop-shop-oss" rel="noopener">Finanční správa</a>, <a href="https://www.packeta.com/price-list" rel="noopener">ceník Zásilkovny</a>, <a href="https://www.businessinfo.cz/navody/narizeni-o-zakazu-geoblockingu-v-otazkach-a-odpovedich/" rel="noopener">BusinessInfo</a>. Stav jednání o&nbsp;úlevě k&nbsp;říjnu 2026.</p>
+      </section>
+
+      <section class="chapter" id="usa" aria-labelledby="h-usa">
+        <p class="num">08</p>
+        <h2 id="h-usa">Do&nbsp;USA: clo od&nbsp;prvního dolaru</h2>
+        <p>Do&nbsp;srpna 2025 šlo zboží do&nbsp;800 dolarů do&nbsp;USA bez cla. To skončilo 29. srpna 2025 a&nbsp;od&nbsp;1. července 2027 to zrušení potvrzuje i&nbsp;zákon. Clo se&nbsp;dnes platí z&nbsp;každé zásilky. U&nbsp;zboží z&nbsp;Unie je to zhruba <strong>10 %</strong>, nebo běžná celní sazba, pokud je vyšší. Americká vláda navrhla od&nbsp;roku 2027 sazbu <strong>15 %</strong>, s&nbsp;tou je rozumné počítat. Clo se&nbsp;řídí zemí, kde zboží vzniklo: hrnek vyrobený v&nbsp;Číně nese čínské clo, i&nbsp;když ho posíláte z&nbsp;Prahy.</p>
+
+        <h3 class="sub">Česká pošta: clo zaplacené předem</h3>
+        <p>Česká pošta zboží do&nbsp;USA skoro rok nebrala. Od&nbsp;1. července 2026 ho znovu přijímá, ale jen s&nbsp;clem zaplaceným předem přes službu Zonos:</p>
+        <div class="flow" aria-label="Postup odeslání zboží do USA Českou poštou">
+          <div class="flow-step"><span>Celní kód</span><small>desetimístné americké zařazení zboží, země původu a&nbsp;hodnota</small></div>
+          <div class="flow-step"><span>Zonos Prepay</span><small>zaplatíte clo, 4,99 USD a&nbsp;10 % z&nbsp;cla, dostanete Declaration ID</small></div>
+          <div class="flow-step"><span>Celní prohlášení</span><small>formulář CN 22 do&nbsp;5 000 Kč, CN 23 nad tuto částku, vždy jako zboží, ne dárek</small></div>
+          <div class="flow-step"><span>Podání</span><small>do&nbsp;pěti dnů, jedno ID platí pro jednu zásilku</small></div>
+        </div>
+        <p>Zásilka za 100 dolarů s&nbsp;10% clem tak vyjde zhruba o&nbsp;16 dolarů dráž ještě před poštovným.</p>
+
+        <h3 class="sub">Kurýři: rychlejší, ale dražší</h3>
+        <p>DHL, UPS a&nbsp;FedEx clení za vás. Dvoukilový balík do&nbsp;USA přes DHL ServicePoint stojí zhruba <strong>3 000 až 4 400 Kč</strong>, DHL Express od&nbsp;ledna 2027 zdražuje v&nbsp;průměru o&nbsp;4,9 %. Kurýři umí poslat zásilku i&nbsp;tak, že clo zaplatí zákazník při převzetí. Zákazníci ale takové balíky často odmítnou a&nbsp;vy pak platíte dopravu tam i&nbsp;zpět. Posílejte proto s&nbsp;clem zaplaceným předem.</p>
+        <div class="tip">
+          <strong>Cena včetně cla už v&nbsp;košíku</strong>
+          <p>Americký zákazník má vidět konečnou cenu, ne překvapení u&nbsp;dveří. U&nbsp;každého výrobku si veďte celní kód a&nbsp;zemi původu. Potraviny musí být navíc předem nahlášené americkému úřadu FDA.</p>
+        </div>
+        <p class="src">Zdroje: <a href="https://www.ceskaposta.cz/en/sluzby/zasilky-zahranicni/celni-rizeni/zasilky-do-usa-a-portorika" rel="noopener">Česká pošta</a>, <a href="https://www.govinfo.gov/content/pkg/FR-2026-06-24/html/2026-12669.htm" rel="noopener">americký Federal Register</a> (červen 2026), <a href="https://www.wiley.law/alert-USTR-Announces-Affirmative-Section-301-Determinations-and-Proposes-New-Tariffs-on-14-Trading-Partners-to-Address-Structural-Excess-Capacity" rel="noopener">návrh cla 15 %</a> (listopad 2026), <a href="https://dhlservicepoint.cz/en/usa" rel="noopener">DHL ServicePoint</a>, <a href="https://www.fda.gov/industry/fda-import-process/prior-notice-imported-foods" rel="noopener">FDA</a>.</p>
+      </section>
+
+      <section class="chapter" id="svet" aria-labelledby="h-svet">
+        <p class="num">09</p>
+        <h2 id="h-svet">Do&nbsp;zbytku světa: daň čím dál častěji vybírá prodejce</h2>
+        <p>Mimo Unii platí zákazník při převzetí daň a&nbsp;často i&nbsp;clo a&nbsp;poplatek dopravci, který u&nbsp;levného zboží bývá vyšší než daň sama. Některé země proto chtějí, aby daň vybíral rovnou prodejce v&nbsp;košíku. Kde to tak není, napište zákazníkovi na&nbsp;webu předem, že mu přijdou poplatky.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Země</th><th scope="col">Co platí v&nbsp;prosinci 2026</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Velká Británie</th><td>U&nbsp;zásilek do&nbsp;135 liber účtuje britskou DPH 20 % prodejce v&nbsp;košíku a&nbsp;musí být v&nbsp;Británii registrovaný. Nad 135 liber platí daň a&nbsp;clo zákazník. Osvobození od&nbsp;cla do&nbsp;135 liber skončí nejpozději v&nbsp;říjnu 2028.</td></tr>
+              <tr><th scope="row">Švýcarsko</th><td>Když daň vychází nejvýš na&nbsp;5 franků (zboží zhruba do&nbsp;62 franků), neplatí se&nbsp;nic. Nad tuto částku platí zákazník daň a&nbsp;poplatek. Registrace prodejce až nad 100 000 franků ročně.</td></tr>
+              <tr><th scope="row">Norsko</th><td>Zboží do&nbsp;3 000 korun za kus: daň 25 % vybírá prodejce, registrace od&nbsp;50 000 norských korun prodejů za rok.</td></tr>
+              <tr><th scope="row">Ukrajina</th><td>Zásilky do&nbsp;150 eur zatím bez daně. Parlament schválil daň 20 % od&nbsp;prvního eura, platit má nejdřív od&nbsp;léta 2027.</td></tr>
+              <tr><th scope="row">Kanada</th><td>Ze&nbsp;zemí Unie bez cla a&nbsp;daní jen do&nbsp;20 kanadských dolarů, nad tím platí zákazník.</td></tr>
+              <tr><th scope="row">Austrálie</th><td>Daň 10 % u&nbsp;zboží do&nbsp;1 000 australských dolarů vybírá prodejce, registrace od&nbsp;75 000 dolarů ročně.</td></tr>
+              <tr><th scope="row">Japonsko</th><td>Levné zásilky zatím bez daně, od&nbsp;dubna 2028 bude daň vybírat prodejce.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub">Papíry na&nbsp;cestu</h3>
+        <ul class="list">
+          <li><strong>Celní prohlášení CN 22 nebo CN 23</strong> potřebuje každá zásilka mimo Unii těžší než 50 g: co v&nbsp;ní je, kolik to stojí, celní kód a&nbsp;země původu.</li>
+          <li><strong>Faktura</strong> jde s&nbsp;balíkem. Kurýři k&nbsp;ní chtějí i&nbsp;číslo EORI, které zdarma přidělí celní úřad.</li>
+          <li><strong>Vývoz poštou do&nbsp;1 000 eur</strong> nepotřebuje elektronické vývozní prohlášení. Zásilkovna vystaví vývozní doklad za 125 Kč.</li>
+          <li><strong>Vývoz je bez české DPH,</strong> plátce ale musí doložit, že zboží Unii opustilo. Doklady o&nbsp;odeslání schovávejte.</li>
+        </ul>
+        <h3 class="sub">Co neposílat</h3>
+        <ul class="list">
+          <li><strong>Samostatné lithiové baterie a&nbsp;powerbanky</strong> jsou v&nbsp;letadle nebezpečný náklad se&nbsp;zvláštními pravidly. Baterie zabudovaná ve&nbsp;výrobku je jednodušší, ale i&nbsp;tu ověřte u&nbsp;dopravce.</li>
+          <li><strong>Parfémy, laky, alkohol a&nbsp;potraviny</strong> mají v&nbsp;každé zemi vlastní omezení. Zjistěte si je předem.</li>
+          <li><strong>Rusko a&nbsp;Bělorusko</strong> podléhají rozsáhlým sankcím, většinu zboží tam poslat nesmíte.</li>
+        </ul>
+        <p class="src">Zdroje: <a href="https://www.gov.uk/guidance/vat-and-overseas-goods-sold-directly-to-customers-in-the-uk" rel="noopener">GOV.UK</a>, <a href="https://www.bazg.admin.ch/en/courier-by-post-online-shopping-mail-order-importation-companies" rel="noopener">švýcarská celní správa</a>, <a href="https://www.skatteetaten.no/en/business-and-organisation/vat-and-duties/vat/foreign/e-commerce-voec/register" rel="noopener">Skatteetaten</a>, <a href="https://www.vatupdate.com/2026/11/03/ukraine-adopts-new-vat-and-customs-framework-for-international-e-commerce-parcels/" rel="noopener">VATupdate</a>, <a href="https://www.cbsa-asfc.gc.ca/services/cusma-aceum/lvs-efv-eng.html" rel="noopener">CBSA</a>, <a href="https://www.ato.gov.au/businesses-and-organisations/international-tax-for-business/gst-for-non-resident-businesses/gst-on-low-value-imported-goods" rel="noopener">ATO</a>, <a href="https://www.ceskaposta.cz/rady-a-navody/jak-poslat-zasilku-do-zahranici" rel="noopener">Česká pošta</a>, <a href="https://portal.gov.cz/sluzby-vs/dalsi-zpusoby-podani-celniho-prohlaseni-S40275" rel="noopener">Portál veřejné správy</a>, <a href="https://celnisprava.gov.cz/cz/aktuality/Documents/manual-rusko.pdf" rel="noopener">Celní správa</a>.</p>
+      </section>
+
+      <section class="chapter" id="novinky" aria-labelledby="h-novinky">
+        <p class="num">10</p>
+        <h2 id="h-novinky">Co se&nbsp;mění v&nbsp;roce 2027</h2>
+        <ul class="list">
+          <li><strong>Leden:</strong> DHL Express zdražuje v&nbsp;průměru o&nbsp;4,9 %. Domácí dopravci nové ceníky zatím neohlásili, sledujte měsíční palivové příplatky.</li>
+          <li><strong>Leden:</strong> česká úprava tlačítka pro odstoupení od&nbsp;smlouvy.</li>
+          <li><strong>Leden až březen:</strong> USA projednávají clo 15 % na&nbsp;zboží z&nbsp;Unie.</li>
+          <li><strong>Během roku:</strong> Unie rozhodne, jestli malé firmy osvobodí od&nbsp;registrace obalů v&nbsp;jiných státech. Pro prodej do&nbsp;zahraničí je to nejdůležitější otázka roku.</li>
+          <li><strong>1. července:</strong> v&nbsp;USA definitivně končí bezcelní limit podle zákona. V&nbsp;praxi se&nbsp;nic nezmění, clo se&nbsp;platí už teď.</li>
+          <li><strong>Nejdřív v&nbsp;létě:</strong> Ukrajina začne vybírat daň z&nbsp;levných zásilek.</li>
+          <li><strong>Dál dopředu:</strong> v&nbsp;roce 2028 Japonsko a&nbsp;Velká Británie, v&nbsp;roce 2030 nejvýš polovina prázdného místa v&nbsp;balíku.</li>
+        </ul>
+        <div class="tip">
+          <strong>Když zboží nakupujete z&nbsp;Číny</strong>
+          <p>Od&nbsp;1. července 2026 Unie vybírá clo 3 eura za každý druh zboží v&nbsp;levné zásilce ze&nbsp;zemí mimo Unii. Zdražuje to vaše nákupy, ale i&nbsp;konkurenci z&nbsp;Temu a&nbsp;Sheinu.</p>
+        </div>
+        <p class="src">Zdroje: <a href="https://www.dhl.com/cz-cs/home/express/help-and-support/important-information.html" rel="noopener">DHL</a>, <a href="https://commission.europa.eu/news-and-media/news/ensuring-fairness-and-safety-eur3-customs-duty-low-value-parcels-2026-06-29_en" rel="noopener">Evropská komise</a>, <a href="https://www.gov.uk/government/publications/reforming-customs-rules-for-low-value-imports/reforming-the-customs-treatment-of-low-value-imports-into-the-uk" rel="noopener">GOV.UK</a>, <a href="https://kpmg.com/us/en/taxnewsflash/news/2026/07/japan-consumption-tax-cross-border-ecommerce.html" rel="noopener">KPMG</a>. Termíny se&nbsp;mohou posunout.</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">11</p>
+        <h2 id="h-slovnicek">Slovníček</h2>
+        <dl class="glossary">
+          <div><dt>Výdejní box</dt><dd>Samoobslužná schránka, ze&nbsp;které si zákazník balík vyzvedne kódem z&nbsp;telefonu, kdykoli ve&nbsp;dne i&nbsp;v&nbsp;noci.</dd></div>
+          <div><dt>Výdejní místo</dt><dd>Obchod nebo pobočka, kde balík předá člověk.</dd></div>
+          <div><dt>Dobírka</dt><dd>Zákazník platí až při převzetí balíku. Peníze vám pošle dopravce.</dd></div>
+          <div><dt>Palivový příplatek</dt><dd>Procento navíc k&nbsp;ceně dopravy, které dopravce mění každý měsíc podle ceny nafty.</dd></div>
+          <div><dt>OSS</dt><dd>Jednotné kontaktní místo, přes které odvádíte DPH ostatních států Unie u&nbsp;českého finančního úřadu.</dd></div>
+          <div><dt>Clo</dt><dd>Daň z&nbsp;dovozu zboží ze&nbsp;zemí mimo celní unii. Výše závisí na&nbsp;druhu zboží a&nbsp;zemi původu.</dd></div>
+          <div><dt>Celní kód</dt><dd>Číselné zařazení zboží (HS kód), podle kterého se&nbsp;určuje clo. Prvních šest číslic je stejných na&nbsp;celém světě.</dd></div>
+          <div><dt>CN 22 a&nbsp;CN 23</dt><dd>Celní prohlášení na&nbsp;poštovní zásilku: co v&nbsp;ní je, kolik to stojí a&nbsp;odkud to pochází.</dd></div>
+          <div><dt>EORI</dt><dd>Číslo, pod kterým vás zná celní správa. Potřebujete ho pro vývoz přes kurýry.</dd></div>
+          <div><dt>Clo zaplacené předem (DDP)</dt><dd>Clo a&nbsp;daň zaplatí odesílatel, zákazník u&nbsp;dveří nic nedoplácí.</dd></div>
+          <div><dt>Zástupce pro obaly</dt><dd>Firma v&nbsp;jiném státě Unie, která tam za vás vyřizuje registraci a&nbsp;poplatky za obaly.</dd></div>
+          <div><dt>Fulfillment</dt><dd>Externí sklad, který za vás zboží skladuje, balí a&nbsp;předává dopravcům.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Chcete, aby se&nbsp;štítky tiskly samy?</h2>
+        <p>Napojíme e-shop na&nbsp;dopravce, přidáme výběr boxu do&nbsp;košíku, nastavíme ceny dopravy a&nbsp;sledování zásilek. Když chcete prodávat do&nbsp;zahraničí, projdeme, co je k&nbsp;tomu potřeba.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/sluzby#integrace">Integrace a&nbsp;automatizace</a>
+        <a class="button" data-mail="Doprava v e-shopu" href="mailto:info@indigostudio.cz?subject=Doprava%20v%20e-shopu">Napsat na&nbsp;info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>IČO&nbsp;14389096<span class="sep">·</span><wbr>DIČ&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha</p>
+    <p><a href="/kniha-navstev">Kniha návštěv</a><span class="sep">·</span><a href="/pruvodce">Průvodce internetem</a><span class="sep">·</span><a href="/mrtvy-internet">Mrtvej Internet</a><span class="sep">·</span><a href="/platby">Jak přijímat platby</a><span class="sep">·</span><a href="/prd">Co je to PRD?</a><span class="sep">·</span><a href="/doprava" aria-current="page">Jak posílat zboží</a><span class="sep">·</span><a href="/kariera">Kariéra</a><span class="sep">·</span><a href="/media">Pro média</a><span class="sep">·</span><a href="/">Zpět na&nbsp;úvod</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Dobrý den, mám poptávku." + k);
+    });
+  })();
+</script>
+</body>
+</html>
