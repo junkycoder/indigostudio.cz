@@ -20,6 +20,7 @@ In English: Indigo Studio is a software studio based in Prague. We build custom 
 - [Pásek](https://indigostudio.cz/projekty/pasek): MVP aplikace pro digitální pas nemovitosti z iPhonu (Swift, RoomPlan, ARKit)
 - [Průvodce internetem](https://indigostudio.cz/pruvodce): srozumitelný výklad bez žargonu: internet a jeho uživatelé, rozdíl mezi prohlížečem a vyhledávačem, doména, hosting a web, vyhledávače a SEO, mapy a profil firmy na Googlu a Seznamu (Firmy.cz, recenze, vlastnictví profilu), AI modely, chatboti a agenti, firemní e-mail a jeho automatizace, slovníček pojmů
 - [Mrtvý internet](https://indigostudio.cz/mrtvy-internet): článek o vývoji internetu v Česku od svobody 90. let přes blogy, Seznam a sociální sítě po roboty a AI obsah; co je na teorii mrtvého internetu pravdy a proč si dnes může vlastní web ("ostrůvek") dovolit každý
+- [Co je to PRD?](https://indigostudio.cz/prd): popularizační článek o tom, co je PRD (dokument požadavků na produkt), co v něm má být, proč dlouhé PRD ustoupily a proč krátké zadání dnes čte i AI agent (vývoj podle specifikace)
 - [Kariéra](https://indigostudio.cz/kariera): hledáme obchodní partnery na provizi (10 % z ceny zakázky bez DPH, smlouva o obchodním zastoupení, živnostenský list), zaškolení a materiály dodá studio
 - [Cookie lišta](https://indigostudio.cz/cookies): kdy web cookie lištu nepotřebuje
 - [Pro média](https://indigostudio.cz/media): logo (SVG, PNG, animované SVG/GIF/MP4), barvy značky a pravidla použití

@@ -43,6 +43,8 @@ const PAGES = {
   "/mrtvy-internet": "/dead-internet",
   // článek: jak přijímat platby (brány, QR, Apple Pay, pokladna)
   "/platby": "/payments",
+  // článek: co je to PRD (zadání softwaru v době AI)
+  "/prd": "/prd",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026

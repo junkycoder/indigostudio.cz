@@ -100,7 +100,7 @@ Jedna stránka, žádný build step, žádné frameworky.
   nabídka služeb (`.cap-print` skládá skript z `CAPS`) a sekce Kontakty se tiskne jako vizitky 90×50 mm
   s ořezovými značkami (`.bc-sheet` v sekci, 2×2: Office, Veronika, Daniel a Klement, jehož vizitka je jen
   na papíře, s e-mailem a bez telefonu); kniha návštěv se na úvodu netiskne.
-- Menu „Články" (Průvodce internetem, Mrtvý internet) = `<details class="nav-group">` za menu služeb,
+- Menu „Články" (Průvodce internetem, Mrtvý internet, Jak přijímat platby, Co je to PRD? = `/prd`, en/vi `/prd`) = `<details class="nav-group">` za menu služeb,
   v každé stránce mezi komentáři `MENU-CLANKY:START/END`; nový článek = řádek ve všech stránkách daného jazyka.
   Pod 420 px se z „Projekty a reference" schová `.nav-more`, aby se menu vešlo na jeden řádek.
   V patičce je mrtvý internet česky záměrně jako „Mrtvej Internet" (přání zadavatele).
