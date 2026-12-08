@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rádio Indigo — vánoční hity nonstop</title>
-<meta name="description" content="Rádio Indigo: vánoční hity nonstop. Pět koled v pěti jazycích, živě pro všechny posluchače najednou. Vysílá Indigo Studio.">
+<meta name="description" content="Rádio Indigo: vánoční hity nonstop. Šest koled v šesti jazycích, živě pro všechny posluchače najednou. Vysílá Indigo Studio.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#140a2e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4efff" media="(prefers-color-scheme: light)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indigo Studio">
 <meta property="og:title" content="Rádio Indigo — vánoční hity nonstop">
-<meta property="og:description" content="Pět koled v pěti jazycích, živě pro všechny posluchače najednou.">
+<meta property="og:description" content="Šest koled v šesti jazycích, živě pro všechny posluchače najednou.">
 <meta property="og:url" content="https://radio.indigostudio.cz/">
 <meta property="og:image" content="https://radio.indigostudio.cz/radio/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:locale" content="cs_CZ">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rádio Indigo — vánoční hity nonstop">
-<meta name="twitter:description" content="Pět koled v pěti jazycích, živě pro všechny posluchače najednou.">
+<meta name="twitter:description" content="Šest koled v šesti jazycích, živě pro všechny posluchače najednou.">
 <meta name="twitter:image" content="https://radio.indigostudio.cz/radio/og.png">
 <script type="application/ld+json">
 {
@@ -31,7 +31,7 @@
   "@type": "RadioStation",
   "name": "Rádio Indigo",
   "url": "https://radio.indigostudio.cz/",
-  "description": "Vánoční hity nonstop: pět koled v pěti jazycích, které přehrává přímo prohlížeč posluchače.",
+  "description": "Vánoční hity nonstop: šest koled v šesti jazycích, které přehrává přímo prohlížeč posluchače.",
   "parentOrganization": { "@type": "Organization", "name": "Indigo Studio s.r.o.", "url": "https://indigostudio.cz/" }
 }
 </script>
@@ -227,6 +227,14 @@
   }
   .chip-en { background: #e0313f; }
   .chip-de { background: #d98a00; }
+  .chip-cs {
+    /* česká vlajka: modrý klín, bílá a červená */
+    background:
+      linear-gradient(to bottom right, #11457e 50%, transparent 50.5%) left top / 45% 50% no-repeat,
+      linear-gradient(to top right, #11457e 50%, transparent 50.5%) left bottom / 45% 50% no-repeat,
+      linear-gradient(180deg, #f4f4f4 50%, #d7141a 50%);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 1px #000;
+  }
   .chip-uk { background: linear-gradient(180deg, #1d6fe0 50%, #f2c200 50%); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
   .chip-la { background: #8a2be2; }
   .chip-cy { background: #12a150; }
@@ -248,8 +256,8 @@
     .radio-body { grid-template-columns: 1fr; gap: 16px; }
     .grille { min-height: 96px; order: 2; }
     .dial { height: 64px; }
-    .dial-scale { justify-content: space-between; padding: 0 10px; }
-    .dial-scale span { font-size: 0.56rem; letter-spacing: 0.02em; }
+    .dial-scale { justify-content: space-between; padding: 0 6px; }
+    .dial-scale span { font-size: 0.5rem; letter-spacing: 0; }
     .controls { justify-content: space-between; }
     .volume input { width: 110px; }
     .playlist li { grid-template-columns: auto 1fr auto; padding: 10px 12px; gap: 10px; }
@@ -278,7 +286,7 @@
 </header>
 
 <main class="stage">
-  <p class="tagline" data-t="tagline">Vánoční hity nonstop. Pět koled v&nbsp;pěti jazycích, pro všechny posluchače najednou.</p>
+  <p class="tagline" data-t="tagline">Vánoční hity nonstop. Šest koled v&nbsp;šesti jazycích, pro všechny posluchače najednou.</p>
 
   <section class="radio" aria-labelledby="name">
     <div class="radio-top">
@@ -294,6 +302,7 @@
         <span data-dial="cy" lang="cy">Cymraeg</span>
         <span data-dial="la" lang="la">Latina</span>
         <span data-dial="de" lang="de">Deutsch</span>
+        <span data-dial="cs" lang="cs">Čeština</span>
         <span data-dial="uk" lang="uk">Українська</span>
       </div>
       <div class="dial-ticks"></div>

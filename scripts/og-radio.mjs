@@ -12,13 +12,15 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 const FONT = "Helvetica, Arial, sans-serif";
 const SERIF = "Georgia, 'Times New Roman', serif";
 
-const LANGS = ["ENGLISH", "CYMRAEG", "LATINA", "DEUTSCH", "УКРАЇНСЬКА"];
+const LANGS = ["ENGLISH", "CYMRAEG", "LATINA", "DEUTSCH", "ČEŠTINA", "УКРАЇНСЬКА"];
+const ON = 4; // ručička stojí na češtině
+const labelX = (i) => 180 + i * 168;
 const ticks = Array.from({ length: 49 }, (_, i) => {
   const x = 120 + i * 20, h = i % 4 === 0 ? 26 : 13;
   return `<rect x="${x}" y="${352 - h}" width="${i % 4 === 0 ? 3 : 2}" height="${h}" fill="rgba(70,30,0,${i % 4 === 0 ? 0.55 : 0.35})"/>`;
 }).join("");
 const labels = LANGS.map((l, i) =>
-  `<text x="${200 + i * 200}" y="300" text-anchor="middle" font-family="${FONT}" font-size="21" font-weight="800" letter-spacing="2" fill="${i === 0 ? "#3a0d00" : "rgba(70,30,0,0.55)"}">${l}</text>`).join("");
+  `<text x="${labelX(i)}" y="300" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" letter-spacing="1.5" fill="${i === ON ? "#3a0d00" : "rgba(70,30,0,0.55)"}">${l}</text>`).join("");
 const bars = [0.35, 0.6, 0.85, 0.7, 0.95, 0.8, 0.55, 0.75, 0.5, 0.65, 0.4, 0.5, 0.3, 0.38, 0.22, 0.28]
   .map((v, i) => `<rect x="${120 + i * 26}" y="${560 - v * 130}" width="18" height="${v * 130}" rx="5" fill="url(#bar)"/>`).join("");
 
@@ -40,12 +42,12 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" v
   <rect x="100" y="250" width="1000" height="120" rx="20" fill="url(#dial)"/>
   ${labels}
   ${ticks}
-  <rect x="198" y="258" width="5" height="104" rx="2" fill="#ff3b5c"/>
+  <rect x="${labelX(ON) - 2}" y="258" width="5" height="104" rx="2" fill="#ff3b5c"/>
   <rect x="100" y="400" width="440" height="170" rx="24" fill="#16063f"/>
   <rect x="100" y="400" width="440" height="170" rx="24" fill="url(#holes)"/>
   ${bars}
   <text x="590" y="450" font-family="${FONT}" font-size="22" font-weight="800" letter-spacing="4" fill="#ffc24d">VÁNOČNÍ HITY NONSTOP</text>
-  <text x="590" y="500" font-family="${FONT}" font-size="34" font-weight="700" fill="#fff">Pět koled v pěti jazycích</text>
+  <text x="590" y="500" font-family="${FONT}" font-size="34" font-weight="700" fill="#fff">Šest koled v&#160;šesti jazycích</text>
   <text x="590" y="552" font-family="${FONT}" font-size="28" font-weight="600" fill="rgba(255,255,255,0.75)">radio.indigostudio.cz</text>
 </svg>
 `;

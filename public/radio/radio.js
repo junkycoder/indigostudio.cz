@@ -15,6 +15,7 @@
   // ---- Texty ----
   var LANGS = ["cs", "en", "vi"];
   var LANG_NAMES = {
+    cs: { cs: "čeština", en: "Czech", vi: "tiếng Séc" },
     en: { cs: "angličtina", en: "English", vi: "tiếng Anh" },
     de: { cs: "němčina", en: "German", vi: "tiếng Đức" },
     uk: { cs: "ukrajinština", en: "Ukrainian", vi: "tiếng Ukraina" },
@@ -27,7 +28,7 @@
       name: "Rádio Indigo",
       live: "Živě",
       stationLabel: "Stanice",
-      tagline: "Vánoční hity nonstop. Pět koled v\u00a0pěti jazycích, pro všechny posluchače najednou.",
+      tagline: "Vánoční hity nonstop. Šest koled v\u00a0šesti jazycích, pro všechny posluchače najednou.",
       now: "Právě hraje",
       next: "Potom",
       play: "Poslouchat",
@@ -48,7 +49,7 @@
       name: "Radio Indigo",
       live: "Live",
       stationLabel: "Station",
-      tagline: "Christmas hits, nonstop. Five carols in five languages, for every listener at once.",
+      tagline: "Christmas hits, nonstop. Six carols in six languages, for every listener at once.",
       now: "Now playing",
       next: "Up next",
       play: "Listen",
@@ -69,7 +70,7 @@
       name: "Radio Indigo",
       live: "Trực tiếp",
       stationLabel: "Kênh",
-      tagline: "Nhạc Giáng sinh phát liên tục. Năm bài thánh ca bằng năm ngôn ngữ, cho tất cả thính giả cùng lúc.",
+      tagline: "Nhạc Giáng sinh phát liên tục. Sáu bài thánh ca bằng sáu ngôn ngữ, cho tất cả thính giả cùng lúc.",
       now: "Đang phát",
       next: "Tiếp theo",
       play: "Nghe",
@@ -160,6 +161,13 @@
       c.tones.forEach(function (m) { add(b, "organ", m, len, 0.6); });
       add(b, "organ", c.bass, len, 0.5);
     },
+    // pastorela: dudácká prodleva (song.drone) přes celý takt, tiché akordy a harfa na dobách
+    pastorale: function (add, c, b, len, k, song) {
+      if (k % 2 === 0) song.drone.split(" ").forEach(function (n) { add(b, "drone", midi(n), 4, 0.8); });
+      c.tones.forEach(function (m) { add(b, "pad", m, len, 0.4); });
+      add(b, "harp", c.bass + 12, 1, 0.35);
+      add(b + 1, "harp", c.tones[1], 1, 0.25);
+    },
     // poskakování: basa střídá základ a kvintu, akord a rolničky na druhou dobu
     bounce: function (add, c, b, len, k) {
       add(b, "bass", k % 2 ? c.fifth : c.bass, 0.9, 0.85);
@@ -170,12 +178,18 @@
 
   // skladba → události [čas v s od začátku skladby, nástroj, MIDI, délka v s, síla]
   function compile(song) {
-    var spb = 60 / song.bpm, per = R.beats(song.melody), melody = R.notes(song.melody), ev = [];
-    var add = function (beat, inst, m, len, v) { ev.push({ t: beat * spb, i: inst, m: m, d: len * spb, v: v }); };
+    var spb = 60 / song.bpm, per = R.beats(song.melody), melody = R.notes(song.melody), ev = [], seed = 7, level = song.gain || 1;
+    // lidský dotek: pár milisekund a pár procent síly sem tam (pevná řada, u všech posluchačů stejná)
+    var rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var add = function (beat, inst, m, len, v) {
+      ev.push({ t: Math.max(0, beat * spb + (rnd() - 0.5) * 0.012), i: inst, m: m, d: len * spb, v: v * level * (0.93 + 0.14 * rnd()) });
+    };
+    // melodie s přízvukem: první doba taktu nejsilnější, doby silnější než mezi nimi
+    var accent = function (b) { var p = b % song.meter; return p === 0 ? 1 : p % 1 === 0 ? 0.9 : 0.8; };
     var voice = function (list, base, inst, v) {
       var b = base;
       list.forEach(function (n) {
-        if (n[0] !== "R") add(b, inst, midi(n[0]), n[1], v);
+        if (n[0] !== "R") add(b, inst, midi(n[0]), n[1], v * accent(b - base));
         b += n[1];
       });
     };
@@ -185,7 +199,7 @@
       voice(melody, base, song.lead[r % song.lead.length], 1);
       (song.voices || []).forEach(function (v) { voice(R.notes(v.notes), base, v.inst, 0.75); });
       chords.forEach(function (sym, k) {
-        if (sym !== "-") STYLES[song.style](add, chord(sym), base + k * song.chordBeats, song.chordBeats, k);
+        if (sym !== "-") STYLES[song.style](add, chord(sym), base + k * song.chordBeats, song.chordBeats, k, song);
       });
     }
     return ev;
@@ -216,7 +230,7 @@
 
   // ---- Nástroje (Web Audio) ----
   var AC = window.AudioContext || window.webkitAudioContext;
-  var ctx, chainIn, fader, master, analyser, noise, session, events;
+  var ctx, chainIn, fader, master, analyser, noise, session, bus, events;
 
   function osc(type, f, t, end, dest, detune) {
     var o = ctx.createOscillator();
@@ -242,14 +256,22 @@
     b.connect(dest);
     return b;
   }
-  // obálka: náběh, pokles na úroveň držení, držení do konce noty, doznění
+  // stereo: -1 vlevo, 1 vpravo (bez StereoPanneru zůstane mono)
+  function pan(dest, p) {
+    if (!ctx.createStereoPanner) return dest;
+    var n = ctx.createStereoPanner();
+    n.pan.value = p;
+    n.connect(dest);
+    return n;
+  }
+  // obálka: náběh, pokles na úroveň držení, držení do konce noty, přirozené (exponenciální) doznění
   function envelope(g, t, end, peak, attack, hold, release) {
     var a = Math.min(t + attack, end), s = Math.min(a + 0.25, end);
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(peak, a);
     g.gain.linearRampToValueAtTime(peak * hold, s);
     g.gain.setValueAtTime(peak * hold, end);
-    g.gain.linearRampToValueAtTime(0, end + release);
+    g.gain.exponentialRampToValueAtTime(0.0001, end + release);
   }
 
   // zvonkové nástroje = součet doznívajících sinusovek (poměr frekvence, síla, doznění v s)
@@ -279,7 +301,7 @@
 
   // sólový nástroj s vibratem: žesťový (dvě rozladěné pily, filtr se otevře) nebo flétna (sinus)
   function lead(f, t, d, amp, dest, flute) {
-    var end = t + Math.max(0.08, d * 0.92), release = flute ? 0.18 : 0.12, stop = end + release + 0.05;
+    var end = t + Math.max(0.08, d * 0.92), release = flute ? 0.32 : 0.22, stop = end + release + 0.05;
     var g = gain(dest, 0), lp = filter("lowpass", f * 4, g, 0.8), depth = ctx.createGain();
     osc("sine", 5.2, t, stop, depth);
     depth.gain.setValueAtTime(0, t);
@@ -288,8 +310,16 @@
     voices.forEach(function (v) { depth.connect(osc(v[0], f, t, stop, gain(lp, v[2]), v[1]).detune); });
     if (!flute) {
       lp.frequency.setValueAtTime(f * 1.5, t);
-      lp.frequency.linearRampToValueAtTime(f * 5, t + 0.06);
-      lp.frequency.linearRampToValueAtTime(f * 3, t + 0.4);
+      lp.frequency.linearRampToValueAtTime(f * 6.5, t + 0.06);
+      lp.frequency.linearRampToValueAtTime(f * 4, t + 0.4);
+    } else {
+      // dech: tichý šum kolem druhé harmonické, aby flétna nebyla čistá sinusovka
+      var air = ctx.createBufferSource();
+      air.buffer = noise;
+      air.loop = true;
+      air.connect(filter("bandpass", f * 2, gain(g, 0.16), 0.9));
+      air.start(t, Math.random() * 0.5);
+      air.stop(stop);
     }
     envelope(g, t, end, amp, flute ? 0.07 : 0.035, 0.8, release);
   }
@@ -302,22 +332,32 @@
     stab: function (f, t, d, v, dest) { pluck(f, t, 0.09 * v, dest, 0.3, true); },
     brass: function (f, t, d, v, dest) { lead(f, t, d, 0.14 * v, dest, false); },
     flute: function (f, t, d, v, dest) { lead(f, t, d, 0.2 * v, dest, true); },
+    // smyčce: dvě rozladěné pily, každá na jednu stranu
     pad: function (f, t, d, v, dest) {
-      var end = t + d, g = gain(dest, 0), lp = filter("lowpass", 1100, g);
-      osc("sawtooth", f, t, end + 0.7, lp, -8);
-      osc("sawtooth", f, t, end + 0.7, lp, 8);
-      envelope(g, t, end, 0.045 * v, 0.35, 1, 0.6);
+      var end = t + d, g = gain(dest, 0), lp = filter("lowpass", 1500, g, 0.5);
+      osc("sawtooth", f, t, end + 1, pan(lp, -0.6), -8);
+      osc("sawtooth", f, t, end + 1, pan(lp, 0.6), 8);
+      envelope(g, t, end, 0.045 * v, 0.35, 1, 0.9);
+    },
+    // dudy: bzučivá pila a čtverec, noty se překrývají, takže prodleva zní bez přerušení
+    drone: function (f, t, d, v, dest) {
+      var end = t + d, g = gain(dest, 0), lp = filter("lowpass", 900, g, 1.5);
+      osc("sawtooth", f, t, end + 0.5, pan(lp, -0.3), -4);
+      osc("square", f, t, end + 0.5, gain(pan(lp, 0.3), 0.4), 4);
+      envelope(g, t, end, 0.03 * v, 0.12, 1, 0.4);
     },
     organ: function (f, t, d, v, dest) {
       var end = t + d * 0.96, g = gain(dest, 0);
-      [[1, 1], [2, 0.5], [3, 0.22], [4, 0.18]].forEach(function (p) { osc("sine", f * p[0], t, end + 0.2, gain(g, p[1])); });
-      envelope(g, t, end, 0.09 * v, 0.02, 1, 0.12);
+      [[1, 1, 0], [2, 0.5, -0.35], [3, 0.22, 0.35], [4, 0.18, 0]].forEach(function (p) {
+        osc("sine", f * p[0], t, end + 0.4, gain(pan(g, p[2]), p[1]));
+      });
+      envelope(g, t, end, 0.09 * v, 0.025, 1, 0.3);
     },
     bass: function (f, t, d, v, dest) {
-      var end = t + Math.max(0.1, d * 0.9), g = gain(dest, 0), lp = filter("lowpass", 700, g);
-      osc("triangle", f, t, end + 0.15, lp);
-      osc("sine", f, t, end + 0.15, lp);
-      envelope(g, t, end, 0.32 * v, 0.008, 0.55, 0.08);
+      var end = t + Math.max(0.1, d * 0.92), g = gain(dest, 0), lp = filter("lowpass", 700, g);
+      osc("triangle", f, t, end + 0.3, lp);
+      osc("sine", f, t, end + 0.3, lp);
+      envelope(g, t, end, 0.32 * v, 0.008, 0.55, 0.25);
     },
     // rolničky: šum nad 6,5 kHz ve třech rychlých cinknutích
     sleigh: function (f, t, d, v, dest) {
@@ -344,32 +384,65 @@
     },
   };
 
+  // kde kdo sedí (stereo): zvonky a rolničky vpravo, harfa a drnkání vlevo, sóla a basa uprostřed
+  var PAN = { bell: 0.4, glock: 0.5, sleigh: 0.55, stab: 0.25, pluck: -0.3, harp: -0.5, brass: 0.1, flute: -0.1 };
+  function buses(dest) {
+    var out = {};
+    Object.keys(PAN).forEach(function (k) { out[k] = pan(dest, PAN[k]); });
+    return out;
+  }
+
   function init(offline) {
     if (offline) ctx = offline;
     else try { ctx = new AC({ latencyHint: "playback" }); } catch (err) { ctx = new AC(); }
-    // řetězec: vstup → (přímo + dozvuk) → omezovač → stmívač (pauza) → hlasitost → analyzátor → výstup
+    // řetězec: vstup → (přímo + dozvuk) → korekce → jemná komprese → stmívač (pauza) → hlasitost
+    //   → pojistka proti přebuzení → analyzátor → výstup
     analyser = ctx.createAnalyser();
     analyser.fftSize = 512;
     analyser.smoothingTimeConstant = 0.78;
     analyser.connect(ctx.destination);
-    master = gain(analyser, volumeGain());
+    // pojistka: zasáhne jen špičky těsně pod nulou, jinak signál nechá být
+    var limit = ctx.createDynamicsCompressor();
+    limit.threshold.value = -1.5;
+    limit.knee.value = 0;
+    limit.ratio.value = 20;
+    limit.attack.value = 0.002;
+    limit.release.value = 0.12;
+    limit.connect(analyser);
+    master = gain(limit, volumeGain());
     fader = gain(master, 0);
+    // jemné „slepení“ celku: nízký poměr, měkké koleno a pomalý náběh, takže údery projdou
     var comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -14;
-    comp.knee.value = 10;
-    comp.ratio.value = 4;
-    comp.connect(fader);
-    var hp = filter("highpass", 40, comp);
-    chainIn = gain(hp, 0.9);
-    var len = Math.floor(ctx.sampleRate * 2.4), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    comp.threshold.value = -24;
+    comp.knee.value = 30;
+    comp.ratio.value = 1.8;
+    comp.attack.value = 0.03;
+    comp.release.value = 0.4;
+    comp.connect(gain(fader, 1.2));
+    // korekce: trochu tepla dole a vzduchu nahoře
+    var air = filter("highshelf", 6000, comp);
+    air.gain.value = 3;
+    var warm = filter("lowshelf", 160, air);
+    warm.gain.value = 2;
+    var hp = filter("highpass", 40, warm);
+    chainIn = gain(hp, 0.82);
+    // dozvuk sálu: šum s doznívajícím koncem, výšky odeznívají dřív než basy, každý kanál jinak
+    var len = Math.floor(ctx.sampleRate * 2.8), ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (var c = 0; c < 2; c++) {
-      var d = ir.getChannelData(c);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.5);
+      var d = ir.getChannelData(c), y = 0;
+      for (var i = 0; i < len; i++) {
+        var k = i / len;
+        y += (1 - 0.85 * k) * ((Math.random() * 2 - 1) - y);
+        d[i] = y * Math.pow(1 - k, 3);
+      }
     }
     var verb = ctx.createConvolver();
     verb.buffer = ir;
-    verb.connect(filter("lowpass", 4000, gain(comp, 0.26)));
-    hp.connect(verb);
+    var pre = ctx.createDelay(0.1);
+    pre.delayTime.value = 0.022;
+    pre.connect(verb);
+    verb.connect(filter("lowpass", 7000, gain(warm, 0.3)));
+    hp.connect(pre);
     noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     var n = noise.getChannelData(0);
     for (i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
@@ -422,7 +495,7 @@
     for (var n = 0; n < 5000; n++) {
       var e = events[idx], when = anchorCtx + lap * PROGRAM.length + e.t - anchorPos;
       if (when > horizon) break;
-      if (when >= now - 0.03) INST[e.i](e.m ? hz(e.m) : 0, Math.max(when, now), e.d, e.v, session);
+      if (when >= now - 0.03) INST[e.i](e.m ? hz(e.m) : 0, Math.max(when, now), e.d, e.v, bus[e.i] || session);
       if (++idx === events.length) {
         idx = 0;
         lap++;
@@ -439,6 +512,7 @@
     var p = ctx.resume();
     if (p && p.catch) p.catch(function () {});
     session = gain(chainIn);
+    bus = buses(session);
     var now = ctx.currentTime;
     anchorCtx = now + 0.08;
     anchorPos = livePos(Date.now() / 1000 + 0.08);
@@ -502,6 +576,11 @@
     render(true);
   }
 
+  // „angličtina · James Lord Pierpont, 1857"
+  function credit(song) {
+    return LANG_NAMES[song.lang][lang] + " · " + localized(song.by) + (song.year ? ", " + song.year : "");
+  }
+
   function playlist() {
     if (!el.list) return;
     el.list.innerHTML = "";
@@ -514,7 +593,7 @@
         '<span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i></span>' +
         '<span class="pl-len">' + clock(R.length(song)) + "</span>";
       li.querySelector(".pl-title").textContent = song.title + (song.sub ? " (" + song.sub + ")" : "");
-      li.querySelector(".pl-meta").textContent = LANG_NAMES[song.lang][lang] + " · " + localized(song.by) + ", " + song.year;
+      li.querySelector(".pl-meta").textContent = credit(song);
       el.list.appendChild(li);
     });
   }
@@ -528,7 +607,7 @@
       el.title.lang = song ? song.lang : lang;
       el.sub.textContent = song && song.sub ? song.sub : "";
       el.sub.hidden = !(song && song.sub);
-      el.meta.textContent = song ? LANG_NAMES[song.lang][lang] + " · " + localized(song.by) + ", " + song.year : t("jingleMeta");
+      el.meta.textContent = song ? credit(song) : t("jingleMeta");
       // první verš v uvozovkách podle jazyka stránky
       el.line.textContent = song ? (lang === "cs" ? "„" + song.line + "“" : "“" + song.line + "”") : "";
       el.line.lang = song ? song.lang : lang;

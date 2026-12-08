@@ -11,10 +11,12 @@
    - melody: dvojice „tón délka v dobách", R = pauza, „|" je jen oddělovač taktů pro čitelnost
    - chords: jeden akord na chordBeats dob („-" = bez doprovodu), doprovod skládá radio.js podle style
      (march = basa a akordy na střídačku s rolničkami, waltz = rozložené akordy ve třídobém taktu,
-     hymn = varhany, bounce = poskakující basa a akordy, voices = jen vypsané hlasy bez akordů)
+     hymn = varhany, bounce = poskakující basa a akordy, pastorale = dudácká prodleva (drone) pod
+     tichými akordy a harfou, voices = jen vypsané hlasy bez akordů)
    - lead: nástroj melodie v jednotlivých opakováních (repeats), dokola
    - voices: další hlasy pro style voices, každý přes celou délku jednoho opakování
-   - line: první verš v původním jazyce (jen k zobrazení) */
+   - line: první verš v původním jazyce (jen k zobrazení); year je nepovinný
+   - gain: vyrovnání hlasitosti mezi skladbami (1 = beze změny; flétna a varhany jsou tišší než rolničky) */
 (function () {
   // začátek vysílání (na čase nezáleží, jen musí být pro všechny stejný)
   var EPOCH = Date.UTC(2026, 11, 1) / 1000;
@@ -22,6 +24,15 @@
   var JINGLE = 4.5, TAIL = 1.6;
 
   var x = function (s, n) { return new Array(n + 1).join(s + " "); };
+
+  // ---- Narodil se Kristus Pán (česká koleda z 15. století), F dur, 4/4 ----
+  // Noty podle zápisu v článku na české i anglické Wikipedii; dnešní podoba se zvětšenou kvartou
+  // na začátku (F → H), dál už B.
+  var NS =
+    "F4 1 F4 1 A4 1 B4 1 | C5 1 C5 1 C5 2 | B4 1 C5 1 D5 2 | C5 4 | " +
+    "C5 1 C5 1 Bb4 1 Bb4 1 | A4 1 A4 1 G4 2 | A4 1 Bb4 1 A4 1 G4 1 | F4 4 | " +
+    "A4 1 G4 1 A4 1 Bb4 1 | C5 2 F4 2 | A4 1 G4 1 A4 1 Bb4 1 | C5 2 F4 2 | " +
+    "F4 2 D5 2 | C5 1 Bb4 1 A4 1 G4 1 | F4 4";
 
   // ---- Jingle Bells (James Lord Pierpont, 1857), C dur, 4/4 ----
   var JB_VERSE =
@@ -62,7 +73,21 @@
 
   var SONGS = [
     {
+      id: "narodil-se-kristus-pan",
+      gain: 2,
+      title: "Narodil se Kristus Pán",
+      lang: "cs",
+      by: { cs: "lidová z 15. století", en: "traditional, 15th century", vi: "dân ca, thế kỷ 15" },
+      line: "Narodil se Kristus Pán, veselme se, z růže kvítek vykvet nám, radujme se",
+      bpm: 100, meter: 4, repeats: 3,
+      style: "pastorale", lead: ["flute", "bell", "brass"], drone: "F2 C3",
+      melody: NS,
+      chordBeats: 2,
+      chords: "F G F F G G C C  F Bb F C F C F F  F C7 F F F C7 F F  F Bb C7 C F F",
+    },
+    {
       id: "jingle-bells",
+      gain: 0.8,
       title: "Jingle Bells",
       lang: "en",
       by: "James Lord Pierpont",
@@ -76,6 +101,7 @@
     },
     {
       id: "stille-nacht",
+      gain: 1.05,
       title: "Stille Nacht",
       lang: "de",
       by: "Franz Xaver Gruber",
@@ -89,6 +115,7 @@
     },
     {
       id: "shchedryk",
+      gain: 0.92,
       title: "Щедрик",
       sub: "Shchedryk",
       lang: "uk",
@@ -107,6 +134,7 @@
     },
     {
       id: "adeste-fideles",
+      gain: 1.55,
       title: "Adeste Fideles",
       lang: "la",
       by: "John Francis Wade",
@@ -120,6 +148,7 @@
     },
     {
       id: "nos-galan",
+      gain: 0.83,
       title: "Nos Galan",
       sub: "Deck the Halls",
       lang: "cy",

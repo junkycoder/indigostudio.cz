@@ -39,12 +39,16 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Rádio Indigo (`radio.indigostudio.cz`, stejný Worker, route v `wrangler.toml`, `RADIO_HOST` v `src/worker.js`):
   `public/radio/index.html` (stránka, inline CSS), `radio.js` (syntéza nástrojů ve Web Audio, plánování not,
   rozhraní cs/en/vi podle `?lang=` / volby / prohlížeče), `stanice.js` (stanice a noty). Zatím jedna stanice
-  Vánoce s pěti koledami v pěti jazycích (Jingle Bells, Stille Nacht, Щедрик, Adeste Fideles, Nos Galan),
-  jen volná díla, žádné nahrávky. Vysílání je „živé": pozice v programu = čas od `EPOCH` modulo délka
+  Vánoce se šesti koledami v šesti jazycích (Narodil se Kristus Pán, Jingle Bells, Stille Nacht, Щедрик,
+  Adeste Fideles, Nos Galan), jen volná díla, žádné nahrávky; noty z ověřeného zdroje (česká koleda podle
+  zápisu na cs/en Wikipedii). Zvuk: nástroje rozestavené ve stereu (`PAN`), korekce, jen jemná komprese
+  a pojistka proti přebuzení na konci (tvrdá komprese zněla „useknutě a ploše“); hlasitost skladeb
+  vyrovnává `gain` v záznamu skladby. Vysílání je „živé": pozice v programu = čas od `EPOCH` modulo délka
   programu, všichni slyší totéž; mezi skladbami znělka. Na subdoméně se servíruje jen kořen, `/radio/*`
   a pár sdílených souborů (`RADIO_SHARED`), ostatní cesty 302 na indigostudio.cz; `indigostudio.cz/radio`
   301 na subdoménu. Sníh přes `/snih.js` (výjimka z pravidla níže). OG `public/radio/og.png`
-  ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS` (melodie, akordy, styl doprovodu).
+  ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS` (melodie, akordy, styl doprovodu, `gain`)
+  a jazyk na stupnici (`data-dial` v index.html, `LANG_NAMES` v radio.js, štítek `.chip-<jazyk>`).
 - `public/snih.js` — sníh, načítá ho vanoce.js (končí s ním, do stránek se nepřipojuje). Dvě plátna:
   pozadí (z-index -1, nad malůvkami, pod obsahem; vločky s hloubkou a paralaxou) a popředí
   (z-index 4, nad obsahem, pod nabídkami a bublinami). Z kurzoru sněží (pohybem víc), klik kamkoliv

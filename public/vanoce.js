@@ -89,8 +89,8 @@
   .xr-name { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.75em; line-height: 1.05; }
   .xr-sub { font-size: 1.05em; font-weight: 600; color: #3b2a6e; }
   .xr-now {
-    max-width: 100%; margin-top: 0.3em; padding: 0.25em 0.7em; border-radius: 999px; overflow: hidden; text-overflow: ellipsis;
-    font-size: 0.95em; font-weight: 600; color: #fff; background: #2a018a;
+    max-width: 100%; margin-top: 0.3em; padding: 0.25em 0.7em; border-radius: 0.9em; white-space: normal;
+    font-size: 0.95em; font-weight: 600; line-height: 1.25; color: #fff; background: #2a018a;
   }
   .xr-url { margin-top: 0.15em; font-size: 0.85em; color: #6c5f8f; }
   html.xmas-radio-hover { cursor: pointer; }
