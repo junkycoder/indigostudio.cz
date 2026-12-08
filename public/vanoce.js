@@ -2,18 +2,20 @@
    Připojit za doodles.js: <script src="/vanoce.js" defer></script>
    Motivy v /vanoce/ jsou dodané hotové (webp s průhledností) — neupravovat, jen umisťovat.
    Po skončení sezóny (END) skript nic nevloží — stačí ho pak odpojit ze stránek.
-   Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí, hudba ale hraje i z její větve.
+   Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí včetně visačky rádia
+   (/tynecko má na větvi vlastní visačku s nabídkou).
    Sníh (pozadí, z kurzoru, závěje na hranách) je zvlášť v snih.js a načítá ho tenhle skript.
 
-   Hudba z větve: klik nebo klepnutí na větev tam, kde není jiný ovládací prvek,
-   potichu spustí „Tichou noc" jako hrací strojek z gramofonové desky — syntéza ve Web Audio, žádný
+   Reklama na Rádio Indigo: z větve s baňkou visí na provázku visačka „Rádio Indigo, vánoční hity
+   nonstop" s tím, co v rádiu právě hraje (čte /radio/stanice.js, stejný program jako rádio).
+   Klik nebo klepnutí na visačku tam, kde ji nic nezakrývá, otevře radio.indigostudio.cz v nové kartě.
+   Dřív tu větev po kliknutí hrála „Tichou noc"; hrací strojek zůstal jen pro kartu s přáním (?prani).
+
+   Hrací strojek (karta s přáním): „Tichá noc" jako z gramofonové desky — syntéza ve Web Audio, žádný
    zvukový soubor. Celou dobu je slyšet deska: praskání prachu, šum, škrábanec při každé otáčce
-   a lehké kolísání otáček. Hraje dokola, dokud ji další klik (klepnutí) na větev nepozastaví:
-   talíř se během chvilky zabrzdí a kousek couvne (škrábnutí) a hudba plynule ztichne.
-   Dokud kurzor nebo prst na větvi zůstává, hudba pomalu zesiluje. Escape nebo přepnutí karty
-   ji pozastaví také.
-   Najetím myši hudbu pustit nejde (prohlížeč čeká na klik), proto se při najetí na větev vločka
-   na fialové baňce promění v ikonu play, a když hudba hraje, v ikonu pauzy. */
+   a lehké kolísání otáček. Hraje dokola, dokud ji tlačítko nepozastaví: talíř se během chvilky
+   zabrzdí a kousek couvne (škrábnutí) a hudba plynule ztichne. Escape nebo přepnutí karty
+   ji pozastaví také. */
 (function () {
   // poslední den výzdoby je 6. 1. (Tři králové), od 7. 1. 2027 nic
   var END = new Date(2027, 0, 7);
@@ -40,7 +42,7 @@
   var LOOP = 25 * 3;    // 24 taktů + takt ticha, pak znovu od začátku
 
   // ---- Hlasitost a deska ----
-  // START = podíl plné hlasitosti hned po spuštění, za RISE s držení na větvi hraje naplno,
+  // START = podíl plné hlasitosti (koleda z přání hraje potichu; RISE = zesilování při engage),
   // VOLUME = plná hlasitost (0–1). Deska: 33⅓ otáčky za minutu = REV s na otáčku,
   // LEAD = s úvodní drážky (jen praskání) před první notou, STOP = s, za které se talíř zastaví.
   var START = 0.3, RISE = 12, VOLUME = 0.55;
@@ -54,34 +56,55 @@
   .xmas-deco img { display: block; width: min(30vw, 380px); height: auto; opacity: 0; transition: opacity 0.8s ease; }
   .xmas-deco.is-loaded img { opacity: 1; }
   @media ${PHONE} { .xmas-deco img { width: 50vw; } }
-  /* hudba z větve: nad větví kurzor ruky (skript ví, kde má motiv neprůhledná místa);
-     při hraní se větev pohupuje do taktu (celý obal, aby se s ní hýbal i play na baňce) */
-  html.xmas-hover { cursor: pointer; }
+  /* hudba (koleda z přání): větev se pohupuje do taktu */
   html.xmas-music .xmas-deco { animation: xmas-sway ${(3 * BEAT).toFixed(3)}s ease-in-out infinite alternate; }
   @keyframes xmas-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
-  /* play / pauza na baňce: výřez koule bez vločky (kreslí ho skript) a bílá ikona; při najetí
-     se výřez prolne přes vločku a ikona se do ní dotočí (play, při hraní pauza).
-     Kruhová maska = žádný šev. */
-  .xmas-play {
-    position: absolute; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
-    -webkit-mask-image: radial-gradient(closest-side, #000 92%, transparent);
-    mask-image: radial-gradient(closest-side, #000 92%, transparent);
+  /* ---- Visačka Rádia Indigo: visí na zlatém provázku z větve (bod HANG), pohupuje se.
+     Rozměry v em, velikost řídí font-size obalu (na telefonu menší). Obal má nulovou šířku,
+     jeho levý horní roh je bod závěsu, kolem něj se visačka otáčí. ---- */
+  .xmas-radio {
+    position: absolute; width: 0; height: 0; font-size: 9px; pointer-events: none; user-select: none;
+    transform-origin: 0 0; animation: xr-sway 3.6s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0.4em 0.6em rgba(20, 0, 60, 0.35));
   }
-  .xmas-play canvas, .xmas-play svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .xmas-play svg { filter: drop-shadow(0 1px 2px rgba(20, 0, 60, 0.5)); }
-  .xmas-play path {
-    fill: #f3efff; stroke: #f3efff; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round;
-    transform-box: fill-box; transform-origin: center; opacity: 0; transform: rotate(-60deg) scale(0.4);
-    transition: opacity 0.25s ease, transform 0.4s cubic-bezier(0.34, 1.5, 0.64, 1);
+  @keyframes xr-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+  .xmas-radio::before {
+    content: ""; position: absolute; left: -0.08em; top: 0; width: 0.16em; height: 3.6em; border-radius: 1px;
+    background: linear-gradient(#e0bd4f, #a8811a);
   }
-  .xmas-play .i-pause { fill: none; stroke-width: 28; }
-  html.xmas-hover .xmas-play { opacity: 1; }
-  html.xmas-hover:not(.xmas-music) .xmas-play .i-play,
-  html.xmas-hover.xmas-music .xmas-play .i-pause { opacity: 1; transform: none; }
+  .xr-tag {
+    position: absolute; left: 0; top: 2.6em; transform: translateX(-50%); transition: transform 0.25s ease;
+    display: flex; flex-direction: column; align-items: center; gap: 0.2em;
+    width: 14em; padding: 2em 1em 1.1em; text-align: center; white-space: nowrap;
+    font: 1em/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #2a018a;
+    /* dírka s mosazným kroužkem, krémový papír, zkosené horní rohy */
+    background:
+      radial-gradient(circle at 50% 1em, transparent 0.32em, #c9a227 0.34em 0.5em, transparent 0.52em),
+      linear-gradient(170deg, #fffdf6, #ffeec6);
+    clip-path: polygon(2.2em 0, calc(100% - 2.2em) 0, 100% 2.2em, 100% 100%, 0 100%, 0 2.2em);
+  }
+  .xr-live { display: inline-flex; align-items: center; gap: 0.45em; font-size: 0.85em; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #d6283f; }
+  .xr-live i { width: 0.65em; height: 0.65em; border-radius: 50%; background: #ff3b5c; animation: xr-live 1.6s ease-in-out infinite; }
+  @keyframes xr-live { 50% { opacity: 0.35; } }
+  .xr-name { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.75em; line-height: 1.05; }
+  .xr-sub { font-size: 1.05em; font-weight: 600; color: #3b2a6e; }
+  .xr-now {
+    max-width: 100%; margin-top: 0.3em; padding: 0.25em 0.7em; border-radius: 999px; overflow: hidden; text-overflow: ellipsis;
+    font-size: 0.95em; font-weight: 600; color: #fff; background: #2a018a;
+  }
+  .xr-url { margin-top: 0.15em; font-size: 0.85em; color: #6c5f8f; }
+  html.xmas-radio-hover { cursor: pointer; }
+  .xmas-radio.is-hover .xr-tag { transform: translateX(-50%) translateY(0.25em) scale(1.05); }
+  @media ${PHONE} {
+    .xmas-radio { font-size: 7px; }
+    .xmas-radio::before { height: 2.6em; }
+    .xr-tag { top: 1.6em; width: 15.5em; padding-bottom: 0.9em; }
+    .xr-sub, .xr-url { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .xmas-deco img { transition: none; }
-    html.xmas-music .xmas-deco { animation: none; }
-    .xmas-play path { transform: none !important; transition: opacity 0.25s ease; }
+    html.xmas-music .xmas-deco, .xmas-radio, .xr-live i { animation: none; }
+    .xr-tag { transition: none; }
   }
   /* ---- Vánoční přání (?prani): karta v modálním okně nad stránkou ---- */
   html:has(.xmas-greeting[open]) { overflow: hidden; }
@@ -135,7 +158,7 @@
   .xg-go { background: var(--cta-bg, #2a018a); color: var(--on-accent, #fff); border: 1px solid transparent; }
   .xg-go:hover { background: var(--cta-bg-hover, #3b12b0); }
   @media (prefers-reduced-motion: reduce) { .xmas-greeting[open] .xg-card { animation: none; } }
-  @media print { .xmas-deco, .xmas-play, .xmas-greeting { display: none; } }
+  @media print { .xmas-deco, .xmas-radio, .xmas-greeting { display: none; } }
   `;
 
   function decorate() {
@@ -389,9 +412,21 @@
     };
   }
 
-  // ---- Kde hudba reaguje ----
-  // jen na neprůhledných místech motivu, kde je větev opravdu vidět: ne nad lištou, odkazem, tlačítkem,
-  // formulářem ani kartou a ne pod prvkem s vlastním pozadím (větev je pod obsahem, ten ji tam zakrývá)
+  // ---- Visačka Rádia Indigo ----
+  // Visí z větve pod obsahem (jako větev samotná), takže klik hlídá dokument: zásah do visačky
+  // tam, kde není ovládací prvek, lišta, karta ani prvek s vlastním pozadím (ten ji zakrývá).
+  var MOTIF_W = 1448;
+  // místa závěsu v px motivu vetev-roh-ozdoba.webp: pod baňkou, nebo (když tam visačku zakrývá obsah,
+  // třeba karta Poptávka na užším monitoru) pod pravým koncem větve. Na telefonu by visačka pod
+  // větví ležela přes nadpis, proto je menší a připnutá nahoře na větvi, nad začátkem obsahu.
+  var SPOTS = [{ x: 1022, y: 702 }, { x: 1215, y: 1050 }], SPOTS_PHONE = [{ x: 985, y: 40 }];
+  var RADIO_URL = "https://radio.indigostudio.cz/";
+  var RADIO_TEXT = {
+    cs: { live: "Živě", name: "Rádio Indigo", sub: "Vánoční hity nonstop", now: "Hraje: ", soon: "Za chvíli: " },
+    en: { live: "Live", name: "Radio Indigo", sub: "Christmas hits, nonstop", now: "Playing: ", soon: "Up next: " },
+    vi: { live: "Trực tiếp", name: "Radio Indigo", sub: "Nhạc Giáng sinh liên tục", now: "Đang phát: ", soon: "Sắp phát: " },
+  };
+
   var CONTROLS = 'a, button, input, select, textarea, label, summary, details, form, dialog, [role="button"], [role="link"], ' +
     '[tabindex]:not([tabindex="-1"]), [contenteditable], .site-header, .card, .cap-block, .offer, .closing, .item';
 
@@ -404,109 +439,66 @@
     return false;
   }
 
-  // průhlednost motivu: obrázek zmenšený do malého plátna (null = nejde přečíst → bere se celý obdélník)
-  var masks = new WeakMap();
-  function mask(img) {
-    var src = img.currentSrc || img.src, m = masks.get(img);
-    if (m && m.src === src) return m;
-    try {
-      var w = Math.min(160, img.naturalWidth), h = Math.round(w * img.naturalHeight / img.naturalWidth);
-      var canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
-      var g = canvas.getContext("2d");
-      g.drawImage(img, 0, 0, w, h);
-      m = { src: src, w: w, h: h, alpha: g.getImageData(0, 0, w, h).data };
-    } catch (err) {
-      m = { src: src, w: 0 };
-    }
-    masks.set(img, m);
-    return m;
-  }
-
-  // body kolem kurzoru: střed a dva kruhy (v polovině a na okraji dosahu)
-  var AROUND = [[0, 0]];
-  for (var a = 0; a < 8; a++) {
-    var ax = Math.cos(a * Math.PI / 4), ay = Math.sin(a * Math.PI / 4);
-    AROUND.push([ax / 2, ay / 2], [ax, ay]);
-  }
-
-  // je bod (x, y) na motivu, s tolerancí reach px kolem? (aby se dalo trefit i mezi jehličí)
-  function hit(img, x, y, reach) {
-    var r = img.getBoundingClientRect();
-    if (!img.naturalWidth || x < r.left - reach || x >= r.right + reach || y < r.top - reach || y >= r.bottom + reach) return false;
-    var m = mask(img);
-    if (!m.w) return true;
-    for (var i = 0; i < AROUND.length; i++) {
-      var px = x + AROUND[i][0] * reach, py = y + AROUND[i][1] * reach;
-      if (px < r.left || px >= r.right || py < r.top || py >= r.bottom) continue;
-      var u = Math.floor((px - r.left) / r.width * m.w), v = Math.floor((py - r.top) / r.height * m.h);
-      if (m.alpha[(v * m.w + u) * 4 + 3] > 32) return true;
-    }
-    return false;
-  }
-
-  // tolerance zásahu větve v px; klepnutí kratší než TAP ms na hrající větev = pauza
-  var REACH = 6, TAP = 350;
-
-  function listen(imgs, music) {
-    var root = document.documentElement;
-    var hover = false, hold = null, held = 0, toggle = false, mx = -1, my = -1, frame = 0;
-
-    var onImg = function (x, y) {
-      for (var i = 0; i < imgs.length; i++) if (hit(imgs[i], x, y, REACH)) return true;
-      return false;
+  function radioTag(img, t) {
+    var tag = document.createElement("span");
+    tag.className = "xmas-radio";
+    tag.setAttribute("aria-hidden", "true");
+    tag.innerHTML = '<span class="xr-tag"><span class="xr-live"><i></i>' + t.live + "</span>" +
+      '<b class="xr-name">' + t.name + '</b><span class="xr-sub">' + t.sub + "</span>" +
+      '<span class="xr-now" hidden></span><span class="xr-url">radio.indigostudio.cz</span></span>';
+    img.insertAdjacentElement("afterend", tag);
+    // vybere místo, kde visačku zakrývá nejméně obsahu (vzorky v rozích a uprostřed), a nechá ji
+    // celou v okně, jinak by šla stránka posouvat do strany
+    var place = function () {
+      var k = img.offsetWidth / MOTIF_W, box = img.getBoundingClientRect(), card = tag.firstChild;
+      var w = card.offsetWidth, h = card.offsetHeight, dy = card.offsetTop, max = document.documentElement.clientWidth - 6;
+      var spots = window.matchMedia && matchMedia(PHONE).matches ? SPOTS_PHONE : SPOTS, best = null;
+      spots.forEach(function (spot) {
+        var x = Math.min(box.left + spot.x * k, max - w / 2), y = box.top + spot.y * k, hits = 0;
+        [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]].forEach(function (p) {
+          var py = y + dy + p[1] * h;
+          if (py >= 0 && py < window.innerHeight && covered(document.elementFromPoint(x - w / 2 + p[0] * w, py))) hits++;
+        });
+        if (!best || hits < best.hits) best = { x: x, y: y, hits: hits };
+      });
+      tag.style.left = img.offsetLeft + best.x - box.left + "px";
+      tag.style.top = img.offsetTop + best.y - box.top + "px";
     };
-    var sync = function () {
-      music.engage(hover || hold !== null);
-      root.classList.toggle("xmas-hover", hover);
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+    if (window.ResizeObserver) new ResizeObserver(place).observe(img);
+    return tag;
+  }
+
+  // najetí myší = visačka se nadzvedne a kurzor je ruka, klik = rádio v nové kartě
+  function radioLinks(tags, lang) {
+    var root = document.documentElement, hover = null, mx = -1, my = -1, frame = 0;
+    var at = function (x, y, target) {
+      for (var i = 0; i < tags.length; i++) {
+        var r = tags[i].firstChild.getBoundingClientRect();
+        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
+          return covered(target || document.elementFromPoint(x, y)) ? null : tags[i];
+        }
+      }
+      return null;
     };
-    // myš: po pohybu nebo posunu stránky v nejbližším snímku zjistit, jestli je kurzor nad větví
+    var sync = function (tag) {
+      if (tag === hover) return;
+      if (hover) hover.classList.remove("is-hover");
+      hover = tag;
+      if (tag) tag.classList.add("is-hover");
+      root.classList.toggle("xmas-radio-hover", !!tag);
+    };
     var recheck = function () {
       if (frame) return;
       frame = requestAnimationFrame(function () {
         frame = 0;
-        hover = mx >= 0 && onImg(mx, my) && !covered(document.elementFromPoint(mx, my));
-        sync();
+        sync(mx >= 0 ? at(mx, my) : null);
       });
     };
-    // prst z větve: krátké klepnutí na už hrající větev ji pozastaví, delší držení jen zesilovalo
-    var letGo = function (e) {
-      if (e.pointerId !== hold) return;
-      hold = null;
-      if (toggle && performance.now() - held < TAP) music.pause();
-      sync();
-    };
-    var slipOff = function (e) {
-      toggle = false;
-      letGo(e);
-    };
-
-    // klik na větev: hraje → pauza, nehraje → hraj
-    document.addEventListener("pointerdown", function (e) {
-      if (!e.isPrimary || e.button !== 0 || !onImg(e.clientX, e.clientY) || covered(e.target)) return;
-      if (e.pointerType === "touch") {
-        hold = e.pointerId;
-        held = performance.now();
-        toggle = music.playing();
-        if (!toggle) music.start();
-      } else {
-        hover = true;
-        if (music.playing()) music.pause();
-        else music.start();
-      }
-      sync();
-    });
-    // na dotyku smí zvuk začít až zvednutím prstu (dřív to prohlížeč nepovolí)
-    document.addEventListener("pointerup", function (e) { letGo(e); music.resume(); });
-    document.addEventListener("touchend", music.resume, { passive: true });
-    // posun stránky prstem nebo sjetí z větve není klepnutí
-    document.addEventListener("pointercancel", slipOff);
     document.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") {
-        if (e.pointerId === hold && !onImg(e.clientX, e.clientY)) slipOff(e);
-        return;
-      }
+      if (e.pointerType === "touch") return;
       mx = e.clientX;
       my = e.clientY;
       recheck();
@@ -517,111 +509,38 @@
       recheck();
     });
     window.addEventListener("scroll", function () { if (mx >= 0) recheck(); }, { passive: true });
-
-    // Escape a skrytá karta = pauza (na pozadí prohlížeč brzdí časovače a hudba by drhla)
-    // (Escape v otevřeném přání jen zavře přání, hudba hraje dál)
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !document.querySelector(".xmas-greeting[open]")) music.pause();
+    document.addEventListener("click", function (e) {
+      if (e.button !== 0 || e.defaultPrevented || !at(e.clientX, e.clientY, e.target)) return;
+      window.open(RADIO_URL + "?lang=" + lang, "_blank", "noopener");
     });
-    document.addEventListener("visibilitychange", function () { if (document.hidden) music.pause(); });
-    window.addEventListener("pagehide", music.pause);
   }
 
-  // ---- Play / pauza na baňce ----
-  // Motiv se neupravuje: přes baňku se položí její výřez, ve kterém je vločka dopočítaná z okolní
-  // barvy koule, a přes něj bílá ikona. Souřadnice jsou v px motivu vetev-roh-ozdoba.webp.
-  var MOTIF_W = 1448;
-  var FLAKE = { x: 1027, y: 572, r: 100 }; // střed vločky a poloměr výřezu (koule: střed 1022,577, r 130)
-
-  // výřez koule (100 × 100 px) bez vločky: světlé body vločky + 3 px okolo (stín, vyhlazený okraj)
-  // se vyplní nejdřív lineárně v řádku mezi okolními body koule a pak opakovaným průměrováním
-  // se sousedy — vyjde hladké pokračování stínování koule
-  function eraseFlake(img) {
-    var n = 100, c = document.createElement("canvas");
-    c.width = c.height = n;
-    var g = c.getContext("2d");
-    g.drawImage(img, FLAKE.x - FLAKE.r, FLAKE.y - FLAKE.r, 2 * FLAKE.r, 2 * FLAKE.r, 0, 0, n, n);
-    var im = g.getImageData(0, 0, n, n), d = im.data, mask = new Uint8Array(n * n), i, j, x, y, k, ch;
-
-    // vločka = světlé body (fialová koule má zelenou složku skoro nulovou), jen uvnitř 92 % výřezu
-    for (y = 0; y < n; y++) {
-      for (x = 0; x < n; x++) {
-        i = y * n + x;
-        if (Math.pow(x - n / 2 + 0.5, 2) + Math.pow(y - n / 2 + 0.5, 2) < Math.pow(0.46 * n, 2) && d[i * 4 + 1] > 55) mask[i] = 1;
-      }
-    }
-    for (k = 0; k < 3; k++) {
-      var m = mask.slice();
-      for (y = 1; y < n - 1; y++) {
-        for (x = 1; x < n - 1; x++) {
-          i = y * n + x;
-          if (!m[i] && (m[i - 1] | m[i + 1] | m[i - n] | m[i + n] | m[i - n - 1] | m[i - n + 1] | m[i + n - 1] | m[i + n + 1])) mask[i] = 1;
-        }
-      }
-    }
-
-    var px = new Float32Array(n * n * 3), list = [];
-    for (i = 0; i < n * n; i++) {
-      for (ch = 0; ch < 3; ch++) px[i * 3 + ch] = d[i * 4 + ch];
-      if (mask[i]) list.push(i);
-    }
-    // maska nikdy nesahá k okraji výřezu, takže v řádku je vždy soused vlevo i vpravo
-    for (y = 0; y < n; y++) {
-      for (x = 0; x < n;) {
-        if (!mask[y * n + x]) { x++; continue; }
-        var a = y * n + x - 1, b = a + 1;
-        while (mask[b]) b++;
-        for (i = a + 1; i < b; i++) {
-          var t = (i - a) / (b - a);
-          for (ch = 0; ch < 3; ch++) px[i * 3 + ch] = px[a * 3 + ch] * (1 - t) + px[b * 3 + ch] * t;
-        }
-        x += b - a - 1;
-      }
-    }
-    for (k = 0; k < 200; k++) {
-      for (j = 0; j < list.length; j++) {
-        i = list[j];
-        for (ch = 0; ch < 3; ch++) px[i * 3 + ch] = (px[(i - 1) * 3 + ch] + px[(i + 1) * 3 + ch] + px[(i - n) * 3 + ch] + px[(i + n) * 3 + ch]) / 4;
-      }
-    }
-
-    for (j = 0; j < list.length; j++) {
-      i = list[j];
-      for (ch = 0; ch < 3; ch++) d[i * 4 + ch] = px[i * 3 + ch];
-    }
-    g.putImageData(im, 0, 0);
-    return c;
-  }
-
-  function playBadge(img) {
-    var badge = document.createElement("span");
-    badge.className = "xmas-play";
-    badge.setAttribute("aria-hidden", "true");
-    // play = trojúhelník posunutý trochu doprava (opticky na střed koule), pauza = dvě svislé čáry
-    badge.innerHTML = '<svg viewBox="0 0 200 200"><path class="i-play" d="M78 56v88l76-44z"/>' +
-      '<path class="i-pause" d="M76 64v72M124 64v72"/></svg>';
-    img.insertAdjacentElement("afterend", badge);
-
-    var place = function () {
-      var k = img.offsetWidth / MOTIF_W;
-      badge.style.left = img.offsetLeft + (FLAKE.x - FLAKE.r) * k + "px";
-      badge.style.top = img.offsetTop + (FLAKE.y - FLAKE.r) * k + "px";
-      badge.style.width = badge.style.height = 2 * FLAKE.r * k + "px";
-    };
-    place();
-    window.addEventListener("resize", place);
-    if (window.ResizeObserver) new ResizeObserver(place).observe(img);
-
-    // výřez bez vločky se počítá jednou, až má prohlížeč volno (desítky ms)
-    var paint = function () {
-      var later = window.requestIdleCallback || function (f) { setTimeout(f, 300); };
-      later(function () {
-        try { badge.insertBefore(eraseFlake(img), badge.firstChild); }
-        catch (err) { badge.remove(); }
-      });
-    };
-    if (img.complete && img.naturalWidth) paint();
-    else img.addEventListener("load", paint, { once: true });
+  // co v rádiu právě hraje: program stanice z /radio/stanice.js, načtený až v klidu po stránce
+  function nowPlaying(tags, t) {
+    var later = window.requestIdleCallback || function (f) { setTimeout(f, 1500); };
+    later(function () {
+      var script = document.createElement("script");
+      script.src = "/radio/stanice.js";
+      script.onload = function () {
+        var R = window.IndigoRadio;
+        if (!R) return;
+        var update = function () {
+          var air = R.onAir(R.STATIONS[0]), song = air.item.song, text = t.now;
+          if (!song) {
+            song = air.next.song;
+            text = t.soon;
+          }
+          tags.forEach(function (tag) {
+            var n = tag.querySelector(".xr-now");
+            n.textContent = text + song.title;
+            n.hidden = false;
+          });
+        };
+        update();
+        setInterval(update, 5000);
+      };
+      document.head.appendChild(script);
+    });
   }
 
   // ---- Vánoční přání ----
@@ -744,18 +663,22 @@
     style.textContent = CSS;
     document.head.appendChild(style);
 
-    var own = document.querySelector(".xmas");
-    var imgs = own ? [].slice.call(document.querySelectorAll("img.xmas")) : [decorate()];
+    // stránka s vlastní výzdobou (.xmas) si větev kreslí sama
+    var branch = document.querySelector(".xmas") ? null : decorate();
     var onMusic = [];
     var music = musicBox(function (on) {
       document.documentElement.classList.toggle("xmas-music", on);
       onMusic.forEach(function (f) { f(on); });
     });
-    if (music && imgs.length) listen(imgs, music);
     if (window.HTMLDialogElement) greeting(music, onMusic);
-    // play / pauza na baňce jen tam, kde se dá najet myší (dotyk najetí nemá)
-    if (music && window.matchMedia && matchMedia("(hover: hover)").matches) {
-      imgs.forEach(function (img) { if (/vetev-roh-ozdoba/.test(img.getAttribute("src"))) playBadge(img); });
+
+    // visačka Rádia Indigo na větvi s baňkou (jen u výzdoby z tohoto skriptu, ne na /tynecko)
+    if (branch) {
+      var lang = (document.documentElement.lang || "cs").slice(0, 2);
+      if (!RADIO_TEXT[lang]) lang = "cs";
+      var tags = [radioTag(branch, RADIO_TEXT[lang])];
+      radioLinks(tags, lang);
+      nowPlaying(tags, RADIO_TEXT[lang]);
     }
 
     // sníh má vlastní skript (snih.js); načtený odsud skončí spolu s výzdobou

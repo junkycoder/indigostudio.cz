@@ -53,7 +53,7 @@ body { display: block !important; min-height: 0 !important; overflow: visible !i
 .site-nav, .nav-lang, .nav-group, .filters, button, form, .button, .actions, a[download], .copy, .vcf, .cta-arrow,
 .footer-logo, .footer-links, .site-footer p:has(> a),
 /* výzdoba (malůvky, sníh a vánoce mají vlastní pravidla, tady pro jistotu; .xmas a světýlka na /tynecko) */
-.doodles, .doodles-glow, .snih, .xmas-deco, .xmas-play, .xmas, .offer-lights, .glow { display: none !important; }
+.doodles, .doodles-glow, .snih, .xmas-deco, .xmas-radio, .xmas, .offer-lights, .glow { display: none !important; }
 
 /* Horní lišta = hlavička dokumentu: logo vlevo, kontakt vpravo */
 .site-header { border-bottom: 0.3mm solid var(--border-strong) !important; padding: 0 !important; margin-bottom: 6mm; }

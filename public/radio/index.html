@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rádio Indigo — vánoční hity nonstop</title>
+<meta name="description" content="Rádio Indigo: vánoční hity nonstop. Pět koled v pěti jazycích, živě pro všechny posluchače najednou. Vysílá Indigo Studio.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#140a2e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4efff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://radio.indigostudio.cz/">
+<link rel="icon" href="/radio/ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Rádio Indigo — vánoční hity nonstop">
+<meta property="og:description" content="Pět koled v pěti jazycích, živě pro všechny posluchače najednou.">
+<meta property="og:url" content="https://radio.indigostudio.cz/">
+<meta property="og:image" content="https://radio.indigostudio.cz/radio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rádio Indigo, vánoční hity nonstop">
+<meta property="og:locale" content="cs_CZ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rádio Indigo — vánoční hity nonstop">
+<meta name="twitter:description" content="Pět koled v pěti jazycích, živě pro všechny posluchače najednou.">
+<meta name="twitter:image" content="https://radio.indigostudio.cz/radio/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "RadioStation",
+  "name": "Rádio Indigo",
+  "url": "https://radio.indigostudio.cz/",
+  "description": "Vánoční hity nonstop: pět koled v pěti jazycích, které přehrává přímo prohlížeč posluchače.",
+  "parentOrganization": { "@type": "Organization", "name": "Indigo Studio s.r.o.", "url": "https://indigostudio.cz/" }
+}
+</script>
+<style>
+  /* ---- Rádio Indigo: barvy podle systému, skříňka rádia je vždy indigová ---- */
+  :root {
+    --bg: #0f0a22;
+    --bg-2: #24104f;
+    --fg: #f3efff;
+    --fg-muted: #b5abd3;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.1);
+    --accent: #b899ff;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* skříňka a stupnice */
+    --cab-1: #4a1fd1;
+    --cab-2: #2a018a;
+    --cab-3: #1a0059;
+    --amber: #ffc24d;
+    --amber-2: #ffe7a6;
+    --red: #ff3b5c;
+    --pink: #ff5fa2;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4efff;
+      --bg-2: #ffe3f0;
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --card: rgba(255, 255, 255, 0.75);
+      --card-border: rgba(42, 1, 138, 0.12);
+      --accent: #2a018a;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--fg);
+    background:
+      radial-gradient(1100px 600px at 85% -10%, var(--bg-2), transparent 65%),
+      radial-gradient(900px 600px at -10% 110%, rgba(255, 95, 162, 0.18), transparent 60%),
+      var(--bg);
+    background-attachment: fixed;
+    line-height: 1.5;
+  }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  /* ---- Lišta ---- */
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    width: min(100% - 32px, 920px); margin: 0 auto; padding: 18px 0 10px;
+  }
+  .brand img { display: block; height: 40px; width: auto; }
+  .langs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--card); border: 1px solid var(--card-border); }
+  .langs button {
+    font: inherit; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--fg-muted);
+    background: transparent; border: 0; border-radius: 999px; padding: 0.3rem 0.65rem; cursor: pointer;
+  }
+  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+  /* ---- Scéna ---- */
+  .stage { flex: 1; width: min(100% - 32px, 920px); margin: 0 auto; padding: 18px 0 32px; }
+  .tagline { text-align: center; color: var(--fg-muted); font-size: 1.02rem; max-width: 34em; margin: 0 auto 22px; text-wrap: balance; }
+
+  /* ---- Skříňka rádia ---- */
+  .radio {
+    position: relative; padding: 22px 24px 24px; border-radius: 30px; color: #f3efff;
+    background:
+      radial-gradient(120% 90% at 20% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+      linear-gradient(160deg, var(--cab-1), var(--cab-2) 55%, var(--cab-3));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      inset 0 -6px 0 rgba(0, 0, 0, 0.22),
+      0 30px 60px -20px rgba(42, 1, 138, 0.55),
+      0 10px 20px -10px rgba(0, 0, 0, 0.4);
+  }
+  .radio-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .name {
+    font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700;
+    font-size: clamp(1.9rem, 5.5vw, 2.6rem); line-height: 1; letter-spacing: -0.01em;
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25);
+  }
+  .onair {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 9px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+    background: rgba(0, 0, 0, 0.25); color: rgba(255, 255, 255, 0.55);
+    transition: color 0.4s ease;
+  }
+  .lamp { width: 10px; height: 10px; border-radius: 50%; background: #6b2440; transition: background 0.4s ease, box-shadow 0.4s ease; }
+  .is-playing .onair { color: #fff; }
+  .is-playing .lamp { background: var(--red); box-shadow: 0 0 0 3px rgba(255, 59, 92, 0.25), 0 0 14px var(--red); animation: lamp 1.6s ease-in-out infinite; }
+  @keyframes lamp { 50% { box-shadow: 0 0 0 5px rgba(255, 59, 92, 0.12), 0 0 22px var(--red); } }
+  .station { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); }
+  .station strong { color: var(--amber); font-weight: 800; letter-spacing: 0.04em; }
+
+  /* stupnice: jantarové sklo s ryskami, jazyky koled a červená ručička */
+  .dial {
+    position: relative; margin-top: 18px; height: 74px; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(180deg, var(--amber-2), var(--amber) 70%, #f0a92e);
+    box-shadow: inset 0 2px 6px rgba(80, 40, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.6), 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  .dial::after {
+    /* odlesk skla */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), transparent 40%);
+  }
+  .dial-scale {
+    position: absolute; left: 0; right: 0; top: 12px; display: flex; justify-content: space-around; padding: 0 8px;
+  }
+  .dial-scale span {
+    font-size: clamp(0.62rem, 2.2vw, 0.82rem); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: rgba(70, 30, 0, 0.55); transition: color 0.6s ease;
+  }
+  .dial-scale span.is-on { color: #3a0d00; }
+  .dial-ticks {
+    position: absolute; left: 10px; right: 10px; bottom: 10px; height: 24px;
+    background:
+      repeating-linear-gradient(90deg, rgba(70, 30, 0, 0.55) 0 2px, transparent 2px 40px) bottom / 100% 24px no-repeat,
+      repeating-linear-gradient(90deg, rgba(70, 30, 0, 0.35) 0 1px, transparent 1px 8px) bottom / 100% 12px no-repeat;
+  }
+  .needle {
+    position: absolute; top: 6px; bottom: 6px; left: 50%; width: 3px; margin-left: -1.5px; border-radius: 2px;
+    background: var(--red); box-shadow: 0 0 8px rgba(255, 59, 92, 0.7);
+    transition: left 1.4s var(--ease);
+  }
+
+  .radio-body { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 22px; margin-top: 20px; align-items: stretch; }
+  /* reproduktor: děrovaná mřížka, přes ni sloupce spektra */
+  .grille {
+    position: relative; min-height: 190px; border-radius: 18px; overflow: hidden;
+    background:
+      radial-gradient(circle, rgba(0, 0, 0, 0.45) 1.6px, transparent 2.2px) 0 0 / 11px 11px,
+      linear-gradient(180deg, #1d0a52, #12043a);
+    box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.12);
+  }
+  .grille canvas { position: absolute; left: 16px; right: 16px; bottom: 16px; top: 16px; width: calc(100% - 32px); height: calc(100% - 32px); }
+
+  .now { display: flex; flex-direction: column; min-width: 0; }
+  .kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); }
+  .title { margin-top: 4px; font-size: clamp(1.6rem, 4.6vw, 2.2rem); line-height: 1.1; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+  .sub { font-size: 1rem; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
+  .meta { margin-top: 6px; font-size: 0.9rem; color: rgba(255, 255, 255, 0.7); }
+  .line { margin-top: 10px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.02rem; color: #fff; opacity: 0.92; }
+  .progress { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 16px; }
+  .bar { flex: 1; height: 6px; border-radius: 999px; background: rgba(0, 0, 0, 0.3); overflow: hidden; }
+  .bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--amber), var(--pink)); transform-origin: 0 50%; transform: scaleX(0); }
+  .time { font-size: 0.8rem; font-variant-numeric: tabular-nums; color: rgba(255, 255, 255, 0.7); }
+  .next { margin-top: 8px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); }
+  .next span:last-child { color: #fff; font-weight: 600; }
+
+  .controls { display: flex; align-items: center; gap: 18px 24px; flex-wrap: wrap; margin-top: 22px; }
+  .play {
+    display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px 10px 10px; border-radius: 999px; border: 0;
+    font: inherit; font-size: 1.1rem; font-weight: 800; color: #2a018a; cursor: pointer;
+    background: linear-gradient(180deg, #fff1c7, var(--amber));
+    box-shadow: 0 6px 0 #c98a17, 0 10px 24px -6px rgba(255, 194, 77, 0.6), inset 0 1px 0 #fff;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .play:hover { background: linear-gradient(180deg, #fff6dc, #ffd06e); }
+  .play:active { transform: translateY(4px); box-shadow: 0 2px 0 #c98a17, 0 6px 14px -6px rgba(255, 194, 77, 0.6), inset 0 1px 0 #fff; }
+  .play:disabled { opacity: 0.5; cursor: not-allowed; }
+  .play:focus-visible { outline-color: #fff; }
+  .play svg { width: 46px; height: 46px; padding: 12px; border-radius: 50%; background: #2a018a; }
+  .play path { fill: #fff; stroke: #fff; stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+  .play .i-pause { fill: none; stroke-width: 28; display: none; }
+  .is-playing .play .i-play { display: none; }
+  .is-playing .play .i-pause { display: inline; }
+  .volume { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
+  .volume input { width: 150px; accent-color: var(--amber); }
+  .noaudio { margin-top: 14px; font-size: 0.9rem; color: var(--amber-2); }
+
+  /* ---- Playlist ---- */
+  .playlist { margin-top: 30px; }
+  .playlist h2 { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 10px; }
+  .playlist ol { list-style: none; display: grid; gap: 8px; }
+  .playlist li {
+    display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px;
+    padding: 12px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--card-border);
+    transition: border-color 0.3s ease, transform 0.3s var(--ease);
+  }
+  .playlist li[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .pl-name { display: flex; flex-direction: column; min-width: 0; }
+  .pl-title { font-weight: 700; overflow-wrap: anywhere; }
+  .pl-meta { font-size: 0.82rem; color: var(--fg-muted); }
+  .pl-len { font-size: 0.82rem; font-variant-numeric: tabular-nums; color: var(--fg-muted); }
+  .chip {
+    display: inline-grid; place-items: center; width: 40px; height: 28px; border-radius: 8px;
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; color: #fff;
+  }
+  .chip-en { background: #e0313f; }
+  .chip-de { background: #d98a00; }
+  .chip-uk { background: linear-gradient(180deg, #1d6fe0 50%, #f2c200 50%); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+  .chip-la { background: #8a2be2; }
+  .chip-cy { background: #12a150; }
+  /* ekvalizér u skladby, která právě hraje */
+  .pl-eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 16px; height: 14px; visibility: hidden; }
+  .pl-eq i { flex: 1; height: 30%; border-radius: 1px; background: var(--accent); }
+  li[aria-current="true"] .pl-eq { visibility: visible; }
+  .is-playing li[aria-current="true"] .pl-eq i { animation: eq 0.9s ease-in-out infinite alternate; }
+  .is-playing li[aria-current="true"] .pl-eq i:nth-child(2) { animation-delay: -0.3s; }
+  .is-playing li[aria-current="true"] .pl-eq i:nth-child(3) { animation-delay: -0.6s; }
+  @keyframes eq { from { height: 20%; } to { height: 100%; } }
+
+  .about { margin: 26px auto 0; max-width: 40em; text-align: center; font-size: 0.9rem; color: var(--fg-muted); text-wrap: pretty; }
+  .foot { width: min(100% - 32px, 920px); margin: 0 auto; padding: 18px 0 28px; text-align: center; font-size: 0.85rem; color: var(--fg-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 680px) {
+    .radio { padding: 18px 16px 20px; border-radius: 24px; }
+    .radio-body { grid-template-columns: 1fr; gap: 16px; }
+    .grille { min-height: 96px; order: 2; }
+    .dial { height: 64px; }
+    .dial-scale { justify-content: space-between; padding: 0 10px; }
+    .dial-scale span { font-size: 0.56rem; letter-spacing: 0.02em; }
+    .controls { justify-content: space-between; }
+    .volume input { width: 110px; }
+    .playlist li { grid-template-columns: auto 1fr auto; padding: 10px 12px; gap: 10px; }
+    .pl-eq { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .needle, .lamp, .onair { transition: none; }
+    .is-playing .lamp, .is-playing li[aria-current="true"] .pl-eq i { animation: none; }
+    .is-playing li[aria-current="true"] .pl-eq i { height: 70%; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://indigostudio.cz/">
+    <picture>
+      <source srcset="/logo-horizontal-dark.svg" media="(prefers-color-scheme: dark)">
+      <img src="/logo-horizontal.svg" alt="Indigo Studio" width="183" height="40">
+    </picture>
+  </a>
+  <div class="langs" role="group" aria-label="Jazyk stránky">
+    <button type="button" data-set-lang="cs" lang="cs" aria-pressed="true">CS</button>
+    <button type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-set-lang="vi" lang="vi" aria-pressed="false">VI</button>
+  </div>
+</header>
+
+<main class="stage">
+  <p class="tagline" data-t="tagline">Vánoční hity nonstop. Pět koled v&nbsp;pěti jazycích, pro všechny posluchače najednou.</p>
+
+  <section class="radio" aria-labelledby="name">
+    <div class="radio-top">
+      <h1 class="name" id="name" data-t="name">Rádio Indigo</h1>
+      <p class="station"><span data-t="stationLabel">Stanice</span> <strong id="station">Vánoce</strong></p>
+      <p class="onair"><span class="lamp" aria-hidden="true"></span><span data-t="live">Živě</span></p>
+    </div>
+
+    <!-- stupnice: jazyky koled (každý svým písmem), ručička ukazuje jazyk právě hrající skladby -->
+    <div class="dial" aria-hidden="true">
+      <div class="dial-scale">
+        <span data-dial="en" lang="en">English</span>
+        <span data-dial="cy" lang="cy">Cymraeg</span>
+        <span data-dial="la" lang="la">Latina</span>
+        <span data-dial="de" lang="de">Deutsch</span>
+        <span data-dial="uk" lang="uk">Українська</span>
+      </div>
+      <div class="dial-ticks"></div>
+      <div class="needle" id="needle"></div>
+    </div>
+
+    <div class="radio-body">
+      <div class="grille"><canvas id="viz" aria-hidden="true"></canvas></div>
+      <div class="now">
+        <p class="kicker" data-t="now">Právě hraje</p>
+        <h2 class="title" id="title">&nbsp;</h2>
+        <p class="sub" id="sub" hidden></p>
+        <p class="meta" id="meta"></p>
+        <p class="line" id="line" hidden></p>
+        <div class="progress">
+          <div class="bar"><span id="bar"></span></div>
+          <span class="time" id="time">0:00 / 0:00</span>
+        </div>
+        <p class="next"><span data-t="next">Potom</span>: <span id="next"></span></p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="play" id="play" type="button" aria-pressed="false">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path class="i-play" d="M78 56v88l76-44z"/><path class="i-pause" d="M76 64v72M124 64v72"/></svg>
+        <span id="play-label">Poslouchat</span>
+      </button>
+      <label class="volume"><span data-t="volume">Hlasitost</span> <input id="vol" type="range" min="0" max="100" value="80"></label>
+    </div>
+    <p class="noaudio" id="noaudio" data-t="noAudio" hidden></p>
+    <p class="sr-only" id="status" aria-live="polite"></p>
+  </section>
+
+  <section class="playlist" aria-labelledby="pl-title">
+    <h2 id="pl-title" data-t="playlist">Playlist</h2>
+    <ol id="playlist"></ol>
+  </section>
+
+  <p class="about" data-t="about">Všechny skladby jsou volná díla. Nehrají se z&nbsp;nahrávek: noty přehrává přímo váš prohlížeč. Kdo poslouchá ve stejnou chvíli, slyší totéž, jako u&nbsp;opravdového rádia.</p>
+</main>
+
+<footer class="foot"><span data-t="by">Vysílá Indigo Studio</span> · <a class="home-link" href="https://indigostudio.cz/">indigostudio.cz</a></footer>
+
+<noscript><p class="about">Rádio Indigo potřebuje zapnutý JavaScript: hudbu přehrává přímo prohlížeč.</p></noscript>
+<script src="/radio/stanice.js"></script>
+<script src="/radio/radio.js" defer></script>
+<!-- sníh jen do konce vánoční sezóny (snih.js po 6. 1. 2027 sám nic neudělá) -->
+<script src="/snih.js" defer></script>
+</body>
+</html>

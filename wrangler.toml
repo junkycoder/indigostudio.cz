@@ -37,6 +37,13 @@ pattern = "weed.indigostudio.cz"
 zone_name = "indigostudio.cz"
 custom_domain = true
 
+# ----- Rádio Indigo -----
+# radio.indigostudio.cz: stránka a přehrávač z public/radio/ (src/worker.js, RADIO_HOST).
+[[routes]]
+pattern = "radio.indigostudio.cz"
+zone_name = "indigostudio.cz"
+custom_domain = true
+
 # ----- Zkracovač indg.cz -----
 # Krátká doména jen přesměruje na indigostudio.cz se zachovanou cestou,
 # vlastní zkratky jsou v SHORT_LINKS v src/worker.js.

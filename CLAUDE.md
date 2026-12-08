@@ -29,15 +29,22 @@ Jedna stránka, žádný build step, žádné frameworky.
 - `public/vanoce.js` — sezónní vánoční výzdoba všech stránek (motivy v `public/vanoce/` jsou
   dodané, neupravovat), připojená za doodles.js; po 6. 1. 2027 nic nevloží, pak ji ze stránek odpojit;
   stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Větev je v rohu i na telefonu (50vw,
-  klidně pod kartami a textem; `banka.webp` se nepoužívá). Klik/klepnutí na viditelnou část větve
-  mimo ovládací prvky, karty a plochy s pozadím potichu pustí „Tichou noc"
-  (hrací strojek z gramofonové desky syntetizovaný ve Web Audio, žádný zvukový soubor: praskání,
-  šum, škrábanec každou otáčku, kolísání otáček); kurzor/prst na větvi ji pomalu zesiluje. Hraje
-  dokola, dokud ji další klik (krátké klepnutí) na větev nepozastaví; pauza = talíř dobrzdí a kousek
-  couvne, hudba plynule ztichne. Escape a přepnutí karty pozastaví také. Hraje i z vlastní větve
-  na /tynecko. Najetím myši na větev se vločka na baňce prolne do ikony play, při hraní pauzy
-  (přes baňku se položí její výřez, ve kterém skript vločku dopočítá z barvy koule; souřadnice
-  baňky `FLAKE` ve vanoce.js).
+  klidně pod kartami a textem; `banka.webp` se nepoužívá). Z větve visí visačka = reklama na Rádio Indigo
+  („Živě", „Vánoční hity nonstop", co právě hraje podle `/radio/stanice.js`); klik na ni mimo ovládací
+  prvky, karty a plochy s pozadím otevře `radio.indigostudio.cz/?lang=…` v nové kartě. Místo závěsu
+  (`SPOTS`: pod baňkou, nebo pod pravým koncem větve) vybírá skript podle toho, kde ji nezakrývá obsah;
+  na telefonu je menší a připnutá nahoře na větvi (`SPOTS_PHONE`), aby neležela přes nadpis. Na /tynecko
+  není (má vlastní visačku s nabídkou). Dřívější hraní „Tiché noci" klikem na větev je pryč; hrací
+  strojek z gramofonové desky (Web Audio) zůstal jen pro tlačítko koledy v kartě s přáním.
+- Rádio Indigo (`radio.indigostudio.cz`, stejný Worker, route v `wrangler.toml`, `RADIO_HOST` v `src/worker.js`):
+  `public/radio/index.html` (stránka, inline CSS), `radio.js` (syntéza nástrojů ve Web Audio, plánování not,
+  rozhraní cs/en/vi podle `?lang=` / volby / prohlížeče), `stanice.js` (stanice a noty). Zatím jedna stanice
+  Vánoce s pěti koledami v pěti jazycích (Jingle Bells, Stille Nacht, Щедрик, Adeste Fideles, Nos Galan),
+  jen volná díla, žádné nahrávky. Vysílání je „živé": pozice v programu = čas od `EPOCH` modulo délka
+  programu, všichni slyší totéž; mezi skladbami znělka. Na subdoméně se servíruje jen kořen, `/radio/*`
+  a pár sdílených souborů (`RADIO_SHARED`), ostatní cesty 302 na indigostudio.cz; `indigostudio.cz/radio`
+  301 na subdoménu. Sníh přes `/snih.js` (výjimka z pravidla níže). OG `public/radio/og.png`
+  ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS` (melodie, akordy, styl doprovodu).
 - `public/snih.js` — sníh, načítá ho vanoce.js (končí s ním, do stránek se nepřipojuje). Dvě plátna:
   pozadí (z-index -1, nad malůvkami, pod obsahem; vločky s hloubkou a paralaxou) a popředí
   (z-index 4, nad obsahem, pod nabídkami a bublinami). Z kurzoru sněží (pohybem víc), klik kamkoliv

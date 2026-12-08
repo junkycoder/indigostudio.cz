@@ -66,6 +66,20 @@ const SHORT_LINKS = {
   "/pf": "https://indigostudio.cz/?prani",
 };
 
+// ----- Rádio Indigo (radio.indigostudio.cz) -----
+// Stránka a přehrávač jsou v public/radio/ (noty v stanice.js, syntéza v radio.js). Na subdoméně se
+// servíruje jen rádio a pár sdílených souborů, ostatní cesty vedou na stejnou adresu hlavního webu.
+// Na indigostudio.cz zůstávají jen skripty v /radio/ (visačka na vánoční větvi z nich čte, co hraje).
+const RADIO_HOST = "radio.indigostudio.cz";
+const RADIO_SHARED = new Set([
+  "/favicon.svg",
+  "/apple-touch-icon.png",
+  "/logo-horizontal.svg",
+  "/logo-horizontal-dark.svg",
+  "/snih.js",
+  "/robots.txt",
+]);
+
 // ----- Vánoční přání (do 6. 1. 2027, končí s vánoční výzdobou) -----
 // Odkaz s ?prani (nebo ?pf) na kterékoli stránce ukáže nejdřív přání (public/vanoce.js). Náhled odkazu
 // pro sdílení tu dostane vlastní titulek, popis a obrázek (og-prani*.jpg ze scripts/og-vanoce.mjs);
@@ -141,6 +155,12 @@ export default {
       const path = (url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname).toLowerCase();
       const target = Object.hasOwn(SHORT_LINKS, path) ? SHORT_LINKS[path] : `https://indigostudio.cz${url.pathname}${url.search}`;
       return Response.redirect(target, 302);
+    }
+
+    // Rádio Indigo má vlastní subdoménu; na hlavním webu jeho stránka jen přesměruje
+    if (url.hostname === RADIO_HOST) return radio(request, env, url);
+    if (url.pathname === "/radio" || url.pathname === "/radio/" || url.pathname === "/radio/index.html") {
+      return Response.redirect(`https://${RADIO_HOST}/${url.search}`, 301);
     }
 
     // Jedna kanonická adresa: http a www trvale na https://indigostudio.cz,
@@ -281,6 +301,28 @@ export default {
     return greet ? greetingRewriter(url).transform(out) : out;
   },
 };
+
+// radio.indigostudio.cz: kořen = stránka rádia (public/radio/), /radio/* a sdílené soubory jako statika,
+// cokoli jiného na hlavní web (radio.indigostudio.cz/hosting → indigostudio.cz/hosting)
+async function radio(request, env, url) {
+  if (request.headers.get("X-Forwarded-Proto") === "http") {
+    return Response.redirect(`https://${RADIO_HOST}${url.pathname}${url.search}`, 301);
+  }
+  if (url.pathname === "/radio" || url.pathname === "/radio/" || url.pathname === "/radio/index.html") {
+    return Response.redirect(`https://${RADIO_HOST}/${url.search}`, 301);
+  }
+  const page = url.pathname === "/" || url.pathname === "/index.html";
+  if (!page && !url.pathname.startsWith("/radio/") && !RADIO_SHARED.has(url.pathname)) {
+    return Response.redirect(`https://indigostudio.cz${url.pathname}${url.search}`, 302);
+  }
+  const assetUrl = new URL(request.url);
+  assetUrl.pathname = page ? "/radio/" : url.pathname;
+  const res = await env.ASSETS.fetch(new Request(assetUrl, request));
+  const headers = new Headers(res.headers);
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
+  if (res.status === 307) return new Response(null, { status: 301, headers });
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+}
 
 // Safari na iPhonu přehraje <video> jen ze serveru, který na Range odpoví výřezem (206).
 // Assets binding Range ignoruje a vrací celý soubor, proto výřez děláme tady (videa na webu mají jednotky MB).

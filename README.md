@@ -22,7 +22,8 @@ public/            statika (servíruje asset binding)
                    sekce Kontakty jako vizitky 90×50 mm s ořezovými značkami
   podklady/        PNG loga ve vysokém rozlišení a ZIP se vším pro /media
   vanoce/          vánoční motivy (dodané webp, neupravovat) pro vanoce.js a /tynecko
-  vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); klik na větev pustí Tichou noc z desky
+  vanoce.js        sezónní vánoční výzdoba všech stránek (do 6. 1. 2027); z větve visí visačka s reklamou na Rádio Indigo
+  radio/           Rádio Indigo na radio.indigostudio.cz (stránka, přehrávač radio.js, stanice a noty stanice.js, og.png)
   snih.js          sníh (načítá ho vanoce.js): v pozadí, z kurzoru a kliknutím, závěje na horních hranách prvků
   og-vanoce*.png, og-tynecko*.png  vánoční share preview (do 6. 1. 2027)
   og-prani*.jpg, prani/  vánoční přání na odkazu ?prani (náhled pro sdílení, fotka do karty)
