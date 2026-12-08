@@ -172,6 +172,9 @@ ze kterých text vznikl. Zadání:
 >    z něj plyne, co firma nebo služba nabízí a od kdy, historický údaj, „první, největší, nejvíc“.
 > 2. U každého otevři zdroje z odstavce „Zdroje:“ pod jeho kapitolou a najdi místo, kde to stojí.
 >    Když tam není, hledej na webu, přednostně primární zdroj (úřad, zákon, ceník, studie).
+>    Údaj bývá ve sbalené části stránky (rozbalovací seznam oznámení): prohledej celý text stránky
+>    včetně skrytého, ne jen to, co je vidět. Web, který robota nepustí, otevři ve vestavěném
+>    prohlížeči. Ověření proti robotům (CAPTCHA, „Just a moment…“) neobcházej, hledej jiný zdroj.
 > 3. Verdikt: POTVRZENO (zdroj říká totéž), JINAK (zdroj říká něco jiného: co a kde),
 >    ZASTARALÉ (dnes platí něco jiného), PŘEHNANÉ (zdroj je opatrnější, např. odhad podaný jako
 >    fakt), NEDOLOŽENO (spolehlivý zdroj jsi nenašel).
