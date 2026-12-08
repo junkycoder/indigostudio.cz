@@ -146,10 +146,15 @@ Jen jedna sada (`vanoce`, `tynecko` nebo `prani`):
 ```bash
 node scripts/og-vanoce.mjs prani
 ```
-Články s vlastním obrázkem (`public/og-prd*.png` pro /prd) generuje `scripts/og-clanky.mjs`
-(celovektorové, sharp); nový článek = další sada v tomto skriptu:
+Články s vlastním obrázkem (`public/og-prd*.png` pro /prd, `public/og-vyber-ai*.png` pro /vyber-ai)
+generuje `scripts/og-clanky.mjs` (celovektorové, sharp); nový článek = další sada v `SETS` tohoto skriptu,
+název souboru `og-<česká adresa>(-en|-vi).png` (podle něj ho `clanek.py` při sestavení článku použije sám):
 ```bash
 node scripts/og-clanky.mjs
+```
+Jen jedna sada:
+```bash
+node scripts/og-clanky.mjs vyber-ai
 ```
 
 Po 6. 1. 2027 vrátit `og:image` a `twitter:image` na `og.png` / `og-en.png` / `og-vi.png`

@@ -64,7 +64,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   Vypnuto pro `prefers-reduced-motion`.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
-  Výjimka: /prd má celoročně vlastní `og-prd(-en|-vi).png` (zdroj `scripts/og-clanky.mjs`), po 6. 1. neměnit.
+  Výjimka: /prd a /vyber-ai mají celoročně vlastní `og-prd(-en|-vi).png` a `og-vyber-ai(-en|-vi).png`
+  (zdroj `scripts/og-clanky.mjs`), po 6. 1. neměnit.
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.
 - Vánoční přání pro partnery a přátele (do 6. 1. 2027): `indigostudio.cz/?prani` (i `?pf`, na kterékoli
   stránce a v každém jazyce; zkratka `indg.cz/pf`). Nejdřív se ukáže karta s přáním (`GREETING` ve

@@ -270,7 +270,8 @@ V závěru napiš: adresy článku (odkazy na soubory), seznam kapitol, hlavní 
 verdikt k předpokladům zadání a výsledek kontroly faktů (kolik tvrzení, kolik potvrzeno, co se
 opravilo nebo vyškrtlo, odkaz na tabulku). Zmiň, co se může brzy změnit (ceny, termíny zákonů).
 Pak nabídni jako další krok:
-- **vlastní OG obrázek** k článku (`scripts/og-clanky.mjs`, vzor `og-prd`, návod v README
-  „Regenerace OG obrázku“), do té doby má článek obecný obrázek jako ostatní stránky;
+- **vlastní OG obrázek** k článku (`scripts/og-clanky.mjs`, vzory `og-prd` a `og-vyber-ai`, návod v README
+  „Regenerace OG obrázku“), do té doby má článek obecný obrázek jako ostatní stránky; soubor
+  `public/og-<česká adresa>(-en|-vi).png` pak `clanek.py` při dalším sestavení použije sám;
 - **příspěvek na LinkedIn** k článku: koncept do `~/fakan.cz/private/linkedin/prispevky.md`
   Danielovými slovy, krátké věty, bez emoji, vykřičníků a hashtagů; zveřejnit až po jeho „ano“.

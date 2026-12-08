@@ -341,7 +341,10 @@ def main():
     for l in LANGS:
         tpl = page_file(public, tpl_url[l]).read_text()
         services = public / ("sluzby.html" if l == "cs" else f"{l}/services.html")
-        og = re.search(r'<meta property="og:image" content="([^"]+)"', services.read_text()).group(1)
+        # vlastní OG obrázek článku (scripts/og-clanky.mjs), jinak stejný jako ostatní stránky
+        own = public / f"og-{new['cs'].strip('/')}{'' if l == 'cs' else '-' + l}.png"
+        og = (f"https://indigostudio.cz/{own.name}" if own.exists() else
+              re.search(r'<meta property="og:image" content="([^"]+)"', services.read_text()).group(1))
         out = build_page(l, spec, base, prev, tpl_url, tpl, og, palce_on, css)
         target = page_file(public, new[l])
         target.parent.mkdir(parents=True, exist_ok=True)
