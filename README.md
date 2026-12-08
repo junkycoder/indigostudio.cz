@@ -145,6 +145,12 @@ Jen jedna sada (`vanoce`, `tynecko` nebo `prani`):
 ```bash
 node scripts/og-vanoce.mjs prani
 ```
+Články s vlastním obrázkem (`public/og-prd*.png` pro /prd) generuje `scripts/og-clanky.mjs`
+(celovektorové, sharp); nový článek = další sada v tomto skriptu:
+```bash
+node scripts/og-clanky.mjs
+```
+
 Po 6. 1. 2027 vrátit `og:image` a `twitter:image` na `og.png` / `og-en.png` / `og-vi.png`
 (i na /tynecko) a odpojit `vanoce.js`.
 
