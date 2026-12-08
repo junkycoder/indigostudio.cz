@@ -45,6 +45,14 @@
       langs: "Jazyk stránky",
       noAudio: "Váš prohlížeč neumí přehrávat zvuk z\u00a0webové stránky. Zkuste prosím jiný prohlížeč.",
       playing: "Právě hraje: ",
+      delaySummary: "Hraje rádio pozadu za ostatními zařízeními?",
+      delayLabel: "Zpoždění reproduktoru",
+      delayAuto: "zjištěno automaticky",
+      delayManual: "nastaveno ručně",
+      delayReset: "Automaticky",
+      delayHelp: "Reproduktory přes AirPlay (HomePod, Apple TV) hrají zhruba o\u00a02\u00a0s později, přes Bluetooth " +
+        "o\u00a0zlomek vteřiny. Nastavte zpoždění tak, aby rádio hrálo stejně jako na vašich ostatních zařízeních. " +
+        "Volba se uloží v\u00a0tomto prohlížeči.",
     },
     en: {
       title: "Radio Indigo — Christmas hits, nonstop",
@@ -66,6 +74,13 @@
       langs: "Page language",
       noAudio: "Your browser cannot play sound from a web page. Please try a different browser.",
       playing: "Now playing: ",
+      delaySummary: "Is the radio behind your other devices?",
+      delayLabel: "Speaker delay",
+      delayAuto: "detected automatically",
+      delayManual: "set manually",
+      delayReset: "Automatic",
+      delayHelp: "AirPlay speakers (HomePod, Apple TV) play about 2 s late, Bluetooth a fraction of a second. " +
+        "Set the delay so the radio plays in step with your other devices. The setting is saved in this browser.",
     },
     vi: {
       title: "Radio Indigo — nhạc Giáng sinh phát liên tục",
@@ -87,6 +102,13 @@
       langs: "Ngôn ngữ trang",
       noAudio: "Trình duyệt của Quý vị không phát được âm thanh từ trang web. Vui lòng thử trình duyệt khác.",
       playing: "Đang phát: ",
+      delaySummary: "Radio phát chậm hơn các thiết bị khác của Quý vị?",
+      delayLabel: "Độ trễ của loa",
+      delayAuto: "tự động phát hiện",
+      delayManual: "đặt thủ công",
+      delayReset: "Tự động",
+      delayHelp: "Loa AirPlay (HomePod, Apple TV) phát chậm khoảng 2 giây, loa Bluetooth chậm một phần giây. " +
+        "Quý vị hãy chỉnh độ trễ để radio phát khớp với các thiết bị khác. Thiết lập được lưu trong trình duyệt này.",
     },
   };
 
@@ -111,6 +133,7 @@
   }
   function store(k, v) { try { localStorage.setItem(k, v); } catch (err) { /* soukromé okno: nevadí */ } }
   function read(k) { try { return localStorage.getItem(k); } catch (err) { return null; } }
+  function forget(k) { try { localStorage.removeItem(k); } catch (err) { /* nevadí */ } }
 
   var lang = pickLang();
   var t = function (key) { return T[lang][key]; };
@@ -493,11 +516,16 @@
     })();
   }
 
-  // zpoždění mezi naplánováním a zvukem z reproduktoru (kde ho prohlížeč zná)
-  function latency() {
+  // zpoždění mezi naplánováním a zvukem z reproduktoru: zjištěné prohlížečem (Safari zpoždění AirPlay
+  // nehlásí), nebo ruční, které si posluchač nastaví (má přednost)
+  var manual = parseFloat(read("radio-delay"));
+  if (!(manual >= 0 && manual <= 3)) manual = null;
+  function autoLatency() {
+    if (!ctx) return 0;
     var l = (ctx.baseLatency || 0) + (ctx.outputLatency || 0);
     return l > 0 && l < 4 ? l : 0;
   }
+  function latency() { return manual !== null ? manual : autoLatency(); }
 
   // pozice v programu, kterou je teď slyšet
   function position() { return livePos(nowS()); }
@@ -782,9 +810,39 @@
     }
   }
 
+  // ---- Zpoždění reproduktoru (ruční posun pro AirPlay a Bluetooth) ----
+  var delay = { range: $("delay-range"), value: $("delay-value"), mode: $("delay-mode"), reset: $("delay-reset") };
+  var shownDelay = null, resyncTimer = 0;
+  function secs(v) { var x = v.toFixed(2); return (lang === "en" ? x : x.replace(".", ",")) + "\u00a0s"; }
+  function delayUI() {
+    if (!delay.range) return;
+    var v = Math.round(latency() * 20) / 20, key = v + "|" + (manual !== null) + "|" + lang;
+    if (key === shownDelay) return;
+    shownDelay = key;
+    delay.range.value = v;
+    delay.range.setAttribute("aria-valuetext", secs(v));
+    delay.value.textContent = secs(v);
+    delay.mode.textContent = t(manual !== null ? "delayManual" : "delayAuto");
+    delay.reset.hidden = manual === null;
+  }
+  // změna za chodu: přeladit, až posluchač přestane posuvníkem hýbat
+  function setDelay(v) {
+    manual = v;
+    if (v === null) forget("radio-delay");
+    else store("radio-delay", v.toFixed(2));
+    delayUI();
+    clearTimeout(resyncTimer);
+    if (playing) resyncTimer = setTimeout(function () { if (playing) resync(); }, 250);
+  }
+  if (delay.range) {
+    delay.range.addEventListener("input", function () { setDelay(parseFloat(delay.range.value)); });
+    delay.reset.addEventListener("click", function () { setDelay(null); });
+  }
+
   function frame(time) {
     if (!document.hidden) {
       render(false);
+      delayUI();
       draw(time);
     }
     requestAnimationFrame(frame);

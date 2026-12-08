@@ -206,6 +206,21 @@
   .volume { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
   .volume input { width: 150px; accent-color: var(--amber); }
   .noaudio { margin-top: 14px; font-size: 0.9rem; color: var(--amber-2); }
+  /* ruční zpoždění reproduktoru (AirPlay, Bluetooth) */
+  .delay { margin-top: 18px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.72); }
+  .delay summary { width: fit-content; cursor: pointer; }
+  .delay summary:hover { color: #fff; }
+  .delay-body { margin-top: 10px; padding: 14px 16px; border-radius: 16px; background: rgba(0, 0, 0, 0.24); }
+  .delay-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+  .delay-row label { color: #fff; font-weight: 600; }
+  .delay-row input { flex: 1 1 160px; max-width: 340px; accent-color: var(--amber); }
+  .delay-row output { min-width: 4.6em; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--amber); }
+  .delay-note { margin-top: 6px; }
+  .delay-reset {
+    margin-left: 10px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700;
+    color: var(--amber); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .delay-help { margin-top: 8px; max-width: 46em; font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); text-wrap: pretty; }
 
   /* ---- Playlist ---- */
   .playlist { margin-top: 30px; }
@@ -332,6 +347,18 @@
       </button>
       <label class="volume"><span data-t="volume">Hlasitost</span> <input id="vol" type="range" min="0" max="100" value="80"></label>
     </div>
+    <details class="delay">
+      <summary data-t="delaySummary">Hraje rádio pozadu za ostatními zařízeními?</summary>
+      <div class="delay-body">
+        <div class="delay-row">
+          <label for="delay-range" data-t="delayLabel">Zpoždění reproduktoru</label>
+          <input id="delay-range" type="range" min="0" max="3" step="0.05" value="0">
+          <output id="delay-value" for="delay-range">0,00&nbsp;s</output>
+        </div>
+        <p class="delay-note"><span id="delay-mode">zjištěno automaticky</span><button class="delay-reset" id="delay-reset" type="button" data-t="delayReset" hidden>Automaticky</button></p>
+        <p class="delay-help" data-t="delayHelp">Reproduktory přes AirPlay (HomePod, Apple TV) hrají zhruba o&nbsp;2&nbsp;s později, přes Bluetooth o&nbsp;zlomek vteřiny. Nastavte zpoždění tak, aby rádio hrálo stejně jako na vašich ostatních zařízeních. Volba se uloží v&nbsp;tomto prohlížeči.</p>
+      </div>
+    </details>
     <p class="noaudio" id="noaudio" data-t="noAudio" hidden></p>
     <p class="sr-only" id="status" aria-live="polite"></p>
   </section>
