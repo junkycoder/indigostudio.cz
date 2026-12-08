@@ -48,6 +48,8 @@ const PAGES = {
   "/prd": "/prd",
   // článek: jak posílat zboží (Česko, EU, USA, svět)
   "/doprava": "/shipping",
+  // článek: kterou AI pustit do firmy (zákazy, data, firemní účty)
+  "/vyber-ai": "/choosing-ai",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026

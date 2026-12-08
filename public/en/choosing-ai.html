@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Which AI to let into your business: bans, data, and business accounts | Indigo Studio</title>
+<meta name="description" content="Why companies and governments ban some AI services, what applies in the Czech Republic, and why with Claude and Gemini the type of account matters more than the brand. A checklist for small businesses, as of December 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/en/choosing-ai">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/vyber-ai">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/choosing-ai">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/choosing-ai">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/vyber-ai">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Which AI to let into your business">
+<meta property="og:description" content="Why some AI services get banned, what applies in the Czech Republic, and what to check in yours.">
+<meta property="og:url" content="https://indigostudio.cz/en/choosing-ai">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Which AI to let into your business">
+<meta name="twitter:description" content="Why some AI services get banned, what applies in the Czech Republic, and what to check in yours.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indigostudio.cz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Which AI for your business", "item": "https://indigostudio.cz/en/choosing-ai" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Which AI to let into your business",
+      "description": "Why companies and governments ban some AI services, what applies in the Czech Republic, and why with Claude and Gemini the type of account matters more than the brand. A checklist for small businesses, as of December 2026.",
+      "inLanguage": "en",
+      "url": "https://indigostudio.cz/en/choosing-ai",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Artificial intelligence", "Data protection", "GDPR", "DeepSeek", "Claude", "Gemini", "NÚKIB", "AI Act", "Shadow AI"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/en/" aria-label="Indigo Studio s. r. o. — home">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Our services</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col">
+              <h3>Development</h3>
+              <a class="mega-link" href="/en/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Custom software</span>
+                <span class="d">Web and mobile apps, internal systems</span>
+              </a>
+              <a class="mega-link" href="/en/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrations and automation</span>
+                <span class="d">Connected systems, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/en/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Development takeover</span>
+                <span class="d">From your previous supplier, with a free review</span>
+              </a>
+            </div>
+            <div class="mega-col">
+              <h3>Operations and growth</h3>
+              <a class="mega-link" href="/en/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting and operations</span>
+                <span class="d">Website, domain, business email, maintenance</span>
+              </a>
+              <a class="mega-link" href="/en/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Websites for local businesses</span>
+                <span class="d">We look after it, you email us the changes</span>
+              </a>
+              <a class="mega-link" href="/en/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Training and consulting</span>
+                <span class="d">Claude Code and Codex, workshops for companies</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>We reply within a few hours.</span>
+            <a href="/en/services">All services on one page →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Articles</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/en/guide">Internet guide</a>
+          <a class="nav-menu-link" href="/en/dead-internet">Dead internet</a>
+          <a class="nav-menu-link" href="/en/payments">Accepting payments</a>
+          <a class="nav-menu-link" href="/en/prd">What is a PRD?</a>
+          <a class="nav-menu-link" href="/en/shipping">Shipping to customers</a>
+          <a class="nav-menu-link" href="/en/choosing-ai" aria-current="page">Which AI for your business</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/en/projects">
+        Projects<span class="nav-more"> and references</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Language: </span>English
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/vyber-ai" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/choosing-ai" hreflang="en" lang="en" aria-current="true">English</a>
+        <a class="nav-menu-link" href="/vi/choosing-ai" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">Which AI for your business</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Article · December 8, 2026</p>
+      <h1>Which AI to let into your business</h1>
+      <p class="lead">A former colleague who works at a large security company recently told me that one particular AI is banned where they work. They are not alone: government agencies and businesses around the world ban certain AI services. A small business has no security team like that, yet it still pastes emails, quotes, and customer data into chatbots. We explain why AI gets banned, what applies in the Czech Republic, and what to check in the AI you use.</p>
+      <p class="byline">Daniel Hromada, Indigo Studio · 8-minute read</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#zakaz"><span class="n">1</span>“It’s banned here”</a></li>
+        <li><a href="#proc"><span class="n">2</span>Why AI gets banned</a></li>
+        <li><a href="#cesko"><span class="n">3</span>What applies in the Czech Republic</a></li>
+        <li><a href="#ucet"><span class="n">4</span>We’re in the clear. Halfway</a></li>
+        <li><a href="#kontrola"><span class="n">5</span>What to check</a></li>
+        <li><a href="#slovnicek"><span class="n">6</span>Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <section class="chapter" id="zakaz" aria-labelledby="h-zakaz">
+        <p class="num">01</p>
+        <h2 id="h-zakaz">“It’s banned here”</h2>
+        <p>Recently I met up with a former colleague I hadn’t seen in years. They now work for a multinational security company, so they know the internet and everything that happens on it from the inside. In passing, they mentioned that one specific AI provider is banned at their company. I won’t say which one here. For a small business, why they do it matters more.</p>
+        <p>Their company is not an exception. When the Chinese AI DeepSeek took off in January 2025, hundreds of companies blocked access to it within days. Security firm Netskope reported blocks at 52% of its clients, and about 70% of customers of the firm Armis asked for one. In May 2025, Microsoft publicly confirmed that its employees are not allowed to use the DeepSeek app.</p>
+        <p>A ban usually isn’t aimed at AI as such. In 2023, Samsung banned ChatGPT for employees after engineers uploaded internal source code to it. In 2026, it is bringing ChatGPT, Gemini, and Claude into the workplace. Large companies today don’t ban AI wholesale. They choose which ones to let in and block the rest. According to a Netskope report from January 2026, 9 out of 10 organizations block at least one AI app.</p>
+        <p class="src">Sources: <a href="https://techcrunch.com/2025/01/31/hundreds-of-companies-are-blocking-deepseek-over-china-data-risks" rel="noopener">TechCrunch</a> (January 2025), <a href="https://www.insurancejournal.com/news/international/2025/01/31/810314.htm" rel="noopener">Bloomberg via Insurance Journal</a> (January 2025), <a href="https://techcrunch.com/2025/05/08/microsoft-employees-are-banned-from-using-deepseek-app-president-says" rel="noopener">TechCrunch</a> (May 2025), <a href="https://fortune.com/2023/05/02/samsung-bans-employee-use-chatgpt-data-leak/" rel="noopener">Fortune</a> (2023), <a href="https://www.koreatimes.co.kr/amp/business/tech-science/20260611/samsung-electronics-to-introduce-chatgpt-gemini-claude-in-operations" rel="noopener">Korea Times</a> (June 2026), <a href="https://securitybrief.co.uk/story/generative-ai-drives-surge-in-workplace-data-breaches" rel="noopener">SecurityBrief on the Netskope report</a> (January 2026).</p>
+      </section>
+
+      <section class="chapter" id="proc" aria-labelledby="h-proc">
+        <p class="num">02</p>
+        <h2 id="h-proc">Why AI gets banned</h2>
+        <p>For any AI service you trust with company texts, three questions decide:</p>
+        <ul class="list">
+          <li><strong>Where the data goes and whose law reaches it.</strong> The server sits in some country, and that country’s laws apply to it.</li>
+          <li><strong>How well the service is secured.</strong> Even an honest provider can lose data if there is a hole in its system.</li>
+          <li><strong>What it does with the data.</strong> Whether its AI learns from it, how long it keeps it, and who may read it.</li>
+        </ul>
+        <p>DeepSeek is a textbook case where everything failed at once. It stores data in China, where a 2017 intelligence law requires companies to cooperate with state intelligence services. In January 2025, security firm Wiz found its database openly on the internet, without a password, with more than a million records including chat histories. In April 2025, South Korea’s data protection authority confirmed that text entered by users went to a company in the ByteDance group without their consent. The Czech National Cyber and Information Security Agency (NÚKIB) therefore issued a warning about DeepSeek in July 2025 with the threat level “high.”</p>
+        <p>To be fair: we know of no publicly documented case in which Chinese authorities requested data from DeepSeek. The risk comes from the position Chinese companies are in relative to the state. The 2017 law is only one form of it.</p>
+        <p>One more thing: not every ban means a service is dangerous. In February 2026, the U.S. Department of Defense also labeled Anthropic, the company behind the AI Claude, a risk. The reason was not a security flaw but a dispute over what the military may use its models for. The courts are still dealing with it. So with any ban, it pays to find out why it was imposed. We explain what an AI model and a chatbot are in our <a href="/en/guide#ai">guide to the internet</a>.</p>
+        <p class="src">Sources: <a href="https://www.chinalawtranslate.com/en/national-intelligence-law-of-the-p-r-c-2017/" rel="noopener">China Law Translate</a> (2017 law), <a href="https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak" rel="noopener">Wiz</a> (January 2025), <a href="https://www.koreatimes.co.kr/amp/southkorea/globalcommunity/20250424/deepseek-transferred-korean-users-data-abroad-without-permission-govt" rel="noopener">Korea Times</a> (April 2025), <a href="https://nukib.gov.cz/download/uredni_deska/VAROVANI-pred-%20nekterymi-produkty-spolecnosti-DeepSeek.pdf" rel="noopener">NÚKIB, warning</a> (July 2025), <a href="https://www.chinalawtranslate.com/en/what-the-national-intelligence-law-says-and-why-it-doesnt-matter/" rel="noopener">China Law Translate, analysis of the law</a>, <a href="https://www.cbsnews.com/news/hegseth-declares-anthropic-supply-chain-risk/" rel="noopener">CBS News</a> (February 2026), <a href="https://www.unite.ai/anthropic-asks-d-c-circuit-to-rehear-pentagon-supply-chain-risk-case/" rel="noopener">Unite.AI</a> (November 2026).</p>
+      </section>
+
+      <section class="chapter" id="cesko" aria-labelledby="h-cesko">
+        <p class="num">03</p>
+        <h2 id="h-cesko">What applies in the Czech Republic</h2>
+        <p>The Czech government banned DeepSeek on July 9, 2025, but only for ministries and the offices under them. According to NÚKIB, the Czech cybersecurity act covered about 6,200 organizations as of November 2026. Only those with the higher tier of obligations must take the warning into account. A small business with fewer than 50 employees usually falls outside the act, and according to the agency, the warning creates “no obligation, not even indirectly” for it. For such a business, it is a recommendation.</p>
+        <p>But if you supply an organization covered by the act, such as a hospital or an energy company, you may find a “no Chinese AI” requirement in your contract. NÚKIB expects this.</p>
+        <p>DeepSeek is not the only one. In August 2025, the Czech Army also warned about the Chinese services Qwen, Kimi, and Doubao. It pointed out that employees paste sensitive documents into them without the knowledge of security teams.</p>
+        <p>For a small business, the trickiest part is something else. According to NÚKIB, you may not be able to tell at all that a third-party app uses DeepSeek inside. A chatbot on your website, a tool for writing product descriptions, or an “AI assistant” in your accounting software may be sending your data somewhere other than you think.</p>
+        <div class="tip">
+          <strong>Ask your vendor</strong>
+          <p>For every tool with AI, ask: which AI does your tool use, and where does it run? A good vendor knows and will tell you.</p>
+        </div>
+        <p class="src">Sources: <a href="https://nukib.gov.cz/download/publikace/podpurne_materialy/Metodicky%20material%20k%20usneseni_DeepSeek.pdf" rel="noopener">NÚKIB, material on the government resolution</a> (2025), <a href="https://nukib.gov.cz/download/uredni_deska/Metodika-k-varovani-pred-nekterymi-produkty-spolecnosti-DeepSeek-ze-dne-10.7.2025.pdf" rel="noopener">NÚKIB, guidance on the warning</a> (July 2025), <a href="https://www.ceska-justice.cz/2026/11/kyberneticky-zakon-nukib-rok-dopady/" rel="noopener">Česká justice</a> (November 2026), <a href="https://www.podnikatel.cz/aktuality/od-listopadu-plati-nova-pravidla-kyberbezpecnosti-dotknou-se-tisicu-firem/" rel="noopener">Podnikatel.cz</a> (October 2025), <a href="https://nukib.gov.cz/download/uredni_deska/2025-09-03_metodicky-material-k-varovani-ze-dne-3-9-2025_v1.0.pdf" rel="noopener">NÚKIB, guidance material</a> (September 2025), <a href="https://www.lupa.cz/aktuality/armada-cr-varuje-pred-cinskou-ai-sluzby-deepseek-ci-qwen-jsou-pry-dobre-a-levne-ale-nebezpecne/" rel="noopener">Lupa.cz</a> (August 2025), <a href="https://nukib.gov.cz/download/uredni_deska/VAROVANI-pred-%20nekterymi-produkty-spolecnosti-DeepSeek.pdf" rel="noopener">NÚKIB, warning</a> (July 2025).</p>
+      </section>
+
+      <section class="chapter" id="ucet" aria-labelledby="h-ucet">
+        <p class="num">04</p>
+        <h2 id="h-ucet">We’re in the clear. Halfway</h2>
+        <p>At the studio, we use Claude from Anthropic and Gemini from Google. Can we stop worrying? We found that only halfway. With both companies, the type of account matters more than the brand.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Personal account</h3>
+            <p>Claude Free, Pro, and Max, Gemini on a personal Google account. A consumer service with no data processing agreement. With Claude, you choose whether its AI may learn from your chats. If you allow it, they are kept for up to 5 years. With personal Gemini, human reviewers read some chats, and reviewed chats are kept for up to 3 years.</p>
+          </div>
+          <div class="cmp">
+            <h3>Business account</h3>
+            <p>Claude Team, Enterprise, and API, Gemini in Google Workspace. By contract, the provider does not train on your content, and with a data processing agreement it acts as your processor under GDPR. With Gemini in Workspace, no humans read your content. Workspace Business Starter with Gemini costs EUR 6.80 per user per month excluding VAT with an annual commitment; Claude Team starts at USD 20.</p>
+          </div>
+        </div>
+        <p>One exception applies even to business Claude. When a user rates a response with a thumbs up or down, the whole conversation is kept for up to 5 years and may be used for training. An administrator can turn this off for the whole company.</p>
+        <p>Peace of mind has a second limit too. Anthropic stores data only in the U.S., and the cheapest Workspace plan, Business Starter, has no option to keep data in Europe. Under the CLOUD Act of 2018, U.S. companies must hand over data to U.S. authorities on a court order, wherever it is stored. Transferring data to the U.S. is still legal: in September 2025, the EU General Court upheld the European Commission’s rules for data transfers to the U.S., but an appeal against the judgment is pending. The difference from China is that for the U.S., Europe has recognized rules and a way to seek redress.</p>
+        <p>The rule that follows is simple: don’t put anything into any AI that a foreign state must not see.</p>
+        <p class="src">Sources: <a href="https://www.anthropic.com/news/updates-to-our-consumer-terms" rel="noopener">Anthropic, terms update</a> (August 2025), <a href="https://www.anthropic.com/legal/commercial-terms" rel="noopener">Anthropic, commercial terms</a> (2025), <a href="https://www.anthropic.com/legal/data-processing-addendum" rel="noopener">Anthropic, data processing addendum</a> (2025), <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener">Anthropic, training on data</a> (August 2026), <a href="https://support.google.com/gemini/answer/13594961?hl=en" rel="noopener">Gemini, privacy</a> (December 2026), <a href="https://knowledge.workspace.google.com/admin/gemini/generative-ai-in-google-workspace-privacy-hub?hl=en" rel="noopener">Google Workspace, privacy</a> (October 2026), <a href="https://cloud.google.com/terms/data-processing-addendum/" rel="noopener">Google, data processing addendum</a>, <a href="https://workspace.google.com/intl/cs/pricing" rel="noopener">Google Workspace pricing</a> (December 2026), <a href="https://claude.com/pricing" rel="noopener">Claude pricing</a> (December 2026), <a href="https://platform.claude.com/docs/en/manage-claude/data-residency" rel="noopener">Claude, data residency</a> (2026), <a href="https://knowledge.workspace.google.com/admin/compliance/data-covered-by-data-regions?hl=en" rel="noopener">Google, data regions</a> (December 2026), <a href="https://www.everycrsreport.com/files/20180423_R45173_762d6c35d2d1cfb309ffe2d6240daf710c8ecbdf.html" rel="noopener">U.S. Congressional Research Service on the CLOUD Act</a> (2018), <a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250106en.pdf" rel="noopener">Court of Justice of the EU</a> (September 2025), <a href="https://www.wilmerhale.com/en/insights/blogs/wilmerhale-privacy-and-cybersecurity-law/20251201-european-court-of-justice-to-review-challenge-to-eu-us-data-privacy-framework" rel="noopener">WilmerHale on the appeal</a> (December 2025).</p>
+      </section>
+
+      <section class="chapter" id="kontrola" aria-labelledby="h-kontrola">
+        <p class="num">05</p>
+        <h2 id="h-kontrola">What to check</h2>
+        <p>The biggest gap in a small business usually isn’t the choice of provider. It’s that employees pick their AI themselves.</p>
+        <div class="facts">
+          <div class="fact"><strong>61%</strong><span>of employees in the Czech Republic use AI that their company neither pays for nor has approved.</span></div>
+          <div class="fact"><strong>15%</strong><span>have put sensitive data into it: documents, personal data, or customer data.</span></div>
+          <div class="fact"><strong>76%</strong><span>of managers believe their people don’t put sensitive data into public AI.</span></div>
+          <div class="fact"><strong>38%</strong><span>of employees would use AI secretly even if it were banned.</span></div>
+        </div>
+        <p>The figures come from an Ipsos survey for the computer hardware distributor eD system, published in November 2026. If the company doesn’t choose and pay for an AI, people choose one themselves, through free personal accounts.</p>
+        <ul class="list">
+          <li><strong>Find out what’s being used.</strong> Ask people which AI tools they use and for what. Without blame, or you won’t find out.</li>
+          <li><strong>Choose one business tool and pay for it.</strong> On the company email, not a personal one. Then people have no reason to look for their own.</li>
+          <li><strong>Check the settings.</strong> A data processing agreement, training on your data turned off, and with Claude also thumbs ratings. Turn on two-factor authentication.</li>
+          <li><strong>Decide what doesn’t belong in AI.</strong> Passwords, personal data of customers and employees, contracts, and internal documents. Deleting a name isn’t enough if the person can be identified from context.</li>
+          <li><strong>Ask your vendors.</strong> Which AI their tool uses and where it sends data.</li>
+          <li><strong>A human always reads the output.</strong> AI can make up facts that sound convincing.</li>
+          <li><strong>Write a short rule and brief your people.</strong> Under the EU AI Act, since February 2025 a company that uses AI must support its people in understanding it. No certificate or mandatory training is needed. The European Commission advises briefing people on the risks and keeping a record of it.</li>
+          <li><strong>A website chatbot must introduce itself.</strong> Since August 2, 2026, people must know they are chatting with AI. The obligation lies mainly with the chatbot’s vendor, but check that yours does it.</li>
+        </ul>
+        <div class="tip">
+          <strong>A reasonable minimum</strong>
+          <p>One paid business tool with a data processing agreement, training turned off, and a short rule on what doesn’t belong in AI.</p>
+        </div>
+        <p class="src">Sources: <a href="https://tojesenzace.cz/2026/11/27/sefove-o-tom-nevedi-kazdy-sedmy-zamestnanec-uz-dal-do-ai-citliva-firemni-data/" rel="noopener">Tojesenzace.cz</a> (Ipsos survey for eD system, November 2026), <a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training" rel="noopener">Anthropic</a> (August 2026), <a href="https://datenschutz-hamburg.de/fileadmin/user_upload/HmbBfDI/Datenschutz/Informationen/20231113_Checkliste_LLM_Chatbots_DE.pdf" rel="noopener">Hamburg data protection authority</a> (2023), <a href="https://eakademie.dia.gov.cz/pluginfile.php/985/mod_folder/content/0/DOK-K4-04%20Checklist%20Co%20nikdy%20nevkla%CC%81dat%20do%20AI.pdf" rel="noopener">DIA, What never to put into AI</a> (April 2026), <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" rel="noopener">European Commission, AI literacy</a> (November 2026), <a href="https://ctu.gov.cz/tiskova-zprava-2.-srpna-2026-jako-klicove-datum-pro-pravidla-transparentnosti-podle-aktu-o-umele" rel="noopener">ČTÚ</a> (July 2026).</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">06</p>
+        <h2 id="h-slovnicek">Glossary</h2>
+        <dl class="glossary">
+          <div><dt>Personal and business account</dt><dd>You create a personal account yourself, and consumer terms apply to it. A business account is set up by the company; it has a contract and an administrator who sets rules for everyone.</dd></div>
+          <div><dt>Data processing agreement (DPA)</dt><dd>A contract under GDPR in which the provider commits to handling personal data only according to your instructions.</dd></div>
+          <div><dt>Training on data</dt><dd>The provider uses your texts to teach future versions of its AI.</dd></div>
+          <div><dt>Shadow AI</dt><dd>AI tools that employees use without the company’s knowledge or approval.</dd></div>
+          <div><dt>CLOUD Act</dt><dd>A U.S. law from 2018. Under it, U.S. companies must hand over to authorities, on a court order, data under their control, even if it is stored outside the U.S.</dd></div>
+          <div><dt>AI literacy</dt><dd>The obligation of companies that use AI to support their people in understanding what they work with. In effect since February 2, 2025.</dd></div>
+        </dl>
+        <p class="src">Sources: <a href="https://www.everycrsreport.com/files/20180423_R45173_762d6c35d2d1cfb309ffe2d6240daf710c8ecbdf.html" rel="noopener">U.S. Congressional Research Service</a> (2018), <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" rel="noopener">European Commission</a> (November 2026).</p>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="vyber-ai"></div>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Want AI in your business without the worry?</h2>
+        <p>We’ll help you choose and set up a business AI tool and teach your people what belongs in it and what doesn’t. Tell us how you use AI today.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/en/services#training">Training</a>
+        <a class="button" data-mail="AI in the business" href="mailto:info@indigostudio.cz?subject=AI%20in%20the%20business">Email info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Company ID&nbsp;14389096<span class="sep">·</span><wbr>VAT ID&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Prague, Czech Republic</p>
+    <p><a href="/en/guestbook">Guestbook</a><span class="sep">·</span><a href="/en/guide">Internet guide</a><span class="sep">·</span><a href="/en/dead-internet">Dead internet</a><span class="sep">·</span><a href="/en/payments">Accepting payments</a><span class="sep">·</span><a href="/en/prd">What is a PRD?</a><span class="sep">·</span><a href="/en/shipping">Shipping to customers</a><span class="sep">·</span><a href="/en/choosing-ai" aria-current="page">Which AI for your business</a><span class="sep">·</span><a href="/en/careers">Careers</a><span class="sep">·</span><a href="/en/media">Media kit</a><span class="sep">·</span><a href="/en/">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Hello, I have an inquiry." + k);
+    });
+  })();
+</script>
+</body>
+</html>
