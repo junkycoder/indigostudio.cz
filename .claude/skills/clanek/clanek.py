@@ -3,6 +3,7 @@
 
 Použití:
   python3 .claude/skills/clanek/clanek.py <spec.json> [--root REPO] [--log ZAZNAM_PRACE]
+  python3 .claude/skills/clanek/clanek.py <spec.json> --kontrola   # čísla cs/en/vi a odkazy na zdroje
 
 Šablonou je poslední článek v menu Články (jeho hlavička, styly, lišta a patička).
 Skript:
@@ -34,10 +35,15 @@ spec.json (cesty k souborům relativně ke spec.json):
 "css" a "sablona" (jiný článek jako šablona stránky) jsou volitelné. Česká verze <main> dostane &nbsp; za krátká slova automaticky.
 """
 import argparse
+import html as htmlmod
 import json
 import pathlib
 import re
 import sys
+import urllib.error
+import urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 
 SITE = "https://indigostudio.cz"
 LANGS = ("cs", "en", "vi")
@@ -221,16 +227,91 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
     return out
 
 
+def plain(main_html, lang):
+    """Text článku bez datumu v eyebrow a délky čtení, tisíce bez oddělovačů (18 000 = 18,000 = 18.000)."""
+    m = re.sub(r'<p class="(eyebrow|byline)">.*?</p>', " ", main_html, flags=re.S)
+    t = re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", " ", m)))
+    t = re.sub(r"(?<![\d.,])\d{1,3}(?:[ \u00a0.,]\d{3})+(?![\d])", lambda x: re.sub(r"\D", "", x.group(0)), t)
+    if lang == "vi":
+        t = re.sub(r"tháng\s+\d+", " ", t, flags=re.I)  # měsíc číslem, česky a anglicky je slovem
+    return t
+
+
+def context(t, num, n=2):
+    return ["…" + t[max(0, m.start() - 50):m.end() + 30].strip() + "…"
+            for m in list(re.finditer(r"(?<!\d)" + num + r"(?!\d)", t))[:n]]
+
+
+def check_numbers(mains):
+    """Čísla, která jsou jen v některé jazykové verzi. Může jít o posun při překladu, nebo jen o jiný
+    zápis (14:00 a 2 p.m., 90. léta a 1990s, 200 tisíc a 200,000): každé projít a rozhodnout."""
+    texts = {l: plain(mains[l], l) for l in LANGS}
+    cs = Counter(re.findall(r"\d+", texts["cs"]))
+    diff = False
+    for l in ("en", "vi"):
+        other = Counter(re.findall(r"\d+", texts[l]))
+        for num in sorted(set(other - cs) | set(cs - other), key=int):
+            diff = True
+            where, side = (l, "navíc") if other[num] > cs[num] else ("cs", "chybí")
+            print(f"čísla {l}: {num} {side} (cs {cs[num]}×, {l} {other[num]}×): " + " | ".join(context(texts[where], num)))
+    print("čísla: cs, en a vi se shodují" if not diff else
+          "čísla: rozdíly výše projdi; jiný zápis je v pořádku, jiný údaj oprav")
+    return not diff
+
+
+def url_status(url):
+    head = {"User-Agent": "Mozilla/5.0 (compatible; link-check)", "Accept": "text/html,*/*"}
+    for method in ("HEAD", "GET"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=head, method=method), timeout=20) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            if method == "GET":  # HEAD některé servery odmítají nebo vrací 404, rozhoduje GET
+                return e.code
+        except urllib.error.URLError as e:
+            if "nodename" in str(e.reason) or "Name or service" in str(e.reason):
+                return "DNS"  # doména neexistuje
+            if method == "GET":
+                return type(e.reason).__name__
+        except Exception as e:  # noqa: BLE001
+            if method == "GET":
+                return type(e).__name__
+    return "?"
+
+
+def check_links(mains):
+    """Odkazy na zdroje: nefunkční (404, neexistující doména) a ty, které robota nepustí (ověřit ručně)."""
+    urls = sorted({u for m in mains.values() for u in re.findall(r'href="(https?://[^"]+)"', m)
+                   if not u.startswith(SITE)})
+    with ThreadPoolExecutor(8) as ex:
+        res = dict(zip(urls, ex.map(url_status, (htmlmod.unescape(u) for u in urls))))
+    bad = {u: c for u, c in res.items() if not (isinstance(c, int) and c < 400)}
+    broken = {u: c for u, c in bad.items() if c in (404, 410, "DNS")}
+    print(f"odkazy: {len(urls)} zdrojů, {len(urls) - len(bad)} v pořádku")
+    for u, c in broken.items():
+        print(f"  NEFUNGUJE ({c}): {u}")
+    for u, c in bad.items():
+        if u not in broken:
+            print(f"  robota nepustí ({c}), ověř v prohlížeči: {u}")
+    return not broken
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("spec")
     ap.add_argument("--root", default=str(pathlib.Path(__file__).resolve().parents[3]))
     ap.add_argument("--log", default=str(pathlib.Path.home() / "zaznam-prace"))
+    ap.add_argument("--kontrola", action="store_true",
+                    help="nic nestaví: porovná čísla v cs/en/vi a ověří odkazy na zdroje")
     a = ap.parse_args()
 
     specfile = pathlib.Path(a.spec).resolve()
     base = specfile.parent
     spec = json.loads(specfile.read_text())
+    if a.kontrola:
+        mains = {l: (base / spec["main"][l]).read_text() for l in LANGS}
+        check_numbers(mains)
+        sys.exit(0 if check_links(mains) else 1)
     missing = [k for k in NEED if k not in spec]
     if missing:
         sys.exit(f"spec.json: chybí {', '.join(missing)}")

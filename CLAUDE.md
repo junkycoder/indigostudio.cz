@@ -196,9 +196,10 @@ Jedna stránka, žádný build step, žádné frameworky.
 - **Stack je striktní:** vanilla HTML/CSS/JS, žádný build, žádné frameworky, žádné npm
   závislosti mimo `wrangler` (dev). Komentáře česky, identifikátory anglicky.
 - **Texty na klienta:** vykání, stručně, asertivně, bez emoji a vykřičníků, bez žargonu.
-- **Nový článek** = skill `/clanek` (`.claude/skills/clanek/`): rešerše, psaní cs/en/vi
-  a `clanek.py`, který stránky sestaví ze šablony posledního článku a zapojí je (menu, patičky,
-  PAGES, sitemap, llms.txt, palce, Záznam práce).
+- **Nový článek** = skill `/clanek` (`.claude/skills/clanek/`): rešerše, stopka, když zadání
+  nesedí s realitou, psaní cs/en/vi, nezávislá kontrola faktů a `clanek.py --kontrola` (čísla
+  v překladech, odkazy na zdroje); zveřejní se sám jen čistý článek. `clanek.py` stránky sestaví
+  ze šablony posledního článku a zapojí je (menu, patičky, PAGES, sitemap, llms.txt, palce, Záznam práce).
 - Po změně smoke test: `npx wrangler deploy --dry-run`.
 - Deploy: push do main (Cloudflare Workers Builds) nebo `npm run deploy`.
 - OG po úpravě `scripts/og.svg` přegenerovat (návod v README) — i `og-en.svg` a `og-vi.svg`.

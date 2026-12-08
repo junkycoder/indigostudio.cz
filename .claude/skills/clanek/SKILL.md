@@ -1,6 +1,6 @@
 ---
 name: clanek
-description: Nový článek na indigostudio.cz. Nejdřív deep research (rešerše na webu s čísly a zdroji), podle ní popularizační článek pro majitele malých firem v češtině, angličtině a vietnamštině, zapojený do menu Články, patiček, PAGES, sitemap, llms.txt, palců a Záznamu práce; pak kontrola, commit a push. Použij, když uživatel napíše „udělej deep research a článek o…“, „napiš článek na web o…“, „nový článek…“, nebo dá titulek a tezi k ověření.
+description: Nový článek na indigostudio.cz. Nejdřív deep research (rešerše na webu s čísly a zdroji) a ověření, jestli zadání sedí s realitou; když nesedí, článek se nepíše. Pak popularizační článek pro majitele malých firem v češtině, angličtině a vietnamštině, nezávislá kontrola faktů a odkazů, a teprve když vše projde, zapojení do webu (menu Články, patičky, PAGES, sitemap, llms.txt, palce, Záznam práce), commit a push. Použij, když uživatel napíše „udělej deep research a článek o…“, „napiš článek na web o…“, „nový článek…“, nebo dá titulek a tezi k ověření.
 argument-hint: <téma, případně titulek, úhel pohledu, teze k ověření>
 ---
 
@@ -12,6 +12,10 @@ Postup vychází z článků, které už na webu jsou: Průvodce internetem (`/p
 (`/mrtvy-internet`), Jak přijímat platby (`/platby`), Co je to PRD? (`/prd`) a Jak posílat zboží
 (`/doprava`). Nový článek má působit, jako by ho psal stejný autor ve stejné sérii.
 
+**Pravda má přednost před zadáním.** Uživatel sám říká, že občas napíše něco, co nesedí s realitou,
+a nechce publikovat za každou cenu. Článek, který stojí na omylu, se nepíše. Článek s nedoloženými
+fakty se nezveřejní. Když něco nesedí, řekni to rovně („Tohle nesedí: …“), ne opatrně mezi řádky.
+
 Jedna věta zadání stačí. Neptej se předem. Když je něco nejasné (úhel pohledu, pro koho, titulek),
 napiš do chatu 1–3 otázky, u každé výchozí volbu, podle které zatím pokračuješ, a pracuj dál.
 Odpovědi zapracuj, až přijdou. Nepoužívej blokující dialog.
@@ -21,26 +25,42 @@ Odpovědi zapracuj, až přijdou. Nepoužívej blokující dialog.
 1. Podle zadání urči **titulek** (pracovní, česky) a **úhel**. Výchozí úhel: majitel malé české firmy,
    živnostník nebo malý e-shop, který tomu nerozumí a chce vědět, co má udělat. U praktických témat
    piš ze dvou pohledů, jako u plateb: co musí zařídit podnikatel a jak to vidí jeho zákazník.
-2. Když zadání obsahuje tvrzení („PRD se už nepoužívá“, „boxy vytlačily kurýry“), je to **teze
-   k ověření**, ne fakt. Ověř ji a podle zdrojů uprav závěr. Uživateli napiš, jestli platí, platí
-   napůl, nebo neplatí (u PRD: „platí jen napůl“).
-3. Spusť skill `anthropic-skills:deep-research` s českým zadáním: téma, cílovka, 3–5 oblastí
-   (Česko jako první, pak EU, svět, praxe, legislativa, co se mění příští rok), „uveď konkrétní čísla
-   s datem a zdroji, výstup česky“. Podklady patří do `research_notes/<Titulek>/`, souhrnná zpráva
-   s návrhem osnovy článku na konci do `reports/<Titulek>.md`. Když skill není k dispozici, udělej
-   totéž sám: 3–5 souběžných agentů `general-purpose`, každý jedna oblast, a pak jeden, který podklady
-   shrne do zprávy.
-4. Co po rešerši chtít:
+2. Vypiš si **předpoklady zadání**: výslovná tvrzení („PRD se už nepoužívá“, „boxy vytlačily kurýry“)
+   i to, co zadání mlčky bere jako dané (služba existuje, zákon platí, trend je skutečný, čísla
+   sedí). Každý předpoklad je teze k ověření, ne fakt.
+3. **Rychlé ověření předem.** Když je po 2–3 hledáních (`WebSearch`) zjevné, že zadání stojí na omylu,
+   nespouštěj celou rešerši a jdi rovnou na stopku v kroku 2.
+4. Spusť skill `anthropic-skills:deep-research` s českým zadáním: téma, cílovka, předpoklady k ověření
+   (ať je rešerše výslovně potvrdí, nebo vyvrátí), 3–5 oblastí (Česko jako první, pak EU, svět,
+   praxe, legislativa, co se mění příští rok), „uveď konkrétní čísla s datem a zdroji, výstup česky“.
+   Podklady patří do `research_notes/<Titulek>/`, souhrnná zpráva s návrhem osnovy článku na konci
+   do `reports/<Titulek>.md`. Když skill není k dispozici, udělej totéž sám: 3–5 souběžných agentů
+   `general-purpose`, každý jedna oblast, a pak jeden, který podklady shrne do zprávy.
+5. Co po rešerši chtít:
    - stav k aktuálnímu měsíci a roku, starší data označit rokem, výhled na příští rok;
-   - české zdroje přednostně (úřady, ČNB, ČSÚ, APEK, zákony, ceníky poskytovatelů, odborná média),
+   - české a primární zdroje přednostně (úřady, ČNB, ČSÚ, APEK, zákony, ceníky poskytovatelů),
      u každého čísla URL;
-   - praktické kroky, ceny jako rozpětí, nejistá a protichůdná data jasně označit.
-5. Zprávu pošli uživateli (`SendUserFile`) a v chatu shrň hlavní zjištění v několika odrážkách.
-   `research_notes/` a `reports/` jsou místní podklady, necommitují se.
-6. Když uživatel chtěl rešerši **i** článek („udělej deep research a článek“), pokračuj rovnou psaním.
-   Když chtěl jen rešerši, skonči tady a zeptej se, jestli psát článek.
+   - praktické kroky, ceny jako rozpětí, nejistá a protichůdná data jasně označit, mezery přiznat.
+6. Zprávu pošli uživateli (`SendUserFile`). `research_notes/` a `reports/` jsou místní podklady,
+   necommitují se.
 
-## 2. Psaní (česky)
+## 2. Stopka: sedí zadání s realitou?
+
+Podle zprávy vynes ke každému předpokladu verdikt a napiš ho do chatu spolu s hlavními zjištěními:
+
+| Verdikt | Co dál |
+|---|---|
+| **platí** | piš článek |
+| **platí napůl** (jádro sedí, něco přehání nebo je zastaralé) | piš s opraveným závěrem a v chatu jednou větou řekni, co se oproti zadání mění (u PRD: „platí jen napůl“) |
+| **neplatí** (zdroje říkají opak) | **nepiš** |
+| **nedá se doložit** (chybí spolehlivé zdroje, téma stojí na dohadech a anekdotách) | **nepiš** |
+
+Když článek nepíšeš: napiš, jak to podle zdrojů doopravdy je (se zdroji), navrhni 1–2 jiné úhly,
+které zdroje unesou, a skonči otázkou, jestli psát některý z nich. Do repa nic nepiš.
+
+Když uživatel chtěl jen rešerši, skonči po stopce v každém případě a zeptej se, jestli psát článek.
+
+## 3. Psaní (česky)
 
 ### Pro koho a jak
 
@@ -48,6 +68,8 @@ Odpovědi zapracuj, až přijdou. Nepoužívej blokující dialog.
   hned vysvětli jednou větou, nebo ho dej do slovníčku.
 - Vykání („Nemusíte nabízet všechny dopravce“). Krátké věty, asertivně, věcně. Bez emoji, bez
   vykřičníků, bez marketingových superlativů. Za studio mluví „my“ jen tam, kde je to přirozené.
+- **Jen to, co je ve zprávě se zdrojem.** Žádná čísla, data ani tvrzení z paměti. Co zpráva vede
+  jako nejisté, piš jako nejisté. Odhad podávej jako odhad a řekni čí.
 - Konkrétní čísla s rokem nebo měsícem. Ceny, které se mění, jako rozpětí a s radou, kde si spočítat
   přesnou cenu. Nejistotu přiznej („Termíny se mohou posunout.“, „Jde většinou o zkušenosti z praxe,
   ne o výzkum.“).
@@ -108,7 +130,7 @@ zaokrouhlit nahoru, slovem). Poslední kapitola je obvykle Slovníček.
 
 - `id` kapitol česky bez diakritiky (`doma`, `cena`, `historie`), ve všech třech jazycích stejné.
 - Pod každou kapitolou s fakty `<p class="src">Zdroje: …</p>`: jméno zdroje jako odkaz, v závorce
-  rok nebo měsíc.
+  rok nebo měsíc. Každé číslo v kapitole musí mít zdroj v jejím odstavci Zdroje.
 - Palce (`data-palce`) do `<main>` psát nemusíš, skript je vloží před závěrečnou výzvu.
 - Kotvy služeb pro závěr: `#na-miru`, `#integrace`, `#prevzeti`, `#hosting`, `#podniky`, `#skoleni`
   (en/vi `/en/services#custom`, `#integrations`, `#takeover`, `#hosting`, `#local-business`, `#training`),
@@ -136,7 +158,37 @@ Nový vizuální prvek jen tehdy, když text bez něj nejde pochopit. Jeho styly
 s komentářem `/* ---- Článek {Název}: {co to je} ---- */` a se stejnými proměnnými (`--surface`,
 `--border`, `--accent`, `--fg-muted`…). Skript upozorní na třídy bez stylu.
 
-## 3. Překlad
+Hotový text ulož do scratchpadu jako `main-cs.html` (celé `<main>…</main>`).
+
+## 4. Kontrola faktů
+
+Ověřuje někdo jiný než autor: spusť **nového** agenta `general-purpose` (ne fork). Nedávej mu
+zprávu z rešerše ani své závěry, jen hotový text, aby ověřoval proti zdrojům, a ne proti podkladům,
+ze kterých text vznikl. Zadání:
+
+> Jsi nezávislý ověřovatel faktů. Přečti článek `{cesta k main-cs.html}` (HTML, česky, web
+> indigostudio.cz, stav k {měsíc rok}). Autorovi nevěř.
+> 1. Vypiš každé ověřitelné tvrzení: číslo, procento, cenu, datum, lhůtu, zákon nebo nařízení a co
+>    z něj plyne, co firma nebo služba nabízí a od kdy, historický údaj, „první, největší, nejvíc“.
+> 2. U každého otevři zdroje z odstavce „Zdroje:“ pod jeho kapitolou a najdi místo, kde to stojí.
+>    Když tam není, hledej na webu, přednostně primární zdroj (úřad, zákon, ceník, studie).
+> 3. Verdikt: POTVRZENO (zdroj říká totéž), JINAK (zdroj říká něco jiného: co a kde),
+>    ZASTARALÉ (dnes platí něco jiného), PŘEHNANÉ (zdroj je opatrnější, např. odhad podaný jako
+>    fakt), NEDOLOŽENO (spolehlivý zdroj jsi nenašel).
+> 4. Odkaz, který nejde otevřít nebo nevede na uvedený obsah, označ.
+> Tabulku (tvrzení | kapitola | verdikt | URL | poznámka) ulož do `{reports/<Titulek> – kontrola faktů.md}`
+> a vrať počty verdiktů a seznam všeho, co není POTVRZENO. V článku nic neopravuj.
+
+Co s výsledkem:
+- **JINAK, ZASTARALÉ:** oprav podle zdroje a zdroj doplň do odstavce Zdroje.
+- **PŘEHNANÉ:** zmírni (odhad jako odhad, s tím, kdo ho dělá).
+- **NEDOLOŽENO:** vyškrtni, nebo přepiš tak, aby netvrdil víc, než jde doložit.
+- Když oprava mění závěr článku nebo vyvrací předpoklad zadání, vrať se ke stopce v kroku 2.
+- Když bylo oprav víc než pět, pusť kontrolu znovu na celý opravený text.
+
+## 5. Překlad a kontrola překladu
+
+Překládej až text, který prošel kontrolou faktů.
 
 - **en:** věcně, americký pravopis. Eyebrow `Article · December 9, 2026`, byline
   `Daniel Hromada, Indigo Studio · 10-minute read`, zdroje `Sources:`, drobečky `Home` (`/en/`),
@@ -146,12 +198,34 @@ s komentářem `/* ---- Článek {Název}: {co to je} ---- */` a se stejnými pr
   `Trang chủ` (`/vi/`), `aria-label="Đường dẫn"`.
 - Čtenáři en a vi podnikají v Česku (vietnamská komunita). České služby a úřady nech v originále
   a vysvětli, případně přidej mezinárodní název v závorce (Zásilkovna (Packeta)).
+- Překlad nic nepřidává ani neubírá: stejná tvrzení, stejná čísla, stejné zdroje.
 - Adresy: česká `/{slovo}`, en a vi stejný anglický slug (`/doprava` → `/en/shipping`, `/vi/shipping`).
 
-## 4. Sestavení a zapojení
+Pak připrav `spec.json` (vzor a popis polí je v hlavičce skriptu) a spusť kontrolu, která nic nestaví:
 
-Do scratchpadu dej `main-cs.html`, `main-en.html`, `main-vi.html` (celé `<main>…</main>`), případně
-`extra.css`, a `spec.json` (vzor a popis polí je v hlavičce skriptu):
+```bash
+python3 .claude/skills/clanek/clanek.py <scratchpad>/spec.json --kontrola
+```
+
+- **Čísla:** vypíše čísla, která jsou jen v některé jazykové verzi, s kontextem. Jiný zápis je
+  v pořádku (14:00 a 2 p.m., 90. léta a 1990s), jiný údaj nebo věta navíc v překladu se opraví.
+- **Odkazy:** `NEFUNGUJE` (404, neexistující doména) nahraď funkčním zdrojem, nebo tvrzení vyškrtni.
+  „Robota nepustí“ otevři ve vestavěném prohlížeči (`get_page_text`) a ověř, že stránka existuje
+  a říká to, co tvrdíme.
+
+## 6. Stopka: smí se to zveřejnit?
+
+Zveřejni sám, bez ptaní, jen když platí všechno:
+- předpoklady zadání **platí** nebo **platí napůl** a napůl jsi uživateli řekl;
+- po opravách v textu nezůstalo nic, co kontrola faktů nevedla jako POTVRZENO;
+- žádný odkaz na zdroj nevede na 404 a stránky, které robota nepustí, jsi ověřil v prohlížeči;
+- rozdíly čísel mezi jazyky jsou jen jiný zápis.
+
+Jinak **nezveřejňuj**: do repa nic nezapisuj, nic necommituj. Napiš, co je sporné (tvrzení, co říká
+zdroj, co navrhuješ), pošli tabulku kontroly faktů (`SendUserFile`) a zeptej se, jestli to zveřejnit
+s navrženou úpravou, nebo jinak. Zveřejni až po výslovném „ano“.
+
+## 7. Sestavení, zapojení a technická kontrola
 
 ```bash
 python3 .claude/skills/clanek/clanek.py <scratchpad>/spec.json
@@ -168,31 +242,31 @@ Je opakovatelný: po úpravě textu ho spusť znovu, přestaví jen tři stránk
 oprav příčinu a spusť ho znovu. Pole `llms` je jeden řádek: `- [Titulek](https://indigostudio.cz/{slug}): popularizační článek o…`
 (výčet témat, jako u ostatních článků).
 
-## 5. Kontrola
-
+Pak:
 1. `npx wrangler deploy --dry-run`.
 2. Náhled `preview_start` s `indigostudio static (auto port)`: česká, anglická i vietnamská stránka,
    počítač i mobil (`resize_window` mobile, pak zpět desktop), konzole bez nových chyb, nové prvky
    a tabulky na mobilu nepřetékají.
-3. Přečti si českou verzi celou ještě jednou: překlepy, opakování, žargon, vykání, čísla se zdroji.
+3. Přečti si českou verzi celou ještě jednou: překlepy, opakování, žargon, vykání.
 
-## 6. Commit, push, nasazení
+## 8. Commit, push, nasazení
 
 - `indigostudio.cz`: přidej jen soubory článku a zapojení (`public`, `src/worker.js`, `src/palce.js`),
   ne podklady z rešerše. Zpráva ve stylu
   `Nový článek {Titulek} (cs/en/vi): {hlavní témata čárkami}`, v těle
-  `Odkaz v menu Články a v patičkách všech stránek, PAGES, sitemap, llms.txt.` Push do main nasadí
-  Cloudflare sám.
+  `Odkaz v menu Články a v patičkách všech stránek, PAGES, sitemap, llms.txt.` a výsledek kontroly
+  faktů jednou větou. Push do main nasadí Cloudflare sám.
 - `~/zaznam-prace`: commit `Hlavička a patička: odkaz na článek {Titulek}`, push a pak
   `npx wrangler deploy` (Záznam práce se po pushi sám nenasazuje).
 - Po nasazení ověř na ostrém webu: `/{slug}`, `/en/{slug}`, `/vi/{slug}` vrací 200, odkaz je v menu
   na `https://indigostudio.cz/` a na `https://log.indg.cz/`.
 
-## 7. Předání
+## 9. Předání
 
 V závěru napiš: adresy článku (odkazy na soubory), seznam kapitol, hlavní zjištění z rešerše,
-jestli platí teze ze zadání, a co je potřeba ověřit (ceny ze srovnávačů, data zákonů, která se
-mohou posunout). Pak nabídni jako další krok:
+verdikt k předpokladům zadání a výsledek kontroly faktů (kolik tvrzení, kolik potvrzeno, co se
+opravilo nebo vyškrtlo, odkaz na tabulku). Zmiň, co se může brzy změnit (ceny, termíny zákonů).
+Pak nabídni jako další krok:
 - **vlastní OG obrázek** k článku (`scripts/og-clanky.mjs`, vzor `og-prd`, návod v README
   „Regenerace OG obrázku“), do té doby má článek obecný obrázek jako ostatní stránky;
 - **příspěvek na LinkedIn** k článku: koncept do `~/fakan.cz/private/linkedin/prispevky.md`
