@@ -492,7 +492,7 @@ function formatDayLong(value, t) {
 // ---------- Otisk návštěvníka ----------
 
 // dnešní datum v pražském čase, YYYY-MM-DD
-function today() {
+export function today() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(new Date());
 }
 
@@ -520,7 +520,7 @@ async function daySalt(db, day) {
 }
 
 // withAgent: počítadlo rozlišuje i prohlížeč (víc lidí za jednou IP), brzda zápisů jen připojení
-async function visitorHash(db, day, request, withAgent) {
+export async function visitorHash(db, day, request, withAgent) {
   const salt = await daySalt(db, day);
   const ip = request.headers.get("CF-Connecting-IP") || "";
   const agent = withAgent ? request.headers.get("User-Agent") || "" : "";

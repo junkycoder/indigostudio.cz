@@ -5,6 +5,7 @@ import { handleStatusboard } from "./statusboard.js";
 import { handleOdber } from "./odber.js";
 import { sendToTeam } from "./mail.js";
 import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
+import { handlePalce } from "./palce.js";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -179,6 +180,11 @@ export default {
     // kniha návštěv: zápis, moderace odkazem z e-mailu
     if (url.pathname === "/api/kniha" || url.pathname.startsWith("/api/kniha/")) {
       return handleKniha(request, env, url);
+    }
+
+    // palce nahoru/dolů pod články (src/palce.js)
+    if (url.pathname === "/api/palce") {
+      return handlePalce(request, env, url);
     }
 
     if (url.pathname === "/api/poptavka") {

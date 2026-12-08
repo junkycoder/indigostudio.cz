@@ -74,6 +74,11 @@ Jedna stránka, žádný build step, žádné frameworky.
   za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),
   sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
   jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek.
+- Palce nahoru/dolů pod všemi články (průvodce, mrtvý internet, platby, PRD, doprava): prázdný
+  `<div class="palce no-print" data-palce="<česká adresa bez />">` před sekcí `.closing` + `<script src="/palce.js" defer>`,
+  stejné ve všech jazycích (výsledek je společný). Výsledek začíná na 42 (přání zadavatele). Logika `src/palce.js`
+  (`GET/POST /api/palce`, povolené články v `ARTICLES`), tabulka `votes` v D1 `indigostudio-kniha`
+  (`migrations/kniha/0002_palce.sql`). Čtenář = náhodný klíč v localStorage, žádná cookie. Nový článek = řádek v `ARTICLES` + prvek ve třech verzích.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)
 - `public/sluzby.html` (`/en/services`, `/vi/services`) — přehled šesti služeb v kartách
