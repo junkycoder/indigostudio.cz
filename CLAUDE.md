@@ -44,7 +44,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   zápisu na cs/en Wikipedii). Zvuk: nástroje rozestavené ve stereu (`PAN`), korekce, jen jemná komprese
   a pojistka proti přebuzení na konci (tvrdá komprese zněla „useknutě a ploše“); hlasitost skladeb
   vyrovnává `gain` v záznamu skladby. Vysílání je „živé": pozice v programu = čas od `EPOCH` modulo délka
-  programu, všichni slyší totéž; mezi skladbami znělka. Na subdoméně se servíruje jen kořen, `/radio/*`
+  programu, všichni slyší totéž; mezi skladbami znělka. Aby to sedělo i mezi zařízeními, přehrávač si
+  srovná hodiny se serverem (`/radio/cas` ve Workeru), přičte zpoždění výstupu (`outputLatency`, AirPlay do
+  HomePodu ~2 s), odchylku nad 0,25 s za chodu přeladí a novou verzi `stanice.js` (ETag) načte bez přerušení. Na subdoméně se servíruje jen kořen, `/radio/*`
   a pár sdílených souborů (`RADIO_SHARED`), ostatní cesty 302 na indigostudio.cz; `indigostudio.cz/radio`
   301 na subdoménu. Sníh přes `/snih.js` (výjimka z pravidla níže). OG `public/radio/og.png`
   ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS` (melodie, akordy, styl doprovodu, `gain`)

@@ -3,7 +3,9 @@
    „živého" času a rozhraní stránky.
 
    Živé vysílání: pozice v programu se počítá z hodin (stanice.js, onAir), takže kdo poslouchá
-   ve stejnou chvíli, slyší totéž. Puštění = naladění: krátký šum a hvizd ladění, hudba se do toho
+   ve stejnou chvíli, slyší totéž. Aby to platilo i mezi zařízeními: hodiny se srovnají se serverem
+   (/radio/cas), počítá se se zpožděním výstupu (reproduktor, Bluetooth), odchylka se průběžně hlídá
+   a při nové verzi stanic (stanice.js) se program načte znovu bez přerušení. Puštění = naladění: krátký šum a hvizd ladění, hudba se do toho
    prolne od místa, kde vysílání právě je. Pauza hudbu plynule ztlumí; program mezitím běží dál.
    Na pozadí (jiná karta) se noty plánují víc dopředu, aby hudba nedrhla při zpomalených časovačích. */
 (function () {
@@ -470,13 +472,40 @@
   }
 
   // ---- Vysílání ----
-  var playing = false, timer = 0, anchorCtx = 0, anchorPos = 0, idx = 0, lap = 0;
+  var playing = false, timer = 0, anchorCtx = 0, anchorPos = 0, idx = 0, lap = 0, synced = 0, settle = 4;
   var mod = function (a, b) { return ((a % b) + b) % b; };
   var livePos = function (s) { return mod(s - R.EPOCH, PROGRAM.length); };
 
-  // pozice v programu, kterou je teď slyšet (při hraní podle zvukových hodin, jinak podle času)
-  function position() {
-    return playing ? mod(anchorPos + ctx.currentTime - anchorCtx, PROGRAM.length) : livePos(Date.now() / 1000);
+  // čas podle serveru: hodiny zařízení se mohou o kus lišit, server je pro všechny stejný
+  var skew = 0;
+  function nowS() { return Date.now() / 1000 + skew; }
+  // pár dotazů na /radio/cas, platí ten s nejkratší odezvou (polovina odezvy = cesta zpět)
+  function syncClock() {
+    var best = null, n = 0;
+    (function ask() {
+      var t0 = Date.now();
+      fetch("/radio/cas", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (j) {
+        var t1 = Date.now(), rtt = t1 - t0;
+        if (typeof j.t === "number" && rtt < 1500 && (!best || rtt < best.rtt)) best = { rtt: rtt, skew: (j.t - (t0 + t1) / 2) / 1000 };
+        if (++n < 4) return ask();
+        if (best) skew = best.skew;
+      }).catch(function () { /* bez spojení zůstanou hodiny zařízení */ });
+    })();
+  }
+
+  // zpoždění mezi naplánováním a zvukem z reproduktoru (kde ho prohlížeč zná)
+  function latency() {
+    var l = (ctx.baseLatency || 0) + (ctx.outputLatency || 0);
+    return l > 0 && l < 4 ? l : 0;
+  }
+
+  // pozice v programu, kterou je teď slyšet
+  function position() { return livePos(nowS()); }
+
+  // o kolik zvuk utekl živému vysílání (s); kladné = napřed
+  function drift() {
+    var d = anchorPos + ctx.currentTime - anchorCtx - livePos(nowS() + latency());
+    return mod(d + PROGRAM.length / 2, PROGRAM.length) - PROGRAM.length / 2;
   }
 
   function firstAt(pos) {
@@ -492,6 +521,8 @@
   // noty na nejbližší vteřinu dopředu (na pozadí na osm), přesné načasování obstará zvukové vlákno
   function tick() {
     var now = ctx.currentTime, horizon = now + (document.hidden ? 8 : 1);
+    // zvuk se rozešel s vysíláním (uspaný telefon, přerušení, jiné hodiny, nově známé zpoždění): znovu naladit
+    if (now - synced > settle && Math.abs(drift()) > 0.25) return resync();
     for (var n = 0; n < 5000; n++) {
       var e = events[idx], when = anchorCtx + lap * PROGRAM.length + e.t - anchorPos;
       if (when > horizon) break;
@@ -511,13 +542,10 @@
     playing = true;
     var p = ctx.resume();
     if (p && p.catch) p.catch(function () {});
-    session = gain(chainIn);
-    bus = buses(session);
     var now = ctx.currentTime;
-    anchorCtx = now + 0.08;
-    anchorPos = livePos(Date.now() / 1000 + 0.08);
-    idx = firstAt(anchorPos);
-    lap = idx === 0 && events[0].t < anchorPos ? 1 : 0;
+    // první kontrola už po vteřině: zpoždění výstupu (AirPlay ~2 s) prohlížeč zjistí až po rozběhnutí
+    // zvuku a případný skok pak zakryje šum ladění
+    begin(now, 1.2);
     fader.gain.cancelScheduledValues(now);
     fader.gain.setValueAtTime(0, now);
     fader.gain.linearRampToValueAtTime(0.15, now + 0.5);
@@ -526,6 +554,59 @@
     timer = setInterval(tick, 100);
     tick();
     render(true);
+    syncClock();
+    checkVersion();
+  }
+
+  // nová relace not od místa, kde vysílání právě je (s ohledem na zpoždění výstupu)
+  function begin(now, wait) {
+    session = gain(chainIn, 0);
+    session.gain.setValueAtTime(0, now);
+    session.gain.linearRampToValueAtTime(1, now + 0.12);
+    bus = buses(session);
+    synced = now;
+    settle = wait;
+    anchorCtx = now + 0.08;
+    anchorPos = livePos(nowS() + 0.08 + latency());
+    idx = firstAt(anchorPos);
+    lap = idx === 0 && events[0].t < anchorPos ? 1 : 0;
+  }
+
+  // přeladění za chodu: rozehrané noty rychle ztlumit a navázat na živé vysílání
+  function resync() {
+    var now = ctx.currentTime, old = session;
+    old.gain.cancelScheduledValues(now);
+    old.gain.setValueAtTime(old.gain.value, now);
+    old.gain.linearRampToValueAtTime(0, now + 0.12);
+    setTimeout(function () { old.disconnect(); }, 300);
+    begin(now, 4);
+    tick();
+  }
+
+  // nová verze stanic (přibyla skladba): bez ní by tohle zařízení počítalo s jinou délkou programu
+  var version = null;
+  function checkVersion() {
+    fetch("/radio/stanice.js", { cache: "no-cache" }).then(function (r) {
+      var v = r.ok && r.headers.get("ETag");
+      if (!v) return;
+      if (version === null) version = v;
+      else if (v !== version) reloadStations(v);
+    }).catch(function () {});
+  }
+  function reloadStations(v) {
+    var sc = document.createElement("script");
+    sc.src = "/radio/stanice.js?v=" + encodeURIComponent(v);
+    sc.onload = function () {
+      if (!window.IndigoRadio || window.IndigoRadio === R) return;
+      version = v;
+      R = window.IndigoRadio;
+      station = R.STATIONS[0];
+      PROGRAM = R.program(station);
+      if (ctx) events = schedule();
+      translate();
+      if (playing) resync();
+    };
+    document.head.appendChild(sc);
   }
 
   function pause() {
@@ -738,8 +819,20 @@
     e.preventDefault();
     el.play.click();
   });
-  // návrat na kartu: hned doplánovat (časovače na pozadí běží pomaleji)
-  document.addEventListener("visibilitychange", function () { if (playing && !document.hidden) tick(); });
+  // návrat na kartu (časovače na pozadí běží pomaleji): probudit uspaný zvuk (telefon), hned doplánovat
+  // a ověřit hodiny i verzi stanic
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) return;
+    if (playing) {
+      if (ctx.state !== "running") ctx.resume().catch(function () {});
+      tick();
+    }
+    syncClock();
+    checkVersion();
+  });
+  syncClock();
+  checkVersion();
+  setInterval(function () { syncClock(); checkVersion(); }, 5 * 60 * 1000);
   window.addEventListener("resize", function () { if (lastNeedle) needle(lastNeedle); });
   if ("mediaSession" in navigator) {
     try {

@@ -313,6 +313,12 @@ async function radio(request, env, url) {
   if (url.pathname === "/radio" || url.pathname === "/radio/" || url.pathname === "/radio/index.html") {
     return Response.redirect(`https://${RADIO_HOST}/${url.search}`, 301);
   }
+  // přesný čas serveru: přehrávače na různých zařízeních podle něj srovnají hodiny
+  if (url.pathname === "/radio/cas") {
+    return new Response(JSON.stringify({ t: Date.now() }), {
+      headers: { ...SECURITY_HEADERS, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    });
+  }
   const page = url.pathname === "/" || url.pathname === "/index.html";
   if (!page && !url.pathname.startsWith("/radio/") && !RADIO_SHARED.has(url.pathname)) {
     return Response.redirect(`https://indigostudio.cz${url.pathname}${url.search}`, 302);
