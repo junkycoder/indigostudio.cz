@@ -2,8 +2,10 @@
 //   prd = /prd: titulek vlevo, vpravo hromádka dlouhých stran a před ní jednostránkové zadání
 //   vyber-ai = /vyber-ai: titulek vlevo, vpravo propustka pro AI na šňůrce (tři splněné podmínky)
 //     a za ní zamítnutá propustka s razítkem „Zakázáno“
+//   eshop = /eshop: titulek vlevo, vpravo okno prohlížeče s malým obchodem (markýza, hrnek, cena,
+//     tlačítko do košíku, skladem a doručení do boxu) a za ním nákupní taška
 // Celovektorové (logo = cesty ze scripts/og*.svg), renderuje sharp.
-// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai] (bez argumentu všechny sady)
+// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop] (bez argumentu všechny sady)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -162,7 +164,111 @@ function vyberAiSvg(lang) {
 `;
 }
 
-const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg };
+const ESHOP = {
+  cs: { title: ["Jak na e-shop"], size: 80, sub: ["Založit e-shop je levné,", "drahé je přivést zákazníky"], url: "indigostudio.cz/eshop",
+        product: ["Ručně dělaný", "hrnek"], price: "390 Kč", cart: "Do košíku", items: ["Skladem", "Do boxu zítra"] },
+  en: { title: ["Starting an", "online store"], size: 70, sub: ["Opening a store is cheap,", "bringing in customers is not"], url: "indigostudio.cz/en/ecommerce",
+        product: ["Handmade", "mug"], price: "CZK 390", cart: "Add to cart", items: ["In stock", "To a locker tomorrow"] },
+  vi: { title: ["Mở cửa hàng", "trực tuyến"], size: 70, sub: ["Mở cửa hàng trực tuyến thì rẻ,", "đưa khách hàng đến mới tốn kém"], url: "indigostudio.cz/vi/ecommerce",
+        product: ["Cốc gốm", "thủ công"], price: "390 Kč", cart: "Thêm vào giỏ", items: ["Còn hàng", "Giao vào tủ ngày mai"] },
+};
+
+// pěticípá hvězda (hodnocení)
+function star(cx, cy, r, fill) {
+  const pts = Array.from({ length: 10 }, (_, i) => {
+    const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r;
+    return `${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+  return `<polygon points="${pts}" fill="${fill}"/>`;
+}
+
+// srdce (jako ve značce), střed nahoře v (x, y), šířka 2·s
+const heart = (x, y, s, fill) =>
+  `<path fill="${fill}" d="M${x} ${y + s * 0.35}C${x - s * 0.15} ${y - s * 0.25} ${x - s} ${y - s * 0.2} ${x - s} ${y + s * 0.4}C${x - s} ${y + s * 0.9} ${x - s * 0.3} ${y + s * 1.2} ${x} ${y + s * 1.5}C${x + s * 0.3} ${y + s * 1.2} ${x + s} ${y + s * 0.9} ${x + s} ${y + s * 0.4}C${x + s} ${y - s * 0.2} ${x + s * 0.15} ${y - s * 0.25} ${x} ${y + s * 0.35}Z"/>`;
+
+function eshopSvg(lang) {
+  const t = ESHOP[lang];
+  const px = 800, py = 112, pw = 350, ph = 430; // okno s obchodem vpředu
+  const bx = 640, by = 250;                     // nákupní taška vzadu
+  const ts = t.size, two = t.title.length > 1;
+  const subY = 290 + (two ? ts + 4 : 0) + 64;
+  // markýza: pruhy a pod nimi obloučky
+  const n = 8, sw = pw / n, ay = py + 50; // mezi lištou prohlížeče a markýzou bílá mezera
+  const awning = Array.from({ length: n }, (_, i) => {
+    const c = i % 2 ? PINK : INDIGO, x = px + i * sw;
+    return `<rect x="${x}" y="${ay}" width="${sw}" height="30" fill="${c}"/>
+    <path d="M${x} ${ay + 30}a${sw / 2} ${sw / 2} 0 0 0 ${sw} 0z" fill="${c}"/>`;
+  }).join("\n    ");
+  const tx = px + 26, ty = py + 116;  // dlaždice s fotkou výrobku
+  const mx = tx + 60, my = ty + 64;   // střed hrnku
+  const rows = t.items.map((it, i) => {
+    const y = py + 348 + i * 46;
+    return `${check(px + 40, y, INDIGO)}
+    <text x="${px + 66}" y="${y + 8}" font-family="${FONT}" font-size="${it.length > 16 ? 20 : 23}" font-weight="500" fill="${INK}">${esc(it)}</text>`;
+  }).join("\n    ");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Share preview článku Jak na e-shop (${lang}). Generuje scripts/og-clanky.mjs, ručně neupravovat. -->
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="${INDIGO}" flood-opacity="0.18"/></filter>
+    <clipPath id="win"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
+
+  <g transform="translate(66 -168) scale(0.27)">${brandName(lang)}</g>
+  <text x="96" y="214" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(lang === "cs" ? "ČLÁNEK" : lang === "en" ? "ARTICLE" : "BÀI VIẾT")}</text>
+  ${t.title.map((line, i) => `<text x="92" y="${290 + i * (ts + 4)}" font-family="${FONT}" font-size="${ts}" font-weight="700" letter-spacing="-2.2" fill="${INK}">${esc(line)}</text>`).join("\n  ")}
+  <text x="96" y="${subY}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[0])}</text>
+  <text x="96" y="${subY + 42}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[1])}</text>
+  <text x="96" y="572" font-family="${FONT}" font-size="28" font-weight="600" fill="${INDIGO}">${esc(t.url)}</text>
+
+  <!-- nákupní taška -->
+  <g transform="rotate(-12 ${bx + 115} ${by + 130})">
+    <path d="M${bx + 66} ${by + 8}v-34a49 49 0 0 1 98 0v34" fill="none" stroke="${LILAC_LINE}" stroke-width="12" stroke-linecap="round"/>
+    <rect x="${bx}" y="${by}" width="230" height="270" rx="18" fill="${LILAC}" stroke="${LILAC_LINE}" stroke-width="2"/>
+    ${heart(bx + 115, by + 92, 46, LILAC_LINE)}
+  </g>
+
+  <!-- okno prohlížeče s obchodem -->
+  <g transform="rotate(3 ${px + pw / 2} ${py + ph / 2})" filter="url(#sh)">
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="#ffffff"/>
+    <g clip-path="url(#win)">
+    <rect x="${px}" y="${py}" width="${pw}" height="44" fill="${INDIGO}"/>
+    ${[0, 1, 2].map((i) => `<circle cx="${px + 24 + i * 18}" cy="${py + 22}" r="5" fill="#ffffff" fill-opacity="0.45"/>`).join("")}
+    <rect x="${px + 92}" y="${py + 12}" width="${pw - 170}" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+    ${awning}
+    </g>
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="none" stroke="${INDIGO}" stroke-width="3"/>
+    <!-- košík v liště -->
+    <path d="M${px + pw - 58} ${py + 13}h5l4 14h13l3-10h-17" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${px + pw - 46}" cy="${py + 32}" r="2.2" fill="#ffffff"/><circle cx="${px + pw - 37}" cy="${py + 32}" r="2.2" fill="#ffffff"/>
+    <circle cx="${px + pw - 26}" cy="${py + 13}" r="10" fill="${PINK}"/>
+    <text x="${px + pw - 26}" y="${py + 18}" text-anchor="middle" font-family="${FONT}" font-size="14" font-weight="800" fill="#ffffff">1</text>
+
+    <!-- výrobek -->
+    <rect x="${tx}" y="${ty}" width="120" height="120" rx="14" fill="${LILAC}"/>
+    <path d="M${mx + 22} ${my - 10}h8a14 14 0 0 1 0 28h-8" fill="none" stroke="${INDIGO}" stroke-width="8"/>
+    <rect x="${mx - 32}" y="${my - 24}" width="56" height="60" rx="10" fill="${INDIGO}"/>
+    ${heart(mx - 4, my - 6, 11, "#ffffff")}
+    <path d="M${mx - 14} ${my - 34}c-6-7 6-12 0-20M${mx + 4} ${my - 34}c-6-7 6-12 0-20" fill="none" stroke="${PINK}" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="${tx + 142}" y="${ty + 30}" font-family="${FONT}" font-size="22" font-weight="700" fill="${INK}">${esc(t.product[0])}</text>
+    <text x="${tx + 142}" y="${ty + 58}" font-family="${FONT}" font-size="22" font-weight="700" fill="${INK}">${esc(t.product[1])}</text>
+    ${[0, 1, 2, 3, 4].map((i) => star(tx + 152 + i * 22, ty + 80, 9, SUN)).join("")}
+    <text x="${tx + 142}" y="${ty + 118}" font-family="${FONT}" font-size="30" font-weight="800" fill="${INDIGO}">${esc(t.price)}</text>
+
+    <rect x="${px + 26}" y="${py + 256}" width="${pw - 52}" height="54" rx="12" fill="${SUN}"/>
+    <text x="${px + pw / 2}" y="${py + 291}" text-anchor="middle" font-family="${FONT}" font-size="23" font-weight="800" fill="${INK}">${esc(t.cart)}</text>
+    <rect x="${px + 26}" y="${py + 322}" width="${pw - 52}" height="2" fill="${LILAC_LINE}"/>
+    ${rows}
+  </g>
+  ${spark(1160, 74, 28, SUN)}
+  ${spark(1108, 42, 13, PINK)}
+  ${spark(690, 560, 13, INDIGO)}
+</svg>
+`;
+}
+
+const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg };
 const only = process.argv[2];
 if (only && !SETS[only]) throw new Error(`neznámá sada ${only}, povolené: ${Object.keys(SETS).join(", ")}`);
 for (const [set, render] of Object.entries(SETS)) {
