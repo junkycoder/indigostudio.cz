@@ -124,6 +124,47 @@
   "publisher": { "@id": "https://indigostudio.cz/#organization" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://indigostudio.cz/vi/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Phần mềm theo yêu cầu có giá bao nhiêu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quý khách nhận giá trong báo giá không ràng buộc qua email, kèm phạm vi công việc và thời hạn. Liên hệ với chúng tôi hoàn toàn miễn phí. Với việc tiếp quản phát triển, chúng tôi bắt đầu bằng buổi đánh giá miễn phí, bao gồm ước tính chi phí."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Phát triển phần mềm mất bao lâu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tùy theo phạm vi, từ vài tuần đến vài tháng. Ứng dụng Pásek của chúng tôi được App Store duyệt trong một tuần; CRM và hệ thống tuyển dụng cho mBlue được đưa vào thử nghiệm tại khách hàng sau 5,5 tháng. Chúng tôi giới thiệu từng phần hoàn thành trong suốt quá trình."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Studio có tiếp quản phần mềm từ nhà cung cấp khác không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Có. Trước tiên chúng tôi xem xét miễn phí mã nguồn, máy chủ và tài khoản, và Quý khách sẽ nhận được báo cáo ngắn bằng văn bản: tình trạng mã nguồn, các rủi ro chính và ước tính chi phí tiếp quản. Sau đó Quý khách mới quyết định nên tiếp tục phát triển, viết lại hay thay thế phần mềm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Studio ở đâu và giao tiếp bằng ngôn ngữ nào?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Chúng tôi có trụ sở tại Praha-Hostivař. Chúng tôi gặp khách hàng trực tiếp và trực tuyến, giao tiếp bằng tiếng Séc, tiếng Anh và tiếng Việt. Chúng tôi trả lời tin nhắn chậm nhất trong vòng vài giờ."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
   /* ---- Téma: čistě podle systému (prefers-color-scheme), bez přepínače ---- */
@@ -486,6 +527,25 @@
   /* datová schránka: jen kód, vysvětlení v tooltipu (lidi ten formát znají) */
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; }
 
+  /* ---- Pro koho jsme, reference, časté otázky (krátké samostatné odstavce, ať jdou citovat) ---- */
+  .section-intro { color: var(--fg-muted); max-width: 70ch; line-height: 1.6; margin-bottom: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .panel h3 { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+  .fit-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
+  .fit-list li { position: relative; padding-left: 1.5rem; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.5; }
+  .fit-list li::before { content: ""; position: absolute; left: 0.1rem; top: 0.32em; width: 0.9em; height: 0.9em; background: var(--accent); -webkit-mask: var(--fit-ico) center / contain no-repeat; mask: var(--fit-ico) center / contain no-repeat; }
+  .fit-yes { --fit-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E"); }
+  .fit-no { --fit-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+  .fit-no li::before { background: var(--fg-faint); }
+  .ref { display: flex; flex-direction: column; }
+  .ref-num { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); margin-top: 0.8rem; }
+  .ref-unit { display: block; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--fg-faint); margin-top: 0.2rem; }
+  .ref p:not(.ref-num) { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.8rem; }
+  .ref a { margin-top: auto; padding-top: 0.9rem; width: fit-content; color: var(--accent); font-size: 0.86rem; text-underline-offset: 0.18em; }
+  .faq p { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem; }
+  .nw { white-space: nowrap; } /* „e-mailem" se nezalomí za spojovníkem */
+
   /* ---- Patička: firemní údaje + odkazy ---- */
   /* průsvitné pozadí — malůvky prosvítají */
   .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
@@ -506,6 +566,10 @@
     .hero { grid-template-columns: 1fr; }
     .hero h1 { max-width: 20ch; }
     .contacts { grid-template-columns: 1fr; max-width: 520px; }
+    .grid-3 { grid-template-columns: 1fr; max-width: 640px; }
+  }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; max-width: 640px; }
   }
   @media (max-width: 560px) {
     .panel { padding: 1.2rem; }
@@ -674,6 +738,77 @@
       <p class="cta-call">Quý khách muốn gọi điện? <a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
     </section>
   </div>
+
+  <section class="container section" aria-labelledby="who-we-serve">
+    <h2 class="section-label" id="who-we-serve">Chúng tôi làm việc với ai</h2>
+    <p class="section-intro">Indigo Studio là một studio phần mềm nhỏ tại Praha với hai đối tác và mạng lưới chuyên gia đã được kiểm chứng. Chúng tôi làm việc với các doanh nghiệp cần phần mềm theo yêu cầu, cần tiếp quản phát triển từ nhà cung cấp khác, cần kết nối các hệ thống của mình hoặc cần một website mà họ không phải tự lo.</p>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Chúng tôi phù hợp khi Quý khách</h3>
+        <ul class="fit-list fit-yes">
+          <li>cần ứng dụng hoặc hệ thống nội bộ theo đúng quy trình của mình thay cho bảng tính và phần mềm đóng gói sẵn,</li>
+          <li>đã mất nhà cung cấp hoặc lập trình viên nhưng phần mềm vẫn phải tiếp tục hoạt động,</li>
+          <li>muốn kết nối các hệ thống chưa liên thông với nhau, ví dụ Slack, Shoptet, Stripe hoặc Google Workspace,</li>
+          <li>cần ứng dụng di động cho iOS và Android, bao gồm cả phát hành lên App Store và Google Play,</li>
+          <li>có nhà hàng, cửa hàng hoặc cơ sở dịch vụ và muốn có website do chúng tôi chăm sóc thay Quý khách.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Có lẽ chúng tôi không phù hợp khi</h3>
+        <ul class="fit-list fit-no">
+          <li>Quý khách muốn website trên hệ thống quản trị nội dung để tự chỉnh sửa. Website do chúng tôi quản lý, Quý khách chỉ cần gửi yêu cầu thay đổi qua email,</li>
+          <li>Quý khách cần hàng chục lập trình viên cùng lúc cho một dự án. Chúng tôi là studio nhỏ và mở rộng nhờ mạng lưới chuyên gia,</li>
+          <li>buổi đánh giá cho thấy việc tiếp quản phần mềm sẽ không có lợi cho Quý khách. Khi đó, chúng tôi sẽ nói thẳng ngay.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="references">
+    <h2 class="section-label" id="references">Dự án tiêu biểu</h2>
+    <div class="grid-3">
+      <article class="panel ref">
+        <h3>mBlue: CRM và hệ thống tuyển dụng theo yêu cầu</h3>
+        <p class="ref-num">5,5 tháng<span class="ref-unit">từ dòng code đầu tiên đến khi khách hàng thử nghiệm</span></p>
+        <p>Công ty nhân sự mBlue Czech đã thay thế hệ thống sử dụng trong nhiều năm. Chúng tôi xây dựng CRM và hệ thống tuyển dụng theo đúng cách công ty làm việc và chuyển toàn bộ dữ liệu lịch sử sang hệ thống mới. Tốc độ được kiểm chứng bằng kiểm thử tải trên 250 nghìn bản ghi.</p>
+        <a href="/vi/projects/mblue">Xem dự án mBlue</a>
+      </article>
+      <article class="panel ref">
+        <h3>Aseko: tiếp quản phát triển từ nhà cung cấp trước</h3>
+        <p class="ref-num">4 ứng dụng<span class="ref-unit">trên cùng một mã nguồn cho web, iOS và Android</span></p>
+        <p>Nhà sản xuất thiết bị hồ bơi đã giao việc phát triển phần mềm cho một đội ngũ bên ngoài. Cùng với Telion, trong giai đoạn 2022–2024 chúng tôi tiếp quản các ứng dụng từ nhà cung cấp trước và hợp nhất chúng trên một nền tảng. Phiên bản mới được phát hành lên App Store và Google Play chỉ bằng một cú nhấp.</p>
+        <a href="/vi/projects/aseko">Xem dự án Aseko</a>
+      </article>
+      <article class="panel ref">
+        <h3>Pásek: ứng dụng iPhone của chính chúng tôi</h3>
+        <p class="ref-num">1 tuần<span class="ref-unit">từ dòng code đầu tiên đến khi được App Store duyệt</span></p>
+        <p>Hộ chiếu số cho bất động sản: iPhone quét ngôi nhà và ứng dụng dựng thành mặt bằng, số đo diện tích và mô hình 3D. Chúng tôi tự xây dựng toàn bộ MVP, từ ứng dụng đến website và phát hành. Sau đó chúng tôi dừng dự án vì không thành công và giữ lại như một ví dụ về giải pháp.</p>
+        <a href="/vi/projects/pasek">Xem dự án Pásek</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <h2 class="section-label" id="faq">Câu hỏi thường gặp</h2>
+    <div class="grid-2">
+      <div class="panel faq">
+        <h3>Phần mềm theo yêu cầu có giá bao nhiêu?</h3>
+        <p>Quý khách nhận giá trong báo giá không ràng buộc qua email, kèm phạm vi công việc và thời hạn. Liên hệ với chúng tôi hoàn toàn miễn phí. Với việc tiếp quản phát triển, chúng tôi bắt đầu bằng buổi đánh giá miễn phí, bao gồm ước tính chi phí.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Phát triển phần mềm mất bao lâu?</h3>
+        <p>Tùy theo phạm vi, từ vài tuần đến vài tháng. Ứng dụng Pásek của chúng tôi được App Store duyệt trong một tuần; CRM và hệ thống tuyển dụng cho mBlue được đưa vào thử nghiệm tại khách hàng sau 5,5 tháng. Chúng tôi giới thiệu từng phần hoàn thành trong suốt quá trình.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Studio có tiếp quản phần mềm từ nhà cung cấp khác không?</h3>
+        <p>Có. Trước tiên chúng tôi xem xét miễn phí mã nguồn, máy chủ và tài khoản, và Quý khách sẽ nhận được báo cáo ngắn bằng văn bản: tình trạng mã nguồn, các rủi ro chính và ước tính chi phí tiếp quản. Sau đó Quý khách mới quyết định nên tiếp tục phát triển, viết lại hay thay thế phần mềm.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Studio ở đâu và giao tiếp bằng ngôn ngữ nào?</h3>
+        <p>Chúng tôi có trụ sở tại Praha-Hostivař. Chúng tôi gặp khách hàng trực tiếp và trực tuyến, giao tiếp bằng tiếng Séc, tiếng Anh và tiếng Việt. Chúng tôi trả lời tin nhắn chậm nhất trong vòng vài giờ.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="container section">
     <h2 class="section-label">Liên hệ</h2>

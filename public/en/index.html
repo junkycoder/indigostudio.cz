@@ -124,6 +124,47 @@
   "publisher": { "@id": "https://indigostudio.cz/#organization" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://indigostudio.cz/en/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much does custom software cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You receive the price in a non-binding quote by email, together with the scope and timeline. Writing to us costs nothing. For development takeovers, we start with a free review that includes a cost estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does development take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depending on scope, from weeks to months. Our own app Pásek was approved on the App Store within a week; the CRM and recruitment system for mBlue went into testing at the client after 5.5 months. We show finished parts as we go."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will you take over software from another supplier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. First we review the code, servers and accounts for free, and you receive a short written report: code condition, main risks and an estimate of takeover costs. Only then do you decide whether to keep developing the software, rewrite it or replace it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where are you based and how do you communicate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We are based in Prague-Hostivař. We meet clients in person and online and speak Czech, English and Vietnamese. We reply to messages within a few hours."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
   /* ---- Téma: čistě podle systému (prefers-color-scheme), bez přepínače ---- */
@@ -486,6 +527,25 @@
   /* datová schránka: jen kód, vysvětlení v tooltipu (lidi ten formát znají) */
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; }
 
+  /* ---- Pro koho jsme, reference, časté otázky (krátké samostatné odstavce, ať jdou citovat) ---- */
+  .section-intro { color: var(--fg-muted); max-width: 70ch; line-height: 1.6; margin-bottom: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .panel h3 { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+  .fit-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
+  .fit-list li { position: relative; padding-left: 1.5rem; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.5; }
+  .fit-list li::before { content: ""; position: absolute; left: 0.1rem; top: 0.32em; width: 0.9em; height: 0.9em; background: var(--accent); -webkit-mask: var(--fit-ico) center / contain no-repeat; mask: var(--fit-ico) center / contain no-repeat; }
+  .fit-yes { --fit-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E"); }
+  .fit-no { --fit-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+  .fit-no li::before { background: var(--fg-faint); }
+  .ref { display: flex; flex-direction: column; }
+  .ref-num { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); margin-top: 0.8rem; }
+  .ref-unit { display: block; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--fg-faint); margin-top: 0.2rem; }
+  .ref p:not(.ref-num) { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.8rem; }
+  .ref a { margin-top: auto; padding-top: 0.9rem; width: fit-content; color: var(--accent); font-size: 0.86rem; text-underline-offset: 0.18em; }
+  .faq p { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem; }
+  .nw { white-space: nowrap; } /* „e-mailem" se nezalomí za spojovníkem */
+
   /* ---- Patička: firemní údaje + odkazy ---- */
   /* průsvitné pozadí — malůvky prosvítají */
   .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
@@ -506,6 +566,10 @@
     .hero { grid-template-columns: 1fr; }
     .hero h1 { max-width: 20ch; }
     .contacts { grid-template-columns: 1fr; max-width: 520px; }
+    .grid-3 { grid-template-columns: 1fr; max-width: 640px; }
+  }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; max-width: 640px; }
   }
   @media (max-width: 560px) {
     .panel { padding: 1.2rem; }
@@ -674,6 +738,77 @@
       <p class="cta-call">Prefer to talk by phone? <a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
     </section>
   </div>
+
+  <section class="container section" aria-labelledby="who-we-serve">
+    <h2 class="section-label" id="who-we-serve">Who we work for</h2>
+    <p class="section-intro">Indigo Studio is a small software studio in Prague with two partners and a network of vetted specialists. We work for companies that need custom software, a takeover of development from another supplier, integration of their systems, or a website they don’t have to look after.</p>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>We are a good fit if you</h3>
+        <ul class="fit-list fit-yes">
+          <li>need an app or internal system built around your processes instead of spreadsheets and off-the-shelf software,</li>
+          <li>have lost your supplier or developer and the software has to keep running,</li>
+          <li>want to connect systems that don’t talk to each other, such as Slack, Shoptet, Stripe or Google Workspace,</li>
+          <li>need a mobile app for iOS and Android, including release on the App Store and Google Play,</li>
+          <li>run a restaurant, shop or trade business and want a website we take care of for you.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>We are probably not right for you if</h3>
+        <ul class="fit-list fit-no">
+          <li>you want a website in a content management system that you will edit yourself. We manage our websites, and you simply send changes by <span class="nw">email</span>,</li>
+          <li>you need dozens of developers on one project at once. We are a small studio and scale with our network of specialists,</li>
+          <li>the review shows that taking over your software would not pay off for you. In that case, we will tell you right away.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="references">
+    <h2 class="section-label" id="references">References</h2>
+    <div class="grid-3">
+      <article class="panel ref">
+        <h3>mBlue: custom CRM and recruitment system</h3>
+        <p class="ref-num">5.5 months<span class="ref-unit">from the first line of code to testing at the client</span></p>
+        <p>The staffing agency mBlue Czech replaced a system it had used for many years. We built a CRM and recruitment system around the way it actually works and migrated the company’s entire historical data into it. We verified performance with load tests on 250,000 records.</p>
+        <a href="/en/projects/mblue">mBlue case study</a>
+      </article>
+      <article class="panel ref">
+        <h3>Aseko: development takeover from the previous supplier</h3>
+        <p class="ref-num">4 apps<span class="ref-unit">on a single codebase for web, iOS and Android</span></p>
+        <p>The pool equipment manufacturer handed software development to an external team. Together with Telion, we took over the apps from the previous supplier in 2022–2024 and unified them on a single platform. A new version goes to the App Store and Google Play with one click.</p>
+        <a href="/en/projects/aseko">Aseko case study</a>
+      </article>
+      <article class="panel ref">
+        <h3>Pásek: our own iPhone app</h3>
+        <p class="ref-num">1 week<span class="ref-unit">from the first line of code to App Store approval</span></p>
+        <p>A digital property passport: the iPhone scans a house and the app turns it into a floor plan, measurements and a 3D model. We built the entire MVP ourselves, from the app to the website and releases. We then stopped the project because it did not work out, and we keep it as a showcase of the solution.</p>
+        <a href="/en/projects/pasek">Pásek case study</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="faq">
+    <h2 class="section-label" id="faq">Frequently asked questions</h2>
+    <div class="grid-2">
+      <div class="panel faq">
+        <h3>How much does custom software cost?</h3>
+        <p>You receive the price in a non-binding quote by <span class="nw">email</span>, together with the scope and timeline. Writing to us costs nothing. For development takeovers, we start with a free review that includes a cost estimate.</p>
+      </div>
+      <div class="panel faq">
+        <h3>How long does development take?</h3>
+        <p>Depending on scope, from weeks to months. Our own app Pásek was approved on the App Store within a week; the CRM and recruitment system for mBlue went into testing at the client after 5.5 months. We show finished parts as we go.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Will you take over software from another supplier?</h3>
+        <p>Yes. First we review the code, servers and accounts for free, and you receive a short written report: code condition, main risks and an estimate of takeover costs. Only then do you decide whether to keep developing the software, rewrite it or replace it.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Where are you based and how do you communicate?</h3>
+        <p>We are based in Prague-Hostivař. We meet clients in person and online and speak Czech, English and Vietnamese. We reply to messages within a few hours.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="container section">
     <h2 class="section-label">Contacts</h2>

@@ -8,7 +8,7 @@ In English: Indigo Studio is a software studio based in Prague. We build custom 
 
 ## Stránky
 
-- [Úvod](https://indigostudio.cz/): služby, poptávka a kontakty
+- [Úvod](https://indigostudio.cz/): služby, pro koho pracujeme, reference s výsledky (mBlue, Aseko, Pásek), časté otázky (cena, doba vývoje, převzetí softwaru, kde působíme), poptávka a kontakty
 - [Služby](https://indigostudio.cz/sluzby): přehled všech služeb: software na míru (web, iOS, Android, interní systémy, rozšíření prohlížeče), integrace a automatizace (Slack, Shoptet, Stripe, Google Workspace, AI), převzetí vývoje, hosting a provoz, weby pro podniky, školení a konzultace
 - [Hosting](https://indigostudio.cz/hosting): hosting statických webů s gitem, verzováním a nasazením na pozadí; převod nebo registrace domény, migrace webu od současného poskytovatele (do jisté velikosti zdarma), firemní e-mail včetně SPF/DKIM/DMARC; nezávazná nabídka e-mailem zdarma
 - [Web k Vánocům](https://indigostudio.cz/tynecko): nabídka pro živnostníky a firmy z okolí Týnce nad Sázavou, které už mají web: nový web zdarma jako dárek, nezávazný návrh, převod webu i domény; platí se jen provoz a podpora (včetně správy profilů na Mapách Google a Mapy.com) za 5 082 Kč ročně včetně DPH s první fakturou splatnou 20. 1. 2027; poptávky do 23. 12. 2026

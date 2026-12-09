@@ -124,6 +124,47 @@
   "publisher": { "@id": "https://indigostudio.cz/#organization" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://indigostudio.cz/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Kolik stojí software na míru?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cenu dostanete v nezávazné nabídce e-mailem spolu s rozsahem a termínem. Napsat nám nic nestojí. U převzetí vývoje začínáme revizí zdarma, jejíž součástí je odhad nákladů."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Jak dlouho vývoj trvá?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Podle rozsahu od týdnů po měsíce. Vlastní aplikaci Pásek jsme měli schválenou v App Store za týden, CRM a náborový systém pro mBlue šel do testování u klienta po 5,5 měsíce. Hotové části ukazujeme průběžně."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Převezmete software po jiném dodavateli?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ano. Nejdřív zdarma projdeme kód, servery a účty a dostanete krátkou písemnou zprávu: stav kódu, hlavní rizika a odhad nákladů na převzetí. Teprve potom se rozhodnete, jestli software rozvíjet, přepsat, nebo nahradit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kde působíte a jak komunikujete?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sídlíme v Praze-Hostivaři. S klienty se potkáváme osobně i online a mluvíme česky, anglicky a vietnamsky. Na zprávu odpovídáme nejpozději do několika hodin."
+      }
+    }
+  ]
+}
+</script>
 
 <style>
   /* ---- Téma: čistě podle systému (prefers-color-scheme), bez přepínače ---- */
@@ -486,6 +527,25 @@
   /* datová schránka: jen kód, vysvětlení v tooltipu (lidi ten formát znají) */
   abbr[title] { text-decoration: underline dotted; text-underline-offset: 0.18em; cursor: help; }
 
+  /* ---- Pro koho jsme, reference, časté otázky (krátké samostatné odstavce, ať jdou citovat) ---- */
+  .section-intro { color: var(--fg-muted); max-width: 70ch; line-height: 1.6; margin-bottom: 1rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .panel h3 { font-size: 0.98rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; }
+  .fit-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.8rem; }
+  .fit-list li { position: relative; padding-left: 1.5rem; color: var(--fg-muted); font-size: 0.9rem; line-height: 1.5; }
+  .fit-list li::before { content: ""; position: absolute; left: 0.1rem; top: 0.32em; width: 0.9em; height: 0.9em; background: var(--accent); -webkit-mask: var(--fit-ico) center / contain no-repeat; mask: var(--fit-ico) center / contain no-repeat; }
+  .fit-yes { --fit-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12 5 5L20 6'/%3E%3C/svg%3E"); }
+  .fit-no { --fit-ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6 6 18'/%3E%3C/svg%3E"); }
+  .fit-no li::before { background: var(--fg-faint); }
+  .ref { display: flex; flex-direction: column; }
+  .ref-num { font-size: 1.6rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); margin-top: 0.8rem; }
+  .ref-unit { display: block; font-size: 0.8rem; font-weight: 500; letter-spacing: 0; color: var(--fg-faint); margin-top: 0.2rem; }
+  .ref p:not(.ref-num) { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.8rem; }
+  .ref a { margin-top: auto; padding-top: 0.9rem; width: fit-content; color: var(--accent); font-size: 0.86rem; text-underline-offset: 0.18em; }
+  .faq p { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem; }
+  .nw { white-space: nowrap; } /* „e-mailem" se nezalomí za spojovníkem */
+
   /* ---- Patička: firemní údaje + odkazy ---- */
   /* průsvitné pozadí — malůvky prosvítají */
   .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
@@ -506,6 +566,10 @@
     .hero { grid-template-columns: 1fr; }
     .hero h1 { max-width: 20ch; }
     .contacts { grid-template-columns: 1fr; max-width: 520px; }
+    .grid-3 { grid-template-columns: 1fr; max-width: 640px; }
+  }
+  @media (max-width: 680px) {
+    .grid-2 { grid-template-columns: 1fr; max-width: 640px; }
   }
   @media (max-width: 560px) {
     .panel { padding: 1.2rem; }
@@ -674,6 +738,77 @@
       <p class="cta-call">Raději telefonicky? <a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
     </section>
   </div>
+
+  <section class="container section" aria-labelledby="pro-koho">
+    <h2 class="section-label" id="pro-koho">Pro koho pracujeme</h2>
+    <p class="section-intro">Indigo Studio je malé softwarové studio z&nbsp;Prahy se&nbsp;dvěma partnery a&nbsp;sítí prověřených specialistů. Pracujeme pro&nbsp;firmy, které potřebují software na&nbsp;míru, převzetí vývoje po&nbsp;jiném dodavateli, propojení svých systémů nebo web, o&nbsp;který se&nbsp;nemusí starat.</p>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Jsme dobrá volba, když</h3>
+        <ul class="fit-list fit-yes">
+          <li>potřebujete aplikaci nebo interní systém podle svých procesů místo tabulek a&nbsp;krabicového softwaru,</li>
+          <li>vám skončil dodavatel nebo odešel vývojář a&nbsp;software musí běžet dál,</li>
+          <li>chcete propojit systémy, které spolu nemluví, třeba Slack, Shoptet, Stripe nebo Google Workspace,</li>
+          <li>potřebujete mobilní aplikaci pro&nbsp;iOS i&nbsp;Android včetně vydání v&nbsp;App Store a&nbsp;Google Play,</li>
+          <li>máte restauraci, obchod nebo řemeslo a&nbsp;chcete web, o&nbsp;který se&nbsp;postaráme za&nbsp;vás.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Spíš nejsme pro&nbsp;vás, když</h3>
+        <ul class="fit-list fit-no">
+          <li>chcete web v&nbsp;redakčním systému, který budete sami upravovat. Naše weby spravujeme my a&nbsp;změny stačí poslat <span class="nw">e-mailem</span>,</li>
+          <li>potřebujete na&nbsp;jeden projekt desítky vývojářů najednou. Jsme malé studio a&nbsp;rosteme se&nbsp;sítí specialistů,</li>
+          <li>z&nbsp;revize vyjde, že by se&nbsp;vám převzetí softwaru nevyplatilo. V&nbsp;tom případě vám to řekneme rovnou.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="reference">
+    <h2 class="section-label" id="reference">Reference</h2>
+    <div class="grid-3">
+      <article class="panel ref">
+        <h3>mBlue: CRM a&nbsp;náborový systém na&nbsp;míru</h3>
+        <p class="ref-num">5,5&nbsp;měsíce<span class="ref-unit">od&nbsp;prvního řádku kódu po&nbsp;testování u&nbsp;klienta</span></p>
+        <p>Personální agentura mBlue Czech nahradila systém, který používala mnoho let. Postavili jsme jí CRM a&nbsp;náborový systém podle toho, jak skutečně pracuje, a&nbsp;převedli do&nbsp;něj historická data celé firmy. Rychlost jsme ověřili zátěžovými testy na&nbsp;250&nbsp;tisících záznamů.</p>
+        <a href="/projekty/mblue">Případová studie mBlue</a>
+      </article>
+      <article class="panel ref">
+        <h3>Aseko: převzetí vývoje po&nbsp;předchozím dodavateli</h3>
+        <p class="ref-num">4&nbsp;aplikace<span class="ref-unit">na&nbsp;jednom kódu pro&nbsp;web, iOS i&nbsp;Android</span></p>
+        <p>Výrobce bazénové techniky předal vývoj softwaru externímu týmu. Spolu s&nbsp;Telionem jsme v&nbsp;letech 2022–2024 převzali aplikace po&nbsp;předchozím dodavateli a&nbsp;sjednotili je na&nbsp;jednu platformu. Nová verze jde jedním kliknutím do&nbsp;App Store i&nbsp;Google Play.</p>
+        <a href="/projekty/aseko">Případová studie Aseko</a>
+      </article>
+      <article class="panel ref">
+        <h3>Pásek: vlastní aplikace pro&nbsp;iPhone</h3>
+        <p class="ref-num">1&nbsp;týden<span class="ref-unit">od&nbsp;prvního řádku kódu po&nbsp;schválení v&nbsp;App Store</span></p>
+        <p>Digitální pas nemovitosti: iPhone naskenuje dům a&nbsp;aplikace z&nbsp;něj složí půdorys, výměry a&nbsp;3D model. Celé MVP jsme postavili sami, od&nbsp;aplikace po&nbsp;web a&nbsp;vydávání. Projekt jsme pak zastavili, protože nedopadl, a&nbsp;necháváme ho jako ukázku řešení.</p>
+        <a href="/projekty/pasek">Případová studie Pásek</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="otazky">
+    <h2 class="section-label" id="otazky">Časté otázky</h2>
+    <div class="grid-2">
+      <div class="panel faq">
+        <h3>Kolik stojí software na&nbsp;míru?</h3>
+        <p>Cenu dostanete v&nbsp;nezávazné nabídce <span class="nw">e-mailem</span> spolu s&nbsp;rozsahem a&nbsp;termínem. Napsat nám nic nestojí. U&nbsp;převzetí vývoje začínáme revizí zdarma, jejíž součástí je odhad nákladů.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Jak dlouho vývoj trvá?</h3>
+        <p>Podle rozsahu od&nbsp;týdnů po&nbsp;měsíce. Vlastní aplikaci Pásek jsme měli schválenou v&nbsp;App Store za&nbsp;týden, CRM a&nbsp;náborový systém pro&nbsp;mBlue šel do&nbsp;testování u&nbsp;klienta po&nbsp;5,5&nbsp;měsíce. Hotové části ukazujeme průběžně.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Převezmete software po&nbsp;jiném dodavateli?</h3>
+        <p>Ano. Nejdřív zdarma projdeme kód, servery a&nbsp;účty a&nbsp;dostanete krátkou písemnou zprávu: stav kódu, hlavní rizika a&nbsp;odhad nákladů na&nbsp;převzetí. Teprve potom se&nbsp;rozhodnete, jestli software rozvíjet, přepsat, nebo nahradit.</p>
+      </div>
+      <div class="panel faq">
+        <h3>Kde působíte a&nbsp;jak komunikujete?</h3>
+        <p>Sídlíme v&nbsp;Praze-Hostivaři. S&nbsp;klienty se&nbsp;potkáváme osobně i&nbsp;online a&nbsp;mluvíme česky, anglicky a&nbsp;vietnamsky. Na&nbsp;zprávu odpovídáme nejpozději do&nbsp;několika hodin.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="container section">
     <h2 class="section-label">Kontakty</h2>
