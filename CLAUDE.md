@@ -95,6 +95,14 @@ Jedna stránka, žádný build step, žádné frameworky.
   stejné ve všech jazycích (výsledek je společný). Výsledek začíná na 42 (přání zadavatele). Logika `src/palce.js`
   (`GET/POST /api/palce`, povolené články v `ARTICLES`), tabulka `votes` v D1 `indigostudio-kniha`
   (`migrations/kniha/0002_palce.sql`). Čtenář = náhodný klíč v localStorage, žádná cookie. Nový článek = řádek v `ARTICLES` + prvek ve třech verzích.
+- Měření návštěvnosti bez cookies (README „Měření návštěvnosti bez cookies"): `src/mereni.js`, D1
+  `indigostudio-mereni` (binding `MERENI`, jurisdikce EU, schéma `migrations/mereni/`), přehled pro tým
+  `/mereni` (`public/mereni.html`, klíč = secret `MERENI_KEY`). Otevření stránek zapisuje Worker, skript
+  `public/mereni.js` vkládá Worker do každé HTML stránky sám (do stránek ho nepsat) a posílá čas na stránce,
+  dočtení, kliky, rozepsané formuláře, hledání a chyby. Nic se neukládá do zařízení, IP se neukládá,
+  návštěvníka spojuje jen denní otisk se solí z KNIHA. GPC/DNT se neměří. Nový formulář: odeslání započítat
+  přes `trackForm` ve `src/worker.js`, rozepsání si skript najde sám (`data-mereni` na `<form>` = název).
+  Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi): změna sběru = změna i tam.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)
 - `public/sluzby.html` (`/en/services`, `/vi/services`) — přehled šesti služeb v kartách

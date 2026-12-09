@@ -6,6 +6,7 @@ import { handleOdber } from "./odber.js";
 import { sendToTeam } from "./mail.js";
 import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
 import { handlePalce } from "./palce.js";
+import { handleMereni, measured, mereniRewriter, recordEvent, recordView, trackForm } from "./mereni.js";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -80,6 +81,7 @@ const RADIO_SHARED = new Set([
   "/logo-horizontal-dark.svg",
   "/snih.js",
   "/robots.txt",
+  "/mereni.js",
 ]);
 
 // ----- Vánoční přání (do 6. 1. 2027, končí s vánoční výzdobou) -----
@@ -156,11 +158,15 @@ export default {
       // velikost písmen nerozhoduje (telefony rády píšou první písmeno velké)
       const path = (url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname).toLowerCase();
       const target = Object.hasOwn(SHORT_LINKS, path) ? SHORT_LINKS[path] : `https://indigostudio.cz${url.pathname}${url.search}`;
+      // měření: kolikrát se zkratka otevřela (QR z plakátu, vizitky), robotí náhledy odkazů ne
+      if (isPageView(request) && measured(request, url, env)) {
+        ctx.waitUntil(recordEvent(env, request, url, { type: "short", path, name: target }));
+      }
       return Response.redirect(target, 302);
     }
 
     // Rádio Indigo má vlastní subdoménu; na hlavním webu jeho stránka jen přesměruje
-    if (url.hostname === RADIO_HOST) return radio(request, env, url);
+    if (url.hostname === RADIO_HOST) return radio(request, env, url, ctx);
     if (url.pathname === "/radio" || url.pathname === "/radio/" || url.pathname === "/radio/index.html") {
       return Response.redirect(`https://${RADIO_HOST}/${url.search}`, 301);
     }
@@ -194,14 +200,21 @@ export default {
       return Response.redirect(`https://webeditor.click${url.pathname}${url.search}`, 301);
     }
 
+    // měření návštěvnosti bez cookies: události z prohlížeče a data pro přehled /mereni (src/mereni.js)
+    if (url.pathname === "/api/mereni" || url.pathname.startsWith("/api/mereni/")) {
+      return handleMereni(request, env, url);
+    }
+
     // odběr novinek o školeních (double opt-in, D1 + Resend)
     if (url.pathname === "/api/odber" || url.pathname.startsWith("/api/odber/")) {
-      return handleOdber(request, env, url);
+      const res = await handleOdber(request, env, url);
+      return url.pathname === "/api/odber" ? trackForm(env, ctx, request, url, res, "odber") : res;
     }
 
     // kniha návštěv: zápis, moderace odkazem z e-mailu
     if (url.pathname === "/api/kniha" || url.pathname.startsWith("/api/kniha/")) {
-      return handleKniha(request, env, url);
+      const res = await handleKniha(request, env, url);
+      return url.pathname === "/api/kniha" ? trackForm(env, ctx, request, url, res, "kniha") : res;
     }
 
     // palce nahoru/dolů pod články (src/palce.js)
@@ -211,7 +224,7 @@ export default {
 
     if (url.pathname === "/api/poptavka") {
       if (request.method !== "POST") return json({ error: "Method Not Allowed" }, 405);
-      return handlePoptavka(request, env);
+      return trackForm(env, ctx, request, url, await handlePoptavka(request, env), "poptavka");
     }
 
     // /rampa byla nahrazena článkem /cookies — starý odkaz (i z rozeslaného mailu)
@@ -276,7 +289,14 @@ export default {
     if (res.status === 307) return new Response(null, { status: 301, headers });
     if (res.status === 200 && /\.mp4$/i.test(url.pathname)) return videoResponse(request, res, headers);
 
-    const isPage = res.status === 200 && (headers.get("Content-Type") || "").startsWith("text/html");
+    const isHtml = (headers.get("Content-Type") || "").startsWith("text/html");
+    const isPage = res.status === 200 && isHtml;
+    // Měření: otevření stránky (i chybějící, i z mezipaměti prohlížeče přes 304) zapíše server,
+    // do HTML se vloží skript, který posílá, co se na stránce děje. Přehled samotný se neměří.
+    const measure = measured(request, url, env);
+    const opened = countable && (((res.status === 200 || res.status === 404) && isHtml) || (res.status === 304 && !/\.(?!html$)\w+$/.test(url.pathname)));
+    if (measure && opened) ctx.waitUntil(recordView(env, request, url, res.status === 304 ? 200 : res.status));
+    const track = (response) => (measure && isHtml && (res.status === 200 || res.status === 404) ? mereniRewriter().transform(response) : response);
     // vánoční přání: jiný náhled pro sdílení než stejná stránka bez parametru → bez společných validátorů
     const greet = isPage && isGreeting(url);
     if (greet) {
@@ -295,18 +315,18 @@ export default {
       }
       const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
       const page = knihaRewriter(knihaData, pathLang(url.pathname), view, url).transform(out);
-      return greet ? greetingRewriter(url).transform(page) : page;
+      return track(greet ? greetingRewriter(url).transform(page) : page);
     }
-    // počítadlo návštěvníků: ostatní stránky webu se jen započtou na pozadí
-    if (isPage && countable) ctx.waitUntil(countVisit(env, request));
+    // počítadlo návštěvníků: ostatní stránky webu se jen započtou na pozadí (i stránka z mezipaměti, 304)
+    if ((isPage || (res.status === 304 && opened)) && countable) ctx.waitUntil(countVisit(env, request));
     const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
-    return greet ? greetingRewriter(url).transform(out) : out;
+    return track(greet ? greetingRewriter(url).transform(out) : out);
   },
 };
 
 // radio.indigostudio.cz: kořen = stránka rádia (public/radio/), /radio/* a sdílené soubory jako statika,
 // cokoli jiného na hlavní web (radio.indigostudio.cz/hosting → indigostudio.cz/hosting)
-async function radio(request, env, url) {
+async function radio(request, env, url, ctx) {
   if (request.headers.get("X-Forwarded-Proto") === "http") {
     return Response.redirect(`https://${RADIO_HOST}${url.pathname}${url.search}`, 301);
   }
@@ -319,6 +339,8 @@ async function radio(request, env, url) {
       headers: { ...SECURITY_HEADERS, "Content-Type": "application/json", "Cache-Control": "no-store" },
     });
   }
+  // měření: události z přehrávače (kliky, čas na stránce)
+  if (url.pathname === "/api/mereni") return handleMereni(request, env, url);
   const page = url.pathname === "/" || url.pathname === "/index.html";
   if (!page && !url.pathname.startsWith("/radio/") && !RADIO_SHARED.has(url.pathname)) {
     return Response.redirect(`https://indigostudio.cz${url.pathname}${url.search}`, 302);
@@ -329,7 +351,10 @@ async function radio(request, env, url) {
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
   if (res.status === 307) return new Response(null, { status: 301, headers });
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  if (!page || !measured(request, url, env)) return out;
+  if (isPageView(request) && (res.status === 200 || res.status === 304)) ctx.waitUntil(recordView(env, request, url, 200));
+  return res.status === 200 ? mereniRewriter().transform(out) : out;
 }
 
 // Safari na iPhonu přehraje <video> jen ze serveru, který na Range odpoví výřezem (206).

@@ -83,6 +83,13 @@ binding = "KNIHA"
 database_name = "indigostudio-kniha"
 database_id = "94696ab8-558a-4609-871c-c56e6947ef55"
 
+# Měření návštěvnosti bez cookies (src/mereni.js, přehled /mereni). Samostatná databáze s jurisdikcí EU:
+# data se ukládají jen v Evropské unii. Klíč k přehledu je secret MERENI_KEY. Schéma: migrations/mereni/
+[[d1_databases]]
+binding = "MERENI"
+database_name = "indigostudio-mereni"
+database_id = "abb523e0-8adf-4915-bd4f-c033bd4bf4e0"
+
 # Stránka statusboardu se importuje do Workeru jako text — schválně NENÍ v `public/`,
 # aby ji nešlo stáhnout mimo přihlášení (assets se servírují bez kontroly session).
 [[rules]]

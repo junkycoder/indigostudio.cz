@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Měření návštěvnosti | Indigo Studio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!--
+  Interní přehled měření návštěvnosti (src/mereni.js). Stránka sama žádná data nemá: bere je z
+  /api/mereni/prehled s klíčem MERENI_KEY, který si tým uloží do prohlížeče (localStorage tohoto
+  zařízení). Nikde neodkazovat, Worker ji neměří. Barvy řad ověřené validátorem palety (světlý
+  i tmavý režim), u oranžové ve světlém režimu je náhradou tabulka pod grafem.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f6f5fb;
+    --surface: #ffffff;
+    --ink: #191919;
+    --ink-2: #666666;
+    --grid: #e7e7e7;
+    --axis: #c2c2c2;
+    --border: rgba(11, 11, 11, 0.1);
+    --s1: #6a4ce2;
+    --s2: #f47230;
+    --bar: rgba(106, 76, 226, 0.13);
+    --bar-hover: rgba(106, 76, 226, 0.22);
+    --brand: #2a018a;
+    --good: #006c10;
+    --bad: #b3261e;
+    --focus: #2a018a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b;
+      --surface: #191919;
+      --ink: #efefef;
+      --ink-2: #9c9c9c;
+      --grid: #303030;
+      --axis: #474747;
+      --border: rgba(255, 255, 255, 0.1);
+      --s1: #9887ef;
+      --s2: #e76624;
+      --bar: rgba(152, 135, 239, 0.16);
+      --bar-hover: rgba(152, 135, 239, 0.28);
+      --brand: #b899ff;
+      --good: #53c556;
+      --bad: #ff8a80;
+      --focus: #b899ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--brand); }
+  button, input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* hlavička */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 16px; }
+  .top h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+  .top h1 span { color: var(--ink-2); font-weight: 500; }
+  .live { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 14px; }
+  .live b { color: var(--ink); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; }
+  .top .spacer { flex: 1; }
+  .linkbtn { background: none; border: 0; padding: 4px 2px; color: var(--ink-2); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
+  .linkbtn:hover { color: var(--ink); }
+
+  /* filtry: jedna řada nad vším */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 18px; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); padding: 3px; gap: 2px; flex-wrap: wrap; }
+  .seg button { border: 0; background: none; padding: 5px 11px; border-radius: 7px; cursor: pointer; font-size: 14px; color: var(--ink-2); }
+  .seg button:hover { color: var(--ink); }
+  .seg button[aria-pressed="true"] { background: var(--bar-hover); color: var(--ink); font-weight: 600; }
+  .dates { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--ink-2); }
+  .dates input { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 4px 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bar-hover); border-radius: 999px; padding: 4px 6px 4px 12px; font-size: 14px; }
+  .chip button { border: 0; background: none; cursor: pointer; width: 24px; height: 24px; border-radius: 50%; font-size: 16px; line-height: 1; }
+  .chip button:hover { background: var(--bar); }
+  .btn { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+  .btn:hover { border-color: var(--ink-2); }
+
+  /* dlaždice */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .tile .k { font-size: 13px; color: var(--ink-2); display: block; }
+  .tile .v { font-size: 26px; font-weight: 650; letter-spacing: -0.02em; display: block; margin: 2px 0; }
+  .tile .d { font-size: 13px; color: var(--ink-2); }
+  .tile .d.good { color: var(--good); }
+  .tile .d.bad { color: var(--bad); }
+
+  /* karty */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px 12px; min-width: 0; }
+  .card > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 8px; }
+  .card h2 { font-size: 15px; margin: 0; }
+  .card .hint { font-size: 13px; color: var(--ink-2); margin: 0 0 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; margin-top: 14px; }
+  .grid .wide { grid-column: 1 / -1; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 2px; }
+  .tabs button { border: 0; background: none; padding: 3px 8px; border-radius: 6px; font-size: 13px; color: var(--ink-2); cursor: pointer; }
+  .tabs button[aria-selected="true"] { background: var(--bar-hover); color: var(--ink); font-weight: 600; }
+
+  /* seznamy s pruhem podle hodnoty */
+  table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .list th { text-align: right; font-weight: 500; color: var(--ink-2); font-size: 12px; padding: 2px 0 6px 10px; white-space: nowrap; }
+  .list th:first-child { text-align: left; padding-left: 0; }
+  .list td { padding: 0; height: 30px; }
+  .list td.num { text-align: right; padding-left: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+  .list td.num.muted { color: var(--ink-2); }
+  .list td.lbl { position: relative; max-width: 0; width: 100%; }
+  .list .bar { position: absolute; inset: 2px auto 2px 0; background: var(--bar); border-radius: 4px; }
+  .list tr:hover .bar { background: var(--bar-hover); }
+  .list .txt { position: relative; display: block; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .list .txt small { color: var(--ink-2); margin-left: 6px; }
+  .list button.txt { border: 0; background: none; text-align: left; width: 100%; cursor: pointer; height: 30px; }
+  .list button.txt:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .empty { color: var(--ink-2); font-size: 14px; padding: 6px 0 10px; }
+  .more { margin-top: 6px; }
+
+  /* graf */
+  .legend { display: flex; gap: 16px; font-size: 13px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 16px; height: 2px; border-radius: 1px; display: inline-block; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; overflow: visible; }
+  .chart svg:focus-visible { outline-offset: 4px; }
+  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 13px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12); white-space: nowrap; z-index: 2; }
+  .tip .t { color: var(--ink-2); margin-bottom: 4px; }
+  .tip .r { display: flex; align-items: center; gap: 8px; }
+  .tip .r i { width: 12px; height: 2px; border-radius: 1px; }
+  .tip .r b { font-variant-numeric: tabular-nums; }
+  .chart-table { margin-top: 10px; max-height: 320px; overflow: auto; }
+  .chart-table table { border-collapse: collapse; font-size: 13px; width: 100%; }
+  .chart-table th, .chart-table td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; }
+  .chart-table th:first-child, .chart-table td:first-child { text-align: left; }
+
+  /* přihlášení */
+  .login { max-width: 380px; margin: 12vh auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+  .login h1 { font-size: 20px; margin: 0 0 6px; }
+  .login p { color: var(--ink-2); margin: 0 0 14px; font-size: 14px; }
+  .login label { display: block; font-size: 14px; margin-bottom: 4px; }
+  .login input[type=password] { width: 100%; border: 1px solid var(--border); background: var(--page); border-radius: 10px; padding: 9px 10px; margin-bottom: 12px; }
+  .login .err { color: var(--bad); font-size: 14px; min-height: 1.4em; margin: 0 0 8px; }
+  .loading { opacity: 0.55; transition: opacity 0.2s; }
+  .note { color: var(--ink-2); font-size: 13px; margin-top: 22px; max-width: 760px; }
+  @media (max-width: 420px) {
+    .grid { grid-template-columns: 1fr; }
+    .tile .v { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<form class="login" id="login" hidden autocomplete="on">
+  <h1>Měření návštěvnosti</h1>
+  <p>Interní přehled Indigo Studia. Zadejte klíč k&nbsp;přehledu, prohlížeč si ho zapamatuje.</p>
+  <input type="text" name="username" value="mereni@indigostudio.cz" autocomplete="username" hidden>
+  <label for="key">Klíč</label>
+  <input id="key" name="password" type="password" autocomplete="current-password" required>
+  <p class="err" id="loginErr" role="alert"></p>
+  <button class="btn" type="submit">Otevřít přehled</button>
+</form>
+
+<div class="wrap" id="app" hidden>
+  <div class="top">
+    <h1>Měření návštěvnosti <span>indigostudio.cz</span></h1>
+    <span class="live" title="Návštěvníci s&nbsp;událostí za posledních 5 minut"><i aria-hidden="true"></i> Právě teď: <b id="liveN">0</b></span>
+    <span class="spacer"></span>
+    <button class="linkbtn" id="optout" type="button"></button>
+    <button class="linkbtn" id="logout" type="button">Odhlásit</button>
+  </div>
+
+  <div class="filters" role="group" aria-label="Období a filtr">
+    <div class="seg" id="presets">
+      <button type="button" data-p="0">Dnes</button>
+      <button type="button" data-p="-1">Včera</button>
+      <button type="button" data-p="7">7 dní</button>
+      <button type="button" data-p="30">30 dní</button>
+      <button type="button" data-p="90">90 dní</button>
+      <button type="button" data-p="365">12 měsíců</button>
+    </div>
+    <span class="dates">
+      <label for="od">od</label><input type="date" id="od">
+      <label for="do">do</label><input type="date" id="do">
+    </span>
+    <span class="chip" id="pathChip" hidden>Stránka: <b id="pathName"></b><button type="button" id="pathClear" aria-label="Zrušit filtr stránky">×</button></span>
+    <button class="btn" id="refresh" type="button">Obnovit</button>
+  </div>
+
+  <main id="main">
+    <div class="tiles" id="tiles"></div>
+
+    <section class="card" aria-labelledby="chartTitle">
+      <header>
+        <h2 id="chartTitle">Návštěvníci a zobrazení</h2>
+        <div class="legend" aria-hidden="true">
+          <span><i style="background:var(--s1)"></i>Návštěvníci</span>
+          <span><i style="background:var(--s2)"></i>Zobrazení stránek</span>
+        </div>
+        <span class="spacer" style="flex:1"></span>
+        <button class="linkbtn" id="tableToggle" type="button" aria-expanded="false" aria-controls="chartTable">Zobrazit tabulku</button>
+      </header>
+      <div class="chart" id="chart"></div>
+      <div class="chart-table" id="chartTable" hidden></div>
+    </section>
+
+    <div class="grid" id="cards"></div>
+
+    <p class="note">Bez cookies a&nbsp;bez ukládání do&nbsp;zařízení návštěvníků. Návštěvník = jedno zařízení za&nbsp;den (denní otisk se solí, která se další den maže), takže součet za&nbsp;víc dní počítá vracející se lidi znovu. Návštěva končí po&nbsp;30 minutách bez otevření stránky. Čas na&nbsp;stránce je jen doba, kdy byla stránka vidět a&nbsp;člověk se během posledních pěti minut pohnul. Prohlížeče s&nbsp;Global Privacy Control nebo Do Not Track se neměří. Data jsou v&nbsp;databázi v&nbsp;EU a&nbsp;drží se 25 měsíců.</p>
+  </main>
+</div>
+
+<script>
+(() => {
+  const KEY = "mereni-klic";
+  const $ = (id) => document.getElementById(id);
+  const fmt = new Intl.NumberFormat("cs-CZ");
+  const pct = new Intl.NumberFormat("cs-CZ", { style: "percent", maximumFractionDigits: 0 });
+  const regionName = new Intl.DisplayNames(["cs"], { type: "region" });
+  const langName = new Intl.DisplayNames(["cs"], { type: "language" });
+  const dayLabel = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", timeZone: "UTC" });
+  const dayLong = new Intl.DateTimeFormat("cs-CZ", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const hourOf = new Intl.DateTimeFormat("cs-CZ", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Prague" });
+  const todayPrague = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(new Date());
+
+  let state = { od: null, do: null, cesta: null, preset: "30" };
+  let data = null;
+  let loadedAt = 0;
+
+  // ---------- klíč ----------
+  // klíč smí přijít i v kotvě adresy (#klic=…), uloží se a z adresy hned zmizí
+  const hashKey = /(?:^|&)klic=([^&]+)/.exec(location.hash.slice(1));
+  if (hashKey) {
+    localStorage.setItem(KEY, decodeURIComponent(hashKey[1]));
+    history.replaceState(null, "", location.pathname + location.search);
+  }
+  const getKey = () => localStorage.getItem(KEY) || "";
+
+  $("login").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    localStorage.setItem(KEY, $("key").value.trim());
+    load();
+  });
+  $("logout").addEventListener("click", () => {
+    localStorage.removeItem(KEY);
+    showLogin("");
+  });
+  function showLogin(message) {
+    $("app").hidden = true;
+    $("login").hidden = false;
+    $("loginErr").textContent = message;
+    $("key").focus();
+  }
+
+  // ---------- neměřit toto zařízení (cookie jen na zařízeních týmu) ----------
+  const optedOut = () => /(?:^|;\s*)mereni=ne(?:;|$)/.test(document.cookie);
+  function renderOptout() {
+    $("optout").textContent = optedOut() ? "Tento prohlížeč se neměří (zapnout)" : "Neměřit tento prohlížeč";
+  }
+  $("optout").addEventListener("click", () => {
+    const domain = /(^|\.)indigostudio\.cz$/.test(location.hostname) ? "; Domain=indigostudio.cz" : "";
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = optedOut()
+      ? `mereni=; Max-Age=0; Path=/${domain}${secure}; SameSite=Lax`
+      : `mereni=ne; Max-Age=34560000; Path=/${domain}${secure}; SameSite=Lax`;
+    renderOptout();
+  });
+
+  // ---------- období ----------
+  function shift(day, delta) {
+    const d = new Date(day + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + delta);
+    return d.toISOString().slice(0, 10);
+  }
+  function applyPreset(p) {
+    const today = todayPrague();
+    state.preset = p;
+    if (p === "0") { state.od = today; state.do = today; }
+    else if (p === "-1") { state.od = shift(today, -1); state.do = state.od; }
+    else { state.do = today; state.od = shift(today, -(Number(p) - 1)); }
+  }
+  const params = new URLSearchParams(location.search);
+  if (params.get("od") && params.get("do")) {
+    state.od = params.get("od");
+    state.do = params.get("do");
+    state.preset = null;
+  } else {
+    applyPreset(params.get("obdobi") || "30");
+  }
+  state.cesta = params.get("cesta");
+
+  $("presets").addEventListener("click", (ev) => {
+    const b = ev.target.closest("button[data-p]");
+    if (!b) return;
+    applyPreset(b.dataset.p);
+    load();
+  });
+  for (const id of ["od", "do"]) {
+    $(id).addEventListener("change", () => {
+      if (!$("od").value || !$("do").value) return;
+      state.od = $("od").value;
+      state.do = $("do").value;
+      state.preset = null;
+      load();
+    });
+  }
+  $("pathClear").addEventListener("click", () => { state.cesta = null; load(); });
+  $("refresh").addEventListener("click", () => load());
+  // po návratu na kartu po delší době načíst znovu (bez automatického obnovování, šetří databázi)
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible" && data && Date.now() - loadedAt > 10 * 60 * 1000) load();
+  });
+
+  function syncUrl() {
+    const p = new URLSearchParams();
+    if (state.preset) p.set("obdobi", state.preset);
+    else { p.set("od", state.od); p.set("do", state.do); }
+    if (state.cesta) p.set("cesta", state.cesta);
+    history.replaceState(null, "", location.pathname + "?" + p.toString());
+  }
+
+  // ---------- načtení ----------
+  let pending = null;
+  async function load() {
+    const key = getKey();
+    if (!key) return showLogin("");
+    syncUrl();
+    const q = new URLSearchParams({ od: state.od, do: state.do });
+    if (state.cesta) q.set("cesta", state.cesta);
+    $("main").classList.add("loading");
+    const ticket = (pending = {});
+    let res;
+    try {
+      res = await fetch("/api/mereni/prehled?" + q, { headers: { Authorization: "Bearer " + key }, cache: "no-store" });
+    } catch {
+      $("main").classList.remove("loading");
+      return;
+    }
+    if (ticket !== pending) return;
+    if (res.status === 401) {
+      localStorage.removeItem(KEY);
+      return showLogin("Klíč nesedí.");
+    }
+    const body = await res.json().catch(() => null);
+    if (!res.ok || !body) {
+      $("main").classList.remove("loading");
+      return showLogin((body && body.error) || "Přehled se nepodařilo načíst.");
+    }
+    data = body;
+    loadedAt = Date.now();
+    $("login").hidden = true;
+    $("app").hidden = false;
+    $("main").classList.remove("loading");
+    render();
+  }
+
+  // ---------- vykreslení ----------
+  function el(tag, attrs, ...children) {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") node.className = v;
+      else if (k === "style") node.style.cssText = v;
+      else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? "" : v);
+    }
+    for (const c of children.flat()) if (c != null && c !== false) node.append(c instanceof Node ? c : String(c));
+    return node;
+  }
+
+  const duration = (s) => {
+    if (s == null || isNaN(s)) return "–";
+    s = Math.round(s);
+    if (s < 60) return s + " s";
+    const m = Math.floor(s / 60);
+    return m + " min" + (s % 60 ? " " + (s % 60) + " s" : "");
+  };
+  const ratio = (a, b) => (b ? a / b : null);
+  const source = (s) => s || "Přímo nebo záložka";
+  const FORM_NAMES = { poptavka: "Poptávka", odber: "Odběr novinek", kniha: "Kniha návštěv" };
+  const KIND_NAMES = { contact: "Kontakty", out: "Odchozí odkazy", download: "Stahování", menu: "Menu", link: "Odkazy na webu", button: "Tlačítka" };
+  const country = (c) => {
+    if (!c) return "neznámá";
+    if (c === "T1") return "Tor";
+    if (c === "XX") return "neznámá";
+    try { return regionName.of(c); } catch { return c; }
+  };
+  const language = (l) => {
+    if (!l) return "neuvedený";
+    try { return langName.of(l); } catch { return l; }
+  };
+
+  function render() {
+    const r = data.range;
+    $("od").value = r.from;
+    $("do").value = r.to;
+    for (const b of $("presets").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.p === state.preset));
+    $("pathChip").hidden = !r.path;
+    $("pathName").textContent = r.path || "";
+    $("liveN").textContent = fmt.format(data.liveTotal || 0);
+    renderOptout();
+    renderTiles();
+    renderChart();
+    renderCards();
+  }
+
+  function renderTiles() {
+    const s = data.summary || {};
+    const p = data.prev || {};
+    const bounce = ratio(s.bounces, s.visits);
+    const prevBounce = ratio(p.bounces, p.visits);
+    const tiles = [
+      { k: "Návštěvníci", v: s.visitors, pv: p.visitors, f: fmt.format, title: "Zařízení za den; za víc dní je to součet denních" },
+      { k: "Návštěvy", v: s.visits, pv: p.visits, f: fmt.format },
+      { k: "Zobrazení stránek", v: s.views, pv: p.views, f: fmt.format },
+      { k: "Stránek na návštěvu", v: ratio(s.views, s.visits), pv: ratio(p.views, p.visits), f: (x) => x.toLocaleString("cs-CZ", { maximumFractionDigits: 1 }) },
+      { k: "Čas na stránce", v: s.secs, pv: p.secs, f: duration, title: "Průměrný aktivní čas na jedno otevření stránky" },
+      { k: "Odchod po 1 stránce", v: bounce, pv: prevBounce, f: pct.format, lowerIsBetter: true },
+      { k: "Kontakty", v: s.contacts, pv: p.contacts, f: fmt.format, title: "Kliky na e-mail, telefon a WhatsApp" },
+      { k: "Odeslané formuláře", v: s.sent, pv: p.sent, f: fmt.format, title: "Poptávky, odběr novinek, kniha návštěv" },
+    ];
+    const box = $("tiles");
+    box.replaceChildren(
+      ...tiles.map((t) => {
+        let delta = "proti předchozímu období –";
+        let cls = "d";
+        if (t.v != null && t.pv != null && t.pv !== 0) {
+          const change = (t.v - t.pv) / Math.abs(t.pv);
+          if (Math.abs(change) < 0.005) delta = "beze změny";
+          else {
+            const better = t.lowerIsBetter ? change < 0 : change > 0;
+            cls += better ? " good" : " bad";
+            delta = (change > 0 ? "▲ " : "▼ ") + pct.format(Math.abs(change)) + " proti předchozímu";
+          }
+        } else if (t.v && !t.pv) {
+          delta = "předtím 0";
+        }
+        return el("div", { class: "tile", title: t.title },
+          el("span", { class: "k" }, t.k),
+          el("span", { class: "v" }, t.v == null ? "–" : t.f(t.v)),
+          el("span", { class: cls }, delta)
+        );
+      })
+    );
+  }
+
+  // ---------- graf ----------
+  function seriesPoints() {
+    const r = data.range;
+    if (r.hourly) {
+      const byHour = new Map();
+      for (const row of data.series) {
+        const h = Number(hourOf.format(new Date(row.t * 3600000)));
+        const cur = byHour.get(h) || { visitors: 0, views: 0 };
+        cur.visitors += row.visitors;
+        cur.views += row.views;
+        byHour.set(h, cur);
+      }
+      return Array.from({ length: 24 }, (_, h) => ({ label: h + ":00", long: dayLong.format(new Date(r.from + "T12:00:00Z")) + ", " + h + ":00–" + h + ":59", ...(byHour.get(h) || { visitors: 0, views: 0 }) }));
+    }
+    const byDay = new Map(data.series.map((row) => [row.t, row]));
+    const out = [];
+    for (let d = r.from; d <= r.to; d = shift(d, 1)) {
+      const row = byDay.get(d) || { visitors: 0, views: 0 };
+      const date = new Date(d + "T12:00:00Z");
+      out.push({ label: dayLabel.format(date), long: dayLong.format(date), visitors: row.visitors, views: row.views });
+    }
+    return out;
+  }
+
+  // horní mez osy: čtyři dílky po celých „hezkých" číslech (1, 2, 5 × 10ⁿ)
+  function niceMax(v) {
+    const raw = Math.max(1, v / 4);
+    const exp = Math.pow(10, Math.floor(Math.log10(raw)));
+    for (const m of [1, 2, 5, 10]) if (m * exp >= raw) return Math.max(1, m * exp) * 4;
+    return 40 * exp;
+  }
+
+  const SVG = "http://www.w3.org/2000/svg";
+  const svgEl = (tag, attrs) => {
+    const n = document.createElementNS(SVG, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    return n;
+  };
+
+  let chartIndex = null;
+  function renderChart() {
+    const box = $("chart");
+    const pts = seriesPoints();
+    const width = Math.max(box.clientWidth, 300);
+    const height = 240;
+    const m = { l: 40, r: 96, t: 12, b: 28 };
+    const w = width - m.l - m.r;
+    const h = height - m.t - m.b;
+    const max = niceMax(Math.max(1, ...pts.map((p) => Math.max(p.visitors, p.views))));
+    const x = (i) => m.l + (pts.length === 1 ? w / 2 : (i / (pts.length - 1)) * w);
+    const y = (v) => m.t + h - (v / max) * h;
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, height, role: "img", tabindex: "0" });
+    const total = pts.reduce((a, p) => ({ visitors: a.visitors + p.visitors, views: a.views + p.views }), { visitors: 0, views: 0 });
+    svg.setAttribute("aria-label", `Graf: ${pts.length} ${data.range.hourly ? "hodin" : "dní"}, celkem ${total.visitors} návštěvníků a ${total.views} zobrazení. Šipkami vlevo a vpravo projdete jednotlivé hodnoty, tabulka je pod grafem.`);
+
+    // mřížka a osa y
+    for (let i = 0; i <= 4; i++) {
+      const v = (max / 4) * i;
+      const yy = Math.round(y(v)) + 0.5;
+      svg.append(svgEl("line", { x1: m.l, x2: m.l + w, y1: yy, y2: yy, stroke: i === 0 ? "var(--axis)" : "var(--grid)", "stroke-width": 1 }));
+      const t = svgEl("text", { x: m.l - 8, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: "var(--ink-2)", style: "font-variant-numeric: tabular-nums" });
+      t.textContent = fmt.format(v);
+      svg.append(t);
+    }
+    // popisky osy x: nejvýš ~8
+    const step = Math.max(1, Math.ceil(pts.length / Math.max(2, Math.floor(w / 70))));
+    pts.forEach((p, i) => {
+      if (i % step && i !== pts.length - 1) return;
+      if (i !== pts.length - 1 && pts.length - 1 - i < step / 2) return;
+      const t = svgEl("text", { x: x(i), y: height - 8, "text-anchor": "middle", "font-size": 11, fill: "var(--ink-2)" });
+      t.textContent = p.label;
+      svg.append(t);
+    });
+
+    // čáry
+    const series = [
+      { key: "visitors", color: "var(--s1)", name: "Návštěvníci" },
+      { key: "views", color: "var(--s2)", name: "Zobrazení" },
+    ];
+    for (const s of series) {
+      const d = pts.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p[s.key]).toFixed(1)).join(" ");
+      svg.append(svgEl("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    }
+    // přímé popisky na konci čar (posunuté, aby se nepřekrývaly)
+    const last = pts[pts.length - 1];
+    let ends = series.map((s) => ({ ...s, yy: y(last[s.key]) }));
+    if (Math.abs(ends[0].yy - ends[1].yy) < 16) {
+      const mid = (ends[0].yy + ends[1].yy) / 2;
+      const upper = ends[0].yy <= ends[1].yy ? 0 : 1;
+      ends[upper].yy = mid - 8;
+      ends[1 - upper].yy = mid + 8;
+    }
+    // popisky nesmí spadnout pod osu
+    const overflow = Math.max(0, ...ends.map((e) => e.yy - (m.t + h)));
+    ends.forEach((e) => (e.yy -= overflow));
+    for (const e of ends) {
+      const t = svgEl("text", { x: x(pts.length - 1) + 8, y: e.yy + 4, "font-size": 12, fill: "var(--ink)" });
+      t.textContent = e.name;
+      svg.append(t);
+    }
+
+    // zaměřovač a body pod ukazatelem
+    const cross = svgEl("line", { y1: m.t, y2: m.t + h, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden" });
+    const dots = series.map((s) => svgEl("circle", { r: 4.5, fill: s.color, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden" }));
+    svg.append(cross, ...dots);
+    const hit = svgEl("rect", { x: m.l - 6, y: m.t, width: w + 12, height: h, fill: "transparent" });
+    svg.append(hit);
+
+    const tip = el("div", { class: "tip", hidden: true, role: "status" });
+    function show(i) {
+      chartIndex = i;
+      const p = pts[i];
+      const xx = x(i);
+      cross.setAttribute("x1", xx);
+      cross.setAttribute("x2", xx);
+      cross.setAttribute("visibility", "visible");
+      series.forEach((s, k) => {
+        dots[k].setAttribute("cx", xx);
+        dots[k].setAttribute("cy", y(p[s.key]));
+        dots[k].setAttribute("visibility", "visible");
+      });
+      tip.replaceChildren(
+        el("div", { class: "t" }, p.long),
+        ...series.map((s) => el("div", { class: "r" }, el("i", { style: "background:" + s.color }), el("b", {}, fmt.format(p[s.key])), s.name.toLowerCase()))
+      );
+      tip.hidden = false;
+      const scale = box.clientWidth / width;
+      const left = xx * scale;
+      const tw = tip.offsetWidth;
+      tip.style.left = Math.min(Math.max(0, left + 12 + tw > box.clientWidth ? left - tw - 12 : left + 12), box.clientWidth - tw) + "px";
+      tip.style.top = "8px";
+    }
+    function hide() {
+      chartIndex = null;
+      cross.setAttribute("visibility", "hidden");
+      dots.forEach((d) => d.setAttribute("visibility", "hidden"));
+      tip.hidden = true;
+    }
+    function nearest(ev) {
+      const rect = svg.getBoundingClientRect();
+      const px = ((ev.clientX - rect.left) / rect.width) * width;
+      if (pts.length === 1) return 0;
+      return Math.min(pts.length - 1, Math.max(0, Math.round(((px - m.l) / w) * (pts.length - 1))));
+    }
+    svg.addEventListener("pointermove", (ev) => show(nearest(ev)));
+    svg.addEventListener("pointerleave", hide);
+    svg.addEventListener("blur", hide);
+    svg.addEventListener("keydown", (ev) => {
+      if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight" && ev.key !== "Home" && ev.key !== "End") return;
+      ev.preventDefault();
+      let i = chartIndex == null ? pts.length - 1 : chartIndex;
+      if (ev.key === "ArrowLeft") i = Math.max(0, i - 1);
+      if (ev.key === "ArrowRight") i = Math.min(pts.length - 1, i + 1);
+      if (ev.key === "Home") i = 0;
+      if (ev.key === "End") i = pts.length - 1;
+      show(i);
+    });
+    box.replaceChildren(svg, tip);
+
+    // tabulka jako rovnocenná náhrada grafu
+    $("chartTable").replaceChildren(
+      el("table", {},
+        el("thead", {}, el("tr", {}, el("th", {}, data.range.hourly ? "Hodina" : "Den"), el("th", {}, "Návštěvníci"), el("th", {}, "Zobrazení"))),
+        el("tbody", {}, pts.slice().reverse().map((p) => el("tr", {}, el("td", {}, data.range.hourly ? p.label : p.long), el("td", {}, fmt.format(p.visitors)), el("td", {}, fmt.format(p.views)))))
+      )
+    );
+  }
+  $("tableToggle").addEventListener("click", () => {
+    const open = $("chartTable").hidden;
+    $("chartTable").hidden = !open;
+    $("tableToggle").setAttribute("aria-expanded", String(open));
+    $("tableToggle").textContent = open ? "Skrýt tabulku" : "Zobrazit tabulku";
+  });
+  let resizeTimer = 0;
+  new ResizeObserver(() => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => data && renderChart(), 120);
+  }).observe($("chart"));
+
+  // ---------- karty se seznamy ----------
+  // columns: [{ h: nadpis, v: (row) => text, num: true, muted }], první sloupec je popisek s pruhem
+  function list(rows, { label, columns, bar, onPick, limit = 10, empty = "Zatím nic." }) {
+    const wrap = el("div");
+    if (!rows.length) {
+      wrap.append(el("p", { class: "empty" }, empty));
+      return wrap;
+    }
+    let shown = limit;
+    const max = Math.max(...rows.map(bar), 1);
+    const table = el("table", { class: "list" });
+    const draw = () => {
+      table.replaceChildren(
+        el("thead", {}, el("tr", {}, el("th", { scope: "col" }, label.h), columns.map((c) => el("th", { scope: "col" }, c.h)))),
+        el("tbody", {},
+          rows.slice(0, shown).map((row) => {
+            const text = label.v(row);
+            const sub = label.sub ? label.sub(row) : null;
+            const content = [text, sub ? el("small", {}, sub) : null];
+            const lbl = onPick && label.pick && label.pick(row)
+              ? el("button", { class: "txt", type: "button", title: "Filtrovat podle " + label.pick(row), onclick: () => onPick(label.pick(row)) }, content)
+              : el("span", { class: "txt", title: typeof text === "string" ? text : null }, content);
+            return el("tr", {},
+              el("td", { class: "lbl" }, el("span", { class: "bar", style: `width:${(bar(row) / max) * 100}%`, "aria-hidden": "true" }), lbl),
+              columns.map((c) => el("td", { class: "num" + (c.muted ? " muted" : "") }, c.v(row)))
+            );
+          })
+        )
+      );
+    };
+    draw();
+    wrap.append(table);
+    if (rows.length > limit) {
+      const more = el("button", { class: "linkbtn more", type: "button" }, `Zobrazit vše (${rows.length})`);
+      more.addEventListener("click", () => {
+        shown = shown === limit ? rows.length : limit;
+        more.textContent = shown === limit ? `Zobrazit vše (${rows.length})` : "Zobrazit méně";
+        draw();
+      });
+      wrap.append(more);
+    }
+    return wrap;
+  }
+
+  // karta s volitelnými záložkami: tabs = [{ name, render: () => Node }]
+  function card(title, tabs, { wide, hint } = {}) {
+    const body = el("div");
+    const head = el("header", {}, el("h2", {}, title));
+    const node = el("section", { class: "card" + (wide ? " wide" : "") }, head);
+    if (hint) node.append(el("p", { class: "hint" }, hint));
+    node.append(body);
+    if (tabs.length > 1) {
+      const bar = el("div", { class: "tabs", role: "tablist" });
+      const buttons = tabs.map((t, i) =>
+        el("button", { type: "button", role: "tab", "aria-selected": String(i === 0), onclick: () => select(i) }, t.name)
+      );
+      function select(i) {
+        buttons.forEach((b, k) => b.setAttribute("aria-selected", String(k === i)));
+        body.replaceChildren(tabs[i].render());
+      }
+      bar.append(...buttons);
+      head.append(bar);
+    }
+    body.append(tabs[0].render());
+    return node;
+  }
+
+  const pick = (path) => { state.cesta = path; load(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const n = (k) => (row) => fmt.format(row[k] || 0);
+
+  function renderCards() {
+    const d = data;
+    const filtered = !!d.range.path;
+    const engage = new Map(d.engagePages.map((r) => [r.path, r]));
+    const pages = d.pages.map((p) => ({ ...p, secs: engage.get(p.path)?.secs, depth: engage.get(p.path)?.depth }));
+
+    const cards = [];
+
+    cards.push(card("Stránky", [{ name: "Stránky", render: () => list(pages, {
+      label: { h: "Stránka", v: (r) => r.path, pick: (r) => r.path },
+      columns: [
+        { h: "Návštěvníci", v: n("visitors") },
+        { h: "Zobrazení", v: n("views"), muted: true },
+        { h: "Čas", v: (r) => duration(r.secs), muted: true },
+        { h: "Dočteno", v: (r) => (r.depth == null ? "–" : Math.round(r.depth) + " %"), muted: true },
+      ],
+      bar: (r) => r.visitors, onPick: pick, limit: 12,
+    }) }], { hint: "Kliknutím na stránku se celý přehled zúží jen na ni. Dočteno = průměrně nejhlubší místo stránky." }));
+
+    cards.push(card("Zdroje návštěv", [
+      { name: "Zdroje", render: () => list(d.sources, {
+        label: { h: "Zdroj", v: (r) => source(r.source) },
+        columns: [{ h: "Návštěvy", v: n("visits") }, { h: "Odchod po 1 str.", v: (r) => pct.format(ratio(r.bounces, r.visits) || 0), muted: true }],
+        bar: (r) => r.visits, limit: 12,
+      }) },
+      { name: "Kampaně", render: () => list(d.campaigns, {
+        label: { h: "Kampaň", v: (r) => r.campaign || "(bez názvu)", sub: (r) => [r.source, r.medium].filter(Boolean).join(" / ") },
+        columns: [{ h: "Návštěvy", v: n("visits") }],
+        bar: (r) => r.visits, empty: "Žádné odkazy s utm_ parametry.",
+      }) },
+      { name: "Zkratky indg.cz", render: () => list(d.shorts, {
+        label: { h: "Zkratka", v: (r) => "indg.cz" + r.path, sub: (r) => (r.name || "").replace(/^https:\/\/indigostudio\.cz/, "") },
+        columns: [{ h: "Otevření", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+        bar: (r) => r.n, empty: "Žádná otevřená zkratka.",
+      }) },
+    ], { hint: "Odkud návštěva přišla: kampaň (utm), odkazující web, zkratka indg.cz (QR kódy), jinak přímo." }));
+
+    cards.push(card("Kudy lidé chodí", [
+      { name: "Vstupní", render: () => list(d.entries, {
+        label: { h: "První stránka návštěvy", v: (r) => r.path, pick: (r) => r.path },
+        columns: [{ h: "Návštěvy", v: n("n") }, { h: "Odchod hned", v: (r) => pct.format(ratio(r.bounces, r.n) || 0), muted: true }],
+        bar: (r) => r.n, onPick: pick,
+      }) },
+      { name: "Přechody", render: () => list(d.flows, {
+        label: { h: "Odkud → kam", v: (r) => r.from_path + "  →  " + r.to_path },
+        columns: [{ h: "Kolikrát", v: n("n") }],
+        bar: (r) => r.n, limit: 12,
+      }) },
+      { name: "Odchodové", render: () => list(d.exits, {
+        label: { h: "Poslední stránka návštěvy", v: (r) => r.path, pick: (r) => r.path },
+        columns: [{ h: "Návštěvy", v: n("n") }],
+        bar: (r) => r.n, onPick: pick,
+      }) },
+    ]));
+
+    // kliky po druzích
+    const byKind = {};
+    for (const c of d.clicks) (byKind[c.kind] ||= []).push(c);
+    const kinds = ["contact", "link", "menu", "out", "download", "button"].filter((k) => byKind[k]);
+    cards.push(card("Na co lidé klikají", kinds.length ? kinds.map((k) => ({ name: KIND_NAMES[k], render: () => list(byKind[k], {
+      label: { h: "Prvek", v: (r) => r.name, sub: (r) => [r.area, filtered ? null : r.path].filter(Boolean).join(" · ") },
+      columns: [{ h: "Kliky", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+      bar: (r) => r.n, limit: 12,
+    }) })) : [{ name: "", render: () => el("p", { class: "empty" }, "Zatím žádné kliky.") }], { hint: "U každého prvku je místo na stránce (menu, patička, sekce) a stránka." }));
+
+    // formuláře: rozepsané → odeslané
+    cards.push(card("Formuláře", [
+      { name: "Rozepsané a odeslané", render: () => list(d.forms, {
+        label: { h: "Formulář", v: (r) => FORM_NAMES[r.name] || r.name, sub: (r) => (filtered ? null : r.path) },
+        columns: [
+          { h: "Rozepsalo", v: n("started"), muted: true },
+          { h: "Odesláno", v: n("sent") },
+          { h: "Dokončeno", v: (r) => (r.started ? pct.format(Math.min(1, r.sent / r.started)) : "–"), muted: true },
+        ],
+        bar: (r) => Math.max(r.sent, r.started), empty: "Zatím žádný formulář.",
+      }) },
+      { name: "Odkud přišli odesílatelé", render: () => list(d.formSources, {
+        label: { h: "Zdroj", v: (r) => source(r.source), sub: (r) => FORM_NAMES[r.name] || r.name },
+        columns: [{ h: "Odesláno", v: n("n") }],
+        bar: (r) => r.n, empty: "Zatím nic odesláno.",
+      }) },
+    ]));
+
+    cards.push(card("Co lidé hledají", [{ name: "", render: () => list(d.searches, {
+      label: { h: "Hledaný výraz", v: (r) => r.name },
+      columns: [{ h: "Hledání", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+      bar: (r) => r.n, limit: 12, empty: "Nikdo nic nehledal.",
+    }) }], { hint: "Hledání v nabídce služeb na úvodní stránce. Výrazy s e-mailem nebo číslem se neukládají." }));
+
+    cards.push(card("Odkud jsou", [
+      { name: "Země", render: () => list(d.countries, { label: { h: "Země", v: (r) => country(r.k) }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+      { name: "Kraje", render: () => list(d.regions, { label: { h: "Kraj", v: (r) => r.region, sub: (r) => country(r.country) }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+      { name: "Jazyk prohlížeče", render: () => list(d.blangs, { label: { h: "Jazyk", v: (r) => language(r.k) }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+      { name: "Verze webu", render: () => list(d.langs, { label: { h: "Jazyk stránky", v: (r) => ({ cs: "čeština", en: "angličtina", vi: "vietnamština" })[r.k] || r.k }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+    ]));
+
+    cards.push(card("Zařízení", [
+      { name: "Typ", render: () => list(d.devices, { label: { h: "Zařízení", v: (r) => r.k || "?" }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+      { name: "Prohlížeč", render: () => list(d.browsers, { label: { h: "Prohlížeč", v: (r) => r.k || "?" }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+      { name: "Systém", render: () => list(d.oss, { label: { h: "Systém", v: (r) => r.k || "?" }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
+    ]));
+
+    cards.push(card("Právě teď", [{ name: "", render: () => list(d.live, {
+      label: { h: "Stránka", v: (r) => r.path, pick: (r) => r.path },
+      columns: [{ h: "Lidé", v: n("n") }],
+      bar: (r) => r.n, onPick: pick, empty: "Posledních 5 minut nikdo.",
+    }) }], { hint: "Stránky s událostí za posledních 5 minut, bez ohledu na zvolené období." }));
+
+    cards.push(card("Co nefunguje", [
+      { name: "Chybějící stránky", render: () => list(d.notFound, {
+        label: { h: "Adresa (404)", v: (r) => r.path, sub: (r) => (r.refs ? "z " + r.refs.split(",").slice(0, 3).join(", ") : null) },
+        columns: [{ h: "Kolikrát", v: n("n") }],
+        bar: (r) => r.n, empty: "Žádná chybějící stránka.",
+      }) },
+      { name: "Chyby skriptů", render: () => list(d.errors, {
+        label: { h: "Chyba", v: (r) => r.name, sub: (r) => [r.area, r.path].filter(Boolean).join(" · ") },
+        columns: [{ h: "Kolikrát", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+        bar: (r) => r.n, empty: "Žádné chyby.",
+      }) },
+    ], { hint: "U chybějící stránky je, odkud na ni vede odkaz (naše stránka nebo cizí web)." }));
+
+    $("cards").replaceChildren(...cards);
+  }
+
+  renderOptout();
+  if (getKey()) load();
+  else showLogin("");
+})();
+</script>
+</body>
+</html>

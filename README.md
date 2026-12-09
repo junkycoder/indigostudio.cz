@@ -34,6 +34,7 @@ public/            statika (servíruje asset binding)
 src/worker.js      Worker: servíruje public/ + bezpečnostní hlavičky + POST /api/poptavka
                    + přesměrování podle jazyka
 src/kniha.js       kniha návštěv (POST /api/kniha, moderace) + počítadlo návštěvníků (D1 KNIHA)
+src/mereni.js      měření návštěvnosti bez cookies (D1 MERENI, přehled /mereni); public/mereni.js v prohlížeči
 scripts/og.svg     zdroj pro og.png (regenerace viz níž)
 scripts/logo-zdroj.png  předloha loga od Veroniky (rastr), z ní vektorizované public/logo*.svg
 wrangler.toml      Worker config (route, send_email binding)
@@ -105,6 +106,45 @@ npx wrangler d1 execute indigostudio-kniha --remote --file=migrations/kniha/0001
 
 Lokálně stejný příkaz s `--local`. Zápis přes web lokálně skončí hláškou „nejde uložit" (bez
 `RESEND_API_KEY`); moderaci jde zkoušet na zápisu vloženém rovnou do lokální D1.
+
+## Měření návštěvnosti bez cookies
+
+Vlastní měření místo Google Analytics: bez cookies, bez ukládání čehokoli do zařízení návštěvníka,
+bez IP adres, data jen v EU (D1 `indigostudio-mereni` založená s `--jurisdiction eu`, binding `MERENI`,
+schéma `migrations/mereni/`). Logika v `src/mereni.js`, skript pro prohlížeč `public/mereni.js`,
+přehled pro tým na `/mereni` (`public/mereni.html`, nikde neodkazovaný, `noindex`).
+
+- **Otevření stránky** zapisuje Worker na serveru (navigace prohlížeče podle `Sec-Fetch-Dest`, bez robotů
+  a přednačítání, i odpověď 304 z mezipaměti). Funguje bez JavaScriptu i s blokátory. Ukládá cestu,
+  stav (404 i s naší stránkou, odkud na ni vede odkaz), jazyk stránky, doménu odkazujícího webu,
+  `utm_*` (a `gclid`, `fbclid`, `?prani`), zemi a kraj z Cloudflare, typ zařízení, rodinu prohlížeče a systému
+  bez verzí a jazyk prohlížeče.
+- **Co se děje na stránce** posílá `public/mereni.js` (`sendBeacon` na `POST /api/mereni`): aktivní čas
+  a dočtení (při odchodu), kliky na odkazy, tlačítka a menu s místem na stránce (menu, patička, `#sekce`),
+  rozepsané formuláře, hledání v nabídce služeb na úvodu (s e-mailem nebo číslem se zahodí), chyby JS.
+  Skript do HTML vkládá Worker (HTMLRewriter), do stránek ho není potřeba psát. Vlastní název prvku:
+  `data-mereni="…"`, vlastní oblast: `data-mereni-oblast="…"`.
+- **Na serveru** se navíc zapíše odeslaný formulář (jen když projde: poptávka, odběr, kniha) a otevření
+  zkratky `indg.cz/…` (QR kódy); přehled podle ní pozná zdroj návštěvy.
+- **Návštěvník** = denní otisk `sha256(sůl dne + IP + User-Agent)`, stejný jako u počítadla knihy (sůl
+  v D1 `KNIHA`, další den se maže). Dny spolu spojit nejde. Návštěva = otevření stránek bez pauzy delší
+  než 30 minut.
+- **Neměří se:** prohlížeče s Global Privacy Control nebo Do Not Track, `/mereni`, `/lada-poc`,
+  kniha v samostatném okně (`?okno`), zařízení týmu s cookie `mereni=ne` (tlačítko „Neměřit tento
+  prohlížeč" v přehledu).
+- **Přehled** bere data z `GET /api/mereni/prehled?od=&do=&cesta=` s hlavičkou
+  `Authorization: Bearer <MERENI_KEY>`. Klíč je secret Workeru, prohlížeč týmu si ho pamatuje
+  (lze ho předat i odkazem `/mereni#klic=…`, z adresy hned zmizí). Přehled se sám neobnovuje (šetří čtení D1).
+- **Úklid:** události starší než 25 měsíců se mažou jednou denně.
+
+Jednorázové nastavení:
+
+```bash
+npx wrangler d1 execute indigostudio-mereni --remote --file=migrations/mereni/0001_mereni.sql
+npx wrangler secret put MERENI_KEY
+```
+
+Lokálně migrace s `--local` a klíč v `.dev.vars` (`MERENI_KEY=…`, necommitovat).
 
 ## Logo a barvy
 
