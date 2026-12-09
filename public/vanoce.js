@@ -480,7 +480,7 @@
   // nebo když prohlížeč okno nepovolí: celá stránka rádia v nové kartě.
   var RADIO_W = 360, RADIO_H = 420;
   function openRadio(lang, tab) {
-    var full = RADIO_URL + "?lang=" + lang;
+    var full = RADIO_URL + "?stanice=vanoce&lang=" + lang;
     if (tab || window.matchMedia("(max-width: 760px)").matches) return window.open(full, "_blank", "noopener");
     var left = Math.round((screen.availLeft || 0) + screen.availWidth - RADIO_W - 40);
     var top = Math.round((screen.availTop || 0) + 80);
@@ -489,7 +489,7 @@
     if (!win) return window.open(full, "_blank", "noopener");
     try {
       // nové okno je prázdné (stejný původ), okno s rádiem je cizí původ a čtení adresy vyhodí chybu
-      if (win.location.href === "about:blank") win.location.replace(RADIO_URL + "?okno=1&lang=" + lang);
+      if (win.location.href === "about:blank") win.location.replace(RADIO_URL + "?okno=1&stanice=vanoce&lang=" + lang);
     } catch (err) { /* rádio už v okně hraje */ }
     win.focus();
   }

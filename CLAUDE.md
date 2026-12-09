@@ -41,10 +41,14 @@ Jedna stránka, žádný build step, žádné frameworky.
   strojek z gramofonové desky (Web Audio) zůstal jen pro tlačítko koledy v kartě s přáním.
 - Rádio Indigo (`radio.indigostudio.cz`, stejný Worker, route v `wrangler.toml`, `RADIO_HOST` v `src/worker.js`):
   `public/radio/index.html` (stránka, inline CSS), `radio.js` (syntéza nástrojů ve Web Audio, plánování not,
-  rozhraní cs/en/vi podle `?lang=` / volby / prohlížeče), `stanice.js` (stanice a noty). Zatím jedna stanice
+  rozhraní cs/en/vi podle `?lang=` / volby / prohlížeče), `stanice.js` (stanice a noty). Dvě stanice, přepínač
+  na skříňce (volba v localStorage `radio-station`, `?stanice=` ji přebije; visačka posílá `stanice=vanoce`).
   Vánoce se šesti koledami v šesti jazycích (Narodil se Kristus Pán, Jingle Bells, Stille Nacht, Щедрик,
   Adeste Fideles, Nos Galan), jen volná díla, žádné nahrávky; noty z ověřeného zdroje (česká koleda podle
-  zápisu na cs/en Wikipedii). Zvuk: nástroje rozestavené ve stereu (`PAN`), korekce, jen jemná komprese
+  zápisu na cs/en Wikipedii). Pop: pět původních instrumentálních hitů, které 9. 12. 2026 složilo pět agentů
+  AI podle letošních žánrů (synthpop, reggaeton, country pop, afrobeats, K-pop), na stránce přiznané jako
+  „Rádio Indigo a AI“; nesmí citovat existující píseň. Zápis popu (`style: "pop"`, části `parts`, šestnáctinové
+  vzorce bicích a doprovodu) v hlavičce stanice.js, vrstvy podle části `LAYERS` v radio.js. Zvuk: nástroje rozestavené ve stereu (`PAN`), korekce, jen jemná komprese
   a pojistka proti přebuzení na konci (tvrdá komprese zněla „useknutě a ploše“); hlasitost skladeb
   vyrovnává `gain` v záznamu skladby. Vysílání je „živé": pozice v programu = čas od `EPOCH` modulo délka
   programu, všichni slyší totéž; mezi skladbami znělka. Aby to sedělo i mezi zařízeními, přehrávač si
@@ -54,8 +58,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   (třída `okno` na `<html>`, nastaví ji skript v `<head>`). Na subdoméně se servíruje jen kořen, `/radio/*`
   a pár sdílených souborů (`RADIO_SHARED`), ostatní cesty 302 na indigostudio.cz; `indigostudio.cz/radio`
   301 na subdoménu. Sníh přes `/snih.js` (výjimka z pravidla níže). OG `public/radio/og.png`
-  ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS` (melodie, akordy, styl doprovodu, `gain`)
-  a jazyk na stupnici (`data-dial` v index.html, `LANG_NAMES` v radio.js, štítek `.chip-<jazyk>`).
+  ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS`/`POP` (melodie, akordy, styl doprovodu, `gain`;
+  hlasitost změřit renderem: refrén kolem −18,5 dB RMS, špičky pod −2,5 dB, aby nezasahovala pojistka),
+  položka stupnice v `dial` stanice (koledy jazyk, pop žánr `song.dial`), `LANG_NAMES` v radio.js a štítek `.chip-<jazyk>`.
+  Nová stanice = záznam ve `STATIONS` (název, `dial`, `texts` pro titulek, podnadpis a popis).
 - `public/snih.js` — sníh, načítá ho vanoce.js (končí s ním, do stránek se nepřipojuje). Dvě plátna:
   pozadí (z-index -1, nad malůvkami, pod obsahem; vločky s hloubkou a paralaxou) a popředí
   (z-index 4, nad obsahem, pod nabídkami a bublinami). Z kurzoru sněží (pohybem víc), klik kamkoliv

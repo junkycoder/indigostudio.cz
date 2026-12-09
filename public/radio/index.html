@@ -130,8 +130,15 @@
   .is-playing .onair { color: #fff; }
   .is-playing .lamp { background: var(--red); box-shadow: 0 0 0 3px rgba(255, 59, 92, 0.25), 0 0 14px var(--red); animation: lamp 1.6s ease-in-out infinite; }
   @keyframes lamp { 50% { box-shadow: 0 0 0 5px rgba(255, 59, 92, 0.12), 0 0 22px var(--red); } }
-  .station { font-size: 0.85rem; color: rgba(255, 255, 255, 0.7); }
-  .station strong { color: var(--amber); font-weight: 800; letter-spacing: 0.04em; }
+  /* přepínač stanic: tlačítka jako předvolby na skříňce, zvolená svítí jantarově */
+  .stations { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); }
+  .stations button {
+    font: inherit; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.04em; cursor: pointer;
+    padding: 4px 12px; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.75);
+  }
+  .stations button:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+  .stations button[aria-pressed="true"] { background: var(--amber); color: #3a0d00; }
+  .stations button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 
   /* stupnice: jantarové sklo s ryskami, jazyky koled a červená ručička */
   .dial {
@@ -255,6 +262,8 @@
   .chip-uk { background: linear-gradient(180deg, #1d6fe0 50%, #f2c200 50%); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
   .chip-la { background: #8a2be2; }
   .chip-cy { background: #12a150; }
+  .chip-es { background: linear-gradient(180deg, #c60b1e 25%, #f1bf00 25% 75%, #c60b1e 75%); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+  .chip-ko { background: linear-gradient(135deg, #cd2e3a 50%, #0047a0 50%); }
   /* ekvalizér u skladby, která právě hraje */
   .pl-eq { display: inline-flex; align-items: flex-end; gap: 2px; width: 16px; height: 14px; visibility: hidden; }
   .pl-eq i { flex: 1; height: 30%; border-radius: 1px; background: var(--accent); }
@@ -282,11 +291,16 @@
   }
   /* ---- Malé okno (?okno=1, ~360×420): jen skříňka, menší a hutnější ---- */
   .okno body { min-height: 0; }
-  .okno .top, .okno .tagline, .okno .station, .okno .line, .okno .playlist, .okno .about, .okno .foot { display: none; }
+  .okno .top, .okno .tagline, .okno .line, .okno .playlist, .okno .about, .okno .foot { display: none; }
   .okno .stage { width: auto; padding: 8px; }
   .okno .radio { padding: 14px 14px 14px; border-radius: 20px; }
-  .okno .name { font-size: 1.5rem; }
-  .okno .onair { padding: 4px 10px 4px 8px; font-size: 0.68rem; }
+  .okno .name { font-size: 1.4rem; white-space: nowrap; }
+  /* „Živě“ jen jako kontrolka (text pro čtečky), aby se vešel přepínač stanic */
+  .okno .radio-top { flex-wrap: nowrap; gap: 8px; }
+  .okno .onair { order: 3; padding: 7px; }
+  .okno .onair span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .okno .stations { margin-left: auto; }
+  .okno .stations button { font-size: 0.72rem; padding: 3px 9px; }
   .okno .dial { margin-top: 10px; height: 46px; border-radius: 12px; }
   .okno .dial-scale { top: 6px; padding: 0 5px; }
   .okno .dial-scale span { font-size: 0.47rem; }
@@ -335,20 +349,14 @@
   <section class="radio" aria-labelledby="name">
     <div class="radio-top">
       <h1 class="name" id="name" data-t="name">Rádio Indigo</h1>
-      <p class="station"><span data-t="stationLabel">Stanice</span> <strong id="station">Vánoce</strong></p>
+      <div class="stations" id="stations" role="group" aria-label="Stanice"></div>
       <p class="onair"><span class="lamp" aria-hidden="true"></span><span data-t="live">Živě</span></p>
     </div>
 
-    <!-- stupnice: jazyky koled (každý svým písmem), ručička ukazuje jazyk právě hrající skladby -->
+    <!-- stupnice podle stanice (stanice.js, dial): jazyky koled každý svým písmem, žánry popu;
+         ručička ukazuje právě hrající skladbu -->
     <div class="dial" aria-hidden="true">
-      <div class="dial-scale">
-        <span data-dial="en" lang="en">English</span>
-        <span data-dial="cy" lang="cy">Cymraeg</span>
-        <span data-dial="la" lang="la">Latina</span>
-        <span data-dial="de" lang="de">Deutsch</span>
-        <span data-dial="cs" lang="cs">Čeština</span>
-        <span data-dial="uk" lang="uk">Українська</span>
-      </div>
+      <div class="dial-scale"></div>
       <div class="dial-ticks"></div>
       <div class="needle" id="needle"></div>
     </div>

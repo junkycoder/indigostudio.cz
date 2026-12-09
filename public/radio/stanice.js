@@ -1,8 +1,8 @@
 /* Rádio Indigo — stanice a jejich playlisty (radio.indigostudio.cz)
    Sdílí je přehrávač (radio.js) i visačka na vánoční větvi (vanoce.js), která ukazuje, co právě hraje.
 
-   Všechny skladby jsou volná díla (melodie i texty starší než sto let, autoři zemřeli před více než
-   70 lety). Nic se nestahuje jako nahrávka: noty přehrává prohlížeč syntézou ve Web Audio.
+   Koledy jsou volná díla (melodie i texty starší než sto let, autoři zemřeli před více než
+   70 lety), pop jsou původní skladby rádia. Nic se nestahuje jako nahrávka: noty přehrává prohlížeč syntézou ve Web Audio.
 
    Vysílání je pro všechny posluchače stejné: pozice v programu = čas od EPOCH modulo délka programu.
    Program stanice = skladby v pořadí playlistu, mezi nimi znělka (JINGLE s), pak znovu dokola.
@@ -16,7 +16,13 @@
    - lead: nástroj melodie v jednotlivých opakováních (repeats), dokola
    - voices: další hlasy pro style voices, každý přes celou délku jednoho opakování
    - line: první verš v původním jazyce (jen k zobrazení); year je nepovinný
-   - gain: vyrovnání hlasitosti mezi skladbami (1 = beze změny; flétna a varhany jsou tišší než rolničky) */
+   - gain: vyrovnání hlasitosti mezi skladbami (1 = beze změny; flétna a varhany jsou tišší než rolničky)
+
+   Zápis popu (style "pop", stanice Pop): celá skladba je jedna melodie (repeats 1, takty po 4 dobách),
+   parts = jeden znak na takt (i intro, v sloka, p předrefrén, c refrén, b bridge, o outro) a podle části
+   hrají vrstvy (radio.js, LAYERS); lead = nástroj melodie podle části, double = zdvojení v refrénu
+   o oktávu výš; groove = bicí, bass/comp/arp = šestnáctinové vzorce na jeden takt (x úder, o slabší,
+   1/3/5/8 tón akordu, - drží, . ticho); swing posouvá liché šestnáctiny; dial = žánr na stupnici. */
 (function () {
   // začátek vysílání (na čase nezáleží, jen musí být pro všechny stejný)
   var EPOCH = Date.UTC(2026, 11, 1) / 1000;
@@ -164,11 +170,457 @@
     },
   ];
 
+
+  // ================= Stanice Pop =================
+  // Původní instrumentální skladby (melodie, akordy, bicí, textový háček), které pro rádio složila AI
+  // v žánrech, které letos hrají nejvíc. Žádná necituje existující píseň. Zápis popu: viz hlavička.
+  // ---- synthpop (synthpop.js od agenta) ----
+  var PAPER_SATELLITES = (function () {
+    var SONG;
+    // Paper Satellites – indie synthpop s nádechem 80. let, D dur / h moll, 118 bpm
+    var REST4 = "R 4 | R 4 | R 4 | R 4";
+    // instrumentální háček (pluck), rozložený akord nad slokovým postupem
+    var HOOK = "F#5 .5 D5 .5 B4 .5 D5 .5 F#5 1 E5 1 | D5 .5 B4 .5 G4 .5 B4 .5 D5 2 | A4 .5 D5 .5 F#5 .5 D5 .5 E5 1 F#5 1 | E5 2 C#5 1 R 1";
+    var HOOK_END = "F#5 .5 D5 .5 B4 .5 D5 .5 F#5 1 E5 1 | D5 .5 B4 .5 G4 .5 B4 .5 D5 2 | A4 .5 D5 .5 F#5 .5 D5 .5 E5 1 F#5 1 | D5 4";
+    // sloka: nízko, vyprávěcí osminy s nádechy
+    var VERSE1 = "R .5 F#4 .5 F#4 .5 E4 .5 D4 .5 E4 .5 F#4 1 | D4 1.5 B3 .5 B3 1 R 1 | R .5 A4 .5 A4 .5 F#4 .5 E4 .5 F#4 .5 A4 1 | C#4 .5 E4 1.5 R 2 | " +
+                 "R .5 F#4 .5 F#4 .5 E4 .5 D4 .5 E4 .5 F#4 1 | D4 1.5 B3 .5 D4 .5 E4 .5 F#4 1 | A4 1 G4 .5 F#4 .5 E4 1 D4 1 | E4 2 R 2";
+    var VERSE2 = "R .5 F#4 .5 F#4 .5 E4 .5 D4 .5 E4 .5 F#4 .5 A4 .5 | D4 1.5 B3 .5 B3 1 R 1 | R .5 A4 .5 A4 .5 F#4 .5 E4 .5 F#4 .5 A4 .5 B4 .5 | C#4 .5 E4 1.5 R 2 | " +
+                 "R .5 F#4 .5 F#4 .5 E4 .5 D4 .5 E4 .5 F#4 1 | D4 1.5 B3 .5 D4 .5 E4 .5 F#4 1 | A4 1 G4 .5 F#4 .5 E4 1 D4 1 | E4 2 R 2";
+    // předrefrén: stoupá k dominantě
+    var PRE = "E4 .5 G4 .5 G4 .5 A4 .5 B4 1 R 1 | F#4 .5 A4 .5 A4 .5 B4 .5 D5 1 R 1 | D5 1 E5 1 D5 1 C#5 1 | C#5 1 R 1 E4 .5 A4 .5 C#5 .5 E5 .5";
+    // refrén: háček A–D–F# s dlouhým tónem, otázka (C#) a odpověď (stoupá na A5)
+    var CHORUS = "A4 .5 D5 .5 F#5 2 E5 1 | E5 1.5 D5 .5 C#5 2 | R .5 B4 .5 D5 .5 F#5 1.5 E5 .5 D5 .5 | D5 3 R 1 | " +
+                 "A4 .5 D5 .5 F#5 2 E5 1 | E5 1.5 F#5 .5 A5 2 | F#5 1.5 E5 .5 D5 1 E5 1 | B4 1 A4 1 D5 2";
+    var CHORUS_END = "A4 .5 D5 .5 F#5 2 E5 1 | E5 1.5 F#5 .5 A5 2 | R .5 B4 .5 D5 .5 F#5 1.5 E5 .5 D5 .5 | D5 3 R 1 | " +
+                 "A4 .5 D5 .5 F#5 2 E5 1 | E5 1.5 F#5 .5 A5 2 | A5 1.5 F#5 .5 E5 1 D5 1 | A4 1 B4 1 D5 2";
+    // bridge: snivé dlouhé tóny
+    var BRIDGE = "B4 2 D5 2 | C#5 2 E5 2 | F#5 3 E5 1 | D5 4 | B4 1 D5 1 F#5 2 | E5 2 C#5 2 | B4 2 G4 2 | A4 3 R 1";
+
+    var CH_V = "Bm7 Gmaj7 Dadd9 A";
+    var CH_P = "Em7 Gmaj7 Asus4 A";
+    var CH_C = "D A/C# Bm7 Gmaj7 D A/C# Bm7 Gmaj7";
+    var CH_B = "Gmaj7 A F#m Bm7 Gmaj7 A Em7 Asus4";
+
+    SONG = {
+      id: "paper-satellites",
+      title: "Paper Satellites",
+      dial: "synthpop",
+      lang: "en",
+      line: "We were satellites made of paper and summer light",
+      bpm: 118, meter: 4, repeats: 1,
+      style: "pop",
+      swing: 0,
+      melody: [REST4, HOOK, VERSE1, PRE, CHORUS, HOOK, VERSE2, PRE, CHORUS, BRIDGE, CHORUS, CHORUS_END, HOOK_END].join(" | "),
+      parts: "iiiiiiii vvvvvvvv pppp cccccccc iiii vvvvvvvv pppp cccccccc bbbbbbbb cccccccc cccccccc oooo",
+      chordBeats: 4,
+      chords: [CH_V, CH_V, CH_V, CH_V, CH_P, CH_C, CH_V, CH_V, CH_V, CH_P, CH_C, CH_B, CH_C,
+               "D A/C# Bm7 Gmaj7 D A/C# Bm7 D", "Bm7 Gmaj7 Dadd9 D"].join(" "),
+      lead: { i: "pluck", v: "vox", p: "vox", c: "synth", b: "epiano", o: "pluck" },
+      double: "bell",
+      groove: {
+        kick:   "x...x...x...x...",
+        snare:  "....x.......x...",
+        clap:   "....o.......o...",
+        hat:    "xoxoxoxoxoxoxoxo",
+        open:   "..............x.",
+        shaker: "",
+        rim:    "",
+      },
+      bass: { inst: "synthbass", pattern: "1.1.1.1.1.1.8.1." },
+      comp: { inst: "pad", pattern: "x-------x-------" },
+      arp:  { inst: "glock", pattern: "1358531813585318" },
+      pad: true,
+    };
+    return SONG;
+  })();
+
+  // ---- reggaeton (latin.js od agenta) ----
+  var NOCHE_LILA = (function () {
+    var SONG;
+    // Noche Lila – původní reggaeton / latin pop, a moll, 94 bpm, dembow
+    // Háček refrénu: opakovaný tón v rytmu 3-3-2 (E E D | C D E), odpověď padá na A.
+    var HOOK_A = "E5 .75 E5 .75 D5 .5 C5 .75 D5 .75 E5 .5";      // Am
+    var HOOK_F = "F5 .75 E5 .75 C5 .5 A4 1 R 1";                  // F, nádech
+    var HOOK_C = "E5 .75 E5 .75 D5 .5 C5 .75 D5 .75 G5 .5";      // C, skok nahoru
+    var HOOK_G = "G5 .75 F5 .75 D5 .5 B4 1 R 1";                  // G, otázka
+
+    var INTRO = [HOOK_A, HOOK_F, HOOK_C, HOOK_G].join(" | ");
+
+    var VERSE = [
+      "R .5 E4 .25 G4 .25 A4 .5 A4 .25 G4 .25 A4 .75 C5 .25 B4 .5 A4 .5",   // Am
+      "R .5 F4 .25 A4 .25 C5 .5 A4 .5 A4 1 R 1",                            // F
+      "R .5 E4 .25 G4 .25 G4 .5 G4 .25 E4 .25 G4 .75 C5 .25 B4 .5 G4 .5",   // C
+      "R .5 D4 .25 G4 .25 B4 .5 A4 .5 G4 1 R 1",                            // G
+      "R .5 E4 .25 G4 .25 A4 .5 A4 .25 G4 .25 A4 .75 C5 .25 B4 .5 A4 .5",   // Am
+      "R .5 F4 .25 A4 .25 C5 .5 D5 .5 C5 1 R 1",                            // F
+      "R .5 G4 .25 A4 .25 C5 .5 C5 .25 B4 .25 C5 .75 D5 .25 E5 .5 D5 .5",   // C
+      "B4 .75 A4 .75 G4 .5 R 2",                                            // G
+    ].join(" | ");
+
+    // předrefrén: stejný tvar v sekvenci po stupních nahoru (bez kopáku)
+    var PRE = [
+      "A4 .75 A4 .75 F4 .5 A4 .75 C5 .75 D5 .5",     // Dm
+      "C5 .75 C5 .75 A4 .5 C5 .75 D5 .75 E5 .5",     // F
+      "D5 .75 D5 .75 B4 .5 D5 .75 E5 .75 F5 .5",     // G
+      "E5 1.5 D5 .5 B4 .5 G#4 .5 B4 .5 R .5",        // E7
+    ].join(" | ");
+
+    var CHORUS = [
+      HOOK_A, HOOK_F, HOOK_C, HOOK_G,
+      HOOK_A,
+      "A5 .75 G5 .75 E5 .5 F5 .75 E5 .75 C5 .5",     // F, vrchol
+      "E5 .75 D5 .75 C5 .5 G4 .75 C5 .75 D5 .5",     // C
+      "D5 .75 B4 .75 G4 .5 R 2",                     // G
+    ].join(" | ");
+
+    var BRIDGE = [
+      "C5 2 E5 1 D5 1",                // Fmaj7
+      "B4 2 R 1 G4 .5 A4 .5",          // G
+      "B4 1.5 G4 .5 B4 1 D5 1",        // Em7
+      "C5 2 R 2",                      // Am
+      "A4 .75 A4 .75 C5 .5 F5 1 E5 1", // Dm7
+      "D5 2 R 1 B4 .5 C5 .5",          // G
+      "B4 .75 A4 .75 B4 .5 E5 2",      // Esus4
+      "G#4 .75 B4 .75 D5 .5 E5 1 R 1", // E7
+    ].join(" | ");
+
+    // poslední refrén: druhá polovina vystoupá až k C6
+    var CHORUS_LAST = [
+      HOOK_A, HOOK_F, HOOK_C, HOOK_G,
+      "A5 .75 A5 .75 G5 .5 E5 .75 G5 .75 A5 .5",     // Am
+      "C6 .75 A5 .75 G5 .5 F5 .75 E5 .75 C5 .5",     // F
+      "E5 .75 D5 .75 C5 .5 G4 .75 C5 .75 D5 .5",     // C
+      "D5 .75 B4 .75 G4 .5 R 2",                     // G
+    ].join(" | ");
+
+    var OUTRO = [
+      HOOK_A,
+      HOOK_F,
+      "B4 .75 B4 .75 D5 .5 G#4 1 B4 1",              // E7
+      "A4 2 R 2",                                    // Am
+    ].join(" | ");
+
+    var LOOP = "Am F C G ";
+    SONG = {
+      id: "noche-lila",
+      title: "Noche Lila",
+      dial: "latin",
+      lang: "es",
+      line: "Bajo la luz lila, la noche no se acaba",
+      bpm: 94, meter: 4, repeats: 1,
+      style: "pop",
+      swing: 0,
+      melody: [INTRO, VERSE, PRE, CHORUS, VERSE, PRE, CHORUS, BRIDGE, CHORUS_LAST, OUTRO].join(" | "),
+      parts: "iiii vvvvvvvv pppp cccccccc vvvvvvvv pppp cccccccc bbbbbbbb cccccccc oooo",
+      chordBeats: 4,
+      chords:
+        LOOP +                                   // intro
+        LOOP + LOOP +                            // sloka
+        "Dm F G E7 " +                           // předrefrén
+        LOOP + LOOP +                            // refrén
+        LOOP + LOOP +                            // sloka
+        "Dm F G E7 " +                           // předrefrén
+        LOOP + LOOP +                            // refrén
+        "Fmaj7 G Em7 Am Dm7 G Esus4 E7 " +       // bridge
+        LOOP + LOOP +                            // refrén
+        "Am F E7 Am",                            // outro
+      lead: { i: "marimba", v: "vox", p: "vox", c: "synth", b: "epiano", o: "marimba" },
+      double: "pluck",
+      groove: {
+        kick:   "x...x...x...x...",   // kopák na každou dobu
+        snare:  "...x..x....x..x.",   // dembow 3-3-2
+        clap:   "....o.......x...",
+        hat:    "x.x.x.x.x.x.x.x.",
+        open:   "..............o.",
+        shaker: ".o.o.o.o.o.o.o.o",
+        rim:    "",
+      },
+      bass: { inst: "sub", pattern: "1..1..1.1..1..5." },   // 808 kopíruje dembow
+      comp: { inst: "pluck", pattern: "...x..x....x..x." },
+      arp:  { inst: "bell", pattern: "1..5..8.3..5..8." },
+      pad: true,
+    };
+    return SONG;
+  })();
+
+  // ---- country pop (country.js od agenta) ----
+  var TAILGATE_LANTERNS = (function () {
+    var SONG;
+    // Tailgate Lanterns: původní country-pop, G dur, 104 bpm
+    // Intro: hvízdaný háček nad G C Em D (kytara brnká, šejkr nese „train beat“)
+    var INTRO =
+      "B4 .5 D5 .5 G5 1.5 F#5 .5 E5 .5 D5 .5 | E5 1 C5 .5 E5 .5 G5 1 R 1 | " +
+      "B4 .5 E5 .5 G5 1.5 F#5 .5 E5 .5 D5 .5 | D5 1 E5 .5 D5 .5 A4 2";
+    // Sloka: vyprávění v nízké poloze, fráze po dvou taktech s nádechem
+    var VERSE1 =
+      "R 1 D4 .5 D4 .5 G4 .5 G4 .5 A4 .5 B4 .5 | A4 1.5 F#4 .5 D4 2 | " +
+      "R .5 E4 .5 G4 .5 B4 .5 B4 1 A4 .5 G4 .5 | G4 1 E4 1 R 2 | " +
+      "R 1 D4 .5 D4 .5 G4 .5 B4 .5 D5 .5 B4 .5 | A4 1.5 A4 .5 F#4 1 D4 1 | " +
+      "E4 .5 G4 .5 A4 1 B4 1 A4 .5 G4 .5 | E4 3 R 1";
+    var VERSE2 =
+      "R .5 D4 .5 D4 .5 D4 .5 G4 .5 G4 .5 A4 .5 B4 .5 | A4 1 A4 .5 F#4 .5 D4 2 | " +
+      "R .5 E4 .5 G4 .5 B4 .5 B4 1 A4 .5 G4 .5 | G4 .5 E4 .5 E4 1 R 2 | " +
+      "R .5 D4 .5 G4 .5 G4 .5 B4 1 D5 1 | D5 .5 C5 .5 A4 1 F#4 1 A4 1 | " +
+      "G4 .5 F#4 .5 E4 1 G4 1 B4 1 | C5 1.5 B4 .5 G4 2";
+    // Předrefrén: opakované tóny stoupají, na Dsus4 → D napětí
+    var PRE =
+      "B4 .5 B4 .5 B4 .5 C5 .5 B4 1 G4 1 | R .5 C5 .5 C5 .5 C5 .5 E5 1 D5 .5 C5 .5 | " +
+      "B4 .5 B4 .5 B4 .5 D5 .5 D5 1 E5 .5 D5 .5 | A4 1 G4 1 F#4 1 A4 1";
+    // Refrén: háček = skok G4 → D5 → G5 a dlouhé G5, odpověď krokem dolů; vrchol B5
+    var HOOK = "G4 .5 G4 .5 D5 1 G5 2";
+    var CHORUS =
+      HOOK + " | G5 .5 E5 1 D5 .5 C5 1 R 1 | " +
+      "R .5 E5 .5 E5 .5 F#5 .5 G5 1 F#5 .5 E5 .5 | F#5 1 E5 .5 D5 .5 D5 2 | " +
+      HOOK + " | G5 .5 E5 1 D5 .5 C5 1 E5 1 | " +
+      "R .5 E5 .5 G5 .5 A5 .5 B5 2 | A5 1 G5 1 F#5 .5 E5 .5 D5 1";
+    var CHORUS_LAST =
+      "G4 .5 B4 .5 D5 1 G5 2 | G5 .5 E5 1 D5 .5 C5 1 R 1 | " +
+      "R .5 E5 .5 E5 .5 F#5 .5 G5 1 F#5 .5 E5 .5 | F#5 1 E5 .5 D5 .5 D5 2 | " +
+      HOOK + " | G5 .5 E5 1 D5 .5 C5 1 E5 1 | " +
+      "R .5 E5 .5 G5 .5 A5 .5 B5 2 | A5 1 G5 1 F#5 1 A5 1";
+    // Mezihra: klidnější, bez bicích; sus4 (G5) se rozvede do tercie (F#5)
+    var BRIDGE =
+      "B4 1.5 A4 .5 G4 1 E4 1 | G4 1.5 E4 .5 E4 2 | " +
+      "R .5 D4 .5 G4 .5 A4 .5 B4 1 D5 1 | A4 3 R 1 | " +
+      "B4 .5 C5 .5 B4 .5 A4 .5 G4 1 B4 1 | E5 1 D5 1 C5 1 E5 1 | " +
+      "D5 .5 E5 .5 G5 3 | F#5 2 R 2";
+    // Outro: háček z intra, konec na G
+    var OUTRO =
+      "B4 .5 D5 .5 G5 1.5 F#5 .5 E5 .5 D5 .5 | E5 1 C5 .5 E5 .5 G5 1 R 1 | " +
+      "D5 1 E5 .5 D5 .5 F#5 1 A5 1 | G5 3 R 1";
+
+    // akordy po taktech (chordBeats 2: jeden symbol = půl taktu)
+    var bars = function (s) {
+      return s.split(",").map(function (b) {
+        b = b.trim();
+        return b.indexOf(" ") > 0 ? b : b + " -";
+      }).join(" ");
+    };
+    var C_INTRO = bars("G, C, Em, Dsus4 D");
+    var C_VERSE = bars("G, D, Em, C, G, D, Em, C");
+    var C_PRE = bars("Em, C, G, Dsus4 D");
+    var C_CHORUS = bars("G, C, Em, D, G, C, Em, Dsus4 D");
+    var C_BRIDGE = bars("Em, C, G, D, Em, C, Dsus4, D");
+    var C_OUTRO = bars("G, C, Dsus4 D, G");
+
+    SONG = {
+      id: "tailgate-lanterns",
+      title: "Tailgate Lanterns",
+      dial: "country",
+      lang: "en",
+      line: "Tailgate lanterns, and you singing off-key",
+      bpm: 104, meter: 4, repeats: 1,
+      style: "pop",
+      swing: 0,
+      melody: [INTRO, VERSE1, PRE, CHORUS, VERSE2, PRE, CHORUS, BRIDGE, CHORUS, CHORUS_LAST, OUTRO].join(" | "),
+      parts: "iiii vvvvvvvv pppp cccccccc vvvvvvvv pppp cccccccc bbbbbbbb cccccccc cccccccc oooo",
+      chordBeats: 2,
+      chords: [C_INTRO, C_VERSE, C_PRE, C_CHORUS, C_VERSE, C_PRE, C_CHORUS, C_BRIDGE, C_CHORUS, C_CHORUS, C_OUTRO].join(" "),
+      lead: { i: "whistle", v: "guitar", p: "guitar", c: "vox", b: "guitar", o: "whistle" },
+      double: "guitar",
+      groove: {
+        kick:   "x.......x.......",   // stomp na 1 a 3
+        snare:  "................",
+        clap:   "....x.......x...",   // tlesk na 2 a 4
+        hat:    "o.o.o.o.o.o.o.o.",
+        open:   "..............o.",
+        shaker: "xoxoxoxxxoxoxoxx",   // train beat po šestnáctinách s přízvuky
+        rim:    "................",
+      },
+      bass: { inst: "bass", pattern: "1...5...1...5.3." },   // základ – kvinta
+      comp: { inst: "guitar", pattern: "x...x.o...o.x.o." },   // brnkání dolů-dolů-nahoru
+      arp: { inst: "pluck", pattern: "1.5.8.5.1.5.8.5." },     // banjo-like rozklad
+      pad: true,
+    };
+    return SONG;
+  })();
+
+  // ---- afrobeats (afrobeats.js od agenta) ----
+  var HARMATTAN_GLOW = (function () {
+    var SONG;
+    // Harmattan Glow – afrobeats × amapiano, A moll (dórsky nádech), 112 bpm
+    // Háček: synkopa 3-3-2 sestupně po tónech akordu, sekvence o stupeň níž, odpověď stoupá na G5.
+    var H1 = "E5 .75 C5 .75 A4 .5 R .5 C5 .25 D5 .25 E5 1";          // „Ea-sy now…“ (Fmaj7)
+    var H2 = "D5 .75 B4 .75 G4 .5 R .5 A4 .25 B4 .25 D5 1";          // sekvence o stupeň níž (G)
+    var H3 = "R .5 G5 .5 E5 .5 D5 .5 E5 1 D5 .5 B4 .5";              // odpověď (Em7)
+    var H4 = "A4 1.5 G4 .5 A4 1 R 1";                                 // dosednutí (Am9)
+    var H6 = "D5 .75 B4 .75 G4 .5 R .5 B4 .25 D5 .25 G5 1";          // obměna: vyšvihne se na G5
+    var H7 = "E5 .5 G5 .5 R .25 G5 .25 E5 .5 D5 .5 E5 .5 B4 1";
+    var H8 = "C5 .75 B4 .75 A4 1.5 R 1";
+    var CHORUS = [H1, H2, H3, H4, H1, H6, H7, H8].join(" | ");
+    // závěrečný refrén: druhá půlka o oktávu výš
+    var H5F = "A5 .75 E5 .75 C5 .5 R .5 E5 .25 F5 .25 G5 1";
+    var H6F = "G5 .75 D5 .75 B4 .5 R .5 D5 .25 E5 .25 G5 1";
+    var H8F = "C5 .75 B4 .75 A4 2.5";
+    var CHORUS_F = [H1, H2, H3, H4, H5F, H6F, H7, H8F].join(" | ");
+
+    var INTRO = [H1, H2, "E5 .75 B4 .75 G4 .5 R 2", "A4 2 R 2"].join(" | ");
+    var OUTRO = INTRO;
+
+    var V1 = "R .5 E4 .25 G4 .25 A4 .5 G4 .25 A4 .75 R .5 C5 .5 A4 .5";  // otázka (Am9)
+    var V2 = "R .5 F#4 .25 A4 .25 C5 .5 B4 .25 A4 .75 R 1.5";            // (D9)
+    var V3 = "R .5 E4 .25 G4 .25 A4 .5 C5 .5 E5 .75 D5 .25 C5 1";         // odpověď
+    var V4 = "A4 1.5 F#4 .5 A4 .5 R 1.5";
+    var V5B = "R .5 E4 .25 G4 .25 A4 .5 G4 .25 A4 .25 C5 .5 E5 .5 D5 .5 C5 .5";
+    var V7 = "R .5 A4 .25 C5 .25 E5 .5 D5 .25 C5 .75 A4 1.5";              // (Fmaj7)
+    var V8 = "B4 1 D5 .5 B4 .5 G4 1 R 1";                                   // (G)
+    var VERSE1 = [V1, V2, V3, V4, V1, V2, V7, V8].join(" | ");
+    var VERSE2 = [V1, V2, V3, V4, V5B, V2, V7, V8].join(" | ");
+
+    var PRE = [
+      "F4 .5 A4 .5 R .5 A4 .5 C5 1 A4 1",
+      "G4 .5 B4 .5 R .5 B4 .5 D5 1 B4 1",
+      "A4 .5 C5 .5 R .5 C5 .5 E5 1 F5 1",
+      "D5 .5 E5 .5 F5 .5 G5 1.5 R 1",
+    ].join(" | ");
+
+    var BRIDGE = [
+      "A4 1.5 C5 .5 D5 2",
+      "E5 1.5 D5 .5 B4 2",
+      "C5 1 A4 .5 C5 .5 E5 2",
+      "R 2 E5 .5 F5 .5 E5 1",
+      "F5 1.5 E5 .5 D5 2",
+      "G5 1.5 E5 .5 B4 2",
+      "C5 1 E5 .5 G5 .5 A5 2",
+      "G5 2 R 2",
+    ].join(" | ");
+
+    var C_HOOK = "Fmaj7 G Em7 Am9";
+    var C_VERSE = "Am9 D9 Am9 D9 Am9 D9 Fmaj7 G";
+    var C_PRE = "Dm9 Em7 Fmaj7 G";
+    var C_CHORUS = C_HOOK + " " + C_HOOK;
+    var C_BRIDGE = "Dm9 Em7 Fmaj7 - Dm9 Em7 Fmaj7 G";
+
+    SONG = {
+      id: "harmattan-glow",
+      title: "Harmattan Glow",
+      dial: "afrobeats",
+      lang: "en",
+      line: "Easy now, let the log drum carry you home",
+      bpm: 112, meter: 4, repeats: 1,
+      style: "pop",
+      swing: 0.15,
+      melody: [INTRO, VERSE1, PRE, CHORUS, VERSE2, PRE, CHORUS, BRIDGE, PRE, CHORUS, CHORUS_F, OUTRO].join(" | "),
+      parts: "iiii vvvvvvvv pppp cccccccc vvvvvvvv pppp cccccccc bbbbbbbb pppp cccccccc cccccccc oooo",
+      chordBeats: 4,
+      chords: [C_HOOK, C_VERSE, C_PRE, C_CHORUS, C_VERSE, C_PRE, C_CHORUS, C_BRIDGE, C_PRE, C_CHORUS, C_CHORUS, C_HOOK].join(" "),
+      lead: { i: "marimba", v: "marimba", p: "vox", c: "vox", b: "whistle", o: "marimba" },
+      double: "whistle",
+      groove: {
+        kick:   "x.....x...x..o..",   // afrobeats synkopa
+        snare:  "",
+        clap:   "....x.......x...",   // 2 a 4
+        hat:    "..o...o...o...x.",
+        open:   "",
+        shaker: "ooxoooxoooxooox.",   // šestnáctiny, přízvuk na „a“
+        rim:    "x..x..x.x..x..x.",   // 3-3-2
+      },
+      bass: { inst: "logdrum", pattern: "1..1....5..8.3.." },
+      comp: { inst: "epiano", pattern: "..x...xo..x...x." },
+      arp:  { inst: "marimba", pattern: "1..5..8.5..3..5." },
+      pad: true,
+    };
+    return SONG;
+  })();
+
+  // ---- K-pop (kpop.js od agenta) ----
+  var PAPER_COMET = (function () {
+    var SONG;
+    // Rádio Indigo, stanice Pop: K-pop / taneční pop. Původní skladba.
+    // A moll ve slokách, refrén v A dur (výlet do stejnojmenné duru), poslední refrén o půltón výš (B dur).
+    var INTRO = "A4 .25 A4 .25 A4 .5 R .5 E4 .5 A4 .5 B4 .5 C5 1 | C5 .25 C5 .25 C5 .5 R .5 A4 .5 F4 1 R 1 | G4 .25 G4 .25 G4 .5 R .5 E4 .5 G4 .5 A4 .5 G4 1 | D5 .25 D5 .25 D5 .5 R .5 B4 .5 G4 1 R 1";
+    var VERSE1 = "R .5 E4 .5 E4 .5 E4 .25 D4 .25 C4 .5 D4 .5 E4 1 | R .5 C4 .5 C4 .5 C4 .25 D4 .25 C4 .5 A3 .5 A3 1 | R .5 G4 .5 G4 .5 G4 .25 A4 .25 G4 .5 E4 .5 E4 1 | D4 .5 E4 .5 D4 1 B3 1 R 1 | R .5 E4 .5 E4 .5 E4 .25 G4 .25 A4 .5 G4 .5 E4 1 | R .5 F4 .5 F4 .5 F4 .25 G4 .25 A4 .5 G4 .5 F4 1 | R .5 E4 .5 G4 .5 B4 .5 C5 .5 G4 .5 E4 1 | D4 .75 D4 .25 B3 .5 D4 .5 G4 1 R 1";
+    var VERSE2 = "R .5 E4 .5 E4 .5 E4 .25 D4 .25 C4 .5 D4 .5 E4 1 | R .5 C4 .5 C4 .5 C4 .25 D4 .25 C4 .5 A3 .5 A3 1 | R .5 G4 .5 G4 .5 G4 .25 A4 .25 G4 .5 E4 .5 E4 1 | D4 .5 E4 .5 G4 1 B4 1 R 1 | R .5 E4 .5 E4 .5 E4 .25 G4 .25 A4 .5 G4 .5 E4 1 | R .5 F4 .5 F4 .5 F4 .25 G4 .25 A4 .5 G4 .5 F4 1 | R .5 E4 .5 G4 .5 B4 .5 C5 .5 G4 .5 E4 1 | D4 .75 D4 .25 G4 .5 A4 .5 B4 1 R 1";
+    var PRE1 = "A4 .5 A4 .5 A4 .5 G4 .5 F4 .5 A4 .5 D5 1 | B4 .5 B4 .5 B4 .5 A4 .5 G4 .5 B4 .5 E5 1 | C5 .5 C5 .5 C5 .5 D5 .5 C5 .5 A4 .5 F5 1 | E5 .25 E5 .25 E5 .25 E5 .25 G#4 .5 B4 .5 E5 1 R 1";
+    var PRE2 = "A4 .5 A4 .5 A4 .5 G4 .5 F4 .5 A4 .5 D5 1 | B4 .5 B4 .5 B4 .5 A4 .5 G4 .5 B4 .5 E5 1 | C5 .5 C5 .5 C5 .5 D5 .5 C5 .5 A4 .5 F5 1 | F5 .25 F5 .25 F5 .25 F5 .25 A4 .5 C5 .5 Eb5 1 R 1";
+    var CHORUS = "E5 .5 E5 .25 E5 .25 R .5 C#5 .5 E5 1 A5 1 | G#5 .75 F#5 .25 E5 .5 B4 .5 B4 .5 C#5 .5 R 1 | C#5 .5 C#5 .25 C#5 .25 R .5 A4 .5 C#5 1 F#5 1 | F#5 .75 E5 .25 D5 .5 A4 .5 A4 1 R 1 | E5 .5 E5 .25 E5 .25 R .5 C#5 .5 E5 1 A5 1 | B5 .75 A5 .25 G#5 .5 E5 .5 E5 .5 F#5 .5 G#5 1 | A5 1 G#5 .5 F#5 .5 F#5 1 E5 1 | R .5 D5 .5 E5 .5 F#5 .5 A5 2";
+    var POST = "A5 .25 A5 .25 A5 .5 R .5 E5 .5 A5 .5 B5 .5 G#5 1 | B5 .25 B5 .25 B5 .5 R .5 G#5 .5 E5 1 R 1 | A5 .25 A5 .25 A5 .5 R .5 F#5 .5 A5 .5 B5 .5 A5 1 | F#5 .25 F#5 .25 F#5 .5 R .5 E5 .5 D5 1 R 1";
+    var BRIDGE = "A4 2 C5 1 B4 1 | A4 2 R 2 | G4 2 E5 1 D5 1 | D5 2 R 2 | E5 .5 E5 .5 R 1 C5 1 E5 1 | F5 .5 F5 .5 R 1 C5 1 A4 1 | D5 .5 D5 .5 R 1 B4 1 D5 1 | R 4";
+    var CHORUS_UP = "F5 .5 F5 .25 F5 .25 R .5 D5 .5 F5 1 Bb5 1 | A5 .75 G5 .25 F5 .5 C5 .5 C5 .5 D5 .5 R 1 | D5 .5 D5 .25 D5 .25 R .5 Bb4 .5 D5 1 G5 1 | G5 .75 F5 .25 Eb5 .5 Bb4 .5 Bb4 1 R 1 | F5 .5 F5 .25 F5 .25 R .5 D5 .5 F5 1 Bb5 1 | C6 .75 Bb5 .25 A5 .5 F5 .5 F5 .5 G5 .5 A5 1 | Bb5 1 A5 .5 G5 .5 G5 1 F5 1 | R .5 Eb5 .5 F5 .5 G5 .5 Bb5 2";
+    var POST_UP = "Bb5 .25 Bb5 .25 Bb5 .5 R .5 F5 .5 Bb5 .5 C6 .5 A5 1 | C6 .25 C6 .25 C6 .5 R .5 A5 .5 F5 1 R 1 | Bb5 .25 Bb5 .25 Bb5 .5 R .5 G5 .5 Bb5 .5 C6 .5 Bb5 1 | G5 .25 G5 .25 G5 .5 R .5 F5 .5 Eb5 1 R 1";
+    var OUTRO = "Bb4 .25 Bb4 .25 Bb4 .5 R .5 G4 .5 Bb4 .5 C5 .5 D5 1 | G4 .25 G4 .25 G4 .5 R .5 Eb4 .5 Bb4 1 R 1 | A4 .25 A4 .25 A4 .5 R .5 F4 .5 C5 1 R 1 | D5 1 Bb4 1 R 2";
+    SONG = {
+      id: "paper-comet",
+      title: "Paper Comet",
+      dial: "kpop",
+      lang: "ko",
+      line: "Fly, 종이 혜성처럼 밤을 날아가, 멈출 수 없어",
+      bpm: 124, meter: 4, repeats: 1,
+      style: "pop",
+      swing: 0,
+      melody: [INTRO, VERSE1, PRE1, CHORUS, POST, VERSE2, PRE1, CHORUS, POST,
+        BRIDGE, PRE2, CHORUS_UP, POST_UP, POST_UP, OUTRO].join(" | "),
+      parts: "iiii vvvvvvvv pppp cccccccc cccc vvvvvvvv pppp cccccccc cccc bbbbbbbb pppp cccccccc cccccccc oooo",
+      chordBeats: 4,
+      chords: "Am F C G Am F C G Am F C G Dm Em F E A E F#m7 Dmaj7 A E F#m7 Dmaj7 A E F#m7 D Am F C G Am F C G Dm Em F E A E F#m7 Dmaj7 A E F#m7 Dmaj7 A E F#m7 D Am F C G Am F G - Dm Em F F7 Bb F Gm7 Ebmaj7 Bb F Gm7 Ebmaj7 Bb F Gm7 Eb Bb F Gm7 Eb Gm Eb F Bb",
+      lead: { i: "pluck", v: "vox", p: "synth", c: "synth", b: "vox", o: "pluck" },
+      double: "bell",
+      groove: {
+        kick:   "x...x...x...x...",
+        snare:  "....x.......x...",
+        clap:   "....x.......x...",
+        hat:    "xox.xox.xox.xox.",
+        open:   "..x...x...x...x.",
+        shaker: "",
+        rim:    "",
+      },
+      bass: { inst: "synthbass", pattern: "1..1..1.1..1.58." },
+      comp: { inst: "stab", pattern: "..x..x....x..x.." },
+      arp:  { inst: "pluck", pattern: "1.5.8.5.3.5.8.5." },
+      pad: true,
+    };
+    return SONG;
+  })();
+
+  var AI = { cs: "Rádio Indigo a\u00a0AI", en: "Radio Indigo & AI", vi: "Radio Indigo & AI" };
+  // žánr do popisku a vyrovnání hlasitosti
+  function pop(song, genre, gain) {
+    song.genre = genre;
+    song.by = AI;
+    song.year = "2026";
+    song.gain = gain;
+    return song;
+  }
+  var POP = [
+    pop(PAPER_SATELLITES, { cs: "synthpop", en: "synth-pop", vi: "synth-pop" }, 0.86),
+    pop(NOCHE_LILA, { cs: "reggaeton", en: "reggaeton", vi: "reggaeton" }, 0.62),
+    pop(TAILGATE_LANTERNS, { cs: "country pop", en: "country pop", vi: "country pop" }, 0.76),
+    pop(HARMATTAN_GLOW, { cs: "afrobeats", en: "Afrobeats", vi: "Afrobeats" }, 0.85),
+    pop(PAPER_COMET, { cs: "K-pop", en: "K-pop", vi: "K-pop" }, 0.85),
+  ];
+
+  // stanice: první je výchozí (a ukazuje ji visačka na vánoční větvi); dial = stupnice [kód, popisek, jazyk],
+  // texts = texty stránky, které se u stanice liší od obecných v radio.js
   var STATIONS = [
     {
       id: "vanoce",
       name: { cs: "Vánoce", en: "Christmas", vi: "Giáng sinh" },
+      dial: [["en", "English", "en"], ["cy", "Cymraeg", "cy"], ["la", "Latina", "la"], ["de", "Deutsch", "de"], ["cs", "Čeština", "cs"], ["uk", "Українська", "uk"]],
       songs: SONGS,
+    },
+    {
+      id: "pop",
+      name: { cs: "Pop", en: "Pop", vi: "Pop" },
+      dial: [["synthpop", "Synthpop"], ["latin", "Latino"], ["country", "Country"], ["afrobeats", "Afrobeats"], ["kpop", "K-pop"]],
+      songs: POP,
+      texts: {
+        title: { cs: "Rádio Indigo — pop nonstop", en: "Radio Indigo — pop, nonstop", vi: "Radio Indigo — nhạc pop phát liên tục" },
+        tagline: {
+          cs: "Pop nonstop. Pět původních hitů v\u00a0žánrech, které letos hrají nejvíc: synthpop, reggaeton, country, afrobeats a\u00a0K-pop.",
+          en: "Pop, nonstop. Five original hits in this year's biggest sounds: synth-pop, reggaeton, country, Afrobeats and K-pop.",
+          vi: "Nhạc pop phát liên tục. Năm bản hit nguyên tác theo những dòng nhạc thịnh hành nhất năm nay: synth-pop, reggaeton, country, Afrobeats và K-pop.",
+        },
+        jingleMeta: { cs: "Za chvíli další hit", en: "Another hit in a moment", vi: "Bản hit tiếp theo sắp bắt đầu" },
+        about: {
+          cs: "Původní skladby, které pro Rádio Indigo složila umělá inteligence. Nehrají se z\u00a0nahrávek: noty přehrává přímo váš prohlížeč. " +
+            "Kdo poslouchá ve stejnou chvíli, slyší totéž, jako u\u00a0opravdového rádia.",
+          en: "Original songs composed for Radio Indigo by artificial intelligence. Nothing is streamed from recordings: your browser plays the notes itself. " +
+            "Everyone listening at the same moment hears the same thing, just like real radio.",
+          vi: "Các bài hát nguyên tác do trí tuệ nhân tạo sáng tác cho Radio Indigo. Không phát từ bản ghi âm: trình duyệt của Quý vị tự chơi từng nốt nhạc. " +
+            "Mọi người nghe cùng lúc đều nghe cùng một nội dung, như radio thật.",
+        },
+      },
     },
   ];
 
