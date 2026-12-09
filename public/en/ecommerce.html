@@ -369,6 +369,9 @@
   .ctable td { color: var(--fg-muted); }
   @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
 
+  /* ---- Článek Jak na e-shop: drobná poznámka dole v kartičce s číslem ---- */
+  .fact .fact-note { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--border-strong); font-size: 0.78rem; line-height: 1.45; color: var(--fg-muted); }
+
   /* ---- Závěrečná výzva ---- */
   .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
   .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
@@ -526,7 +529,7 @@
           <div class="fact"><strong>CZK 206 bn</strong><span>is what Czechs spent in online stores in 2025, 6% more than the year before. In the first half of 2026, sales grew by another 5.3%.</span></div>
           <div class="fact"><strong>79%</strong><span>of people aged 16 and over bought something online in the past 12 months. Among 25 to 34-year-olds it is 96.2%.</span></div>
           <div class="fact"><strong>15%</strong><span>of retail goes through online stores, according to an estimate by the Czech e-commerce association APEK.</span></div>
-          <div class="fact"><strong>50,000</strong><span>online stores operate in the Czech Republic, roughly as many as in 2021.</span></div>
+          <div class="fact"><strong>50,000</strong><span>online stores operate in the Czech Republic, roughly as many as in 2021.</span><small class="fact-note">How many of them are sex shops? The Firmy.cz business directory lists 172; we found no more precise count.</small></div>
           <div class="fact"><strong>+14%</strong><span>was the 2025 sales growth of the 100 largest online stores. The market as a whole grew 6%.</span></div>
           <div class="fact"><strong>9 in 10</strong><span>online stores had annual sales under one million crowns (APEK, 2022 figure).</span></div>
         </div>
@@ -537,7 +540,7 @@
           <li><strong>You have to buy your customers.</strong> According to its founder, the clothing store Bastard.cz pays CZK 215 in social media advertising for each order, with an average purchase of around CZK 600. This is one example, not a market average.</li>
         </ul>
         <p>The Upgates platform says about two thirds of new online stores survive their first year. We did not find independent data on how many small online stores make a profit and how many close.</p>
-        <p class="src">Sources: <a href="https://www.ceskenoviny.cz/zpravy/2772060" rel="noopener">ČTK, APEK and Heureka</a> (January 2026), <a href="https://www.lupa.cz/aktuality/cechum-rostou-mzdy-a-vice-utraci-na-internetu-obchodnici-za-pul-roku-protocili-92-miliard/" rel="noopener">Lupa.cz</a> (August 2026), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">Czech Statistical Office, ICT use in households</a> (2026), <a href="https://cc.cz/mensi-jsou-z-trhu-vytlacovani-navic-sili-i-zahranicni-konkurence-co-se-deje-v-ceske-e-commerce/" rel="noopener">CzechCrunch</a> and <a href="https://cc.cz/ecommerce-2026/" rel="noopener">CzechCrunch ranking</a> (June 2026), <a href="https://www.ceskenoviny.cz/zpravy/2209625" rel="noopener">ČTK</a> (May 2022), <a href="https://itoday.cz/vetsi-hrozbou-nez-temu-je-tenka-marze-rada-e-shopu-ani-nevi-zda-je-v-zisku/" rel="noopener">iToday</a> (February 2026), <a href="https://lupa.cz/clanky/zaplatili-jsme-zmenu-tak-jsme-prezili-ceska-e-commerce-dal-bojuje-s-temu-a-dalsimi-platformami/" rel="noopener">Lupa.cz</a> (November 2026), <a href="https://zpravy.kurzy.cz/830376-prvni-rok-rozhoduje-dve-tretiny-e-shopu-preziji-zbytek-konci-kvuli-stale-stejnym-chybam/" rel="noopener">Upgates press release</a> (September 2025).</p>
+        <p class="src">Sources: <a href="https://www.ceskenoviny.cz/zpravy/2772060" rel="noopener">ČTK, APEK and Heureka</a> (January 2026), <a href="https://www.lupa.cz/aktuality/cechum-rostou-mzdy-a-vice-utraci-na-internetu-obchodnici-za-pul-roku-protocili-92-miliard/" rel="noopener">Lupa.cz</a> (August 2026), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">Czech Statistical Office, ICT use in households</a> (2026), <a href="https://cc.cz/mensi-jsou-z-trhu-vytlacovani-navic-sili-i-zahranicni-konkurence-co-se-deje-v-ceske-e-commerce/" rel="noopener">CzechCrunch</a> and <a href="https://cc.cz/ecommerce-2026/" rel="noopener">CzechCrunch ranking</a> (June 2026), <a href="https://www.ceskenoviny.cz/zpravy/2209625" rel="noopener">ČTK</a> (May 2022), <a href="https://itoday.cz/vetsi-hrozbou-nez-temu-je-tenka-marze-rada-e-shopu-ani-nevi-zda-je-v-zisku/" rel="noopener">iToday</a> (February 2026), <a href="https://lupa.cz/clanky/zaplatili-jsme-zmenu-tak-jsme-prezili-ceska-e-commerce-dal-bojuje-s-temu-a-dalsimi-platformami/" rel="noopener">Lupa.cz</a> (November 2026), <a href="https://zpravy.kurzy.cz/830376-prvni-rok-rozhoduje-dve-tretiny-e-shopu-preziji-zbytek-konci-kvuli-stale-stejnym-chybam/" rel="noopener">Upgates press release</a> (September 2025), <a href="https://www.firmy.cz/Eroticke_firmy/On-line-prodej-erotickeho-zbozi" rel="noopener">Firmy.cz business directory</a> (December 2026).</p>
       </section>
 
       <section class="chapter" id="zakaznik" aria-labelledby="h-zakaznik">

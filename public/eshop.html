@@ -369,6 +369,9 @@
   .ctable td { color: var(--fg-muted); }
   @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
 
+  /* ---- Článek Jak na e-shop: drobná poznámka dole v kartičce s číslem ---- */
+  .fact .fact-note { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--border-strong); font-size: 0.78rem; line-height: 1.45; color: var(--fg-muted); }
+
   /* ---- Závěrečná výzva ---- */
   .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
   .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
@@ -526,7 +529,7 @@
           <div class="fact"><strong>206 mld. Kč</strong><span>utratili Češi v&nbsp;e-shopech v&nbsp;roce 2025, o&nbsp;6 % víc než rok předtím. V&nbsp;prvním pololetí 2026 tržby vzrostly o&nbsp;dalších 5,3 %.</span></div>
           <div class="fact"><strong>79 %</strong><span>lidí starších 16 let nakoupilo na&nbsp;internetu za posledních 12 měsíců. Ve&nbsp;věku 25 až 34 let je to 96,2 %.</span></div>
           <div class="fact"><strong>15 %</strong><span>maloobchodu tvoří podle odhadu Asociace pro elektronickou komerci (APEK) e-shopy.</span></div>
-          <div class="fact"><strong>50 000</strong><span>e-shopů je v&nbsp;Česku, zhruba stejně jako v&nbsp;roce 2021.</span></div>
+          <div class="fact"><strong>50 000</strong><span>e-shopů je v&nbsp;Česku, zhruba stejně jako v&nbsp;roce 2021.</span><small class="fact-note">Kolik z&nbsp;nich jsou sexshopy? Katalog Firmy.cz jich eviduje 172, přesnější počet jsme nenašli.</small></div>
           <div class="fact"><strong>+14 %</strong><span>vzrostly v&nbsp;roce 2025 tržby stovky největších e-shopů. Celý trh vyrostl o&nbsp;6 %.</span></div>
           <div class="fact"><strong>9 z&nbsp;10</strong><span>e-shopů mělo obrat do&nbsp;jednoho milionu korun ročně (APEK, údaj z&nbsp;roku 2022).</span></div>
         </div>
@@ -537,7 +540,7 @@
           <li><strong>Zákazníky si musíte koupit.</strong> E-shop s&nbsp;oblečením Bastard.cz podle svého zakladatele platí v&nbsp;reklamě na&nbsp;sociálních sítích 215 Kč za jednu objednávku, při průměrném nákupu kolem 600 Kč. Je to jeden příklad, ne průměr trhu.</li>
         </ul>
         <p>Platforma Upgates uvádí, že první rok přežijí asi dvě třetiny nových e-shopů. Nezávislá data o&nbsp;tom, kolik malých e-shopů vydělává a&nbsp;kolik jich skončí, jsme nenašli.</p>
-        <p class="src">Zdroje: <a href="https://www.ceskenoviny.cz/zpravy/2772060" rel="noopener">ČTK, APEK a&nbsp;Heureka</a> (leden 2026), <a href="https://www.lupa.cz/aktuality/cechum-rostou-mzdy-a-vice-utraci-na-internetu-obchodnici-za-pul-roku-protocili-92-miliard/" rel="noopener">Lupa.cz</a> (srpen 2026), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">ČSÚ, Využívání ICT v&nbsp;domácnostech</a> (2026), <a href="https://cc.cz/mensi-jsou-z-trhu-vytlacovani-navic-sili-i-zahranicni-konkurence-co-se-deje-v-ceske-e-commerce/" rel="noopener">CzechCrunch</a> a <a href="https://cc.cz/ecommerce-2026/" rel="noopener">žebříček CzechCrunche</a> (červen 2026), <a href="https://www.ceskenoviny.cz/zpravy/2209625" rel="noopener">ČTK</a> (květen 2022), <a href="https://itoday.cz/vetsi-hrozbou-nez-temu-je-tenka-marze-rada-e-shopu-ani-nevi-zda-je-v-zisku/" rel="noopener">iToday</a> (únor 2026), <a href="https://lupa.cz/clanky/zaplatili-jsme-zmenu-tak-jsme-prezili-ceska-e-commerce-dal-bojuje-s-temu-a-dalsimi-platformami/" rel="noopener">Lupa.cz</a> (listopad 2026), <a href="https://zpravy.kurzy.cz/830376-prvni-rok-rozhoduje-dve-tretiny-e-shopu-preziji-zbytek-konci-kvuli-stale-stejnym-chybam/" rel="noopener">tisková zpráva Upgates</a> (září 2025).</p>
+        <p class="src">Zdroje: <a href="https://www.ceskenoviny.cz/zpravy/2772060" rel="noopener">ČTK, APEK a&nbsp;Heureka</a> (leden 2026), <a href="https://www.lupa.cz/aktuality/cechum-rostou-mzdy-a-vice-utraci-na-internetu-obchodnici-za-pul-roku-protocili-92-miliard/" rel="noopener">Lupa.cz</a> (srpen 2026), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">ČSÚ, Využívání ICT v&nbsp;domácnostech</a> (2026), <a href="https://cc.cz/mensi-jsou-z-trhu-vytlacovani-navic-sili-i-zahranicni-konkurence-co-se-deje-v-ceske-e-commerce/" rel="noopener">CzechCrunch</a> a <a href="https://cc.cz/ecommerce-2026/" rel="noopener">žebříček CzechCrunche</a> (červen 2026), <a href="https://www.ceskenoviny.cz/zpravy/2209625" rel="noopener">ČTK</a> (květen 2022), <a href="https://itoday.cz/vetsi-hrozbou-nez-temu-je-tenka-marze-rada-e-shopu-ani-nevi-zda-je-v-zisku/" rel="noopener">iToday</a> (únor 2026), <a href="https://lupa.cz/clanky/zaplatili-jsme-zmenu-tak-jsme-prezili-ceska-e-commerce-dal-bojuje-s-temu-a-dalsimi-platformami/" rel="noopener">Lupa.cz</a> (listopad 2026), <a href="https://zpravy.kurzy.cz/830376-prvni-rok-rozhoduje-dve-tretiny-e-shopu-preziji-zbytek-konci-kvuli-stale-stejnym-chybam/" rel="noopener">tisková zpráva Upgates</a> (září 2025), <a href="https://www.firmy.cz/Eroticke_firmy/On-line-prodej-erotickeho-zbozi" rel="noopener">katalog Firmy.cz</a> (prosinec 2026).</p>
       </section>
 
       <section class="chapter" id="zakaznik" aria-labelledby="h-zakaznik">
