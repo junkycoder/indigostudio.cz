@@ -362,7 +362,7 @@
   .tip:hover, .tip:focus { color: var(--fg-muted); }
   .tip-text {
     position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 10;
-    translate: -50% 4px;
+    translate: calc(-50% + var(--tip-dx, 0px)) 4px;
     width: max-content; max-width: min(260px, 80vw);
     padding: 0.55rem 0.75rem;
     background: var(--surface); color: var(--fg-muted);
@@ -371,7 +371,7 @@
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.15s var(--ease), translate 0.15s var(--ease), visibility 0.15s;
   }
-  .tip:hover .tip-text, .tip:focus .tip-text { opacity: 1; visibility: visible; translate: -50% 0; }
+  .tip:hover .tip-text, .tip:focus .tip-text { opacity: 1; visibility: visible; translate: calc(-50% + var(--tip-dx, 0px)) 0; }
 
   /* ---- Karty (sdílený vzhled) ---- */
   .panel {
@@ -1144,6 +1144,31 @@
     block.addEventListener("focusout", function () { setTimeout(sync, 0); });
     list.hidden = true;
     answer.hidden = true;
+  })();
+
+  // Bublina s nápovědou je vycentrovaná nad slovem; u slova blízko okraje by přetekla mimo obrazovku
+  // (na telefonu doprava), proto ji posuneme dovnitř. Bez skriptu zůstane vycentrovaná.
+  (function () {
+    var tips = document.querySelectorAll(".tip-text");
+    if (!tips.length) return;
+    function fit() {
+      var vw = document.documentElement.clientWidth, pad = 8;
+      tips.forEach(function (t) {
+        // měřit bez animace posunu, jinak by se četla předchozí poloha
+        t.style.transition = "none";
+        t.style.setProperty("--tip-dx", "0px");
+        var r = t.getBoundingClientRect(), dx = 0;
+        if (r.right > vw - pad) dx = vw - pad - r.right;
+        if (r.left + dx < pad) dx = pad - r.left;
+        t.style.setProperty("--tip-dx", Math.round(dx) + "px");
+        t.getBoundingClientRect();
+        t.style.transition = "";
+      });
+    }
+    fit();
+    addEventListener("resize", fit);
+    addEventListener("load", fit);
+    if (document.fonts) document.fonts.ready.then(fit);
   })();
 </script>
 </body>
