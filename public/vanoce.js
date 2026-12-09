@@ -443,6 +443,8 @@
     var tag = document.createElement("span");
     tag.className = "xmas-radio";
     tag.setAttribute("aria-hidden", "true");
+    // reklama na rádio nepatří do úryvků ve vyhledávání ani do AI odpovědí
+    tag.setAttribute("data-nosnippet", "");
     tag.innerHTML = '<span class="xr-tag"><span class="xr-live"><i></i>' + t.live + "</span>" +
       '<b class="xr-name">' + t.name + '</b><span class="xr-sub">' + t.sub + "</span>" +
       '<span class="xr-now" hidden></span><span class="xr-url">radio.indigostudio.cz</span></span>';

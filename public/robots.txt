@@ -1,6 +1,5 @@
-User-agent: *
-Allow: /
-
+# Pravidla pro roboty (User-agent: *, AI crawlery) přidává před tento soubor Cloudflare
+# (Managed robots.txt). Tady jsou jen mapy webu, aby nevznikla druhá skupina User-agent: *.
 Sitemap: https://indigostudio.cz/sitemap.xml
 Sitemap: https://nastroje.indigostudio.cz/sitemap.xml
 Sitemap: https://ceska-republika.indigostudio.cz/sitemap.xml

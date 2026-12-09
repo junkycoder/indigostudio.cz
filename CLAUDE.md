@@ -88,7 +88,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   odkazem z e-mailu na info@ (Resend); odpověď studia píše `@indg.cz`. Počítadlo = unikátní návštěvníci
   za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),
   sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
-  jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek.
+  jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek. Okno (na úvodu celá
+  sekce) má `data-nosnippet`, stejně jako visačka rádia ve vanoce.js: vzkazy a reklama nepatří do úryvků Googlu.
 - Palce nahoru/dolů pod všemi články (průvodce, mrtvý internet, platby, PRD, doprava): prázdný
   `<div class="palce no-print" data-palce="<česká adresa bez />">` před sekcí `.closing` + `<script src="/palce.js" defer>`,
   stejné ve všech jazycích (výsledek je společný). Výsledek začíná na 42 (přání zadavatele). Logika `src/palce.js`
@@ -111,7 +112,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   (`validThrough` hlídat). Odkaz „Kariéra“ v patičce všech stránek.
 - Menu „Naše služby" = panel ve dvou sloupcích (`<details class="nav-group mega">`), v každé
   stránce zvlášť mezi komentáři `MENU-SLUZBY:START/END`; liší se jen `aria-current="page"`
-  u aktuální položky. Změna menu = stejná úprava ve všech stránkách daného jazyka.
+  u aktuální položky. Nadpisy sloupců jsou `<p class="mega-h">`, ne `<h3>` (osnova stránky má začínat H1),
+  sloupec je `role="group"` s `aria-labelledby`. Změna menu = stejná úprava ve všech stránkách daného jazyka.
 - `public/print.css` — tisk (Ctrl/Cmd+P) každé stránky: obsah aktuální stránky jako dokument A4, vždy světle
   (přebije barevné proměnné i tmavé logo) a úsporně: plochy barev se netisknou (kromě vzorníku a tmavých
   dlaždic na /media), Poptávka na úvodu je místo tlačítek kontakt textem; hlavička s kontaktem, patička

@@ -48,7 +48,11 @@
   "url": "https://indigostudio.cz",
   "logo": "https://indigostudio.cz/logo.png",
   "image": "https://indigostudio.cz/og-vi.png",
-  "sameAs": ["https://github.com/IndigoStudioCZ"],
+  "sameAs": [
+    "https://github.com/IndigoStudioCZ",
+    "https://www.firmy.cz/detail/14101193-indigo-studio-praha-hostivar.html",
+    "https://or.justice.cz/ias/ui/rejstrik-firma.vysledky?subjektId=1154017&typ=PLATNY"
+  ],
   "email": "info@indigostudio.cz",
   "telephone": "+420777407690",
   "description": "Studio phần mềm. Từ công cụ nội bộ đến sản phẩm dành cho công chúng.",
@@ -259,7 +263,7 @@
     background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
   }
   .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
-  .mega-col h3 { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
   .mega-link {
     display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
     padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
@@ -539,8 +543,8 @@
         <summary class="nav-link">Dịch vụ</summary>
         <div class="mega-panel">
           <div class="mega-cols">
-            <div class="mega-col">
-              <h3>Phát triển</h3>
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Phát triển</p>
               <a class="mega-link" href="/vi/services#custom">
                 <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
                 <span class="t">Phần mềm theo yêu cầu</span>
@@ -557,8 +561,8 @@
                 <span class="d">Từ nhà cung cấp trước, đánh giá miễn phí</span>
               </a>
             </div>
-            <div class="mega-col">
-              <h3>Vận hành và hỗ trợ</h3>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Vận hành và hỗ trợ</p>
               <a class="mega-link" href="/vi/hosting">
                 <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
                 <span class="t">Hosting và vận hành</span>
@@ -681,7 +685,7 @@
             <span class="role">Câu hỏi chung và sửa lỗi</span>
             <a class="email" href="mailto:info@indigostudio.cz">info@indigostudio.cz</a>
             <a class="phone" href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>
-            <span class="databox"><abbr title="Hộp dữ liệu (hộp thư điện tử chính phủ Séc)">fi4uxhj</abbr></span>
+            <span class="databox"><abbr title="Hộp thư điện tử chính phủ Séc">Hộp&nbsp;dữ&nbsp;liệu</abbr>&nbsp;fi4uxhj</span>
           </span>
         </div>
         <a class="vcf" href="/team/info.vcf" download="Indigo Studio – Office.vcf" aria-label="Lưu liên hệ Văn phòng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Lưu liên hệ</a>
@@ -799,7 +803,7 @@
       </div>
     </div>
   </div>
-  <div class="container section no-print">
+  <div class="container section no-print" data-nosnippet>
     <h2 class="section-label" id="kniha">Sổ lưu bút</h2>
     <!-- Kniha návštěv jako chat (IRC, XChat). Log, lidi a počítadlo vkládá Worker (src/kniha.js) do prvků
          s data-kniha; bez databáze zůstane tato záloha. Styly /kniha.css, odeslání a emoji /kniha.js. -->
@@ -848,7 +852,7 @@
   <div class="container">
     <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
     <p class="company">
-      <strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<span class="sep">·</span><wbr><abbr title="Hộp dữ liệu (hộp thư điện tử chính phủ Séc)">fi4uxhj</abbr><br>
+      <strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<span class="sep">·</span><wbr><abbr title="Hộp thư điện tử chính phủ Séc">Hộp&nbsp;dữ&nbsp;liệu</abbr>&nbsp;fi4uxhj<br>
       Chudenická 1059/30, Hostivař, 102 00 Praha, Cộng hòa Séc<br>
       Số tài khoản 2802169026/2010 (Fio)<span class="sep">·</span>D‑U‑N‑S® 986792603
     </p>
