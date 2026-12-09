@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Starting an online store: your own shop, marketplaces and legal duties | Indigo Studio</title>
+<meta name="description" content="Does selling online pay off for you? How customers choose, what your own online store and marketplaces cost, how people find you, what the law requires and what changes in 2027. As of December 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/en/ecommerce">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/eshop">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/ecommerce">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/ecommerce">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/eshop">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Starting an online store">
+<meta property="og:description" content="Your own store, a marketplace, or both. What it costs, what the law requires and what changes in 2027.">
+<meta property="og:url" content="https://indigostudio.cz/en/ecommerce">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Starting an online store">
+<meta name="twitter:description" content="Your own store, a marketplace, or both. What it costs, what the law requires and what changes in 2027.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indigostudio.cz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Starting an online store", "item": "https://indigostudio.cz/en/ecommerce" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Starting an online store",
+      "description": "Does selling online pay off for you? How customers choose, what your own online store and marketplaces cost, how people find you, what the law requires and what changes in 2027. As of December 2026.",
+      "inLanguage": "en",
+      "url": "https://indigostudio.cz/en/ecommerce",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Online store", "E-commerce", "Marketplace", "Shoptet", "Allegro", "Heureka", "Consumer protection", "Withdrawal button", "EET"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/en/" aria-label="Indigo Studio s. r. o. — home">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Our services</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Development</p>
+              <a class="mega-link" href="/en/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Custom software</span>
+                <span class="d">Web and mobile apps, internal systems</span>
+              </a>
+              <a class="mega-link" href="/en/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrations and automation</span>
+                <span class="d">Connected systems, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/en/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Development takeover</span>
+                <span class="d">From your previous supplier, with a free review</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Operations and growth</p>
+              <a class="mega-link" href="/en/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting and operations</span>
+                <span class="d">Website, domain, business email, maintenance</span>
+              </a>
+              <a class="mega-link" href="/en/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Websites for local businesses</span>
+                <span class="d">We look after it, you email us the changes</span>
+              </a>
+              <a class="mega-link" href="/en/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Training and consulting</span>
+                <span class="d">Claude Code and Codex, workshops for companies</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>We reply within a few hours.</span>
+            <a href="/en/services">All services on one page →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Articles</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/en/guide">Internet guide</a>
+          <a class="nav-menu-link" href="/en/dead-internet">Dead internet</a>
+          <a class="nav-menu-link" href="/en/payments">Accepting payments</a>
+          <a class="nav-menu-link" href="/en/prd">What is a PRD?</a>
+          <a class="nav-menu-link" href="/en/shipping">Shipping to customers</a>
+          <a class="nav-menu-link" href="/en/choosing-ai">Which AI for your business</a>
+          <a class="nav-menu-link" href="/en/ecommerce" aria-current="page">Starting an online store</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/en/projects">
+        Projects<span class="nav-more"> and references</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Language: </span>English
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/eshop" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/ecommerce" hreflang="en" lang="en" aria-current="true">English</a>
+        <a class="nav-menu-link" href="/vi/ecommerce" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">Starting an online store</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Article · December 9, 2026</p>
+      <h1>Starting an online store</h1>
+      <p class="lead">Almost any business can sell online today. Setting up an online store is cheap: a ready-made platform costs a few hundred crowns a month. What is expensive is bringing customers in and holding your own next to big stores and marketplaces. We cover when an online store pays off, how customers choose, what your own store and selling on marketplaces cost, what the law requires and what changes in 2027.</p>
+      <p class="byline">Daniel Hromada, Indigo Studio · 15-minute read</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#vyplati-se"><span class="n">1</span>Does selling online pay off for you?</a></li>
+        <li><a href="#zakaznik"><span class="n">2</span>How customers choose</a></li>
+        <li><a href="#cesty"><span class="n">3</span>Your own store, a marketplace, or both</a></li>
+        <li><a href="#cena"><span class="n">4</span>What your own store costs</a></li>
+        <li><a href="#trziste"><span class="n">5</span>Marketplaces and social media</a></li>
+        <li><a href="#marketing"><span class="n">6</span>How customers find you</a></li>
+        <li><a href="#platby-doprava"><span class="n">7</span>Payments and shipping in brief</a></li>
+        <li><a href="#povinnosti"><span class="n">8</span>What the law requires</a></li>
+        <li><a href="#novinky"><span class="n">9</span>What changes in 2027</a></li>
+        <li><a href="#slovnicek"><span class="n">10</span>Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <section class="chapter" id="vyplati-se" aria-labelledby="h-vyplati-se">
+        <p class="num">01</p>
+        <h2 id="h-vyplati-se">Does selling online pay off for you?</h2>
+        <p>Czechs shop online a lot. The market is growing, but slowly, and the money is flowing to the biggest stores. A small online store will not win on price. It can win with what the big ones lack.</p>
+        <div class="facts">
+          <div class="fact"><strong>CZK 206 bn</strong><span>is what Czechs spent in online stores in 2025, 6% more than the year before. In the first half of 2026, sales grew by another 5.3%.</span></div>
+          <div class="fact"><strong>79%</strong><span>of people aged 16 and over bought something online in the past 12 months. Among 25 to 34-year-olds it is 96.2%.</span></div>
+          <div class="fact"><strong>15%</strong><span>of retail goes through online stores, according to an estimate by the Czech e-commerce association APEK.</span></div>
+          <div class="fact"><strong>50,000</strong><span>online stores operate in the Czech Republic, roughly as many as in 2021.</span></div>
+          <div class="fact"><strong>+14%</strong><span>was the 2025 sales growth of the 100 largest online stores. The market as a whole grew 6%.</span></div>
+          <div class="fact"><strong>9 in 10</strong><span>online stores had annual sales under one million crowns (APEK, 2022 figure).</span></div>
+        </div>
+        <p>According to an estimate by CzechCrunch, Alza made CZK 51 billion in online sales in 2025, roughly a quarter of the whole market. Mall, CZC and Okay have closed their own online stores.</p>
+        <ul class="list">
+          <li><strong>An online store makes sense</strong> when you sell your own products or a narrow range you know well, or when you already have regular customers in a physical shop.</li>
+          <li><strong>Probably not</strong> when you sell the same things as big stores and marketplaces, only at a higher price. According to the Upgates platform, stores selling unbranded goods that are easy to replace are the most at risk.</li>
+          <li><strong>You have to buy your customers.</strong> According to its founder, the clothing store Bastard.cz pays CZK 215 in social media advertising for each order, with an average purchase of around CZK 600. This is one example, not a market average.</li>
+        </ul>
+        <p>The Upgates platform says about two thirds of new online stores survive their first year. We did not find independent data on how many small online stores make a profit and how many close.</p>
+        <p class="src">Sources: <a href="https://www.ceskenoviny.cz/zpravy/2772060" rel="noopener">ČTK, APEK and Heureka</a> (January 2026), <a href="https://www.lupa.cz/aktuality/cechum-rostou-mzdy-a-vice-utraci-na-internetu-obchodnici-za-pul-roku-protocili-92-miliard/" rel="noopener">Lupa.cz</a> (August 2026), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">Czech Statistical Office, ICT use in households</a> (2026), <a href="https://cc.cz/mensi-jsou-z-trhu-vytlacovani-navic-sili-i-zahranicni-konkurence-co-se-deje-v-ceske-e-commerce/" rel="noopener">CzechCrunch</a> and <a href="https://cc.cz/ecommerce-2026/" rel="noopener">CzechCrunch ranking</a> (June 2026), <a href="https://www.ceskenoviny.cz/zpravy/2209625" rel="noopener">ČTK</a> (May 2022), <a href="https://itoday.cz/vetsi-hrozbou-nez-temu-je-tenka-marze-rada-e-shopu-ani-nevi-zda-je-v-zisku/" rel="noopener">iToday</a> (February 2026), <a href="https://lupa.cz/clanky/zaplatili-jsme-zmenu-tak-jsme-prezili-ceska-e-commerce-dal-bojuje-s-temu-a-dalsimi-platformami/" rel="noopener">Lupa.cz</a> (November 2026), <a href="https://zpravy.kurzy.cz/830376-prvni-rok-rozhoduje-dve-tretiny-e-shopu-preziji-zbytek-konci-kvuli-stale-stejnym-chybam/" rel="noopener">Upgates press release</a> (September 2025).</p>
+      </section>
+
+      <section class="chapter" id="zakaznik" aria-labelledby="h-zakaznik">
+        <p class="num">02</p>
+        <h2 id="h-zakaznik">How customers choose</h2>
+        <p>The lowest price is not the first thing Czechs look at when choosing an online store. In the APEK E-commerce Study 2026 survey of 1,504 people, information and certainty come first:</p>
+        <ul class="list">
+          <li><strong>87%</strong> want a good description of the product's features,</li>
+          <li><strong>84%</strong> a clear website,</li>
+          <li><strong>83%</strong> certainty that the item really is in stock,</li>
+          <li><strong>83%</strong> clear delivery information and the option to collect the parcel from a parcel locker,</li>
+          <li><strong>80%</strong> the lowest price on the market, and 77% free shipping.</li>
+        </ul>
+        <p>What disappoints customers is measured by the Czech Statistical Office. In 2025, 31.2% of people who shopped online experienced late delivery. 19.5% had a technical problem while ordering, 16.2% received damaged or wrong goods and 11.4% found the information on warranty and complaints unclear.</p>
+        <p>Trust is scarce. In 2025, about 400 stores were added to the list of risky online stores kept by the Czech Trade Inspection Authority (ČOI), the most in ten years. Most of them are anonymous stores with no known operator. A real name, company ID number, address and a phone number that a person answers are therefore an advantage that costs nothing.</p>
+        <p>New habits arrive more slowly than the headlines suggest. Half of Czech online shoppers have already used artificial intelligence to choose products, most often to compare products (23%) and to choose specific product parameters (22%). For the purchase itself, people are not yet using AI on a large scale.</p>
+        <div class="tip">
+          <strong>What this means for you</strong>
+          <p>A detailed and truthful description, stock levels that match reality, a clear shipping price and a contact to a real person. None of this costs money, only time. This is exactly where a small store can get ahead of a big one.</p>
+        </div>
+        <p class="src">Sources: <a href="https://feedit.cz/2026/09/24/pruzkum-apek-uvadi-trendy-na-pravou-miru-jak-cesi-ve-skutecnosti-pri-online-nakupech-nereaguji-na-ai-influencery-a-dodani-do-boxu/" rel="noopener">APEK E-commerce Study 2026</a> (September 2026), <a href="https://csu.gov.cz/docs/107516/e886286f-044f-4fcd-a023-776456d77e9d/2025_nakupy_online.pdf" rel="noopener">Czech Statistical Office, online shopping</a> (2025), <a href="https://coi.gov.cz/wp-content/uploads/2026/04/COI_Vyrocni_zprava_2025.pdf" rel="noopener">ČOI annual report</a> (2025).</p>
+      </section>
+
+      <section class="chapter" id="cesty" aria-labelledby="h-cesty">
+        <p class="num">03</p>
+        <h2 id="h-cesty">Your own store, a marketplace, or both</h2>
+        <p>Selling online does not have to mean running your own online store. A small business has four routes and does not have to start with the most expensive one.</p>
+        <ol class="parts">
+          <li><h3>A website with reservations and in-store pickup</h3><p>Customers find the item on your website, pay for it or reserve it, and pick it up in your shop. This suits a shop with regular local customers. You do not have to deal with packing or carriers.</p></li>
+          <li><h3>Your own online store</h3><p>The customers, their contacts and the brand belong to you, and you set the rules. But you have to bring visitors in yourself, and that costs money.</p></li>
+          <li><h3>A marketplace</h3><p>Allegro, Kaufland and others have customers who would not find you otherwise. You pay a commission on every sale, and the customer remains mainly the marketplace's customer.</p></li>
+          <li><h3>A combination</h3><p>Your own online store as the base, one marketplace for extra reach and a physical shop for pickup and advice.</p></li>
+        </ol>
+        <p>Running an online store next to a physical shop is common in the Czech Republic. According to 2022 data from BizMachine, 61% of Czech online stores have at least one physical location. According to a 2025 survey by Seyfor, a supplier of business software (430 online stores in the Czech Republic and Slovakia), 86% of online stores offer in-store pickup.</p>
+        <p class="src">Sources: <a href="https://www.lupa.cz/clanky/e-shopu-je-v-cesku-vic-nez-se-rika-vetsina-ma-obrat-do-20-milionu-a-petina-neni-na-srovnavacich/" rel="noopener">Lupa.cz, BizMachine data</a> (March 2023), <a href="https://zpravy.kurzy.cz/841168-ceske-a-slovenske-e-shopy-se-priblizuji-zakaznikum-55--z-nich-ma-kamennou-prodejnu-rada-sluzeb/" rel="noopener">Seyfor press release</a> (December 2025).</p>
+      </section>
+
+      <section class="chapter" id="cena" aria-labelledby="h-cena">
+        <p class="num">04</p>
+        <h2 id="h-cena">What your own store costs</h2>
+        <p>For a small business, the fastest option is a hosted online store: a ready-made platform where you pick a design, upload your products and pay monthly. The provider takes care of the technology, security and updates.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Platform</th><th scope="col">Free</th><th scope="col">Cheapest paid plan</th><th scope="col">Free trial</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Shoptet</th><td>up to 10 products</td><td>CZK 440 a month, up to 100 products</td><td>30 days</td></tr>
+              <tr><th scope="row">Upgates</th><td>no</td><td>CZK 450 a month, up to 100 products</td><td>30 days</td></tr>
+              <tr><th scope="row">Eshop-rychle</th><td>up to 10 products</td><td>CZK 390 a month, up to 100 products</td><td>15 days</td></tr>
+              <tr><th scope="row">Shopify</th><td>no</td><td>CZK 670 a month, CZK 499 when paid yearly</td><td>3 days, then 3 months for CZK 25</td></tr>
+              <tr><th scope="row">WooCommerce</th><td>WordPress add-on</td><td>hosting, design and extensions paid separately</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Free plans are good for trying things out, not for running a business. WooCommerce is free only at first glance: you handle hosting, backups and security yourself. On top of the monthly fee come card payment fees, roughly 1 to 2% of each payment, with some gateways adding a few crowns. Be careful with Shopify: if you connect a Czech payment gateway (GoPay, Comgate) instead of Shopify's own, you pay an extra 2% of sales on the cheapest plan. Gateway fees are compared in our article <a href="/en/payments#cena">How to accept payments</a>.</p>
+        <p>A custom-built store pays off only when a ready-made platform is no longer enough: because of order volume, a warehouse integration or an unusual way of selling. We did not find a current independent overview of prices. A 2020 comparison by Money.cz put a ready-made platform set up by an agency at CZK 25,000 and up, and a custom solution at CZK 250,000 and up with 6 to 12 months of work.</p>
+        <h3 class="sub">What to prepare</h3>
+        <ul class="list">
+          <li><strong>A trade license.</strong> Selling goods is an unregulated trade (živnost) in the field of wholesale and retail.</li>
+          <li><strong>A catalog.</strong> Names, prices, detailed descriptions and your own photos. For branded goods, the EAN barcode number: Google requires it for some products, Alza Trade for every product.</li>
+          <li><strong>Terms and conditions</strong> and the required customer information (chapter 8).</li>
+          <li><strong>Payments and shipping</strong> (chapter 7).</li>
+        </ul>
+        <p class="src">Sources: price lists of <a href="https://www.shoptet.cz/cenik/" rel="noopener">Shoptet</a>, <a href="https://www.upgates.cz/cenik" rel="noopener">Upgates</a>, <a href="https://www.eshop-rychle.cz/cenik/" rel="noopener">Eshop-rychle</a> and <a href="https://www.shopify.com/cz/pricing" rel="noopener">Shopify</a> (December 9, 2026, prices excluding VAT; the Shopify price list does not state VAT), <a href="https://apps.shopify.com/gopay-payments?locale=cs" rel="noopener">GoPay for Shopify</a>, <a href="https://www.webglobe.com/knowledge-base/co-je-woocommerce" rel="noopener">Webglobe</a>, <a href="https://money.cz/e-commerce/porovnani-e-shopovych-reseni" rel="noopener">Money.cz</a> (2020), <a href="https://www.zakonyprolidi.cz/cs/1991-455" rel="noopener">Trade Licensing Act</a>, <a href="https://support.google.com/merchants/answer/9199328?hl=cs" rel="noopener">Google Merchant Center</a>, <a href="https://trade.alza.cz/en/prodej-zbozi" rel="noopener">Alza Trade</a>.</p>
+      </section>
+
+      <section class="chapter" id="trziste" aria-labelledby="h-trziste">
+        <p class="num">05</p>
+        <h2 id="h-trziste">Marketplaces and social media</h2>
+        <p>A marketplace is a big store in which you sell under your own name alongside thousands of other sellers. You pay a commission on every sale, and on some of them a monthly fee as well. In March 2025, Mall moved to the Allegro marketplace.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Marketplace</th><th scope="col">Fees in December 2026</th><th scope="col">What to watch out for</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Allegro</th><td>commission of 2.5 to 17% excluding VAT, by category</td><td>Promotions for new sellers change during the year. Check the current terms before you sign up.</td></tr>
+              <tr><th scope="row">Kaufland</th><td>CZK 990 or 1,500 a month, commission of 7 to 16% of the price including VAT and shipping</td><td>The monthly fee pays off only with a steady number of orders. One registration also covers other countries, such as Germany, Slovakia, Poland and Austria.</td></tr>
+              <tr><th scope="row">Heureka Marketplace</th><td>commission of 2 to 15%, by category</td><td>It requires paid advertising on the Heureka price comparison site and the Ověřeno zákazníky (Verified by Customers) certificate. It works alongside your own store, not instead of it.</td></tr>
+              <tr><th scope="row">Alza Trade</th><td>no monthly fees, commission by category</td><td>Alza pays for delivery. But the customer buys “from Alza” and files complaints with Alza.</td></tr>
+              <tr><th scope="row">Amazon</th><td>EUR 39 a month excluding VAT or EUR 0.99 per item sold, commission mostly 8 to 15%</td><td>It has no Czech store. Useful for selling to Germany, Poland and other countries.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Where a business in the Czech Republic cannot sell yet:</p>
+        <ul class="list">
+          <li><strong>Vinted</strong> offers business accounts (Vinted Pro), but not in the Czech Republic. It prohibits businesses from selling through ordinary accounts.</li>
+          <li><strong>Facebook and Instagram</strong> do not offer in-app checkout in the European Union; customers always pay on the seller's website. They work as advertising that leads to your store.</li>
+          <li><strong>TikTok Shop</strong> does not list the Czech Republic in its official list of countries from May 2026.</li>
+        </ul>
+        <p>On a marketplace, the operator holds the payment, shipping, ratings and often the communication with the customer. You get the order. The marketplace can change fees and rules on its own. That is why it works as a complement to your own store, while relying on it alone is risky.</p>
+        <p>You cannot join the big marketplaces anonymously: under the EU Digital Services Act, they must verify every trader. Under the DAC7 rules, they report sellers with at least 30 sales or more than EUR 2,000 in sales a year to the tax authority.</p>
+        <p class="src">Sources: <a href="https://www.mediaguru.cz/clanky/2025/02/mall-ke-konci-brezna-skonci-presouva-se-na-allegro/" rel="noopener">MediaGuru</a> (February 2025), <a href="https://help.allegro.com/fees/cs?marketplaceId=allegro-cz" rel="noopener">Allegro fees</a>, <a href="https://www.kauflandglobalmarketplace.com/en/conditions/" rel="noopener">Kaufland Global Marketplace</a>, <a href="https://sluzby.heureka.cz/napoveda/kosik-provize/" rel="noopener">Heureka commissions</a>, <a href="https://heureka.group/cs/pro-eshopy/marketplace" rel="noopener">Heureka Marketplace</a>, <a href="https://trade.alza.cz/en/prodej-zbozi" rel="noopener">Alza Trade</a>, <a href="https://sell.amazon.de/preisgestaltung" rel="noopener">Amazon</a> (all as of December 9, 2026), <a href="https://www.vinted.com/help/918" rel="noopener">Vinted</a> and <a href="https://www.vinted.cz/terms_and_conditions" rel="noopener">its terms</a>, <a href="https://nemo-europe.com/ecommerce/shopify-meta-muse-europe-direct-checkout/" rel="noopener">Nemo Europe</a> (October 2026), <a href="https://newsroom.tiktok.com/tiktok-shop-expands-across-europe?lang=en-150" rel="noopener">TikTok</a> (May 2026), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32022R2065" rel="noopener">Digital Services Act, Art. 30</a>, <a href="https://financnisprava.gov.cz/assets/cs/prilohy/ms-prime-dane/89954-22-FAQs_DAC7.pdf" rel="noopener">Czech Financial Administration, DAC7 FAQ</a>.</p>
+      </section>
+
+      <section class="chapter" id="marketing" aria-labelledby="h-marketing">
+        <p class="num">06</p>
+        <h2 id="h-marketing">How customers find you</h2>
+        <p>Nobody finds a newly launched online store on their own. Software is the smallest item in the budget; bringing people in costs more. The Upgates platform advises budgeting for marketing “at least in the high thousands of crowns a month.”</p>
+        <ul class="list">
+          <li><strong>Google for free.</strong> Through Google Merchant Center, your products can appear free of charge in Search, Images, Maps and on YouTube. Visibility is not guaranteed, though.</li>
+          <li><strong>Zboží.cz.</strong> The price comparison site run by Seznam (a Czech search engine) has no free listings. You pay for every click to your store; the price is set by an auction with a minimum based on category and product price.</li>
+          <li><strong>Heureka.</strong> The largest Czech price comparison site also charges per click, by category and product price. Verified reviews in the Ověřeno zákazníky program are free up to 15 reviews a month. The higher plan costs CZK 499 a month and comes back as advertising credit on Heureka.</li>
+          <li><strong>Paid advertising</strong> in search and on social media is getting more expensive. According to a comparison by Channable, the cost per click of Google shopping ads in Europe rose 15% between June 2025 and June 2026.</li>
+          <li><strong>Email to your own customers</strong> is the cheapest advertising. Without consent, you may only write to people who have bought from you, and only about similar products. Every message must let them unsubscribe.</li>
+        </ul>
+        <div class="tip">
+          <strong>An example from practice</strong>
+          <p>The textile company Kvalitex from Písek saw its sales fall from CZK 16.9 million in 2023 to CZK 11.7 million in 2025. The company blames mainly Temu. In 2026 it spent CZK 500,000 on a new brand and online store and, from January to October 25, CZK 837,000 on advertising. Sales credited to the advertising platforms rose from CZK 2.51 million to CZK 4.22 million. Google and Meta can both count the same order, though, so this is an upper estimate. Advertising helped, but it is not cheap.</p>
+        </div>
+        <p>Shopping through artificial intelligence is only just starting in the Czech Republic. Seznam launched it on Zboží.cz on August 31, 2026, and by early December more than 4,000 online stores offered it. Preparing is simple: complete and accurate product data and up-to-date stock levels. That is also what people want.</p>
+        <p class="src">Sources: <a href="https://zpravy.kurzy.cz/830376-prvni-rok-rozhoduje-dve-tretiny-e-shopu-preziji-zbytek-konci-kvuli-stale-stejnym-chybam/" rel="noopener">Upgates press release</a> (September 2025), <a href="https://support.google.com/merchants/answer/9199328?hl=cs" rel="noopener">Google Merchant Center</a>, <a href="https://napoveda.sklik.cz/en/shopping-ads/basic-settings/price-list-and-auction-clicks/" rel="noopener">Sklik help</a>, <a href="https://sluzby.heureka.cz/napoveda/cenik/" rel="noopener">Heureka price list</a>, <a href="https://heureka.group/en/p/heureka-group-modifies-verified-by-customers-service-model" rel="noopener">Heureka Group</a> (August 2025), <a href="https://www.ecommercebridge.cz/reklama-na-googlu-zdrazuje-a-e-shopum-prinasi-nizsi-vynosy/" rel="noopener">Ecommerce Bridge</a> (July 2026), <a href="https://www.zakonyprolidi.cz/cs/2004-480" rel="noopener">Act on Certain Information Society Services, Section 7</a>, <a href="https://lupa.cz/clanky/zaplatili-jsme-zmenu-tak-jsme-prezili-ceska-e-commerce-dal-bojuje-s-temu-a-dalsimi-platformami/" rel="noopener">Lupa.cz</a> (November 2026), <a href="https://blog.seznam.cz/2026/08/seznam-cz-spousti-agentni-nakupovani-za-pomoci-ai/" rel="noopener">Seznam.cz blog</a> (August and <a href="https://blog.seznam.cz/2026/12/funkci-agentniho-nakupovani-na-seznam-cz-nabizi-uz-pres-4000-e-shopu-lide-s-jejim-vyuzitim-dokonci-objednavku-zhruba-dvakrat-casteji/" rel="noopener">December 2026</a>).</p>
+      </section>
+
+      <section class="chapter" id="platby-doprava" aria-labelledby="h-platby-doprava">
+        <p class="num">07</p>
+        <h2 id="h-platby-doprava">Payments and shipping in brief</h2>
+        <p>Checkout is where an online store loses customers most easily. According to a DHL eCommerce survey published by PPL, 84% of people leave the cart when they cannot choose the delivery they want, and 43% when their payment method is missing. 92% of people prefer to pay by card. In 2026, a parcel locker is the most frequent delivery method for 56.6% of people.</p>
+        <div class="tip">
+          <strong>A sensible minimum</strong>
+          <p>Card payments through a payment gateway, with Apple Pay, Google Pay and QR code bank transfer turned on. Zásilkovna (Packeta) to lockers and pickup points, plus one carrier for home delivery. Cash on delivery only as a paid option.</p>
+        </div>
+        <p>Both topics are covered in detail in our articles <a href="/en/payments">How to accept payments</a> (gateways, fees, checkout) and <a href="/en/shipping">How to ship goods to your customers</a> (carriers, prices, returns, shipping abroad).</p>
+        <p class="src">Sources: <a href="https://www.ppl.cz/en/w/delivery-sels-84-of-czechs-abandon-their-shopping-cart-if-they-cannot-choose-their-preferred-delivery-method" rel="noopener">PPL, DHL eCommerce data</a> (November 2025), <a href="https://data.apek.cz/" rel="noopener">APEK</a> (2026).</p>
+      </section>
+
+      <section class="chapter" id="povinnosti" aria-labelledby="h-povinnosti">
+        <p class="num">08</p>
+        <h2 id="h-povinnosti">What the law requires</h2>
+        <p>Most of an online store's legal duties are information that customers must be able to find on the website. A good platform and carefully written terms and conditions cover most of them.</p>
+        <ul class="list">
+          <li><strong>Who you are.</strong> Your name or company name, registered address, company ID number (IČO) and registry entry.</li>
+          <li><strong>Terms and conditions and information before ordering.</strong> The price including shipping, how to withdraw from the contract, how to file a complaint. Customers must also receive the contract and terms in text form, for example by email. The button that submits the order must say “order with obligation to pay” or something similar.</li>
+          <li><strong>14 days to withdraw</strong> without giving a reason, counted from receipt of the goods. You refund the money within 14 days, but not before you get the goods back or the customer proves they sent them. Exceptions include goods made to order, perishable goods and goods sealed for hygiene reasons once opened. If you do not inform the customer, the period is extended by a year.</li>
+          <li><strong>Complaints about defects.</strong> Customers can report a defect within two years of receipt, and you must resolve it within 30 days. A defect that appears within the first year is presumed to have existed at receipt.</li>
+          <li><strong>Out-of-court dispute resolution.</strong> Information that customers can turn to the Czech Trade Inspection Authority (ČOI).</li>
+          <li><strong>Cookies.</strong> Analytics and advertising cookies only with prior consent.</li>
+          <li><strong>Discounts.</strong> For discounted goods, you state the lowest price in the 30 days before the discount.</li>
+          <li><strong>Reviews.</strong> You must say whether and how you verify that reviews come from real customers. Fake reviews are prohibited.</li>
+          <li><strong>Product safety.</strong> For every listing, the manufacturer (for a manufacturer outside the EU, the responsible person in the EU), product identification details and warnings in Czech.</li>
+          <li><strong>Accessibility.</strong> The Czech accessibility act also covers online stores. Microenterprises with fewer than 10 employees and turnover or balance sheet total of up to EUR 2 million are exempt from the requirements for services. The exemption does not apply to products for which the act sets its own requirements.</li>
+          <li><strong>VAT.</strong> You become a VAT payer once your turnover exceeds CZK 2,000,000 in a calendar year (from January 1 of the following year), or immediately once it exceeds CZK 2,536,500. If you sell to consumers in other EU countries for more than EUR 10,000 a year, you pay the VAT of the customer's country. You can pay it at the Czech tax office through the One Stop Shop (OSS).</li>
+          <li><strong>Packaging.</strong> A business that puts no more than 300 kg of packaging on the market a year and has turnover of up to CZK 25 million does not have to join the EKO-KOM packaging scheme. It must be able to prove this, though.</li>
+        </ul>
+        <p>In 2025, the Czech Trade Inspection Authority checked 751 online stores and found violations in 85% of them. Most often, information on complaints was missing (363 cases), as were the withdrawal terms with the model form (240). It mainly checks where it already has suspicions, however, so the figures do not show the whole market.</p>
+        <div class="tip">
+          <strong>Most mistakes are missing sentences</strong>
+          <p>The most common violations are not fraud but sentences missing from the website. Go through your website against this list once a year. Alcohol, food, medicines and other special goods have additional rules; consult an expert there.</p>
+        </div>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2012-89" rel="noopener">Civil Code</a> (Sections 435, 1820–1837, 2161, 2165), <a href="https://www.zakonyprolidi.cz/cs/1992-634" rel="noopener">Consumer Protection Act</a> (Sections 5a, 12a, 14, 19), <a href="https://uoou.gov.cz/media/seminare-uoou/prezentace/2024-06-12-p04-praxe-uoou-v-oblasti-cookies.pdf" rel="noopener">Czech Data Protection Office, cookies</a> (2024), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32023R0988" rel="noopener">GPSR regulation, Art. 19</a>, <a href="https://dostupnyadvokat.cz/blog/gpsr" rel="noopener">Dostupný advokát</a>, <a href="https://www.zakonyprolidi.cz/cs/2023-424" rel="noopener">Accessibility Act</a>, <a href="https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/11977_25_Informace_ke_zmenam_v_platcovstv2025.pdf" rel="noopener">Czech Financial Administration, VAT registration</a> (2025), <a href="https://financnisprava.gov.cz/cs/mezinarodni-spoluprace/mezinarodni-spoluprace-a-dph/one-stop-shop-oss" rel="noopener">Czech Financial Administration, OSS</a>, <a href="https://www.fakturoid.cz/almanach/dane/dph-oss-zvlastni-rezim-jednoho-spravniho-mista" rel="noopener">Fakturoid, OSS threshold</a>, <a href="https://www.zakonyprolidi.cz/cs/2001-477" rel="noopener">Packaging Act, Section 15a</a>, <a href="https://coi.gov.cz/wp-content/uploads/2026/02/2026-02-25-internetovy-prodej_2025.docx" rel="noopener">ČOI, online store inspections</a> (February 2026).</p>
+      </section>
+
+      <section class="chapter" id="novinky" aria-labelledby="h-novinky">
+        <p class="num">09</p>
+        <h2 id="h-novinky">What changes in 2027</h2>
+        <ul class="list">
+          <li><strong>January 1: the withdrawal button.</strong> Every online store selling to consumers must have a prominent button for withdrawing from the contract, available for the whole withdrawal period. The customer fills in or confirms their details, confirms the withdrawal with a second button, and you confirm receipt without undue delay. Update the information in your terms and conditions too. The rules come from Act No. 159/2026 Coll.</li>
+          <li><strong>January 1: the new EET.</strong> Act No. 180/2026 Coll. brings back electronic sales reporting (EET) for payments where you meet the customer in person: cash, card and QR code. What matters is the personal contact, not the payment method. For an online store, according to the interpretations so far, this means that payment at in-store pickup or to your own driver must be reported, while payment made online in advance does not. Cash on delivery collected by a carrier and transferred to you does not have to be reported, according to Shoptet's interpretation. More in our article <a href="/en/payments#pravidla">How to accept payments</a>.</li>
+          <li><strong>Competition from Asia.</strong> Since July 1, 2026, low-value parcels from outside the EU carry a customs duty of EUR 3 for each type of item in the parcel, temporarily until July 1, 2028. According to Hospodářské noviny, the number of low-value items from outside the EU dropped quickly: 13.6 million arrived in June, just under 1.9 million in November. But the company that handles logistics for Temu has leased a warehouse near Prague. The head of Heureka allows that Temu's advertising campaigns may start up again, perhaps as early as mid-2027.</li>
+          <li><strong>Proposed new EU rules.</strong> On November 11, 2026, the European Commission proposed the Digital Fairness Act against manipulative websites and hidden subscriptions. For now it is only a proposal.</li>
+        </ul>
+        <p>As of December 9, 2026, neither Shoptet nor Upgates had announced new prices for 2027. News in shipping is summarized in our article <a href="/en/shipping#novinky">How to ship goods to your customers</a>.</p>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2026-159" rel="noopener">Act No. 159/2026 Coll.</a>, <a href="https://coi.gov.cz/tlacitko-usnadni-odstoupeni-od-smlouvy/" rel="noopener">ČOI</a> (September 2026), <a href="https://eet.gov.cz/cs/pro-media/tiskove-zpravy/2026/prezident-podepsal-zakon-o-eet-2-0-evidence-trzeb-1315" rel="noopener">Czech Financial Administration, EET 2.0</a> (September 2026), <a href="https://www.zakonyprolidi.cz/cs/2026-180" rel="noopener">Act No. 180/2026 Coll.</a>, <a href="https://www.finmag.cz/ekonomika/496173-eet-2-0-definitivne-schvalena-k-evidenci-pujdou-i-platby-kartou" rel="noopener">Finmag</a>, <a href="https://blog.shoptet.cz/eet-platby-eshop-prodejna/" rel="noopener">Shoptet blog</a>, <a href="https://celnisprava.gov.cz/cz/tiskove-zpravy/2025/Stranky/Zru%C5%A1en%C3%AD-bezceln%C3%ADho-limitu-u-z%C3%A1silek-n%C3%ADzk%C3%A9-hodnoty-a-zaveden%C3%AD-specifick%C3%A9ho-cla-od-1--%C4%8Dervence-2026-.aspx" rel="noopener">Czech Customs Administration</a>, <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/02/11/council-gives-final-green-light-to-new-customs-duty-rules-for-small-parcels/" rel="noopener">Council of the EU</a> (February 2026), <a href="https://archiv.hn.cz/c1-67968420-cinskym-trzistim-v-cesku-dal-prudce-ubyvaji-objednavky-o-jejich-dalsi-strategii-mnohe-napovida-obri-realitni-kontrakt-za-prahou" rel="noopener">Hospodářské noviny</a> (December 2026), <a href="https://commission.europa.eu/law/law-topic/consumer-protection-law/digital-fairness-act_en" rel="noopener">European Commission</a> (November 2026), price lists of <a href="https://www.shoptet.cz/cenik/" rel="noopener">Shoptet</a> and <a href="https://www.upgates.cz/cenik" rel="noopener">Upgates</a>.</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">10</p>
+        <h2 id="h-slovnicek">Glossary</h2>
+        <dl class="glossary">
+          <div><dt>Hosted online store</dt><dd>A ready-made platform on which you assemble your store and pay a monthly fee. The provider handles the technology and updates.</dd></div>
+          <div><dt>Marketplace</dt><dd>A big online store in which many sellers sell under one brand, such as Allegro or Kaufland.</dd></div>
+          <div><dt>Price comparison site</dt><dd>A website that compares prices of the same product across online stores and sends customers to them, such as Heureka or Zboží.cz.</dd></div>
+          <div><dt>Click</dt><dd>A visit to your store from an ad or a price comparison site. You pay for each one.</dd></div>
+          <div><dt>Product feed</dt><dd>A file with data on all your products (name, price, stock, image) that price comparison sites, Google and marketplaces read.</dd></div>
+          <div><dt>Ověřeno zákazníky</dt><dd>Heureka's “Verified by Customers” program, which collects reviews only from people who actually bought from the store.</dd></div>
+          <div><dt>Complaint about a defect</dt><dd>Claiming a defect in the goods (reklamace). The customer can report it within two years of receipt.</dd></div>
+          <div><dt>Out-of-court dispute resolution</dt><dd>A way to settle a dispute with a customer without going to court; for online stores, usually through the Czech Trade Inspection Authority.</dd></div>
+          <div><dt>GPSR</dt><dd>The EU General Product Safety Regulation. It sets out what must be stated about a product in a listing.</dd></div>
+          <div><dt>OSS</dt><dd>One Stop Shop, through which you pay the VAT of other EU countries at the Czech tax office.</dd></div>
+          <div><dt>EET</dt><dd>Electronic sales reporting. From 2027, payments received in personal contact with the customer are reported again.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="eshop"></div>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Want to sell on your own website?</h2>
+        <p>We will help you decide whether a ready-made platform is enough or you need something custom. We will connect payments, carriers, price comparison sites and marketplaces so orders flow on their own and you can focus on your customers.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/en/services#integrations">Integrations and automation</a>
+        <a class="button" data-mail="Online store" href="mailto:info@indigostudio.cz?subject=Online%20store">Email info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Company ID&nbsp;14389096<span class="sep">·</span><wbr>VAT ID&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Prague, Czech Republic</p>
+    <p><a href="/en/guestbook">Guestbook</a><span class="sep">·</span><a href="/en/guide">Internet guide</a><span class="sep">·</span><a href="/en/dead-internet">Dead internet</a><span class="sep">·</span><a href="/en/payments">Accepting payments</a><span class="sep">·</span><a href="/en/prd">What is a PRD?</a><span class="sep">·</span><a href="/en/shipping">Shipping to customers</a><span class="sep">·</span><a href="/en/choosing-ai">Which AI for your business</a><span class="sep">·</span><a href="/en/ecommerce" aria-current="page">Starting an online store</a><span class="sep">·</span><a href="/en/careers">Careers</a><span class="sep">·</span><a href="/en/media">Media kit</a><span class="sep">·</span><a href="/en/">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Hello, I have an inquiry." + k);
+    });
+  })();
+</script>
+</body>
+</html>

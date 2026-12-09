@@ -51,6 +51,8 @@ const PAGES = {
   "/doprava": "/shipping",
   // článek: kterou AI pustit do firmy (zákazy, data, firemní účty)
   "/vyber-ai": "/choosing-ai",
+  // článek: jak na e-shop (vlastní e-shop, tržiště, povinnosti, 2027)
+  "/eshop": "/ecommerce",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
