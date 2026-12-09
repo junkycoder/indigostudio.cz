@@ -166,7 +166,7 @@
     position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
     min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
     padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
-    background: var(--surface); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
   }
   .nav-menu-link {
     display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
@@ -189,7 +189,7 @@
     position: absolute; z-index: 30; top: calc(100% - 0.35rem);
     right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
     padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
-    background: var(--surface); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
   }
   .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
   .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
@@ -207,6 +207,15 @@
   .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
   .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
   @media (max-width: 760px) {
     .mega-cols { grid-template-columns: 1fr; }
     .mega-link .d { display: none; }
