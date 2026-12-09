@@ -4,8 +4,10 @@
 //     a za ní zamítnutá propustka s razítkem „Zakázáno“
 //   eshop = /eshop: titulek vlevo, vpravo okno prohlížeče s malým obchodem (markýza, hrnek, cena,
 //     tlačítko do košíku, skladem a doručení do boxu) a za ním nákupní taška
+//   navstevnost = /navstevnost: titulek vlevo, vpravo okno prohlížeče s přehledem návštěvnosti
+//     (souhrnné číslo, sloupce za sedm dní, tři zásady měření) a za ním přeškrtnutá sušenka
 // Celovektorové (logo = cesty ze scripts/og*.svg), renderuje sharp.
-// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop] (bez argumentu všechny sady)
+// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost] (bez argumentu všechny sady)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -268,7 +270,88 @@ function eshopSvg(lang) {
 `;
 }
 
-const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg };
+const NAVSTEVNOST = {
+  cs: { title: ["Návštěvnost", "bez cookies"], size: 76, sub: ["Co změříte bez lišty", "a co smíte bez souhlasu"], url: "indigostudio.cz/navstevnost",
+        head: "Zobrazení stránek", period: "7 dní", total: "1 284", items: ["Bez cookies", "Jen souhrnné počty", "Data v EU"] },
+  en: { title: ["Analytics", "without cookies"], size: 64, sub: ["What you can measure", "and what needs consent"], url: "indigostudio.cz/en/analytics",
+        head: "Page views", period: "7 days", total: "1,284", items: ["No cookies", "Totals only", "Data stays in the EU"] },
+  vi: { title: ["Đo lượng truy cập", "không cần cookie"], size: 58, sub: ["Đo được gì không cần cookie", "và điều gì cần sự đồng ý"], url: "indigostudio.cz/vi/analytics",
+        head: "Lượt xem trang", period: "7 ngày", total: "1.284", items: ["Không dùng cookie", "Chỉ số liệu tổng", "Dữ liệu ở EU"] },
+};
+
+// sloupec grafu se zaoblenými horními rohy, stojí na základně
+const bar = (x, base, w, h, r, fill) =>
+  `<path fill="${fill}" d="M${x} ${base}v-${h - r}a${r} ${r} 0 0 1 ${r}-${r}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - r}z"/>`;
+
+function navstevnostSvg(lang) {
+  const t = NAVSTEVNOST[lang];
+  const px = 800, py = 112, pw = 350, ph = 430; // okno s přehledem vpředu
+  const kx = 712, ky = 420, kr = 92;             // přeškrtnutá sušenka vzadu
+  const ts = t.size;
+  const subY = 290 + ts + 4 + 64;
+  const base = py + 252, bw = 30, gap = (pw - 52 - 7 * bw) / 6;
+  const bars = [0.42, 0.6, 0.5, 0.74, 0.63, 0.86, 1].map((f, i) =>
+    bar(px + 26 + i * (bw + gap), base, bw, Math.round(f * 90), 6, i === 6 ? SUN : INDIGO)).join("");
+  const rows = t.items.map((it, i) => {
+    const y = py + 296 + i * 46;
+    return `${check(px + 40, y, INDIGO)}
+    <text x="${px + 66}" y="${y + 8}" font-family="${FONT}" font-size="${it.length > 18 ? 21 : 23}" font-weight="500" fill="${INK}">${esc(it)}</text>`;
+  }).join("\n    ");
+  // čokoládové kousky sušenky (relativně ke středu)
+  const chips = [[-40, -38, 13], [18, -50, 10], [42, 4, 14], [-14, 6, 11], [-50, 30, 10], [8, 50, 13]]
+    .map(([dx, dy, r]) => `<circle cx="${kx + dx}" cy="${ky + dy}" r="${r}" fill="${LILAC_LINE}"/>`).join("");
+  const d = (kr + 12) * Math.SQRT1_2; // konce přeškrtnutí na vnitřní hraně kruhu
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Share preview článku Návštěvnost webu bez cookies (${lang}). Generuje scripts/og-clanky.mjs, ručně neupravovat. -->
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="${INDIGO}" flood-opacity="0.18"/></filter>
+    <clipPath id="win"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
+
+  <g transform="translate(66 -168) scale(0.27)">${brandName(lang)}</g>
+  <text x="96" y="214" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(lang === "cs" ? "ČLÁNEK" : lang === "en" ? "ARTICLE" : "BÀI VIẾT")}</text>
+  ${t.title.map((line, i) => `<text x="92" y="${290 + i * (ts + 4)}" font-family="${FONT}" font-size="${ts}" font-weight="700" letter-spacing="-2.2" fill="${INK}">${esc(line)}</text>`).join("\n  ")}
+  <text x="96" y="${subY}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[0])}</text>
+  <text x="96" y="${subY + 42}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[1])}</text>
+  <text x="96" y="572" font-family="${FONT}" font-size="28" font-weight="600" fill="${INDIGO}">${esc(t.url)}</text>
+
+  <!-- přeškrtnutá sušenka (cookie) -->
+  <g transform="rotate(-12 ${kx} ${ky})">
+    <circle cx="${kx}" cy="${ky}" r="${kr}" fill="${LILAC}" stroke="${LILAC_LINE}" stroke-width="2"/>
+    <circle cx="${kx - kr * 0.74}" cy="${ky + kr * 0.6}" r="30" fill="#ffffff"/>
+    ${chips}
+    <circle cx="${kx}" cy="${ky}" r="${kr + 12}" fill="none" stroke="${PINK}" stroke-width="13"/>
+    <path d="M${(kx - d).toFixed(1)} ${(ky - d).toFixed(1)}L${(kx + d).toFixed(1)} ${(ky + d).toFixed(1)}" stroke="${PINK}" stroke-width="13" stroke-linecap="round"/>
+  </g>
+
+  <!-- okno prohlížeče s přehledem návštěvnosti -->
+  <g transform="rotate(3 ${px + pw / 2} ${py + ph / 2})" filter="url(#sh)">
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="#ffffff"/>
+    <g clip-path="url(#win)">
+    <rect x="${px}" y="${py}" width="${pw}" height="44" fill="${INDIGO}"/>
+    ${[0, 1, 2].map((i) => `<circle cx="${px + 24 + i * 18}" cy="${py + 22}" r="5" fill="#ffffff" fill-opacity="0.45"/>`).join("")}
+    <rect x="${px + 92}" y="${py + 12}" width="${pw - 120}" height="20" rx="10" fill="#ffffff" fill-opacity="0.18"/>
+    </g>
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="none" stroke="${INDIGO}" stroke-width="3"/>
+
+    <text x="${px + 26}" y="${py + 84}" font-family="${FONT}" font-size="19" font-weight="700" fill="${MUTED}">${esc(t.head)}</text>
+    <rect x="${px + pw - 26 - (t.period.length * 10 + 26)}" y="${py + 64}" width="${t.period.length * 10 + 26}" height="28" rx="14" fill="${LILAC}"/>
+    <text x="${px + pw - 26 - (t.period.length * 10 + 26) / 2}" y="${py + 84}" text-anchor="middle" font-family="${FONT}" font-size="16" font-weight="700" fill="${INDIGO}">${esc(t.period)}</text>
+    <text x="${px + 24}" y="${py + 138}" font-family="${FONT}" font-size="46" font-weight="800" letter-spacing="-1" fill="${INDIGO}">${esc(t.total)}</text>
+    ${bars}
+    <rect x="${px + 26}" y="${base}" width="${pw - 52}" height="2" fill="${LILAC_LINE}"/>
+    ${rows}
+  </g>
+  ${spark(1160, 74, 28, SUN)}
+  ${spark(1108, 42, 13, PINK)}
+  ${spark(690, 580, 13, INDIGO)}
+</svg>
+`;
+}
+
+const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg };
 const only = process.argv[2];
 if (only && !SETS[only]) throw new Error(`neznámá sada ${only}, povolené: ${Object.keys(SETS).join(", ")}`);
 for (const [set, render] of Object.entries(SETS)) {

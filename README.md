@@ -198,7 +198,7 @@ Jen jedna sada (`vanoce`, `tynecko` nebo `prani`):
 ```bash
 node scripts/og-vanoce.mjs prani
 ```
-Články s vlastním obrázkem (`public/og-prd*.png` pro /prd, `public/og-vyber-ai*.png` pro /vyber-ai, `public/og-eshop*.png` pro /eshop)
+Články s vlastním obrázkem (`public/og-prd*.png` pro /prd, `public/og-vyber-ai*.png` pro /vyber-ai, `public/og-eshop*.png` pro /eshop, `public/og-navstevnost*.png` pro /navstevnost)
 generuje `scripts/og-clanky.mjs` (celovektorové, sharp); nový článek = další sada v `SETS` tohoto skriptu,
 název souboru `og-<česká adresa>(-en|-vi).png` (podle něj ho `clanek.py` při sestavení článku použije sám):
 ```bash
