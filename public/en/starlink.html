@@ -394,6 +394,8 @@
   .refer .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
   .refer .short { font-size: 0.86rem; color: var(--fg-faint); }
   .refer .short a { color: inherit; }
+  /* odkazy v krocích (kap. 7) a v textu rámečku: barva jako ostatní odkazy v článku, ne výchozí modrá */
+  .refer p a, .flow-step small a { color: var(--accent); text-underline-offset: 0.2em; }
   @media (max-width: 560px) {
     .refer { grid-template-columns: 1fr; padding: 1.2rem; }
     .refer-qr { width: 148px; }
