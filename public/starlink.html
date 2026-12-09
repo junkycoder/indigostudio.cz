@@ -396,6 +396,8 @@
   .refer .short a { color: inherit; }
   /* odkazy v krocích (kap. 7) a v textu rámečku: barva jako ostatní odkazy v článku, ne výchozí modrá */
   .refer p a, .flow-step small a { color: var(--accent); text-underline-offset: 0.2em; }
+  /* tlačítko v kapitole 9 mimo <p>, jinak by mu `.chapter p a` přebarvilo text na barvu pozadí */
+  .chapter .cta { margin: 1.25rem 0; }
   @media (max-width: 560px) {
     .refer { grid-template-columns: 1fr; padding: 1.2rem; }
     .refer-qr { width: 148px; }
@@ -696,7 +698,7 @@
         </ul>
         <p>Odměna nepřijde hned. Starlink ji připíše nejdřív zhruba 60&nbsp;dní po&nbsp;aktivaci. Výchozí je kredit, který se&nbsp;odečte z&nbsp;další faktury. Peníze na&nbsp;účet jdou přes platební službu Stripe po&nbsp;ověření totožnosti. Podmínky programu a&nbsp;nápověda Starlinku se&nbsp;liší v&nbsp;tom, jak dostane odměnu nový zákazník: podmínky mluví o&nbsp;kreditu na&nbsp;druhé faktuře, nápověda o&nbsp;volbě mezi penězi a&nbsp;kreditem. Rozhoduje to, co Starlink nabídne ve&nbsp;vašem účtu.</p>
         <p>Kdo Starlink sám doporučuje dál, nesmí podle podmínek odkaz propagovat placenou reklamou ani používat logo Starlinku. Proto tento článek placenou reklamou nešíříme. Odměna fyzické osobě je podle zákona o&nbsp;daních z&nbsp;příjmů nejspíš ostatní příjem, osvobozený do&nbsp;50&nbsp;000&nbsp;Kč za rok. Přesné zařazení vám řekne účetní.</p>
-        <p><a class="button" href="https://starlink.com/?referral=RC-DF-7355203-43516-42" rel="sponsored noopener">Objednat Starlink s&nbsp;naším odkazem</a></p>
+        <div class="cta"><a class="button" href="https://starlink.com/?referral=RC-DF-7355203-43516-42" rel="sponsored noopener">Objednat Starlink s&nbsp;naším odkazem</a></div>
         <p class="src">Zdroje: <a href="https://www.starlink.com/support/article/eee7e99e-a736-f16e-9506-c446dd70fb16" rel="noopener">Starlink: program doporučení</a> (2026), <a href="https://www.starlink.com/legal/documents/DOC-1882-84808-83?regionCode=CZ" rel="noopener">Starlink: podmínky programu doporučení</a> (říjen 2026), <a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Zákon o&nbsp;daních z&nbsp;příjmů, § 10</a> (znění k&nbsp;prosinci 2026).</p>
       </section>
 

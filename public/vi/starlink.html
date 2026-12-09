@@ -396,6 +396,8 @@
   .refer .short a { color: inherit; }
   /* odkazy v krocích (kap. 7) a v textu rámečku: barva jako ostatní odkazy v článku, ne výchozí modrá */
   .refer p a, .flow-step small a { color: var(--accent); text-underline-offset: 0.2em; }
+  /* tlačítko v kapitole 9 mimo <p>, jinak by mu `.chapter p a` přebarvilo text na barvu pozadí */
+  .chapter .cta { margin: 1.25rem 0; }
   @media (max-width: 560px) {
     .refer { grid-template-columns: 1fr; padding: 1.2rem; }
     .refer-qr { width: 148px; }
@@ -696,7 +698,7 @@
         </ul>
         <p>Phần thưởng không đến ngay. Starlink ghi có sớm nhất khoảng 60&nbsp;ngày sau khi kích hoạt. Mặc định là tín dụng, được trừ vào hóa đơn tiếp theo. Tiền mặt được chuyển vào tài khoản ngân hàng qua dịch vụ thanh toán Stripe sau khi xác minh danh tính. Điều khoản chương trình và trang trợ giúp của Starlink khác nhau ở cách khách hàng mới nhận thưởng: điều khoản nói về tín dụng trên hóa đơn thứ hai, trang trợ giúp nói về việc chọn giữa tiền và tín dụng. Điều quyết định là những gì Starlink hiển thị trong tài khoản của Quý khách.</p>
         <p>Theo điều khoản, người tiếp tục giới thiệu Starlink không được quảng bá đường dẫn bằng quảng cáo trả phí và không được dùng logo Starlink. Vì vậy chúng tôi không quảng bá bài viết này bằng quảng cáo trả phí. Theo Luật thuế thu nhập của Séc, phần thưởng cho cá nhân nhiều khả năng là thu nhập khác, được miễn thuế đến 50&nbsp;000&nbsp;Kč mỗi năm. Kế toán sẽ cho Quý khách biết cách phân loại chính xác.</p>
-        <p><a class="button" href="https://starlink.com/?referral=RC-DF-7355203-43516-42" rel="sponsored noopener">Đặt Starlink qua đường dẫn của chúng tôi</a></p>
+        <div class="cta"><a class="button" href="https://starlink.com/?referral=RC-DF-7355203-43516-42" rel="sponsored noopener">Đặt Starlink qua đường dẫn của chúng tôi</a></div>
         <p class="src">Nguồn: <a href="https://www.starlink.com/support/article/eee7e99e-a736-f16e-9506-c446dd70fb16" rel="noopener">Starlink: chương trình giới thiệu</a> (2026), <a href="https://www.starlink.com/legal/documents/DOC-1882-84808-83?regionCode=CZ" rel="noopener">Starlink: điều khoản chương trình giới thiệu</a> (tháng 10 năm 2026), <a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Luật thuế thu nhập của Séc, Điều 10</a> (tính đến tháng 12 năm 2026).</p>
       </section>
 

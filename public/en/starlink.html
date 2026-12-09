@@ -396,6 +396,8 @@
   .refer .short a { color: inherit; }
   /* odkazy v krocích (kap. 7) a v textu rámečku: barva jako ostatní odkazy v článku, ne výchozí modrá */
   .refer p a, .flow-step small a { color: var(--accent); text-underline-offset: 0.2em; }
+  /* tlačítko v kapitole 9 mimo <p>, jinak by mu `.chapter p a` přebarvilo text na barvu pozadí */
+  .chapter .cta { margin: 1.25rem 0; }
   @media (max-width: 560px) {
     .refer { grid-template-columns: 1fr; padding: 1.2rem; }
     .refer-qr { width: 148px; }
@@ -696,7 +698,7 @@
         </ul>
         <p>The reward does not arrive right away. Starlink credits it no sooner than about 60 days after activation. The default is credit, deducted from the next invoice. Cash goes to your bank account through the payment service Stripe after identity verification. Starlink’s program terms and its help pages differ on how the new customer receives the reward: the terms speak of credit on the second invoice, the help pages of a choice between cash and credit. What Starlink offers in your account is what counts.</p>
         <p>Anyone who refers Starlink further may not, under the terms, promote the link with paid advertising or use the Starlink logo. That is why we do not promote this article with paid advertising. Under the Czech Income Tax Act, a reward to an individual is most likely other income, exempt up to CZK 50,000 a year. Your accountant will tell you exactly how it is classified.</p>
-        <p><a class="button" href="https://starlink.com/?referral=RC-DF-7355203-43516-42" rel="sponsored noopener">Order Starlink with our link</a></p>
+        <div class="cta"><a class="button" href="https://starlink.com/?referral=RC-DF-7355203-43516-42" rel="sponsored noopener">Order Starlink with our link</a></div>
         <p class="src">Sources: <a href="https://www.starlink.com/support/article/eee7e99e-a736-f16e-9506-c446dd70fb16" rel="noopener">Starlink: referral program</a> (2026), <a href="https://www.starlink.com/legal/documents/DOC-1882-84808-83?regionCode=CZ" rel="noopener">Starlink: Referral Program Terms</a> (October 2026), <a href="https://www.zakonyprolidi.cz/cs/1992-586" rel="noopener">Czech Income Tax Act, Section 10</a> (as of December 2026).</p>
       </section>
 
