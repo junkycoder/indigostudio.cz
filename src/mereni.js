@@ -23,6 +23,8 @@
 // form_start  stránka            název formuláře                         skript: rozepsaný formulář
 // search      stránka            hledaný výraz                           skript: hledání v nabídce služeb
 // error       stránka            chyba \t soubor:řádek                   skript: chyba JavaScriptu
+// tool_use    nástroj s doménou  stranka | nahled | aplikace             online nástroje (repo IndigoStudioCZ/nastroje):
+// app_open    nástroj s doménou  ''                                      použití nástroje, otevření jako nainstalovaná aplikace
 //
 // IP adresa slouží jen v paměti jako brzda proti zahlcení a nikam se neukládá. Prohlížeče s Global Privacy
 // Control nebo Do Not Track neměříme. Kdo měřen být nechce, vypne si to tlačítkem v knize návštěv
@@ -268,6 +270,7 @@ async function report(request, env, url) {
     notFound: q(NOT_FOUND),
     shorts: site(SHORTS),
     errors: q(ERRORS),
+    tools: q(TOOLS),
     flows: q(FLOWS),
     todayTotals: db.prepare(TODAY).bind(now),
   };
@@ -370,6 +373,19 @@ const FLOWS = `
 SELECT k AS from_path, path AS to_path, SUM(n) AS n
   FROM counts WHERE metric = 'flow' AND ${RANGE} AND (?3 IS NULL OR path = ?3 OR k = ?3)
  GROUP BY k, path ORDER BY n DESC LIMIT 40`;
+
+// Online nástroje (repozitář IndigoStudioCZ/nastroje) zapisují do stejné tabulky: stránky s doménou
+// (dph.indigostudio.cz/, nastroje.indigostudio.cz/dph), tool_use s k = stranka | nahled | aplikace
+// (nástroj se opravdu použil) a app_open (otevřeno jako nainstalovaná aplikace). Rádio sem nepatří.
+const TOOLS = `
+SELECT path, ${sum("view")} AS views,
+       ${sum("tool_use", " AND k = 'stranka'")} AS page, ${sum("tool_use", " AND k = 'nahled'")} AS preview,
+       ${sum("tool_use", " AND k = 'aplikace'")} AS app, ${sum("app_open")} AS opens
+  FROM counts
+ WHERE ${RANGE} AND ${PATH} AND metric IN ('view', 'tool_use', 'app_open')
+   AND path NOT LIKE '/%' AND path NOT LIKE 'radio.indigostudio.cz%'
+ GROUP BY path HAVING views + page + preview + app + opens > 0
+ ORDER BY page + preview + app DESC, views DESC LIMIT 60`;
 
 const TODAY = `
 SELECT ${sum("view")} AS views, ${sum("visit")} AS visits FROM counts WHERE day = ?1 AND metric IN ('view', 'visit')`;

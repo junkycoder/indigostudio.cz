@@ -809,6 +809,22 @@
       { name: "Systém", render: () => list(d.oss, { label: { h: "Systém", v: (r) => r.k || "?" }, columns: visitsCol, bar: (r) => r.n }) },
     ], { hint: filtered ? "Vždy za celý web." : null }));
 
+    // online nástroje: použití = nástroj spočítal výsledek nebo se s ním pracovalo (stránka, náhled v přehledu, aplikace)
+    const tools = (d.tools || []).map((r) => ({ ...r, uses: r.page + r.preview + r.app }));
+    const toolLabel = { h: "Nástroj", v: (r) => r.path, pick: (r) => r.path };
+    cards.push(card("Online nástroje", [
+      { name: "Použití", render: () => list(tools, {
+        label: toolLabel,
+        columns: [{ h: "Použití", v: n("uses") }, { h: "Zobrazení", v: n("views"), muted: true }, { h: "Spuštění", v: n("opens"), muted: true }],
+        bar: (r) => r.uses || r.views, onPick: pick, limit: 12, empty: "Zatím žádné použití nástrojů.",
+      }) },
+      { name: "Kde", render: () => list(tools.filter((r) => r.uses), {
+        label: toolLabel,
+        columns: [{ h: "Stránka", v: n("page") }, { h: "Náhled", v: n("preview") }, { h: "Aplikace", v: n("app") }],
+        bar: (r) => r.uses, onPick: pick, limit: 12, empty: "Zatím žádné použití nástrojů.",
+      }) },
+    ], { hint: "Nástroje na nastroje.indigostudio.cz a jejich subdoménách. Použití = nástroj opravdu něco spočítal nebo se s ním pracovalo: na jeho stránce, v náhledu v přehledu nástrojů, nebo v nainstalované aplikaci (záložka Kde). Spuštění = otevření jako nainstalovaná aplikace. Co lidé do nástrojů zadávají, se neposílá." }));
+
     cards.push(card("Co nefunguje", [
       { name: "Chybějící stránky", render: () => list(d.notFound, {
         label: { h: "Adresa (404)", v: (r) => r.path, sub: (r) => (r.refs ? "z " + r.refs.split(",").slice(0, 3).join(", ") : null) },

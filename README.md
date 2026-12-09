@@ -146,6 +146,10 @@ každý si měření může vypnout. První verze (jednotlivé události s denn�
 - **Přehled** bere data z `GET /api/mereni/prehled?od=&do=&cesta=` s hlavičkou
   `Authorization: Bearer <MERENI_KEY>`. Klíč je secret Workeru, prohlížeč týmu si ho pamatuje
   (lze ho předat i odkazem `/mereni#klic=…`, z adresy hned zmizí). Přehled se sám neobnovuje (šetří čtení D1).
+- **Online nástroje** (repozitář `IndigoStudioCZ/nastroje`, vlastní Worker) zapisují do stejné databáze
+  stejným způsobem, stránky s doménou (`dph.indigostudio.cz/`, `nastroje.indigostudio.cz/dph`). Navíc
+  `tool_use` (nástroj se opravdu použil: na stránce, v náhledu v přehledu nástrojů, v aplikaci)
+  a `app_open` (otevření jako nainstalovaná aplikace). Přehled je ukazuje v kartě „Online nástroje“.
 - **Úklid:** souhrny starší než 25 měsíců se mažou jednou denně.
 
 Jednorázové nastavení:
