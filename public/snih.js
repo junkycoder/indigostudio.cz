@@ -17,6 +17,8 @@
       ty stojí vůči oknu, a tak jejich závěje kreslí pevné plátno popředí.
    4. Drcnutí: když stránka narazí na svůj začátek nebo konec (odpruží), ležící sníh v okně se
       rozletí do vloček a napadá znovu.
+   5. Zmizelý prvek: když prvek se závějí zmizí nebo ztratí viditelnou hranu (zavřená nabídka,
+      odjetí myší, schovaný obsah), sníh z něj hned vyletí do vloček a napadá na to, co je vidět.
    Závěje si pamatuje karta prohlížeče (sessionStorage, pro každou stránku zvlášť, nic se
    neposílá), takže vydrží obnovení stránky i přechod jinam a zpět.
    Vypnuto pro prefers-reduced-motion; když vykreslování nestíhá, vloček se samo ubere. */
@@ -368,6 +370,9 @@
             if (r.width >= 28 && r.height >= (kind === 2 ? 1 : 12) && r.top + sy > 30) {
               var L = makeLedge(el, s, r, !inside, key);
               L.stick = g;
+              // hrana jen díky barvě pozadí (podbarvení při najetí myší): její sytost pro watch
+              L.bga = kind === 1 && !FORM.test(el.tagName) && s.backgroundImage === "none" && s.boxShadow === "none" &&
+                s.backgroundColor !== pageBg ? alpha(s.backgroundColor) : 0;
               found.push(L);
               ledge = true;
             }
@@ -413,6 +418,12 @@
       }
       map.set(L.el, L);
     });
+    // hrany se sněhem, které zmizely dřív, než si toho všiml watch: v okně sníh rozptýlit
+    var gone = [], vh = window.innerHeight;
+    byEl.forEach(function (L, el) {
+      if (!map.has(el) && snowy(L) && L.y > sy - 40 && L.y - L.cap < sy + vh + 40) gone.push(L);
+    });
+    if (gone.length) scatter(gone, 0.4);
     ledges = keep;
     byEl = map;
     keep.forEach(function (L) { if (L.stick) L.stick.ledges.push(L); });
@@ -658,22 +669,22 @@
   function bump(power) {
     armed = false;
     push = 0;
-    toss(Math.max(0.25, Math.min(1, power)));
+    scatter(visible, Math.max(0.25, Math.min(1, power)));
   }
 
-  // ležící sníh na krabicích v okně se rozletí do vloček; ty nesou jeho objem, takže
+  // ležící sníh na daných hranách se rozletí do vloček; ty nesou jeho objem, takže
   // když dopadnou, zase se usadí (napadá znovu)
-  function toss(power) {
+  function scatter(list, power) {
     var room = Math.min(TOSS * quality, MAX * quality - flakes.length), total = 0, i, j, L;
-    for (j = 0; j < visible.length; j++) {
-      L = visible[j];
+    for (j = 0; j < list.length; j++) {
+      L = list[j];
       for (i = 0; i < L.n; i++) total += L.h[i];
     }
     total *= COL;
     if (room < 20 || total < 2) return;
     var per = Math.max(1.5, total / room);   // kolik sněhu (px²) nese jedna vločka
-    for (j = 0; j < visible.length; j++) {
-      L = visible[j];
+    for (j = 0; j < list.length; j++) {
+      L = list[j];
       var acc = 0, last = 0, ox = L.x - sx, oy = L.y - sy;
       for (i = 0; i < L.n; i++) {
         var h = L.h[i];
@@ -688,6 +699,57 @@
       L.spill = [0, 0];
     }
     capsDirty = true;
+  }
+
+  // ---- Prvek se závějí zmizel ----
+  // zavřená nabídka, konec najetí myší (i „přilepený" hover po klepnutí na telefonu), schovaný
+  // obsah: sníh z prvku hned vyletí do vloček a napadá na to, co je vidět. Hlídají se jen hrany
+  // se sněhem v okně: po vstupu nebo změně stránky chvíli všechny, jinak pár za snímek dokola.
+  var watchAll = 0, watchAt = 0;
+  function wake() { watchAll = 30; }
+
+  function snowy(L) {
+    for (var i = 0; i < L.n; i++) if (L.h[i] > 0.12) return true;
+    return false;
+  }
+
+  // stejná měřítka jako při hledání hran (scan), jen mírnější, ať sníh neodlétá zbytečně
+  function lost(L, pageBg) {
+    var el = L.el;
+    if (!el.isConnected) return true;
+    var r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return true;
+    var s = getComputedStyle(el);
+    if (s.visibility !== "visible" || +s.opacity <= 0.3 || !edgeKind(el, s, pageBg)) return true;
+    // podbarvení právě mizí (přechod po odjetí myší): sníh odletí hned, ne až bude průhledné
+    if (L.bga && alpha(s.backgroundColor) < L.bga * 0.75 && s.backgroundImage === "none" && s.boxShadow === "none") return true;
+    return !!el.checkVisibility && !el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+  }
+
+  function drop(L) {
+    var i = ledges.indexOf(L);
+    if (i >= 0) ledges.splice(i, 1);
+    if (byEl.get(L.el) === L) byEl.delete(L.el);
+    if (L.stick && (i = L.stick.ledges.indexOf(L)) >= 0) L.stick.ledges.splice(i, 1);
+    if ((i = visible.indexOf(L)) >= 0) visible.splice(i, 1);
+    capsDirty = true;
+  }
+
+  function watch() {
+    var n = visible.length, budget = watchAll > 0 ? n : 4, gone = null, pageBg = null, k;
+    if (watchAll > 0) watchAll--;
+    for (k = 0; k < n && budget > 0; k++) {
+      var L = visible[(watchAt + k) % n];
+      if (!snowy(L)) continue;
+      budget--;
+      if (!pageBg) pageBg = getComputedStyle(document.body).backgroundColor;
+      if (lost(L, pageBg)) (gone || (gone = [])).push(L);
+    }
+    watchAt = n ? (watchAt + k) % n : 0;
+    if (!gone) return;
+    scatter(gone, 0.4);
+    gone.forEach(drop);
+    scheduleScan();   // co se objevilo místo nich (nebo až se prvek vrátí), najde příští hledání hran
   }
 
   // vločka vyletí nahoru a do stran, tím výš, čím prudší bylo drcnutí
@@ -889,6 +951,7 @@
     emit(dt);
     sweep();
     jolt(dsy, dt, vh);
+    watch();
 
     // pozadí: paralaxa při posunu stránky, dole a nahoře dokola
     for (i = 0; i < drift.length; i++) {
@@ -1021,12 +1084,16 @@
       new MutationObserver(function (list) {
         for (var i = 0; i < list.length; i++) {
           var t = list[i].target;
-          if (t !== root && !(t.nodeType === 1 && t.closest(IGNORE))) return scheduleScan();
+          if (t !== root && !(t.nodeType === 1 && t.closest(IGNORE))) { wake(); return scheduleScan(); }
         }
       }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "open", "style"] });
     }
-    document.addEventListener("toggle", function () { scheduleScan(60); }, true);
-    document.addEventListener("transitionend", remeasure, true);
+    document.addEventListener("toggle", function () { wake(); scheduleScan(60); }, true);
+    document.addEventListener("transitionend", function () { wake(); remeasure(); }, true);
+    // vstupy, po kterých se prvky obvykle schovají nebo změní (najetí myší, klepnutí, fokus, klávesy)
+    ["pointerover", "pointerout", "pointerdown", "pointerup", "focusin", "focusout", "keydown"].forEach(function (t) {
+      document.addEventListener(t, wake, { passive: true, capture: true });
+    });
     window.addEventListener("load", function () { scheduleScan(100); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { scheduleScan(100); });
     setInterval(remeasure, 500);

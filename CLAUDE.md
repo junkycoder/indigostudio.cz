@@ -68,7 +68,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   které nesou jeho objem a znovu napadají. Závěje jsou na třetím plátně připnutém ke stránce (pás kolem okna
   v obalu po nejnižší hranu, aby stránku neprodloužil): Safari na iPhonu posouvá stránku mimo skript a na pevném
   plátně by závěje za hranami zaostávaly a doháněly je skoky. Závěje přilepených prvků (sticky Poptávka na úvodu)
-  kreslí pevné plátno popředí. Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
+  kreslí pevné plátno popředí. Když prvek se závějí zmizí nebo ztratí hranu (zavřená nabídka, odjetí myší
+  i „přilepený“ hover po klepnutí na telefonu), sníh z něj hned vyletí do vloček (`watch` hlídá hrany se sněhem
+  v okně, `scatter` je společný s drcnutím). Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
   stránkách, klíč hrany = cesta v DOM), takže vydrží obnovení i přechod jinam a zpět; zavřením karty
   zmizí. Ladění (hustota, strop závěje, sypný úhel…) v konstantách nahoře.
   Vypnuto pro `prefers-reduced-motion`.
