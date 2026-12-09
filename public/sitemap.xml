@@ -602,6 +602,36 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://indigostudio.cz/navstevnost</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/navstevnost"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/en/analytics</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/navstevnost"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/vi/analytics</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/navstevnost"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost"/>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://indigostudio.cz/kariera</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/kariera"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/careers"/>

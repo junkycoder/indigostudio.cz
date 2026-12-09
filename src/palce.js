@@ -7,7 +7,7 @@ import { today, visitorHash } from "./kniha.js";
 
 const START = 42;
 // články, pod kterými palce jsou (česká adresa bez lomítka, platí pro všechny jazyky)
-const ARTICLES = new Set(["pruvodce", "mrtvy-internet", "platby", "prd", "doprava", "vyber-ai", "eshop"]);
+const ARTICLES = new Set(["pruvodce", "mrtvy-internet", "platby", "prd", "doprava", "vyber-ai", "eshop", "navstevnost"]);
 // kolik nových čtenářů jednoho článku smí za den přijít z jednoho připojení
 const NEW_PER_IP = 8;
 

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>How to measure website traffic without cookies, and what you may do without consent | Indigo Studio</title>
+<meta name="description" content="What you can measure without cookies or a banner, what of it you may do without consent under Czech law and EDPB guidelines, what such measurement cannot see, a comparison of Google Analytics, Plausible, Matomo and others, and how we measure. As of December 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/en/analytics">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/navstevnost">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Website analytics without cookies">
+<meta property="og:description" content="What you can measure without cookies, what you may do without consent and what such measurement cannot see.">
+<meta property="og:url" content="https://indigostudio.cz/en/analytics">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Website analytics without cookies">
+<meta name="twitter:description" content="What you can measure without cookies, what you may do without consent and what such measurement cannot see.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indigostudio.cz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Analytics without cookies", "item": "https://indigostudio.cz/en/analytics" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to measure website traffic without cookies, and what you may do without consent",
+      "description": "What you can measure without cookies or a banner, what of it you may do without consent under Czech law and EDPB guidelines, what such measurement cannot see, a comparison of Google Analytics, Plausible, Matomo and others, and how we measure. As of December 2026.",
+      "inLanguage": "en",
+      "url": "https://indigostudio.cz/en/analytics",
+      "datePublished": "2026-12-09",
+      "dateModified": "2026-12-09",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Web analytics", "Cookieless analytics", "Cookies", "Cookie banner", "GDPR", "ePrivacy", "EDPB", "Google Analytics", "Plausible", "Matomo"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Jak na e-shop: drobná poznámka dole v kartičce s číslem ---- */
+  .fact .fact-note { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--border-strong); font-size: 0.78rem; line-height: 1.45; color: var(--fg-muted); }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/en/" aria-label="Indigo Studio s. r. o. — home">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Our services</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Development</p>
+              <a class="mega-link" href="/en/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Custom software</span>
+                <span class="d">Web and mobile apps, internal systems</span>
+              </a>
+              <a class="mega-link" href="/en/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrations and automation</span>
+                <span class="d">Connected systems, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/en/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Development takeover</span>
+                <span class="d">From your previous supplier, with a free review</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Operations and growth</p>
+              <a class="mega-link" href="/en/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting and operations</span>
+                <span class="d">Website, domain, business email, maintenance</span>
+              </a>
+              <a class="mega-link" href="/en/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Websites for local businesses</span>
+                <span class="d">We look after it, you email us the changes</span>
+              </a>
+              <a class="mega-link" href="/en/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Training and consulting</span>
+                <span class="d">Claude Code and Codex, workshops for companies</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>We reply within a few hours.</span>
+            <a href="/en/services">All services on one page →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Articles</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/en/guide">Internet guide</a>
+          <a class="nav-menu-link" href="/en/dead-internet">Dead internet</a>
+          <a class="nav-menu-link" href="/en/payments">Accepting payments</a>
+          <a class="nav-menu-link" href="/en/prd">What is a PRD?</a>
+          <a class="nav-menu-link" href="/en/shipping">Shipping to customers</a>
+          <a class="nav-menu-link" href="/en/choosing-ai">Which AI for your business</a>
+          <a class="nav-menu-link" href="/en/ecommerce">Starting an online store</a>
+          <a class="nav-menu-link" href="/en/analytics" aria-current="page">Analytics without cookies</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/en/projects">
+        Projects<span class="nav-more"> and references</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Language: </span>English
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/navstevnost" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/analytics" hreflang="en" lang="en" aria-current="true">English</a>
+        <a class="nav-menu-link" href="/vi/analytics" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">Analytics without cookies</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Article · December 9, 2026</p>
+      <h1>How to measure website traffic without cookies, and what you may do without consent</h1>
+      <p class="lead">You want to know where people come from, what they read and where they leave. Google Analytics needs consent for that, and a banner that some people decline. “Cookieless” tools promise measurement without a banner, but that is only partly true. We explain what you can measure without cookies, what of it you may do without consent, what such measurement cannot see and how we do it on our own website.</p>
+      <p class="byline">Daniel Hromada, Indigo Studio · 16-minute read</p>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#lista"><span class="n">1</span>The banner costs you part of your data</a></li>
+        <li><a href="#zakon"><span class="n">2</span>The law says “device,” not “cookies”</a></li>
+        <li><a href="#server"><span class="n">3</span>What the server sees on its own</a></li>
+        <li><a href="#otisk"><span class="n">4</span>How cookieless tools recognize a person</a></li>
+        <li><a href="#souhlas"><span class="n">5</span>Time, clicks and searches: where consent begins</a></li>
+        <li><a href="#slepa-mista"><span class="n">6</span>What cookieless measurement cannot see</a></li>
+        <li><a href="#nastroje"><span class="n">7</span>Tools and prices</a></li>
+        <li><a href="#jak-to-delame"><span class="n">8</span>How we do it</a></li>
+        <li><a href="#kroky"><span class="n">9</span>Five steps for a small business</a></li>
+        <li><a href="#slovnicek"><span class="n">10</span>Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide">
+      <section class="chapter" id="lista" aria-labelledby="h-lista">
+        <p class="num">01</p>
+        <h2 id="h-lista">The banner costs you part of your data</h2>
+        <p>Google Analytics 4 recognizes visitors by a cookie that lasts two years. In the Czech Republic you may therefore use it only after consent. But only some people give consent. How many depends on the industry, audience, device, country and on how you design the banner.</p>
+        <div class="facts">
+          <div class="fact"><strong>55.7–67.6%</strong><span>of people in Europe agree when they are shown a banner. Fewer in Western Europe, more in the East (Didomi, 2025 data).</span></div>
+          <div class="fact"><strong>65.2%</strong><span>of events had full consent in September 2026 among the clients of TAGGRS. In January it was 71.3%.</span></div>
+          <div class="fact"><strong>34%</strong><span>of Czechs give consent without reading, 24% decline when it is easy, and 18% always try to decline (survey from November 2025).</span></div>
+        </div>
+        <p>Google can model the missing data. But only from 1,000 events per day from people who did not consent, for seven days, together with 1,000 users per day who did. On a small website, modeling never switches on.</p>
+        <p>Based on the numbers above, measurement with a banner sees roughly half to two thirds of people. That is our rough estimate from different surveys, not a measurement. This is why it pays to know what you can measure without a banner.</p>
+        <p class="src">Sources: <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Google: cookies in Google Analytics</a> (2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" rel="noopener">Didomi</a> (March 2026), <a href="https://ppc.land/fewer-yeses-no-more-noes-eu-cookie-consent-falls-to-65-2/" rel="noopener">PPC Land on TAGGRS data</a> (November 2026), <a href="https://www.mediaguru.cz/clanky/2026/01/cookies-souhlasy-cechy-otravuji-polovina-je-nedava/" rel="noopener">MediaGuru, ResSolution survey</a> (January 2026), <a href="https://support.google.com/analytics/answer/11161109" rel="noopener">Google: behavioral modeling</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="zakon" aria-labelledby="h-zakon">
+        <p class="num">02</p>
+        <h2 id="h-zakon">The law says “device,” not “cookies”</h2>
+        <p>The Czech rule is in Section 89(3) of the Electronic Communications Act. Anyone who stores data on a user’s device or gains access to it needs the user’s prior, demonstrable consent. There are only two exceptions: when it is technically necessary to transmit a message, and when it is strictly necessary for a service the user explicitly asked for. The law has no exception for measuring website traffic. Prior consent has applied since January 1, 2022, and the Czech data protection authority then explicitly listed traffic analysis among the purposes that need consent.</p>
+        <p>The law does not use the word “cookie” at all. The Office for Personal Data Protection (ÚOOÚ) applies the same rules to the browser’s local storage and to browser fingerprinting. In its 2019 Planet49 judgment, the Court of Justice of the EU said the protection of the device applies to any information, whether it is personal data or not. The argument “we do not collect personal data, so we do not need consent” therefore does not hold.</p>
+        <p>When a website needs no banner at all, and why the banner is often its biggest accessibility problem, is explained in our <a href="/en/cookies">article on cookie banners</a>.</p>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2005-127" rel="noopener">Act No. 127/2005 Coll., Section 89</a> (text as of December 2026), <a href="https://uoou.gov.cz/novinky/vse/cookies-od-zacatku-roku-2022-pouze-se-souhlasem" rel="noopener">ÚOOÚ: cookies only with consent from 2022</a> (November 2021), <a href="https://uoou.gov.cz/verejnost/qa-otazky-a-odpovedi/cookies" rel="noopener">ÚOOÚ: questions and answers on cookies</a> (2026), <a href="https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf" rel="noopener">EDPB, Guidelines 2/2023 (citing the Planet49 judgment)</a> (October 2024)</p>
+      </section>
+
+      <section class="chapter" id="server" aria-labelledby="h-server">
+        <p class="num">03</p>
+        <h2 id="h-server">What the server sees on its own</h2>
+        <p>Every page view is a request the browser sends on its own. From it, the server sees the page address, where the person came from, the type of browser and operating system, and the IP address, from which the server provider derives the country and region. Without a single line of code in the browser, you can count:</p>
+        <ul class="list">
+          <li><strong>Page views</strong> by day and by hour, and pages that do not exist (404 errors).</li>
+          <li><strong>Traffic sources:</strong> Google, Facebook, another website, or direct. The website name is enough; you do not need the full address of the referring page.</li>
+          <li><strong>Campaigns</strong> from UTM parameters in links, for example from a newsletter or a QR code on a poster.</li>
+          <li><strong>Rough device details:</strong> country and region, phone or computer, type of browser.</li>
+          <li><strong>Clicks between pages</strong> and, from them, an estimate of where people leave.</li>
+        </ul>
+        <p>A “visit” can be recognized even without an identifier. Simple Analytics and Cloudflare Web Analytics count it as a page view that did not come from a click on the same website. Not even an ad blocker stops such counting, because the server sees every request. Cloudflare says so explicitly about its server-side analytics. But the server also sees bots that pretend to be browsers.</p>
+        <p>Legally, this is the least risky option, but it is not free of question marks. The European Data Protection Board (EDPB) treats a website instructing the device to send it data, as with cookies or scripts, as the typical case of access to the device. With a regular page request, the website does not do that; the browser sends the data on its own under the rules of the internet. But the EDPB points out that even the IP address and browser details from a regular request may fall under the rule when someone uses them to collect information, for example for a fingerprint. For an IP address that comes directly from the device (IPv6, or a static address of a home router), the rule applies according to the EDPB unless the operator shows otherwise. German regulators give counting page views from logs without personal data as an example of “mere counting.” We have not found such an interpretation in ÚOOÚ’s published materials. Because the server always processes the IP address, you must inform people anyway.</p>
+        <p class="src">Sources: <a href="https://developers.cloudflare.com/web-analytics/faq/" rel="noopener">Cloudflare Web Analytics: FAQ</a> (2026), <a href="https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/" rel="noopener">Cloudflare: metrics</a> (2026), <a href="https://docs.simpleanalytics.com/explained/unique-visits" rel="noopener">Simple Analytics: unique visits</a> (2026), <a href="https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf" rel="noopener">EDPB, Guidelines 2/2023, paras. 32, 42, 43 and 55</a> (October 2024), <a href="https://datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf" rel="noopener">Conference of German data protection authorities (DSK), para. 88</a> (November 2024)</p>
+      </section>
+
+      <section class="chapter" id="otisk" aria-labelledby="h-otisk">
+        <p class="num">04</p>
+        <h2 id="h-otisk">How cookieless tools recognize a person</h2>
+        <p>For a cookieless tool to know that five page views belong to one person, it builds a daily fingerprint. Plausible computes a one-way fingerprint (a hash) from a daily salt, the website domain, the IP address and browser details. The salt is a random string Plausible deletes after 24 hours. It stores neither the IP address nor the browser details. It can therefore recognize the same person only within one day. Fathom works in a similar way. Umami changes its salt only once a month by default.</p>
+        <p>Such a fingerprint is not anonymous. As long as the salt exists, it can be recomputed at any time for a known IP address and browser. The European Data Protection Supervisor and the Spanish authority AEPD therefore list hashing as a pseudonymization technique. In their view, data can become anonymous only after the salt is deleted, and only if that holds up in a risk assessment. The EDPB points out that pseudonymous data is still personal data. In its draft guidelines on anonymization from July 2026, it advises against using the word “anonymous” as long as people can be identified. According to the draft, aggregate counts come closer to anonymity because they contain no records of individuals. Even so, it warns that information about one person can sometimes be read from them.</p>
+        <p>For a website owner, this has a practical consequence. You need a legal basis under the GDPR for the processing, realistically legitimate interest. You must tell people what you measure and give them a way to object.</p>
+        <div class="tip">
+          <strong>Watch out</strong>
+          <p>Do not write in your privacy policy that your analytics is “anonymous” or “collects no personal data” if it uses a fingerprint. In 2024, ÚOOÚ fined the antivirus maker Avast 351 million Czech crowns. The company passed on pseudonymized browsing history and presented it as a basis for statistics. The scale is different, the lesson is the same: pseudonymized statistics are not a free pass.</p>
+        </div>
+        <p class="src">Sources: <a href="https://plausible.io/data-policy" rel="noopener">Plausible: data policy</a> (2026), <a href="https://usefathom.com/data" rel="noopener">Fathom: data</a> (2026), <a href="https://github.com/umami-software/umami/blob/master/src/lib/crypto.ts" rel="noopener">Umami: source code</a> (December 2026), <a href="https://edps.europa.eu/sites/edp/files/publication/19-10-30_aepd-edps_paper_hash_final_en.pdf" rel="noopener">EDPS and AEPD: hashing as pseudonymization</a> (2019), <a href="https://www.edpb.europa.eu/system/files/2025-01/edpb_guidelines_202501_pseudonymisation_en.pdf" rel="noopener">EDPB, Guidelines 01/2025 on pseudonymization</a> (January 2025), <a href="https://www.edpb.europa.eu/system/files/2026-07/edpb_guidelines_202602_anonymisation_v1_en_0.pdf" rel="noopener">EDPB, Guidelines 02/2026 on anonymization</a> (July 2026), <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">GDPR, Articles 6, 13 and 21</a>, <a href="https://uoou.gov.cz/media/vyrocni-zpravy/dokumenty/vz2024-elektronicka-verze-1.pdf" rel="noopener">ÚOOÚ, 2024 annual report</a></p>
+      </section>
+
+      <section class="chapter" id="souhlas" aria-labelledby="h-souhlas">
+        <p class="num">05</p>
+        <h2 id="h-souhlas">Time, clicks and searches: where consent begins</h2>
+        <p>What a person does on the page, the server cannot see on its own: how long the page is in front of their eyes, how far they read, what they clicked and what they searched for. That requires a small script in the browser. And this is the heart of the matter. According to the EDPB guidelines from October 2024, JavaScript that instructs the browser to send information to a server “clearly” falls under the rules on access to the device. Cookies do not matter, and neither does the fact that the script sends data to your own server.</p>
+        <p>Falling under the rules does not automatically mean needing consent. The EDPB guidelines do not assess the exceptions, and neither the law nor ÚOOÚ’s published interpretation contains one for measuring traffic. In its public answers, ÚOOÚ classifies cookies for tracking traffic as non-technical, and those are allowed only with consent. In 2025 the law firm eLegal wrote that the authority confirmed the EDPB’s interpretation in reply to its question and at the same time allowed that measurement may fall under the exception for what is strictly necessary. According to the firm, measurement may not need consent if it meets five conditions at once: it serves only to measure traffic, does not track a specific person’s path, produces only anonymous statistics, the data is not linked with other data, and no third party receives it. The text of the authority’s reply has not been published, and according to the article the authority decides case by case.</p>
+        <ul class="list">
+          <li><strong>France</strong> exempts traffic measurement from consent when it serves only the website operator, produces only anonymous statistics, is not combined with other data, is not passed to third parties and does not track a person’s whole path. In its self-assessment tool, CNIL also lists as sufficient that campaign parameters are not tracked and that the referring website is stored only as a domain. It recommends keeping the data for 25 months at most.</li>
+          <li><strong>Germany</strong> rejects a general exception.</li>
+          <li><strong>The Czech Republic</strong> has no exception in the law or in a published interpretation, only in the unpublished reply of the authority that eLegal describes. The French interpretation is only an argument here, not a rule.</li>
+        </ul>
+        <p>The European Union is preparing a change in the Digital Omnibus package. In October 2026, the Council of the EU approved a position under which “anonymous aggregated information” about the use of a website could be created without consent, as long as the website operator or someone on its behalf creates it and the collected data is not used for anything else, shared or combined with data from others. As of November 20, 2026, the European Parliament had no position, and member states would then have 24 months to amend their laws. According to an estimate by cookiecrumbs.eu, the new rule will apply in 2028 at the earliest, more likely around 2029. And even then only to aggregates, not to records about individual people.</p>
+        <p>How big is the risk? ÚOOÚ punishes cookies without consent as a breach of the GDPR. The first fines came in 2023; the highest final ones listed in the authority’s annual report for that year were CZK 898,000 and CZK 602,000. The authority inspects on the basis of complaints as well as its own findings, and in 2026 it joined a European enforcement action focused on how companies inform people. For a small website, in our view, the risk of an inspection is low, but not zero. The most trouble comes from a website that claims something other than what it does.</p>
+        <p class="src">Sources: <a href="https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf" rel="noopener">EDPB, Guidelines 2/2023, para. 33</a> (October 2024), <a href="https://uoou.gov.cz/verejnost/qa-otazky-a-odpovedi/cookies" rel="noopener">ÚOOÚ: questions and answers on cookies</a> (2026), <a href="https://elegal.cz/analyticke-cookies-bez-souhlasu" rel="noopener">eLegal: analytics cookies without consent</a> (July 2025), <a href="https://www.cnil.fr/fr/cookies-solutions-pour-les-outils-de-mesure-daudience" rel="noopener">CNIL: audience measurement tools</a> (July 2025), <a href="https://www.cnil.fr/sites/default/files/2025-07/outil_d_auto-evaluation_mesure_d_audience.pdf" rel="noopener">CNIL: self-assessment tool</a> (July 2025), <a href="https://datenschutzkonferenz-online.de/media/oh/OH_Digitale_Dienste.pdf" rel="noopener">DSK</a> (November 2024), <a href="https://www.consilium.europa.eu/en/press/press-releases/2026/10/21/digital-rulebook-council-agrees-position-to-simplify-data-protection-privacy-and-cyber-reporting-rules/" rel="noopener">Council of the EU</a> (October 2026), <a href="https://data.consilium.europa.eu/doc/document/ST-14756-2026-INIT/en/pdf" rel="noopener">Council of the EU: mandate ST 14756/26</a> (October 2026), <a href="https://en.havelpartners.blog/digital-omnibus-what-is-set-to-change-regarding-cookies" rel="noopener">Havel &amp; Partners</a> (November 2026), <a href="https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package" rel="noopener">European Parliament: Legislative Train</a> (2026), <a href="https://cookiecrumbs.eu/blog/digital-omnibus-cookies.html" rel="noopener">cookiecrumbs.eu</a> (2026), <a href="https://uoou.gov.cz/media/vyrocni-zpravy/vz2023-elektronicka-verze.pdf" rel="noopener">ÚOOÚ, 2023 annual report</a>, <a href="https://uoou.gov.cz/media/vyrocni-zpravy/dokumenty/vz2024-elektronicka-verze-1.pdf" rel="noopener">ÚOOÚ, 2024 annual report</a>, <a href="https://uoou.gov.cz/novinky/vse/zverejnen-kontrolni-plan-uradu-pro-rok-2026" rel="noopener">ÚOOÚ: 2026 inspection plan</a> (February 2026)</p>
+      </section>
+
+      <section class="chapter" id="slepa-mista" aria-labelledby="h-slepa-mista">
+        <p class="num">06</p>
+        <h2 id="h-slepa-mista">What cookieless measurement cannot see</h2>
+        <ul class="list">
+          <li><strong>Returns on later days.</strong> With a daily salt, you cannot tell that a person came back the next day. “Monthly unique visitors” are then a sum of daily ones, not a number of people.</li>
+          <li><strong>Decisions that take several days.</strong> You cannot attribute Friday’s inquiry to the ad the person clicked on Monday.</li>
+          <li><strong>People behind one address.</strong> Colleagues in an office with the same browser, or iCloud Private Relay users, share one IP address and may merge into one. A phone that switches from Wi-Fi to mobile data, on the other hand, is counted twice. We have not found any measurement of how large these errors are.</li>
+          <li><strong>People with a blocker.</strong> 22% of Czech internet users use an ad blocker, 31% in Germany. This is a survey figure. The EasyPrivacy list, which blockers commonly use, blocks the scripts of Plausible, Fathom, Simple Analytics, Umami, Cloudflare, Matomo and Google Analytics. Plausible estimates the loss with strict blockers at 5 to 25%, without giving a method. Server-side counting is not stopped by a blocker.</li>
+          <li><strong>The difference between a person and a bot.</strong> According to Imperva, bots make up 53% of web traffic (2025 data, websites protected by Imperva). The server also sees those that pretend to be browsers, so the numbers may include some bots.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://plausible.io/data-policy" rel="noopener">Plausible: data policy</a> (2026), <a href="https://plausible.io/docs/proxy/introduction" rel="noopener">Plausible: ad blockers</a> (2026), <a href="https://developer.apple.com/support/prepare-your-network-for-icloud-private-relay/" rel="noopener">Apple: iCloud Private Relay</a> (2026), <a href="https://eyeo.com/wp-content/uploads/2026/05/eyeo_2026-ad-blocking-report.pdf" rel="noopener">eyeo, Ad-Blocking Report with GWI data</a> (May 2026), <a href="https://easylist.to/easylist/easyprivacy.txt" rel="noopener">EasyPrivacy</a> (December 2026), <a href="https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/" rel="noopener">Imperva, Bad Bot Report</a> (April 2026)</p>
+      </section>
+
+      <section class="chapter" id="nastroje" aria-labelledby="h-nastroje">
+        <p class="num">07</p>
+        <h2 id="h-nastroje">Tools and prices</h2>
+        <p>We checked the prices on the vendors’ websites on December 9, 2026. They are in US dollars and may change. Only Matomo explicitly states them without tax; the other price lists do not mention tax. Note: not even a cookieless tool automatically saves you the banner. According to the EDPB’s interpretation, its script is the same access to the device as any other.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Tool</th><th scope="col">How it recognizes visitors</th><th scope="col">Where the data is</th><th scope="col">Cheapest plan</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Google Analytics 4</th><td>cookie for two years, needs consent</td><td>Google, transfer to the US</td><td>–</td></tr>
+              <tr><th scope="row">Plausible</th><td>daily fingerprint, salt deleted after 24 hours</td><td>EU</td><td>$9 per month up to 10,000 page views, 30-day trial</td></tr>
+              <tr><th scope="row">Fathom</th><td>daily fingerprint</td><td>according to the vendor, EU traffic is “anonymized” in the EU and then sent to the US</td><td>$15 per month up to 100,000 page views</td></tr>
+              <tr><th scope="row">Simple Analytics</th><td>no identifier</td><td>EU, mainly the Netherlands</td><td>free for 5 websites with one month of history, paid from $20 per month</td></tr>
+              <tr><th scope="row">Matomo Cloud</th><td>cookie, or a fingerprint rotated daily</td><td>Frankfurt</td><td>$26 per month for 50,000 hits (page views, downloads, searches and other events), free on your own server</td></tr>
+              <tr><th scope="row">Umami</th><td>fingerprint, salt changes once a month</td><td>US or EU</td><td>free up to 100,000 events, Pro $20 per month, free on your own server</td></tr>
+              <tr><th scope="row">Cloudflare Web Analytics</th><td>no identifier</td><td>not specified</td><td>free, detailed data for 7 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Data transfers from Google Analytics to the US are currently covered by the EU–US Data Privacy Framework, which the EU General Court upheld in September 2025. An appeal against the judgment has been filed.</p>
+        <p class="src">Sources: <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Google</a> (2026), <a href="https://business.safety.google/adsdatatransfers/" rel="noopener">Google: data transfers</a> (2026), <a href="https://plausible.io/#pricing" rel="noopener">Plausible: pricing</a> (December 2026), <a href="https://usefathom.com/pricing" rel="noopener">Fathom: pricing</a> (December 2026), <a href="https://www.simpleanalytics.com/pricing" rel="noopener">Simple Analytics: pricing</a> (December 2026), <a href="https://matomo.org/pricing/" rel="noopener">Matomo: pricing</a> (December 2026), <a href="https://matomo.org/faq/general/how-is-the-visitor-config_id-processed/" rel="noopener">Matomo: config_id</a> (2026), <a href="https://umami.is/pricing" rel="noopener">Umami: pricing</a> (December 2026), <a href="https://developers.cloudflare.com/web-analytics/faq/" rel="noopener">Cloudflare Web Analytics: FAQ</a> (2026), <a href="https://developers.cloudflare.com/web-analytics/about/" rel="noopener">Cloudflare Web Analytics: about</a> (2026), <a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/eus-general-court-confirms-adequacy-of-eu-u-s-data-privacy-framework" rel="noopener">Hunton on the General Court judgment</a> (September 2025), <a href="https://eur-lex.europa.eu/eli/C/2025/6610/oj/eng" rel="noopener">EUR-Lex: appeal C-703/25 P</a> (2025)</p>
+      </section>
+
+      <section class="chapter" id="jak-to-delame" aria-labelledby="h-jak-to-delame">
+        <p class="num">08</p>
+        <h2 id="h-jak-to-delame">How we do it</h2>
+        <p>We have measured indigostudio.cz with our own solution since December 9, 2026. The first version stored individual events with a daily fingerprint, much like the tools above. After the research for this article, we rebuilt it the same day so that it knows nothing about individual people.</p>
+        <ol class="parts">
+          <li><h3>The server counts what it sees</h3><p>Page views by day and hour, the source of the visit (website name only), campaigns from UTM parameters, clicks between pages, country and region, device, browser and operating system type, browser language, missing pages, submitted forms and opens of our short links from QR codes.</p></li>
+          <li><h3>The script sends events without an identifier</h3><p>Active time on the page, whether the person reached a quarter, half, three quarters and the end, clicks (where a link leads, the label of a button and the place on the page), started forms, search terms in the list of services and errors. No cookies, nothing stored in the browser and no identifier, not even for a single page view. The server immediately adds the events up into daily counts and does not store them individually.</p></li>
+          <li><h3>We store only daily totals</h3><p>For example, “Hosting page: 12 views, 5 of them from Google.” We add up device details only for the whole website, not per page, so that a total does not describe one person. We do not store IP addresses; the data is in a database in the EU and is deleted after 25 months.</p></li>
+          <li><h3>Anyone can turn it off</h3><p>With the “Don’t measure me” button in our guestbook, where we also explain what we measure and why. We do not measure browsers with Global Privacy Control or Do Not Track at all.</p></li>
+        </ol>
+        <p>What we gave up: we do not know how many different people read a particular page, which way one person went, or where the person who sent an inquiry came from. Only the counter in our guestbook tells us the number of people per day. It uses a daily fingerprint from the IP address and browser, which is deleted the next day. The fingerprints never reach the measurement; our overview only shows the counter’s daily total.</p>
+        <p>We admit the remaining risk. Even a script without an identifier is access to the device according to the EDPB. We rely on the fact that the script sends no identifier, we store only aggregate counts, and anyone can turn measurement off. But we do not fully meet the conditions that, according to eLegal, ÚOOÚ allowed: reporting errors on the page is not traffic measurement in the narrow sense, we store search terms as text, and on a day with little traffic even the total for one page can describe one person. Only a consent banner would give certainty.</p>
+        <p class="src">Sources: <a href="/en/guestbook#jak-pocitame">Indigo Studio: How we measure visits</a> (December 2026), <a href="https://edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf" rel="noopener">EDPB, Guidelines 2/2023</a> (October 2024), <a href="https://elegal.cz/analyticke-cookies-bez-souhlasu" rel="noopener">eLegal</a> (July 2025)</p>
+      </section>
+
+      <section class="chapter" id="kroky" aria-labelledby="h-kroky">
+        <p class="num">09</p>
+        <h2 id="h-kroky">Five steps for a small business</h2>
+        <div class="flow" aria-label="Steps to measure without unnecessary tracking">
+          <div class="flow-step"><span>Decide what you need to know</span><small>for “where do people come from,” “what do they read” and “where do they leave,” the server is enough; add time on page and clicks only if you will work with them</small></div>
+          <div class="flow-step"><span>Store totals, not people</span><small>the less you know about individuals, the lower the risk; if a tool uses a fingerprint, choose one that deletes the salt daily</small></div>
+          <div class="flow-step"><span>Write an honest notice</span><small>what you measure and why, where the data is and for how long, how to opt out, a contact and the right to complain to ÚOOÚ; do not write “anonymous” if you cannot prove it</small></div>
+          <div class="flow-step"><span>Give people a “don’t measure me” button</span><small>and respect the Global Privacy Control signal from the browser</small></div>
+          <div class="flow-step"><span>Want more? Then a banner</span><small>ads, returns across days and the path to an inquiry need consent; declining must be as easy as agreeing</small></div>
+        </div>
+        <div class="tip">
+          <strong>Before you decide</strong>
+          <p>This article describes the situation as of December 9, 2026 and is not legal advice. If you build on an interpretation of Section 89(3), have it confirmed by a lawyer who specializes in data protection. And once a year, check what your website loads: embedded videos, maps and chats can track people without you knowing.</p>
+        </div>
+        <p class="src">Sources: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">GDPR, Articles 13 and 21</a>, <a href="https://www.w3.org/TR/gpc/" rel="noopener">W3C: Global Privacy Control</a> (September 2026), <a href="https://uoou.gov.cz/verejnost/qa-otazky-a-odpovedi/cookies" rel="noopener">ÚOOÚ: questions and answers on cookies</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">10</p>
+        <h2 id="h-slovnicek">Glossary</h2>
+        <dl class="glossary">
+          <div><dt>Cookie</dt><dd>A small file a website stores in your browser to recognize you next time.</dd></div>
+          <div><dt>Local storage (localStorage)</dt><dd>Another place in the browser where a website can store data. The same rules apply to it as to cookies.</dd></div>
+          <div><dt>Browser fingerprint</dt><dd>A combination of device and connection details that can identify a visitor even without cookies.</dd></div>
+          <div><dt>Hash</dt><dd>A one-way calculation that turns data into an unreadable string. The same data always gives the same string.</dd></div>
+          <div><dt>Salt</dt><dd>A random string added to the data before hashing. Without knowing it, nobody can recompute the fingerprint.</dd></div>
+          <div><dt>Pseudonymization</dt><dd>Replacing a name or address with a code. Whoever holds the key can link the data to the person, so it is still personal data.</dd></div>
+          <div><dt>Anonymization</dt><dd>A change after which the data can no longer be linked to a specific person by anyone.</dd></div>
+          <div><dt>Legitimate interest</dt><dd>A legal ground under the GDPR on which a company may process data without consent if its interest outweighs the interests of the people concerned.</dd></div>
+          <div><dt>Referer</dt><dd>Information the browser sends with a request: which page the person came from.</dd></div>
+          <div><dt>UTM</dt><dd>Parameters at the end of a link that tell you which campaign a visit came from.</dd></div>
+          <div><dt>Global Privacy Control (GPC)</dt><dd>A signal by which the browser tells websites it does not want to be tracked.</dd></div>
+          <div><dt>Do Not Track (DNT)</dt><dd>An older signal with the same purpose. Browsers are gradually dropping it.</dd></div>
+          <div><dt>Ad blocker</dt><dd>A browser extension that does not load ads and often blocks measurement scripts too.</dd></div>
+          <div><dt>EDPB</dt><dd>The European Data Protection Board. It brings together the authorities of the member states and issues joint interpretations.</dd></div>
+          <div><dt>ÚOOÚ</dt><dd>The Office for Personal Data Protection, the Czech supervisor for the GDPR and cookies.</dd></div>
+          <div><dt>Digital Omnibus</dt><dd>A package of changes to EU rules on data and cookies, under negotiation since November 2025.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="navstevnost"></div>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Want to know what works on your website without tracking people?</h2>
+        <p>We will set up measurement that answers your business’s questions and knows only the bare minimum about people. We will also check what your website loads and whether it matches what the website claims.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/en/hosting">Hosting and operations</a>
+        <a class="button" data-mail="Website analytics" href="mailto:info@indigostudio.cz?subject=Website%20analytics">Email info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Company ID&nbsp;14389096<span class="sep">·</span><wbr>VAT ID&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Prague, Czech Republic</p>
+    <p><a href="/en/guestbook">Guestbook</a><span class="sep">·</span><a href="/en/guide">Internet guide</a><span class="sep">·</span><a href="/en/dead-internet">Dead internet</a><span class="sep">·</span><a href="/en/payments">Accepting payments</a><span class="sep">·</span><a href="/en/prd">What is a PRD?</a><span class="sep">·</span><a href="/en/shipping">Shipping to customers</a><span class="sep">·</span><a href="/en/choosing-ai">Which AI for your business</a><span class="sep">·</span><a href="/en/ecommerce">Starting an online store</a><span class="sep">·</span><a href="/en/analytics" aria-current="page">Analytics without cookies</a><span class="sep">·</span><a href="/en/careers">Careers</a><span class="sep">·</span><a href="/en/media">Media kit</a><span class="sep">·</span><a href="/en/">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Hello, I have an inquiry." + k);
+    });
+  })();
+</script>
+</body>
+</html>

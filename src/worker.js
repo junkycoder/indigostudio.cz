@@ -53,6 +53,8 @@ const PAGES = {
   "/vyber-ai": "/choosing-ai",
   // článek: jak na e-shop (vlastní e-shop, tržiště, povinnosti, 2027)
   "/eshop": "/ecommerce",
+  // článek: měření návštěvnosti bez cookies a co smíte bez souhlasu
+  "/navstevnost": "/analytics",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
