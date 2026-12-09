@@ -1,6 +1,6 @@
 /* Sníh (sezónní dekorace) — načítá ho vanoce.js, takže končí spolu s výzdobou po 6. 1. 2027.
 
-   Tři vrstvy na dvou plátnech přes celé okno, bez myši a bez čteček:
+   Tři vrstvy na třech plátnech, bez myši a bez čteček:
    1. Pozadí: řídké vločky nad malůvkami a pod obsahem (z-index -1). Mají hloubku — vzdálené
       jsou menší, průhlednější, padají pomaleji a při posunu stránky se hýbou méně (paralaxa).
    2. Kurzor: z kurzoru sněží, pohybem víc; kliknutí kamkoliv vyhodí hrst vloček a dokud se drží
@@ -11,9 +11,12 @@
       rozích sníh sedí níž po oblouku. Sesouvá se podle sypného úhlu, výš než strop se neudrží
       a přepadá přes okraje — hroudy padají na další hrany níž. Kliknutí na krabici z ní sníh
       setřese, rychlý průjezd kurzorem závějí ho rozhrne.
+      Závěje jsou na vlastním plátně připnutém ke stránce (pás kolem okna), takže jedou s obsahem
+      i tam, kde prohlížeč posouvá stránku mimo skript (Safari na iPhonu): na pevném plátně by se
+      od hran odtrhávaly a doháněly je skoky. Výjimka jsou přilepené prvky (position: sticky),
+      ty stojí vůči oknu, a tak jejich závěje kreslí pevné plátno popředí.
    4. Drcnutí: když stránka narazí na svůj začátek nebo konec (odpruží), ležící sníh v okně se
-      rozletí do vloček a napadá znovu. Plátno je pevné a pružení stránky s ním nehýbe, takže
-      se sníh místo toho, aby zůstal viset ve vzduchu, zvedne.
+      rozletí do vloček a napadá znovu.
    Závěje si pamatuje karta prohlížeče (sessionStorage, pro každou stránku zvlášť, nic se
    neposílá), takže vydrží obnovení stránky i přechod jinam a zpět.
    Vypnuto pro prefers-reduced-motion; když vykreslování nestíhá, vloček se samo ubere. */
@@ -41,6 +44,7 @@
   var BUMP = 450;           // drcnutí: od jaké rychlosti posunu (px/s) je dojezd na konec stránky náraz…
   var PUSH = 36;            // …a kolik px kolečka, touchpadu nebo prstu za koncem stránky
   var TOSS = 500;           // nejvíc vloček z jednoho drcnutí
+  var BAND = 0.6;           // plátno závějí přesahuje okno nahoru i dolů o tolik výšek okna (na počítači 160 px)
 
   var root = document.documentElement;
   var touch = mq("(hover: none)").matches;
@@ -54,17 +58,24 @@
   .snih { position: fixed; top: 0; left: 0; pointer-events: none; user-select: none; }
   .snih-bg { z-index: -1; }
   .snih-fg { z-index: 4; }
+  /* závěje: obal připnutý ke stránce (výška po nejnižší hranu, aby stránku neprodloužil), v něm pás plátna */
+  .snih-page { position: absolute; z-index: 4; overflow: hidden; }
+  .snih-page canvas { position: absolute; top: 0; left: 0; will-change: transform; }
   @media print { .snih { display: none; } }
   `;
 
   var bgCanvas, fgCanvas, bg, fg, W = 0, H = 0, dpr = 1;
+  // plátno závějí: obal na stránce (poloha obalu na stránce wx/wy, výška wh), pás plátna od y = bandTop
+  var pageWrap, pageCanvas, pg, wx = 0, wy = 0, wh = -1, bandTop = -1e9, bandM = 0, bandH = 0;
   var sprites, capTop, capBottom, capLine, puffAlpha;
   var drift = [], flakes = [], puffs = [];   // drift = pozadí, flakes = popředí (i hroudy)
   var ledges = [], byEl = new Map(), visible = [];
+  // přilepené prvky (position: sticky) s hranami v nich: { el, x, y (poloha na stránce), ledges }
+  var stuck = [];
   var time = 0, last = 0, wind = 0, frameNo = 0, quality = 1, cost = 0, slow = 0;
   var sx = 0, sy = 0, psy = 0;
   var mouse = { x: -1, y: -1, vx: 0, vy: 0, t: 0, moved: -9, inside: false, down: false }, speed = 0;
-  var emitAcc = 0, fgWas = true, fgDirty = true, scanTimer = 0, finger = null;
+  var emitAcc = 0, fgWas = true, capsDirty = true, scanTimer = 0, finger = null;
   // drcnutí: rychlost posunu v minulém snímku, tlak za koncem stránky (směr, čas posledního
   // vstupu) a jestli smí drcnout (po drcnutí až po odjetí od konce nebo novým gestem)
   var vPrev = 0, push = 0, pushDir = 0, pushT = 0, armed = true;
@@ -79,7 +90,7 @@
     capBottom = light ? "#d3dbee" : "rgba(200, 209, 236, 0.92)";
     capLine = light ? "rgba(96, 114, 168, 0.6)" : null;
     puffAlpha = light ? 0.2 : 0.28;
-    fgDirty = true;
+    capsDirty = true;
   }
 
   function sprite(size, paint) {
@@ -154,16 +165,20 @@
     W = w;
     // pozadí jsou rozmazané tečky, stačí mu běžné rozlišení (polovina paměti a práce)
     dpr = Math.min(window.devicePixelRatio || 1, touch ? 1.5 : 2);
-    [[bgCanvas, 1], [fgCanvas, dpr]].forEach(function (c) {
+    bandM = touch ? Math.round(H * BAND) : 160;
+    bandH = H + 2 * bandM;
+    [[bgCanvas, 1, H], [fgCanvas, dpr, H], [pageCanvas, dpr, bandH]].forEach(function (c) {
       c[0].width = Math.round(W * c[1]);
-      c[0].height = Math.round(H * c[1]);
+      c[0].height = Math.round(c[2] * c[1]);
       c[0].style.width = W + "px";
-      c[0].style.height = H + "px";
+      c[0].style.height = c[2] + "px";
     });
+    pageWrap.style.width = W + "px";
+    bandTop = -1e9;
     var n = driftCount();
     while (drift.length < n) drift.push(driftFlake({}, true));
     drift.length = n;
-    fgDirty = true;
+    capsDirty = true;
   }
 
   // ---- Vločky ----
@@ -316,8 +331,8 @@
       else if (r.width - cx < rr) { d = rr - (r.width - cx); off[i] = rr - Math.sqrt(Math.max(0, rr * rr - d * d)); }
     }
     return {
-      el: el, key: key, left: left, w: r.width, x: x, y: r.top + sy, n: n, off: off, h: new Float32Array(n),
-      cap: Math.min(CAP, Math.max(3, n * COL * 0.06)), spill: [0, 0], next: [3, 3], awake: 0, outer: outer,
+      el: el, key: key, left: left, w: r.width, hgt: r.height, x: x, y: r.top + sy, n: n, off: off, h: new Float32Array(n),
+      cap: Math.min(CAP, Math.max(3, n * COL * 0.06)), spill: [0, 0], next: [3, 3], awake: 0, outer: outer, stick: null,
     };
   }
 
@@ -326,8 +341,8 @@
     if (!document.body) return;
     sx = window.scrollX;
     sy = window.scrollY;
-    var pageBg = getComputedStyle(document.body).backgroundColor, found = [];
-    (function walk(parent, inside, path) {
+    var pageBg = getComputedStyle(document.body).backgroundColor, found = [], groups = [];
+    (function walk(parent, inside, path, stick) {
       var seen = {};
       for (var el = parent.firstElementChild; el; el = el.nextElementSibling) {
         if (el instanceof SVGElement || SKIP.test(el.tagName) || el.matches(IGNORE)) continue;
@@ -337,15 +352,23 @@
         var key = el.id ? "#" + el.id : path + ">" + tag + ":" + nth;
         var s = getComputedStyle(el);
         // pevně umístěné prvky se s posunem stránky nehýbou; nabídky a bubliny nad plátnem přeskočit
-        if (s.display === "none" || s.position === "fixed" || s.position === "sticky") continue;
+        if (s.display === "none" || s.position === "fixed") continue;
         if (s.position === "absolute" && +s.zIndex >= 4) continue;
+        // přilepený prvek jede s obrazovkou: jeho hrany se posouvají každý snímek (follow)
+        var g = stick;
+        if (s.position === "sticky" && !stick) {
+          var sr = el.getBoundingClientRect();
+          groups.push(g = { el: el, x: sr.left + sx, y: sr.top + sy, ledges: [] });
+        }
         var ledge = false;
         if (s.display !== "inline" && s.display !== "contents" && s.visibility === "visible" && +s.opacity > 0.3) {
           var kind = edgeKind(el, s, pageBg);
           if (kind) {
             var r = el.getBoundingClientRect();
             if (r.width >= 28 && r.height >= (kind === 2 ? 1 : 12) && r.top + sy > 30) {
-              found.push(makeLedge(el, s, r, !inside, key));
+              var L = makeLedge(el, s, r, !inside, key);
+              L.stick = g;
+              found.push(L);
               ledge = true;
             }
           }
@@ -353,9 +376,9 @@
         // obsah posuvného okna (např. log knihy návštěv) se hýbe nezávisle na stránce
         var scrolls = /auto|scroll/.test(s.overflowX + s.overflowY) &&
           (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1);
-        if (!scrolls && el.firstElementChild) walk(el, inside || ledge, key);
+        if (!scrolls && el.firstElementChild) walk(el, inside || ledge, key, g);
       }
-    })(document.body, false, "");
+    })(document.body, false, "", null);
 
     // stejná hrana dvakrát (karta a její první prvek) → nechat širší
     found.sort(function (a, b) { return a.y - b.y; });
@@ -392,7 +415,45 @@
     });
     ledges = keep;
     byEl = map;
-    fgDirty = true;
+    keep.forEach(function (L) { if (L.stick) L.stick.ledges.push(L); });
+    stuck = groups.filter(function (G) { return G.ledges.length; });
+    fit();
+    capsDirty = true;
+  }
+
+  // obal plátna závějí sahá jen po nejnižší hranu (ta je vždycky nad koncem stránky),
+  // takže stránku neprodlouží; pás plátna pod ním obal ořízne
+  function fit() {
+    var r = pageWrap.getBoundingClientRect(), max = 0;
+    wx = r.left + window.scrollX;
+    wy = r.top + window.scrollY;
+    for (var i = 0; i < ledges.length; i++) {
+      var L = ledges[i];
+      if (!L.stick) max = Math.max(max, L.y + Math.min(6, L.hgt));
+    }
+    var h = Math.max(0, Math.floor(max - wy));
+    if (h !== wh) { wh = h; pageWrap.style.height = h + "px"; }
+  }
+
+  // přilepené prvky: posunout jejich hrany tam, kde prvek právě je (každý snímek, kdy se stránka hne)
+  function follow(x, y) {
+    var any = false;
+    for (var i = 0; i < stuck.length; i++) {
+      var G = stuck[i];
+      if (!G.el.isConnected) continue;
+      var r = G.el.getBoundingClientRect(), dx = r.left + x - G.x, dy = r.top + y - G.y;
+      if (!dx && !dy) continue;
+      G.x += dx;
+      G.y += dy;
+      for (var k = 0; k < G.ledges.length; k++) {
+        var L = G.ledges[k];
+        L.left += dx;
+        L.x += dx;
+        L.y += dy;
+      }
+      any = true;
+    }
+    return any;
   }
 
   function scheduleScan(delay) {
@@ -403,6 +464,7 @@
   function remeasure() {
     size();
     var x = window.scrollX, y = window.scrollY;
+    if (follow(x, y)) capsDirty = true;   // přilepené napřed, ať se jejich posun nepočítá dvakrát
     for (var i = ledges.length - 1; i >= 0; i--) {
       var L = ledges[i];
       if (!L.el.isConnected) { scheduleScan(50); continue; }
@@ -413,9 +475,10 @@
         L.left += dx;
         L.x += dx;
         L.y += dy;
-        fgDirty = true;
+        capsDirty = true;
       }
     }
+    fit();
   }
 
   // ---- Závěje: dopad, sesouvání, přepadávání ----
@@ -501,7 +564,7 @@
     }
     L.awake = 0;
     L.spill = [0, 0];
-    fgDirty = true;
+    capsDirty = true;
   }
 
   function knock(el) {
@@ -624,7 +687,7 @@
       L.awake = 0;
       L.spill = [0, 0];
     }
-    fgDirty = true;
+    capsDirty = true;
   }
 
   // vločka vyletí nahoru a do stran, tím výš, čím prudší bylo drcnutí
@@ -712,10 +775,13 @@
 
   // závěj = vyhlazený obrys nahoře (oblé tvary místo zubů po sloupcích), na koncích u okraje prvku
   // mírný převis, dole po hraně prvku (i po oblouku zaobleného rohu)
+  // g = plátno, stick = závěje přilepených prvků (pevné plátno) nebo ostatní (plátno na stránce),
+  // x0, y0 = kde je levý horní roh plátna na stránce, h0 = jeho výška
   var prof = new Float32Array(256);
-  function drawCaps() {
-    for (var j = 0; j < visible.length; j++) {
-      var L = visible[j], h = L.h, n = L.n, a = 0, b = n - 1, i;
+  function drawCaps(g, stick, x0, y0, h0) {
+    for (var j = 0; j < ledges.length; j++) {
+      var L = ledges[j], h = L.h, n = L.n, a = 0, b = n - 1, i;
+      if (!L.stick !== !stick || L.y < y0 - 20 || L.y - L.cap - 20 > y0 + h0) continue;
       while (a < n && h[a] < 0.12) a++;
       if (a >= n) continue;
       while (h[b] < 0.12) b--;
@@ -724,13 +790,13 @@
         prof[i] = (h[i > 1 ? i - 2 : 0] + 2 * h[i > 0 ? i - 1 : 0] + 3 * h[i] +
           2 * h[i < n - 1 ? i + 1 : n - 1] + h[i < n - 2 ? i + 2 : n - 1]) / 9;
       }
-      var ox = L.x - sx, oy = L.y - sy;
-      var x0 = ox + a * COL, y0 = oy + L.off[a], px = ox + (a + 0.5) * COL, py = y0 - prof[a];
+      var ox = L.x - x0, oy = L.y - y0;
+      var ax = ox + a * COL, ay = oy + L.off[a], px = ox + (a + 0.5) * COL, py = ay - prof[a];
       var top = Math.min(oy - 0.5, py);
       // horní obrys zvlášť: ve světlém režimu se obtahuje jen on, ne hrana prvku pod sněhem
       var line = new Path2D();
-      line.moveTo(x0, y0 + 0.5);
-      line.quadraticCurveTo(x0 - (a === 0 ? Math.min(2.5, prof[a] * 0.8) : 0), py, px, py);
+      line.moveTo(ax, ay + 0.5);
+      line.quadraticCurveTo(ax - (a === 0 ? Math.min(2.5, prof[a] * 0.8) : 0), py, px, py);
       for (i = a + 1; i <= b; i++) {
         var nx = ox + (i + 0.5) * COL, ny = oy + L.off[i] - prof[i];
         line.quadraticCurveTo(px, py, (px + nx) / 2, (py + ny) / 2);
@@ -744,21 +810,21 @@
       var body = new Path2D(line);
       for (i = b; i >= a; i -= 3) body.lineTo(ox + (i + 0.5) * COL, oy + L.off[i] + 0.5);
       body.closePath();
-      var gr = fg.createLinearGradient(0, top, 0, oy + 1);
+      var gr = g.createLinearGradient(0, top, 0, oy + 1);
       gr.addColorStop(0, capTop);
       gr.addColorStop(1, capBottom);
-      fg.fillStyle = gr;
+      g.fillStyle = gr;
       if (capLine) {
         // bílá závěj na bílé kartě: jemný stín a tenký obrys, aby byla vidět
-        fg.shadowColor = "rgba(52, 64, 120, 0.3)";
-        fg.shadowBlur = 3 * dpr;
-        fg.fill(body);
-        fg.shadowColor = "transparent";
-        fg.shadowBlur = 0;
-        fg.strokeStyle = capLine;
-        fg.lineWidth = 0.8;
-        fg.stroke(line);
-      } else fg.fill(body);
+        g.shadowColor = "rgba(52, 64, 120, 0.3)";
+        g.shadowBlur = 3 * dpr;
+        g.fill(body);
+        g.shadowColor = "transparent";
+        g.shadowBlur = 0;
+        g.strokeStyle = capLine;
+        g.lineWidth = 0.8;
+        g.stroke(line);
+      } else g.fill(body);
     }
   }
 
@@ -773,6 +839,17 @@
       fg.drawImage(dot, q.x - R, q.y - R, R * 2, R * 2);
     }
     fg.globalAlpha = 1;
+  }
+
+  // pás plátna závějí posunout, až se okno přiblíží k jeho okraji; předsunutý ve směru posunu,
+  // protože na telefonu stránka ujede dřív, než se o tom skript dozví
+  function place() {
+    var lead = Math.max(-0.7, Math.min(0.7, vPrev * 0.12 / bandM)) * bandM;
+    var want = Math.max(0, Math.round(sy - bandM + lead));
+    if (Math.abs(want - bandTop) <= bandM * 0.5) return false;
+    bandTop = want;
+    pageCanvas.style.transform = "translate3d(0, " + (bandTop - wy) + "px, 0)";
+    return true;
   }
 
   // ---- Snímek ----
@@ -801,7 +878,7 @@
     psy = sy;
     sx = window.scrollX;
     sy = window.scrollY;
-    var dsy = sy - psy, vh = window.innerHeight;
+    var dsy = sy - psy, vh = window.innerHeight, moved = stuck.length > 0 && follow(sx, sy);
     wind = 3 + 10 * Math.sin(time / 9) + 6 * Math.sin(time / 3.7 + 1);
     speed = Math.sqrt(mouse.vx * mouse.vx + mouse.vy * mouse.vy);
     var calm = Math.exp(-dt * 6);
@@ -837,24 +914,31 @@
     }
 
     for (i = 0; i < visible.length; i++) {
-      if (visible[i].awake > 0) { settle(visible[i]); fgDirty = true; }
+      if (visible[i].awake > 0) { settle(visible[i]); capsDirty = true; }
     }
 
     bg.setTransform(1, 0, 0, 1, 0, 0);
     bg.clearRect(0, 0, W, H);
     drawFlakes(bg, 1, drift, Math.min(1, time / 1.5));
 
+    // závěje na stránce překreslit jen při změně sněhu nebo posunu pásu, jinak jedou se stránkou samy
+    if (place() || capsDirty) {
+      pg.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pg.clearRect(0, 0, W, bandH);
+      drawCaps(pg, false, wx, bandTop, bandH);
+    }
+
     // popředí kreslit, jen když se v něm něco děje (a jednou navíc, aby se dočistilo)
-    var busy = fgDirty || flakes.length > 0 || puffs.length > 0 || dsy !== 0;
+    var busy = flakes.length > 0 || puffs.length > 0 || (stuck.length > 0 && (capsDirty || moved));
     if (busy || fgWas) {
       fg.setTransform(dpr, 0, 0, dpr, 0, 0);
       fg.clearRect(0, 0, W, H);
-      drawCaps();
+      if (stuck.length) drawCaps(fg, true, sx, sy, H);
       drawFlakes(fg, dpr, flakes, 1);
       drawPuffs(dt);
     }
     fgWas = busy;
-    fgDirty = false;
+    capsDirty = false;
 
     // když snímek dlouho trvá, ubrat vloček (nejvýš na třetinu)
     cost = cost * 0.95 + (performance.now() - started) * 0.05;
@@ -953,10 +1037,16 @@
     style.textContent = CSS;
     document.head.appendChild(style);
     bgCanvas = canvas("snih-bg");
+    pageWrap = document.createElement("div");
+    pageWrap.className = "snih snih-page";
+    pageWrap.setAttribute("aria-hidden", "true");
+    pageCanvas = pageWrap.appendChild(document.createElement("canvas"));
+    document.body.appendChild(pageWrap);
     fgCanvas = canvas("snih-fg");
     bg = bgCanvas.getContext("2d");
     fg = fgCanvas.getContext("2d");
-    if (!bg || !fg) return;
+    pg = pageCanvas.getContext("2d");
+    if (!bg || !fg || !pg) return;
     palette();
     size();
     load();

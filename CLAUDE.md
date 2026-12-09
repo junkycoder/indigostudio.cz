@@ -60,7 +60,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   sesouvají se a přes okraje přepadají hroudy na hrany níž; klik na krabici sníh setřese, rychlý
   průjezd kurzorem ho rozhrne. Drcnutí o začátek nebo konec stránky (pružení: rychlý dojezd, kolečko,
   touchpad nebo prst za kraj, ne skok ani posuvné okno uvnitř) rozhodí ležící sníh v okně do vloček,
-  které nesou jeho objem a znovu napadají; pevné plátno se s pružením nehýbe, proto ho nesledujeme. Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
+  které nesou jeho objem a znovu napadají. Závěje jsou na třetím plátně připnutém ke stránce (pás kolem okna
+  v obalu po nejnižší hranu, aby stránku neprodloužil): Safari na iPhonu posouvá stránku mimo skript a na pevném
+  plátně by závěje za hranami zaostávaly a doháněly je skoky. Závěje přilepených prvků (sticky Poptávka na úvodu)
+  kreslí pevné plátno popředí. Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
   stránkách, klíč hrany = cesta v DOM), takže vydrží obnovení i přechod jinam a zpět; zavřením karty
   zmizí. Ladění (hustota, strop závěje, sypný úhel…) v konstantách nahoře.
   Vypnuto pro `prefers-reduced-motion`.
