@@ -1,10 +1,10 @@
 # Indigo Studio s.r.o.
 
-> Softwarové studio z Prahy. Vyvíjíme software na míru pro firmy: interní aplikace pro web, iOS a Android, integrace (Slack, Shoptet a další), rozšíření pro Chrome a Safari, veřejné služby a produkty. Přebíráme vývoj existujícího softwaru po jiném dodavateli a provozujeme hosting statických webů včetně domény a firemního e-mailu.
+> Softwarové studio pro firmy z celého Česka i ze zahraničí. Vyvíjíme software na míru: webové, iOS a Android aplikace a interní systémy, integrace a automatizace (propojení nástrojů, které firmy už používají), rozšíření pro Chrome a Safari, veřejné služby a produkty. Přebíráme vývoj existujícího softwaru po jiném dodavateli a provozujeme hosting statických webů včetně domény a firemního e-mailu.
 
 Studio vedou dva partneři, na projektech spolupracujeme s prověřenou sítí specialistů. Na poptávku odpovídáme nejpozději do několika hodin.
 
-In English: Indigo Studio is a software studio based in Prague. We build custom web, iOS and Android applications and internal systems, integrate services such as Slack and Shoptet, build Chrome and Safari extensions, take over development from previous suppliers and host static websites. The whole site is available in Czech, English and Vietnamese.
+In English: Indigo Studio is a software studio working with clients across the Czech Republic and worldwide. We build custom web, iOS and Android applications and internal systems, connect the tools companies already use, build Chrome and Safari extensions, take over development from previous suppliers and host static websites. The whole site is available in Czech, English and Vietnamese.
 
 ## Stránky
 
