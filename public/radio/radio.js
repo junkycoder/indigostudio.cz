@@ -114,10 +114,13 @@
 
   // jazyk: ?lang= (z visačky na webu) → dřívější volba → jazyk prohlížeče (cs/sk → čeština, vi, jinak angličtina)
   function pickLang() {
-    var q = new URLSearchParams(location.search).get("lang");
+    var params = new URLSearchParams(location.search), q = params.get("lang");
     if (LANGS.indexOf(q) >= 0) {
       store("radio-lang", q);
-      history.replaceState(history.state, "", location.pathname + location.hash);
+      // z adresy jen ?lang=, ?okno=1 musí zůstat (obnovení malého okna)
+      params.delete("lang");
+      var rest = params.toString();
+      history.replaceState(history.state, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
       return q;
     }
     var saved = read("radio-lang");

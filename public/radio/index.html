@@ -35,6 +35,8 @@
   "parentOrganization": { "@type": "Organization", "name": "Indigo Studio s.r.o.", "url": "https://indigostudio.cz/" }
 }
 </script>
+<!-- ?okno=1: malé samostatné okno (otevírá ho visačka na vánoční větvi indigostudio.cz), jen skříňka rádia -->
+<script>if (/[?&]okno=/.test(location.search)) document.documentElement.classList.add("okno");</script>
 <style>
   /* ---- Rádio Indigo: barvy podle systému, skříňka rádia je vždy indigová ---- */
   :root {
@@ -278,6 +280,26 @@
     .playlist li { grid-template-columns: auto 1fr auto; padding: 10px 12px; gap: 10px; }
     .pl-eq { display: none; }
   }
+  /* ---- Malé okno (?okno=1): jen skříňka, menší a hutnější ---- */
+  .okno body { min-height: 0; }
+  .okno .top, .okno .tagline, .okno .station, .okno .line, .okno .playlist, .okno .about, .okno .foot { display: none; }
+  .okno .stage { width: auto; padding: 10px; }
+  .okno .radio { padding: 16px 16px 18px; border-radius: 22px; }
+  .okno .name { font-size: 1.75rem; }
+  .okno .dial { margin-top: 12px; height: 54px; }
+  .okno .dial-scale { top: 8px; }
+  .okno .dial-ticks { bottom: 7px; height: 18px; }
+  .okno .radio-body { margin-top: 14px; gap: 12px; }
+  .okno .grille { min-height: 64px; }
+  .okno .title { font-size: 1.45rem; }
+  .okno .progress { padding-top: 10px; }
+  .okno .controls { margin-top: 16px; gap: 12px 16px; flex-wrap: nowrap; }
+  .okno .volume { gap: 10px; }
+  .okno .volume input { width: 96px; }
+  .okno .play { font-size: 1rem; padding: 8px 20px 8px 8px; }
+  .okno .play svg { width: 40px; height: 40px; padding: 10px; }
+  .okno .delay { margin-top: 12px; }
+
   @media (prefers-reduced-motion: reduce) {
     .needle, .lamp, .onair { transition: none; }
     .is-playing .lamp, .is-playing li[aria-current="true"] .pl-eq i { animation: none; }

@@ -101,7 +101,8 @@
       if ("documentPictureInPicture" in window) {
         e.preventDefault();
         var open = window.documentPictureInPicture.window;
-        if (open) { open.focus(); return; }
+        // stránka smí mít jen jedno takové okno: knihu ukázat, malé rádio z vánoční visačky nahradit
+        if (open && open.document.documentElement.getAttribute("data-okno") === "kniha") { open.focus(); return; }
         window.documentPictureInPicture.requestWindow({ width: w, height: h })
           .then(function (pip) { fillPip(pip, src); })
           .catch(function () { openPopup(src, w, h) || (location.href = popup.href); });
@@ -121,6 +122,7 @@
 
   function fillPip(pip, src) {
     var doc = pip.document;
+    doc.documentElement.setAttribute("data-okno", "kniha");
     doc.documentElement.lang = document.documentElement.lang;
     doc.title = chat.querySelector(".chat-room").textContent + " — Indigo Studio";
     var style = doc.createElement("style");
