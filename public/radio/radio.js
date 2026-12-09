@@ -1195,6 +1195,12 @@
       translate();
     });
   });
+  // visačka na webu studia přepíná stanici v už otevřeném malém okně (zpráva z okna, které ho otevřelo)
+  window.addEventListener("message", function (e) {
+    if (!/^https:\/\/(www\.)?indigostudio\.cz$|^http:\/\/localhost(:\d+)?$/.test(e.origin)) return;
+    var st = e.data && e.data.radio === "station" && findStation(e.data.id);
+    if (st) tuneTo(st);
+  });
   // mezerník kdekoliv mimo ovládací prvky = play / pauza
   document.addEventListener("keydown", function (e) {
     if (e.key !== " " || e.target.closest("button, input, a, select, textarea")) return;

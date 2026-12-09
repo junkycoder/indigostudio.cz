@@ -93,13 +93,21 @@
     font-size: 0.95em; font-weight: 600; line-height: 1.25; color: #fff; background: #2a018a;
   }
   .xr-url { margin-top: 0.15em; font-size: 0.85em; color: #6c5f8f; }
+  /* odkaz na druhou stanici: jantarová pilulka jako předvolba na skříňce rádia */
+  .xr-pop {
+    margin-top: 0.35em; padding: 0.25em 0.8em; border-radius: 0.9em; font-size: 0.95em; font-weight: 800;
+    color: #3a0d00; background: #ffc24d; box-shadow: 0 0.15em 0 #c98a17; transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .xmas-radio.is-pop .xr-pop { background: #ffd57a; transform: scale(1.06); }
   html.xmas-radio-hover { cursor: pointer; }
   .xmas-radio.is-hover .xr-tag { transform: translateX(-50%) translateY(0.25em) scale(1.05); }
   @media ${PHONE} {
     .xmas-radio { font-size: 7px; }
     .xmas-radio::before { height: 2.6em; }
     .xr-tag { top: 1.6em; width: 15.5em; padding-bottom: 0.9em; }
-    .xr-sub, .xr-url { display: none; }
+    /* pilulka Pop jen na počítači: na telefonu by visačka zasahovala do textu, klepnutí stejně otevře celou
+       stránku rádia s přepínačem stanic */
+    .xr-sub, .xr-url, .xr-pop { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .xmas-deco img { transition: none; }
@@ -422,9 +430,9 @@
   var SPOTS = [{ x: 1022, y: 702 }, { x: 1215, y: 1050 }], SPOTS_PHONE = [{ x: 985, y: 40 }];
   var RADIO_URL = "https://radio.indigostudio.cz/";
   var RADIO_TEXT = {
-    cs: { live: "Živě", name: "Rádio Indigo", sub: "Vánoční hity nonstop", now: "Hraje: ", soon: "Za chvíli: " },
-    en: { live: "Live", name: "Radio Indigo", sub: "Christmas hits, nonstop", now: "Playing: ", soon: "Up next: " },
-    vi: { live: "Trực tiếp", name: "Radio Indigo", sub: "Nhạc Giáng sinh liên tục", now: "Đang phát: ", soon: "Sắp phát: " },
+    cs: { live: "Živě", name: "Rádio Indigo", sub: "Vánoční hity nonstop", now: "Hraje: ", soon: "Za chvíli: ", pop: "Nově i\u00a0stanice Pop ›" },
+    en: { live: "Live", name: "Radio Indigo", sub: "Christmas hits, nonstop", now: "Playing: ", soon: "Up next: ", pop: "New: Pop station ›" },
+    vi: { live: "Trực tiếp", name: "Radio Indigo", sub: "Nhạc Giáng sinh liên tục", now: "Đang phát: ", soon: "Sắp phát: ", pop: "Mới: kênh Pop ›" },
   };
 
   var CONTROLS = 'a, button, input, select, textarea, label, summary, details, form, dialog, [role="button"], [role="link"], ' +
@@ -447,7 +455,7 @@
     tag.setAttribute("data-nosnippet", "");
     tag.innerHTML = '<span class="xr-tag"><span class="xr-live"><i></i>' + t.live + "</span>" +
       '<b class="xr-name">' + t.name + '</b><span class="xr-sub">' + t.sub + "</span>" +
-      '<span class="xr-now" hidden></span><span class="xr-url">radio.indigostudio.cz</span></span>';
+      '<span class="xr-now" hidden></span><span class="xr-pop">' + t.pop + '</span><span class="xr-url">radio.indigostudio.cz</span></span>';
     img.insertAdjacentElement("afterend", tag);
     // vybere místo, kde visačku zakrývá nejméně obsahu (vzorky v rozích a uprostřed), a nechá ji
     // celou v okně, jinak by šla stránka posouvat do strany
@@ -477,10 +485,11 @@
   // Rádio v malém samostatném okně (obyčejné vyskakovací okno: jde minimalizovat a hraje dál, velikost
   // drží přesně). Rádio v něm má režim okna (?okno=1, jen skříňka). Okno už otevřené (i z jiné stránky
   // webu) se jen ukáže, nenačítá se znovu, aby hudba nepřestala hrát. Na telefonu, s modifikátorem,
-  // nebo když prohlížeč okno nepovolí: celá stránka rádia v nové kartě.
+  // nebo když prohlížeč okno nepovolí: celá stránka rádia v nové kartě. Visačka otevírá stanici Vánoce,
+  // pilulka „stanice Pop" stanici Pop; už otevřenému oknu stanici přepne zprávou (bez načtení, hraje dál).
   var RADIO_W = 360, RADIO_H = 420;
-  function openRadio(lang, tab) {
-    var full = RADIO_URL + "?stanice=vanoce&lang=" + lang;
+  function openRadio(lang, tab, id) {
+    var full = RADIO_URL + "?stanice=" + id + "&lang=" + lang;
     if (tab || window.matchMedia("(max-width: 760px)").matches) return window.open(full, "_blank", "noopener");
     var left = Math.round((screen.availLeft || 0) + screen.availWidth - RADIO_W - 40);
     var top = Math.round((screen.availTop || 0) + 80);
@@ -489,8 +498,11 @@
     if (!win) return window.open(full, "_blank", "noopener");
     try {
       // nové okno je prázdné (stejný původ), okno s rádiem je cizí původ a čtení adresy vyhodí chybu
-      if (win.location.href === "about:blank") win.location.replace(RADIO_URL + "?okno=1&stanice=vanoce&lang=" + lang);
-    } catch (err) { /* rádio už v okně hraje */ }
+      if (win.location.href === "about:blank") win.location.replace(RADIO_URL + "?okno=1&stanice=" + id + "&lang=" + lang);
+    } catch (err) {
+      // rádio už v okně hraje: jen přepnout stanici
+      win.postMessage({ radio: "station", id: id }, RADIO_URL.replace(/\/$/, ""));
+    }
     win.focus();
   }
 
@@ -505,12 +517,19 @@
       }
       return null;
     };
+    // je bod na pilulce stanice Pop?
+    var onPop = function (tag, x, y) {
+      var r = tag.querySelector(".xr-pop").getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    };
     var sync = function (tag) {
-      if (tag === hover) return;
-      if (hover) hover.classList.remove("is-hover");
-      hover = tag;
-      if (tag) tag.classList.add("is-hover");
-      root.classList.toggle("xmas-radio-hover", !!tag);
+      if (tag !== hover) {
+        if (hover) hover.classList.remove("is-hover", "is-pop");
+        hover = tag;
+        if (tag) tag.classList.add("is-hover");
+        root.classList.toggle("xmas-radio-hover", !!tag);
+      }
+      if (tag) tag.classList.toggle("is-pop", onPop(tag, mx, my));
     };
     var recheck = function () {
       if (frame) return;
@@ -532,8 +551,9 @@
     });
     window.addEventListener("scroll", function () { if (mx >= 0) recheck(); }, { passive: true });
     document.addEventListener("click", function (e) {
-      if (e.button !== 0 || e.defaultPrevented || !at(e.clientX, e.clientY, e.target)) return;
-      openRadio(lang, e.metaKey || e.ctrlKey || e.shiftKey);
+      var tag = e.button === 0 && !e.defaultPrevented && at(e.clientX, e.clientY, e.target);
+      if (!tag) return;
+      openRadio(lang, e.metaKey || e.ctrlKey || e.shiftKey, onPop(tag, e.clientX, e.clientY) ? "pop" : "vanoce");
     });
   }
 

@@ -31,9 +31,11 @@ Jedna stránka, žádný build step, žádné frameworky.
   stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Větev je v rohu i na telefonu (50vw,
   klidně pod kartami a textem; `banka.webp` se nepoužívá). Z větve visí visačka = reklama na Rádio Indigo
   („Živě", „Vánoční hity nonstop", co právě hraje podle `/radio/stanice.js`); klik na ni mimo ovládací
-  prvky, karty a plochy s pozadím otevře rádio v malém samostatném okně 360×420 (`radio.indigostudio.cz/?okno=1&lang=…`,
+  prvky, karty a plochy s pozadím otevře rádio v malém samostatném okně 360×420 (`radio.indigostudio.cz/?okno=1&stanice=vanoce&lang=…`; jantarová pilulka „Nově i stanice Pop“ na visačce
+  otevře `stanice=pop`, jen na počítači,
   obyčejné vyskakovací okno: jde minimalizovat a hraje dál; „obraz v obraze" minimalizovat nejde a Chrome mu
-  vnucuje dřív použitou velikost, proto ne). Otevřené okno se jen ukáže, nenačte znovu. Na telefonu nebo
+  vnucuje dřív použitou velikost, proto ne). Otevřené okno se jen ukáže, nenačte znovu (stanici mu přepne `postMessage`,
+  radio.js přijímá jen z indigostudio.cz a localhost). Na telefonu nebo
   s modifikátorem celá stránka v nové kartě. Místo závěsu
   (`SPOTS`: pod baňkou, nebo pod pravým koncem větve) vybírá skript podle toho, kde ji nezakrývá obsah;
   na telefonu je menší a připnutá nahoře na větvi (`SPOTS_PHONE`), aby neležela přes nadpis. Na /tynecko
