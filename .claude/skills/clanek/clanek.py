@@ -4,6 +4,7 @@
 Použití:
   python3 .claude/skills/clanek/clanek.py <spec.json> [--root REPO] [--log ZAZNAM_PRACE]
   python3 .claude/skills/clanek/clanek.py <spec.json> --kontrola   # čísla cs/en/vi a odkazy na zdroje
+  python3 .claude/skills/clanek/clanek.py --feed                   # jen kanál článků a úvod
 
 Šablonou je poslední článek v menu Články (jeho hlavička, styly, lišta a patička).
 Skript:
@@ -11,7 +12,9 @@ Skript:
      (meta, hreflang, JSON-LD, styly, menu, přepínač jazyka, patička, <main>, palce),
   2. přidá odkaz do menu Články a patičky všech stránek (cs/en/vi),
   3. doplní PAGES (src/worker.js), sitemap.xml, llms.txt a ARTICLES (src/palce.js),
-  4. přidá odkaz do hlavičky a patičky Záznamu práce (~/zaznam-prace, cs/en).
+  4. přidá odkaz do hlavičky a patičky Záznamu práce (~/zaznam-prace, cs/en),
+  5. přestaví kanál článků public/(en/|vi/)feed.xml (Atom), blok „Nejnovější články“ na úvodu
+     (mezi značkami CLANKY-NOVE) a odkaz na kanál v hlavičce úvodu a článků.
 Je opakovatelný: druhé spuštění jen přestaví tři stránky, odkazy nezdvojí.
 
 spec.json (cesty k souborům relativně ke spec.json):
@@ -227,6 +230,181 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
     return out
 
 
+# ----- Kanál článků (Atom) a „Nejnovější články“ na úvodu -----
+# Obojí se skládá z menu Články a z hlaviček stránek článků (JSON-LD Article, og:*), takže stačí
+# článek zapojit do menu. Spouští se samo po sestavení článku, nebo samostatně přes --feed.
+MONTHS_CS = ("ledna", "února", "března", "dubna", "května", "června", "července", "srpna",
+             "září", "října", "listopadu", "prosince")
+MONTHS_EN = ("January", "February", "March", "April", "May", "June", "July", "August",
+             "September", "October", "November", "December")
+FEED = {
+    "cs": {"title": "Články | Indigo Studio", "home": "/",
+           "subtitle": "Články Indigo Studia pro majitele malých firem: internet, weby, platby, AI a provoz firmy.",
+           "label": "Nejnovější články", "id": "clanky", "rss": "Odebírat přes RSS",
+           "note": "Nové články vám může hlásit čtečka RSS. Stačí do ní vložit adresu",
+           "copy": "Kopírovat adresu", "done": "Zkopírováno", "more": "Číst článek"},
+    "en": {"title": "Articles | Indigo Studio", "home": "/en/",
+           "subtitle": "Articles from Indigo Studio for small business owners: the internet, websites, payments, AI and running a business.",
+           "label": "Latest articles", "id": "articles", "rss": "Subscribe via RSS",
+           "note": "Your RSS reader can let you know about new articles. Just add the address",
+           "copy": "Copy address", "done": "Copied", "more": "Read the article"},
+    "vi": {"title": "Bài viết | Indigo Studio", "home": "/vi/",
+           "subtitle": "Bài viết của Indigo Studio dành cho chủ doanh nghiệp nhỏ: internet, website, thanh toán, AI và vận hành doanh nghiệp.",
+           "label": "Bài viết mới nhất", "id": "articles", "rss": "Theo dõi qua RSS",
+           "note": "Trình đọc RSS có thể báo cho Quý khách khi có bài viết mới. Quý khách chỉ cần thêm địa chỉ",
+           "copy": "Sao chép địa chỉ", "done": "Đã sao chép", "more": "Đọc bài viết"},
+}
+RSS_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.2" fill="currentColor"/>'
+            '<path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5M3 3.5A17.5 17.5 0 0 1 20.5 21" fill="none" '
+            'stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>')
+HOME_START, HOME_END = "<!-- CLANKY-NOVE:START", "<!-- CLANKY-NOVE:END -->"
+
+
+def feed_url(lang):
+    return "/feed.xml" if lang == "cs" else f"/{lang}/feed.xml"
+
+
+def human_date(iso, lang):
+    y, m, d = (int(x) for x in iso.split("-"))
+    return {"cs": f"{d}. {MONTHS_CS[m - 1]} {y}", "en": f"{MONTHS_EN[m - 1]} {d}, {y}",
+            "vi": f"{d} tháng {m}, {y}"}[lang]
+
+
+def articles(public, lang):
+    """Články daného jazyka od nejnovějšího: podle data vydání, ve stejný den podle pořadí v menu."""
+    out = []
+    for i, url in enumerate(article_menu(public, lang)):
+        s = page_file(public, url).read_text()
+        head = s.split("</head>", 1)[0]
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', head, re.S).group(1))
+        art = next(g for g in ld["@graph"] if g["@type"] == "Article")
+        meta = lambda prop: htmlmod.unescape(re.search(r'<meta (?:property|name)="' + re.escape(prop) + r'" content="([^"]*)"', head).group(1))
+        image = meta("og:image")
+        # na úvodu jen vlastní obrázek článku (og-<česká adresa>…), obecný obrázek webu ne
+        own = re.search(r"/og-[a-z0-9-]+\.png$", image) and not re.search(r"/og(-vanoce|-tynecko)?(-en|-vi)?\.png$", image)
+        out.append({"i": i, "url": url, "headline": art["headline"], "description": art["description"],
+                    "short": meta("og:description"), "published": art["datePublished"],
+                    "modified": art.get("dateModified", art["datePublished"]),
+                    "image": image if own else None})
+    return sorted(out, key=lambda a: (a["published"], a["i"]), reverse=True)
+
+
+def atom_time(day, i):
+    # stránky znají jen den; minuta podle pořadí v menu, aby čtečky řadily články ze stejného dne správně
+    return f"{day}T{12 + i // 60:02d}:{i % 60:02d}:00+01:00"
+
+
+def atom(lang, items):
+    from xml.sax.saxutils import escape
+    t = FEED[lang]
+    home = SITE + t["home"]
+    rows = [
+        '<?xml version="1.0" encoding="utf-8"?>',
+        f'<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{lang}">',
+        f"  <title>{escape(t['title'])}</title>",
+        f"  <subtitle>{escape(t['subtitle'])}</subtitle>",
+        f'  <link rel="self" type="application/atom+xml" href="{SITE}{feed_url(lang)}"/>',
+        f'  <link rel="alternate" type="text/html" href="{home}"/>',
+        f"  <id>{SITE}{feed_url(lang)}</id>",
+        f"  <updated>{max(atom_time(a['modified'], a['i']) for a in items)}</updated>",
+        f"  <author><name>Daniel Hromada</name><uri>{home}</uri></author>",
+        f"  <icon>{SITE}/apple-touch-icon.png</icon>",
+        f"  <logo>{SITE}/logo.png</logo>",
+        f"  <rights>© {max(a['published'] for a in items)[:4]} Indigo Studio s.r.o.</rights>",
+    ]
+    for a in items:
+        link = SITE + a["url"]
+        content = (f'<p><a href="{link}"><img src="{a["image"]}" alt="" width="1200" height="630"></a></p>' if a["image"] else "")
+        content += f"<p>{text(a['description'])}</p><p><a href=\"{link}\">{text(t['more'])}</a></p>"
+        rows += [
+            "  <entry>",
+            f"    <title>{escape(a['headline'])}</title>",
+            f'    <link rel="alternate" type="text/html" href="{link}"/>',
+            f"    <id>{link}</id>",
+            f"    <published>{atom_time(a['published'], a['i'])}</published>",
+            f"    <updated>{atom_time(a['modified'], a['i'])}</updated>",
+            f"    <summary>{escape(a['description'])}</summary>",
+            f'    <content type="html">{escape(content)}</content>',
+            "  </entry>",
+        ]
+    rows.append("</feed>")
+    return "\n".join(rows) + "\n"
+
+
+def home_block(lang, items):
+    t = FEED[lang]
+    fx = lambda s: nbsp_cs(s) if lang == "cs" else s
+    cards = []
+    for n, a in enumerate(items[:4]):
+        lead = n == 0 and a["image"]
+        img = ""
+        if lead:
+            src = a["image"].replace(SITE, "")
+            img = f'        <img src="{src}" alt="" width="1200" height="630" loading="lazy" decoding="async">\n'
+        cards.append(
+            f'      <article class="panel post{" post-lead" if lead else ""}">\n{img}'
+            f'        <div class="post-body">\n'
+            f'          <p class="post-date"><time datetime="{a["published"]}">{human_date(a["published"], lang)}</time></p>\n'
+            f'          <h3><a href="{a["url"]}">{fx(text(a["headline"]))}</a></h3>\n'
+            f'          <p>{fx(text(a["description"] if lead else a["short"]))}</p>\n'
+            f'          <span class="post-more" aria-hidden="true">{text(t["more"])}</span>\n'
+            f'        </div>\n      </article>')
+    feed = SITE + feed_url(lang)
+    return (
+        f"{HOME_START} (skládá .claude/skills/clanek/clanek.py --feed z menu Články, ručně neupravovat) -->\n"
+        f'  <section class="container section" aria-labelledby="{t["id"]}">\n'
+        f'    <div class="sec-head">\n'
+        f'      <h2 class="section-label" id="{t["id"]}">{t["label"]}</h2>\n'
+        f'      <a class="feed-link" href="{feed_url(lang)}" type="application/atom+xml">{RSS_ICON}{fx(t["rss"])}</a>\n'
+        f"    </div>\n"
+        f'    <div class="posts">\n' + "\n".join(cards) + "\n    </div>\n"
+        f'    <p class="feed-note no-print">{fx(t["note"])} <code>{feed}</code>. '
+        f'<button type="button" class="feed-copy" data-copy="{feed}" data-done="{t["done"]}" hidden>{t["copy"]}</button></p>\n'
+        f"    <script>\n"
+        f"      // kopírování adresy kanálu do schránky; bez skriptu zůstane adresa k označení\n"
+        f'      document.querySelectorAll(".feed-copy").forEach((b) => {{\n'
+        f"        b.hidden = !navigator.clipboard;\n"
+        f'        b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => {{ b.textContent = b.dataset.done; }}, () => {{}}));\n'
+        f"      }});\n"
+        f"    </script>\n"
+        f"  </section>\n  {HOME_END}")
+
+
+def feed_head_link(s, lang):
+    """<link rel="alternate" type="application/atom+xml"> do hlavičky (za hreflang x-default), jednou."""
+    if 'type="application/atom+xml"' in s.split("</head>", 1)[0]:
+        return s
+    tag = f'<link rel="alternate" type="application/atom+xml" title="{attr(FEED[lang]["title"])}" href="{SITE}{feed_url(lang)}">'
+    s, k = re.subn(r'(<link rel="alternate" hreflang="x-default"[^>]*>\n)', lambda m: m.group(1) + tag + "\n", s, count=1)
+    check(k == 1, f"{lang}: stránka bez hreflang x-default, odkaz na kanál nevložen")
+    return s
+
+
+def refresh_feeds(root):
+    """Kanál public/(en/|vi/)feed.xml, blok „Nejnovější články“ na úvodu a odkaz na kanál v hlavičkách."""
+    public = root / "public"
+    changed = []
+    for lang in LANGS:
+        items = articles(public, lang)
+        path = public / feed_url(lang).lstrip("/")
+        xml = atom(lang, items)
+        if not path.exists() or path.read_text() != xml:
+            path.write_text(xml)
+            changed.append(path)
+        index = public / ("index.html" if lang == "cs" else f"{lang}/index.html")
+        pages = [index] + [page_file(public, a["url"]) for a in items]
+        for p in pages:
+            s = p.read_text()
+            t = feed_head_link(s, lang)
+            if p == index and check(HOME_START in t and HOME_END in t, f"{lang}: úvod bez značek {HOME_START} … {HOME_END}"):
+                a, b = t.index(HOME_START), t.index(HOME_END) + len(HOME_END)
+                t = t[:a] + home_block(lang, items) + t[b:]
+            if t != s:
+                p.write_text(t)
+                changed.append(p)
+    return changed
+
+
 def plain(main_html, lang):
     """Text článku bez datumu v eyebrow a délky čtení, tisíce bez oddělovačů (18 000 = 18,000 = 18.000)."""
     m = re.sub(r'<p class="(eyebrow|byline)">.*?</p>', " ", main_html, flags=re.S)
@@ -298,13 +476,26 @@ def check_links(mains):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("spec")
+    ap.add_argument("spec", nargs="?")
     ap.add_argument("--root", default=str(pathlib.Path(__file__).resolve().parents[3]))
     ap.add_argument("--log", default=str(pathlib.Path.home() / "zaznam-prace"))
     ap.add_argument("--kontrola", action="store_true",
                     help="nic nestaví: porovná čísla v cs/en/vi a ověří odkazy na zdroje")
+    ap.add_argument("--feed", action="store_true",
+                    help="jen přestaví kanál článků (feed.xml) a nejnovější články na úvodu")
     a = ap.parse_args()
 
+    if a.feed:
+        root = pathlib.Path(a.root).resolve()
+        for p in refresh_feeds(root):
+            print("upraveno:", p.relative_to(root))
+        if problems:
+            sys.exit("PROBLÉMY:\n - " + "\n - ".join(problems))
+        print("OK: kanál článků a nejnovější články na úvodu")
+        return
+
+    if not a.spec:
+        ap.error("chybí spec.json")
     specfile = pathlib.Path(a.spec).resolve()
     base = specfile.parent
     spec = json.loads(specfile.read_text())
@@ -426,6 +617,9 @@ def main():
             path.write_text(t)
             changed.append(path)
 
+    # 5. kanál článků (Atom) a nejnovější články na úvodu
+    changed += [p for p in refresh_feeds(root) if p not in changed]
+
     # kontrola: každá stránka s menu Články má na článek odkaz v menu i v patičce
     for path in sorted(public.rglob("*.html")):
         s = path.read_text()
@@ -445,7 +639,7 @@ def main():
         for p in problems:
             print(" -", p)
         sys.exit(1)
-    print("\nOK: tři stránky, menu a patičky, PAGES, sitemap, llms.txt" + (", palce" if palce_on else "") + ", Záznam práce")
+    print("\nOK: tři stránky, menu a patičky, PAGES, sitemap, llms.txt" + (", palce" if palce_on else "") + ", Záznam práce, kanál a úvod")
 
 
 if __name__ == "__main__":

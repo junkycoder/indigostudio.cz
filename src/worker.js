@@ -284,6 +284,8 @@ export default {
     const headers = new Headers(res.headers);
     for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
     if (isLadaPoc) headers.set("Content-Type", "text/html; charset=utf-8");
+    // kanál článků (Atom, skládá ho clanek.py --feed): čtečky RSS chtějí správný typ
+    if (/^\/(?:(?:en|vi)\/)?feed\.xml$/.test(url.pathname)) headers.set("Content-Type", "application/atom+xml; charset=utf-8");
     if ((headers.get("Content-Type") || "").startsWith("text/html")) {
       headers.set("Content-Language", pathLang(url.pathname));
       // česká stránka může pro jiný jazyk prohlížeče odpovědět přesměrováním

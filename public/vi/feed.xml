@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="vi">
+  <title>Bài viết | Indigo Studio</title>
+  <subtitle>Bài viết của Indigo Studio dành cho chủ doanh nghiệp nhỏ: internet, website, thanh toán, AI và vận hành doanh nghiệp.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://indigostudio.cz/vi/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/"/>
+  <id>https://indigostudio.cz/vi/feed.xml</id>
+  <updated>2026-12-09T12:07:00+01:00</updated>
+  <author><name>Daniel Hromada</name><uri>https://indigostudio.cz/vi/</uri></author>
+  <icon>https://indigostudio.cz/apple-touch-icon.png</icon>
+  <logo>https://indigostudio.cz/logo.png</logo>
+  <rights>© 2026 Indigo Studio s.r.o.</rights>
+  <entry>
+    <title>Đo lượng truy cập website không cần cookie, và những gì được phép làm khi chưa có sự đồng ý</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/analytics"/>
+    <id>https://indigostudio.cz/vi/analytics</id>
+    <published>2026-12-09T12:07:00+01:00</published>
+    <updated>2026-12-09T12:07:00+01:00</updated>
+    <summary>Những gì đo được mà không cần cookie hay thanh thông báo, phần nào được phép khi chưa có sự đồng ý theo luật Séc và hướng dẫn của EDPB, cách đo này không thấy được gì, so sánh Google Analytics, Plausible, Matomo và các công cụ khác, và cách chúng tôi đo. Tính đến tháng 12 năm 2026.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/analytics"&gt;&lt;img src="https://indigostudio.cz/og-navstevnost-vi.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Những gì đo được mà không cần cookie hay thanh thông báo, phần nào được phép khi chưa có sự đồng ý theo luật Séc và hướng dẫn của EDPB, cách đo này không thấy được gì, so sánh Google Analytics, Plausible, Matomo và các công cụ khác, và cách chúng tôi đo. Tính đến tháng 12 năm 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/analytics"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Mở cửa hàng trực tuyến</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/ecommerce"/>
+    <id>https://indigostudio.cz/vi/ecommerce</id>
+    <published>2026-12-09T12:06:00+01:00</published>
+    <updated>2026-12-09T12:06:00+01:00</updated>
+    <summary>Bán hàng trực tuyến có đáng không? Khách hàng chọn cửa hàng như thế nào, chi phí cửa hàng trực tuyến riêng và bán qua sàn, khách tìm thấy Quý khách ra sao, luật yêu cầu gì và những gì thay đổi năm 2027. Cập nhật tháng 12 năm 2026.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/ecommerce"&gt;&lt;img src="https://indigostudio.cz/og-eshop-vi.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Bán hàng trực tuyến có đáng không? Khách hàng chọn cửa hàng như thế nào, chi phí cửa hàng trực tuyến riêng và bán qua sàn, khách tìm thấy Quý khách ra sao, luật yêu cầu gì và những gì thay đổi năm 2027. Cập nhật tháng 12 năm 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/ecommerce"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Nên cho AI nào vào doanh nghiệp</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/choosing-ai"/>
+    <id>https://indigostudio.cz/vi/choosing-ai</id>
+    <published>2026-12-08T12:05:00+01:00</published>
+    <updated>2026-12-08T12:05:00+01:00</updated>
+    <summary>Vì sao doanh nghiệp và cơ quan nhà nước cấm một số AI, điều gì áp dụng tại Séc và vì sao với Claude lẫn Gemini, loại tài khoản quan trọng hơn thương hiệu. Danh sách kiểm tra cho doanh nghiệp nhỏ, cập nhật tháng 12 năm 2026.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/choosing-ai"&gt;&lt;img src="https://indigostudio.cz/og-vyber-ai-vi.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Vì sao doanh nghiệp và cơ quan nhà nước cấm một số AI, điều gì áp dụng tại Séc và vì sao với Claude lẫn Gemini, loại tài khoản quan trọng hơn thương hiệu. Danh sách kiểm tra cho doanh nghiệp nhỏ, cập nhật tháng 12 năm 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/choosing-ai"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Gửi hàng cho khách hàng như thế nào</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/shipping"/>
+    <id>https://indigostudio.cz/vi/shipping</id>
+    <published>2026-12-08T12:04:00+01:00</published>
+    <updated>2026-12-09T12:04:00+01:00</updated>
+    <summary>Tủ nhận hàng, điểm nhận hay giao tận nhà? Chi phí vận chuyển, cách xử lý thu tiền khi giao hàng và trả hàng, và những gì cần chuẩn bị khi gửi hàng sang EU, Mỹ và các nước khác: bao bì, VAT, thuế hải quan và giấy tờ. Cập nhật tháng 12 năm 2026.</summary>
+    <content type="html">&lt;p&gt;Tủ nhận hàng, điểm nhận hay giao tận nhà? Chi phí vận chuyển, cách xử lý thu tiền khi giao hàng và trả hàng, và những gì cần chuẩn bị khi gửi hàng sang EU, Mỹ và các nước khác: bao bì, VAT, thuế hải quan và giấy tờ. Cập nhật tháng 12 năm 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/shipping"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>PRD là gì?</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/prd"/>
+    <id>https://indigostudio.cz/vi/prd</id>
+    <published>2026-12-08T12:03:00+01:00</published>
+    <updated>2026-12-08T12:03:00+01:00</updated>
+    <summary>PRD (tài liệu yêu cầu sản phẩm) là gì, cần có gì, vì sao trước đây dài hàng chục trang và AI đã thay đổi nó thế nào. Dễ hiểu, không thuật ngữ khó.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/prd"&gt;&lt;img src="https://indigostudio.cz/og-prd-vi.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;PRD (tài liệu yêu cầu sản phẩm) là gì, cần có gì, vì sao trước đây dài hàng chục trang và AI đã thay đổi nó thế nào. Dễ hiểu, không thuật ngữ khó.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/prd"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Khách hàng thanh toán cho Quý khách như thế nào</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/payments"/>
+    <id>https://indigostudio.cz/vi/payments</id>
+    <published>2026-12-04T12:02:00+01:00</published>
+    <updated>2026-12-04T12:02:00+01:00</updated>
+    <summary>Doanh nghiệp tại Séc cần chuẩn bị gì để khách hàng thanh toán bằng thẻ, điện thoại hoặc mã QR, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu.</summary>
+    <content type="html">&lt;p&gt;Doanh nghiệp tại Séc cần chuẩn bị gì để khách hàng thanh toán bằng thẻ, điện thoại hoặc mã QR, chi phí bao nhiêu và cách xây dựng trang thanh toán để đơn hàng thành công ngay lần đầu.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/payments"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Internet đã chết và cách lấy lại một phần cho mình</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/dead-internet"/>
+    <id>https://indigostudio.cz/vi/dead-internet</id>
+    <published>2026-12-02T12:01:00+01:00</published>
+    <updated>2026-12-02T12:01:00+01:00</updated>
+    <summary>Từ sự tự do của thập niên 90, qua blog và Seznam, đến mạng xã hội và robot. Thuyết internet đã chết đúng đến đâu, điều gì vẫn còn có thể xảy ra và vì sao ngày nay ai cũng có thể có một chỗ riêng trên internet.</summary>
+    <content type="html">&lt;p&gt;Từ sự tự do của thập niên 90, qua blog và Seznam, đến mạng xã hội và robot. Thuyết internet đã chết đúng đến đâu, điều gì vẫn còn có thể xảy ra và vì sao ngày nay ai cũng có thể có một chỗ riêng trên internet.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/dead-internet"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Internet, trang web, công cụ tìm kiếm và AI một cách dễ hiểu</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/vi/guide"/>
+    <id>https://indigostudio.cz/vi/guide</id>
+    <published>2026-12-02T12:00:00+01:00</published>
+    <updated>2026-12-04T12:00:00+01:00</updated>
+    <summary>Dễ hiểu và không dùng từ chuyên môn: internet là gì, khác biệt giữa trình duyệt và công cụ tìm kiếm, trang web hoạt động thế nào, SEO trên Google và Seznam, hồ sơ doanh nghiệp trên bản đồ, mô hình AI, chatbot, tác tử và tự động hóa e-mail.</summary>
+    <content type="html">&lt;p&gt;Dễ hiểu và không dùng từ chuyên môn: internet là gì, khác biệt giữa trình duyệt và công cụ tìm kiếm, trang web hoạt động thế nào, SEO trên Google và Seznam, hồ sơ doanh nghiệp trên bản đồ, mô hình AI, chatbot, tác tử và tự động hóa e-mail.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/vi/guide"&gt;Đọc bài viết&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>

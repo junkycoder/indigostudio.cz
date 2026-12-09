@@ -110,6 +110,12 @@ Jedna stránka, žádný build step, žádné frameworky.
   sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
   jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek. Okno (na úvodu celá
   sekce) má `data-nosnippet`, stejně jako visačka rádia ve vanoce.js: vzkazy a reklama nepatří do úryvků Googlu.
+- Kanál článků (Atom): `public/feed.xml`, `public/en/feed.xml`, `public/vi/feed.xml` a sekce „Nejnovější články“
+  na úvodu (mezi komentáři `CLANKY-NOVE:START/END`, nejnovější článek s vlastním OG obrázkem přes celou šířku,
+  další tři jako karty, odkaz „Odebírat přes RSS“ a kopírování adresy). Obojí skládá
+  `python3 .claude/skills/clanek/clanek.py --feed` z menu Články a hlaviček článků (JSON-LD, og:*), spouští se
+  samo i při sestavení nového článku; ručně neupravovat. `<link rel="alternate" type="application/atom+xml">`
+  je v hlavičce úvodu a článků, Worker posílá kanál jako `application/atom+xml`.
 - Palce nahoru/dolů pod všemi články (průvodce, mrtvý internet, platby, PRD, doprava): prázdný
   `<div class="palce no-print" data-palce="<česká adresa bez />">` před sekcí `.closing` + `<script src="/palce.js" defer>`,
   stejné ve všech jazycích (výsledek je společný). Výsledek začíná na 42 (přání zadavatele). Logika `src/palce.js`

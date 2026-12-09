@@ -240,6 +240,9 @@ Skript vezme jako šablonu poslední článek v menu a:
 - přidá odkaz do menu Články a patičky všech stránek ve všech jazycích,
 - doplní `PAGES` v `src/worker.js`, `public/sitemap.xml`, `public/llms.txt`, `ARTICLES` v `src/palce.js`,
 - přidá odkaz do hlavičky a patičky Záznamu práce (`~/zaznam-prace`, cs a en).
+- přestaví kanál článků `public/feed.xml`, `public/en/feed.xml`, `public/vi/feed.xml` (Atom) a blok
+  „Nejnovější články“ na úvodu všech tří jazyků (mezi značkami `CLANKY-NOVE`): nejnovější článek s vlastním
+  OG obrázkem přes celou šířku, další tři jako karty. Samostatně: `clanek.py --feed`.
 
 Je opakovatelný: po úpravě textu ho spusť znovu, přestaví jen tři stránky. Skončí-li s „PROBLÉMY“,
 oprav příčinu a spusť ho znovu. Pole `llms` je jeden řádek: `- [Titulek](https://indigostudio.cz/{slug}): popularizační článek o…`

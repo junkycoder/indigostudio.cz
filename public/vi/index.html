@@ -15,6 +15,7 @@
 <link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/">
 <link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/">
 <link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/">
+<link rel="alternate" type="application/atom+xml" title="Bài viết | Indigo Studio" href="https://indigostudio.cz/vi/feed.xml">
 
 <!-- Open Graph / share preview -->
 <meta property="og:type" content="website">
@@ -555,6 +556,41 @@
   .faq p { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem; }
   .nw { white-space: nowrap; } /* „e-mailem" se nezalomí za spojovníkem */
 
+  /* ---- Nejnovější články (blok mezi CLANKY-NOVE skládá .claude/skills/clanek/clanek.py --feed) ---- */
+  /* nejnovější článek s vlastním obrázkem přes celou šířku, další tři jako karty; celá karta je odkaz */
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem; margin-bottom: 1rem; }
+  .sec-head .section-label { margin-bottom: 0; }
+  .feed-link { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 24px; color: var(--fg-muted); font-size: 0.84rem; text-decoration: none; transition: color 0.2s var(--ease); }
+  .feed-link svg { width: 14px; height: 14px; color: #f78c1f; } /* oranžová ikona RSS */
+  .feed-link:hover { color: var(--accent); }
+  .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .post { position: relative; display: flex; flex-direction: column; transition: border-color 0.2s var(--ease); }
+  .post:hover { border-color: var(--border-strong); }
+  .post-body { display: flex; flex-direction: column; flex: 1; }
+  .post-date { font-size: 0.78rem; color: var(--fg-faint); margin-bottom: 0.45rem; }
+  .post h3 a { color: inherit; text-decoration: none; }
+  .post h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .post:hover h3 a, .post h3 a:focus-visible { color: var(--accent); }
+  .post-body p:not(.post-date) { color: var(--fg-muted); font-size: 0.9rem; line-height: 1.55; margin-top: 0.5rem; }
+  .post-more { margin-top: auto; padding-top: 0.9rem; color: var(--accent); font-size: 0.86rem; }
+  .panel.post-lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 1.75rem; padding: 0; overflow: hidden; }
+  .post-lead img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; background: #fff; }
+  .post-lead .post-body { padding: 1.5rem 1.75rem 1.5rem 0; }
+  .post-lead h3 { font-size: 1.3rem; line-height: 1.3; }
+  .post-lead .post-more { margin-top: 0; }
+  .feed-note { margin-top: 0.9rem; color: var(--fg-faint); font-size: 0.84rem; line-height: 1.6; }
+  .feed-note code { font-size: 0.82rem; color: var(--fg-muted); overflow-wrap: anywhere; user-select: all; }
+  .feed-copy { margin-left: 0.3rem; padding: 0.15rem 0.6rem; min-height: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--fg-muted); font: inherit; font-size: 0.8rem; cursor: pointer; }
+  .feed-copy:hover { color: var(--accent); border-color: var(--border-strong); }
+  @media (max-width: 880px) {
+    .posts { grid-template-columns: 1fr; max-width: 640px; }
+    .panel.post-lead { grid-template-columns: 1fr; gap: 0; }
+    .post-lead .post-body { padding: 1.2rem 1.5rem 1.5rem; }
+  }
+  @media (max-width: 560px) {
+    .post-lead .post-body { padding: 1.1rem 1.2rem 1.2rem; }
+  }
+
   /* ---- Patička: firemní údaje + odkazy ---- */
   /* průsvitné pozadí — malůvky prosvítají */
   .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
@@ -802,6 +838,58 @@
       </article>
     </div>
   </section>
+
+  <!-- CLANKY-NOVE:START (skládá .claude/skills/clanek/clanek.py --feed z menu Články, ručně neupravovat) -->
+  <section class="container section" aria-labelledby="articles">
+    <div class="sec-head">
+      <h2 class="section-label" id="articles">Bài viết mới nhất</h2>
+      <a class="feed-link" href="/vi/feed.xml" type="application/atom+xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.2" fill="currentColor"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5M3 3.5A17.5 17.5 0 0 1 20.5 21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Theo dõi qua RSS</a>
+    </div>
+    <div class="posts">
+      <article class="panel post post-lead">
+        <img src="/og-navstevnost-vi.png" alt="" width="1200" height="630" loading="lazy" decoding="async">
+        <div class="post-body">
+          <p class="post-date"><time datetime="2026-12-09">9 tháng 12, 2026</time></p>
+          <h3><a href="/vi/analytics">Đo lượng truy cập website không cần cookie, và những gì được phép làm khi chưa có sự đồng ý</a></h3>
+          <p>Những gì đo được mà không cần cookie hay thanh thông báo, phần nào được phép khi chưa có sự đồng ý theo luật Séc và hướng dẫn của EDPB, cách đo này không thấy được gì, so sánh Google Analytics, Plausible, Matomo và các công cụ khác, và cách chúng tôi đo. Tính đến tháng 12 năm 2026.</p>
+          <span class="post-more" aria-hidden="true">Đọc bài viết</span>
+        </div>
+      </article>
+      <article class="panel post">
+        <div class="post-body">
+          <p class="post-date"><time datetime="2026-12-09">9 tháng 12, 2026</time></p>
+          <h3><a href="/vi/ecommerce">Mở cửa hàng trực tuyến</a></h3>
+          <p>Cửa hàng riêng, sàn thương mại hay cả hai. Chi phí, nghĩa vụ pháp lý và những gì thay đổi năm 2027.</p>
+          <span class="post-more" aria-hidden="true">Đọc bài viết</span>
+        </div>
+      </article>
+      <article class="panel post">
+        <div class="post-body">
+          <p class="post-date"><time datetime="2026-12-08">8 tháng 12, 2026</time></p>
+          <h3><a href="/vi/choosing-ai">Nên cho AI nào vào doanh nghiệp</a></h3>
+          <p>Vì sao một số AI bị cấm, điều gì áp dụng tại Séc và Quý khách cần kiểm tra gì ở AI của mình.</p>
+          <span class="post-more" aria-hidden="true">Đọc bài viết</span>
+        </div>
+      </article>
+      <article class="panel post">
+        <div class="post-body">
+          <p class="post-date"><time datetime="2026-12-08">8 tháng 12, 2026</time></p>
+          <h3><a href="/vi/shipping">Gửi hàng cho khách hàng như thế nào</a></h3>
+          <p>Vận chuyển trong Cộng hòa Séc, sang EU, Mỹ và các nước khác. Chi phí, những gì cần chuẩn bị và thay đổi năm 2027.</p>
+          <span class="post-more" aria-hidden="true">Đọc bài viết</span>
+        </div>
+      </article>
+    </div>
+    <p class="feed-note no-print">Trình đọc RSS có thể báo cho Quý khách khi có bài viết mới. Quý khách chỉ cần thêm địa chỉ <code>https://indigostudio.cz/vi/feed.xml</code>. <button type="button" class="feed-copy" data-copy="https://indigostudio.cz/vi/feed.xml" data-done="Đã sao chép" hidden>Sao chép địa chỉ</button></p>
+    <script>
+      // kopírování adresy kanálu do schránky; bez skriptu zůstane adresa k označení
+      document.querySelectorAll(".feed-copy").forEach((b) => {
+        b.hidden = !navigator.clipboard;
+        b.addEventListener("click", () => navigator.clipboard.writeText(b.dataset.copy).then(() => { b.textContent = b.dataset.done; }, () => {}));
+      });
+    </script>
+  </section>
+  <!-- CLANKY-NOVE:END -->
 
   <section class="container section" aria-labelledby="faq">
     <h2 class="section-label" id="faq">Câu hỏi thường gặp</h2>

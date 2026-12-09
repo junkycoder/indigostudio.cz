@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+  <title>Articles | Indigo Studio</title>
+  <subtitle>Articles from Indigo Studio for small business owners: the internet, websites, payments, AI and running a business.</subtitle>
+  <link rel="self" type="application/atom+xml" href="https://indigostudio.cz/en/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/"/>
+  <id>https://indigostudio.cz/en/feed.xml</id>
+  <updated>2026-12-09T12:07:00+01:00</updated>
+  <author><name>Daniel Hromada</name><uri>https://indigostudio.cz/en/</uri></author>
+  <icon>https://indigostudio.cz/apple-touch-icon.png</icon>
+  <logo>https://indigostudio.cz/logo.png</logo>
+  <rights>© 2026 Indigo Studio s.r.o.</rights>
+  <entry>
+    <title>How to measure website traffic without cookies, and what you may do without consent</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/analytics"/>
+    <id>https://indigostudio.cz/en/analytics</id>
+    <published>2026-12-09T12:07:00+01:00</published>
+    <updated>2026-12-09T12:07:00+01:00</updated>
+    <summary>What you can measure without cookies or a banner, what of it you may do without consent under Czech law and EDPB guidelines, what such measurement cannot see, a comparison of Google Analytics, Plausible, Matomo and others, and how we measure. As of December 2026.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/en/analytics"&gt;&lt;img src="https://indigostudio.cz/og-navstevnost-en.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;What you can measure without cookies or a banner, what of it you may do without consent under Czech law and EDPB guidelines, what such measurement cannot see, a comparison of Google Analytics, Plausible, Matomo and others, and how we measure. As of December 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/analytics"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Starting an online store</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/ecommerce"/>
+    <id>https://indigostudio.cz/en/ecommerce</id>
+    <published>2026-12-09T12:06:00+01:00</published>
+    <updated>2026-12-09T12:06:00+01:00</updated>
+    <summary>Does selling online pay off for you? How customers choose, what your own online store and marketplaces cost, how people find you, what the law requires and what changes in 2027. As of December 2026.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/en/ecommerce"&gt;&lt;img src="https://indigostudio.cz/og-eshop-en.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Does selling online pay off for you? How customers choose, what your own online store and marketplaces cost, how people find you, what the law requires and what changes in 2027. As of December 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/ecommerce"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Which AI to let into your business</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/choosing-ai"/>
+    <id>https://indigostudio.cz/en/choosing-ai</id>
+    <published>2026-12-08T12:05:00+01:00</published>
+    <updated>2026-12-08T12:05:00+01:00</updated>
+    <summary>Why companies and governments ban some AI services, what applies in the Czech Republic, and why with Claude and Gemini the type of account matters more than the brand. A checklist for small businesses, as of December 2026.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/en/choosing-ai"&gt;&lt;img src="https://indigostudio.cz/og-vyber-ai-en.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Why companies and governments ban some AI services, what applies in the Czech Republic, and why with Claude and Gemini the type of account matters more than the brand. A checklist for small businesses, as of December 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/choosing-ai"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>How to ship goods to your customers</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/shipping"/>
+    <id>https://indigostudio.cz/en/shipping</id>
+    <published>2026-12-08T12:04:00+01:00</published>
+    <updated>2026-12-09T12:04:00+01:00</updated>
+    <summary>Parcel locker, pickup point or courier? What shipping costs, how to handle cash on delivery and returns, and what to sort out when shipping to the EU, the US and beyond: packaging, VAT, duties and customs forms. As of December 2026.</summary>
+    <content type="html">&lt;p&gt;Parcel locker, pickup point or courier? What shipping costs, how to handle cash on delivery and returns, and what to sort out when shipping to the EU, the US and beyond: packaging, VAT, duties and customs forms. As of December 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/shipping"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>What is a PRD?</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/prd"/>
+    <id>https://indigostudio.cz/en/prd</id>
+    <published>2026-12-08T12:03:00+01:00</published>
+    <updated>2026-12-08T12:03:00+01:00</updated>
+    <summary>What a PRD (product requirements document) is, what belongs in one, why it used to run dozens of pages, and how AI changed it. Plain language, no jargon.</summary>
+    <content type="html">&lt;p&gt;&lt;a href="https://indigostudio.cz/en/prd"&gt;&lt;img src="https://indigostudio.cz/og-prd-en.png" alt="" width="1200" height="630"&gt;&lt;/a&gt;&lt;/p&gt;&lt;p&gt;What a PRD (product requirements document) is, what belongs in one, why it used to run dozens of pages, and how AI changed it. Plain language, no jargon.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/prd"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>How your customers pay you</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/payments"/>
+    <id>https://indigostudio.cz/en/payments</id>
+    <published>2026-12-04T12:02:00+01:00</published>
+    <updated>2026-12-04T12:02:00+01:00</updated>
+    <summary>What a business in the Czech Republic needs to set up so customers can pay by card, phone or QR code, what it costs, and how to build a checkout that converts on the first try.</summary>
+    <content type="html">&lt;p&gt;What a business in the Czech Republic needs to set up so customers can pay by card, phone or QR code, what it costs, and how to build a checkout that converts on the first try.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/payments"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>The dead internet and how to take a piece of it back</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/dead-internet"/>
+    <id>https://indigostudio.cz/en/dead-internet</id>
+    <published>2026-12-02T12:01:00+01:00</published>
+    <updated>2026-12-02T12:01:00+01:00</updated>
+    <summary>From the freedom of the 1990s to blogs, Seznam.cz, social media, and bots. What is true about the dead internet theory, what can still happen, and why anyone can now afford a place of their own on the internet.</summary>
+    <content type="html">&lt;p&gt;From the freedom of the 1990s to blogs, Seznam.cz, social media, and bots. What is true about the dead internet theory, what can still happen, and why anyone can now afford a place of their own on the internet.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/dead-internet"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>The internet, websites, search engines and AI, explained plainly</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/guide"/>
+    <id>https://indigostudio.cz/en/guide</id>
+    <published>2026-12-02T12:00:00+01:00</published>
+    <updated>2026-12-04T12:00:00+01:00</updated>
+    <summary>Clear and jargon-free: what the internet is, the difference between a browser and a search engine, how websites work, SEO on Google and Seznam, business profiles on maps, AI models, chatbots and agents, and email automation.</summary>
+    <content type="html">&lt;p&gt;Clear and jargon-free: what the internet is, the difference between a browser and a search engine, how websites work, SEO on Google and Seznam, business profiles on maps, AI models, chatbots and agents, and email automation.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/guide"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
+</feed>
