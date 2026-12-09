@@ -11,6 +11,9 @@
       rozích sníh sedí níž po oblouku. Sesouvá se podle sypného úhlu, výš než strop se neudrží
       a přepadá přes okraje — hroudy padají na další hrany níž. Kliknutí na krabici z ní sníh
       setřese, rychlý průjezd kurzorem závějí ho rozhrne.
+   4. Drcnutí: když stránka narazí na svůj začátek nebo konec (odpruží), ležící sníh v okně se
+      rozletí do vloček a napadá znovu. Plátno je pevné a pružení stránky s ním nehýbe, takže
+      se sníh místo toho, aby zůstal viset ve vzduchu, zvedne.
    Závěje si pamatuje karta prohlížeče (sessionStorage, pro každou stránku zvlášť, nic se
    neposílá), takže vydrží obnovení stránky i přechod jinam a zpět.
    Vypnuto pro prefers-reduced-motion; když vykreslování nestíhá, vloček se samo ubere. */
@@ -35,6 +38,9 @@
   var HOLD = 130;           // vloček/s, dokud se drží tlačítko myši
   var MAX = 1100;           // nejvíc vloček v popředí naráz
   var KEEP = 30;            // pro kolik posledních stránek si karta pamatuje závěje
+  var BUMP = 450;           // drcnutí: od jaké rychlosti posunu (px/s) je dojezd na konec stránky náraz…
+  var PUSH = 36;            // …a kolik px kolečka, touchpadu nebo prstu za koncem stránky
+  var TOSS = 500;           // nejvíc vloček z jednoho drcnutí
 
   var root = document.documentElement;
   var touch = mq("(hover: none)").matches;
@@ -59,6 +65,9 @@
   var sx = 0, sy = 0, psy = 0;
   var mouse = { x: -1, y: -1, vx: 0, vy: 0, t: 0, moved: -9, inside: false, down: false }, speed = 0;
   var emitAcc = 0, fgWas = true, fgDirty = true, scanTimer = 0, finger = null;
+  // drcnutí: rychlost posunu v minulém snímku, tlak za koncem stránky (směr, čas posledního
+  // vstupu) a jestli smí drcnout (po drcnutí až po odjetí od konce nebo novým gestem)
+  var vPrev = 0, push = 0, pushDir = 0, pushT = 0, armed = true;
 
   // ---- Barvy a předkreslené vločky ----
   function palette() {
@@ -532,6 +541,105 @@
     }
   }
 
+  // ---- Drcnutí na začátku a konci stránky ----
+  function maxScroll() {
+    return (document.scrollingElement || root).scrollHeight - window.innerHeight;
+  }
+
+  // je stránka na kraji ve směru dir (1 = dole, -1 = nahoře)? Na stránce bez posuvníku obojí.
+  function atEdge(y, dir, max) {
+    return dir > 0 ? y >= max - 2 : y <= 2;
+  }
+
+  // kolečko nebo prst nad posuvným oknem (log knihy návštěv), které se ještě může posunout
+  // nebo posun stránce nepředá, stránku netlačí
+  function innerScroll(el, dir) {
+    for (; el && el.nodeType === 1 && el !== document.body && el !== root; el = el.parentElement) {
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+      var s = getComputedStyle(el);
+      if (s.overflowY !== "auto" && s.overflowY !== "scroll") continue;
+      if (s.overscrollBehaviorY && s.overscrollBehaviorY !== "auto") return true;
+      if (dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0) return true;
+    }
+    return false;
+  }
+
+  // vstup tlačí stránku dál, než může (d > 0 dolů): tlak se sčítá a drcnutí odpálí snímek
+  function shove(d, target) {
+    var now = performance.now() / 1000, dir = d > 0 ? 1 : -1;
+    // nové gesto (pauza ve vstupu) smí drcnout znovu; doznívající setrvačnost touchpadu ne
+    if (now - pushT > 0.25) { push = 0; armed = true; }
+    pushT = now;
+    if (!d || !atEdge(window.scrollY, dir, maxScroll()) || innerScroll(target, dir)) { push = 0; return; }
+    if (dir !== pushDir) { push = 0; pushDir = dir; }
+    push += Math.abs(d);
+  }
+
+  // každý snímek: dojela stránka prudce na kraj, hlásí prohlížeč posun za kraj (Safari),
+  // nebo vstup tlačí za kraj? Pak drcne (jednou, znovu až po odjetí od kraje nebo novým gestem).
+  function jolt(dsy, dt, vh) {
+    var v = dsy / dt, prev = vPrev;
+    vPrev = v;
+    if (dsy) {
+      var max = maxScroll(), dir = dsy > 0 ? 1 : -1;
+      if (!atEdge(sy, 1, max) && !atEdge(sy, -1, max)) { armed = true; return; }
+      // skok (kotva, klávesa End, obnovení stránky) není náraz, stránka se nepohnula plynule
+      if (!armed || Math.abs(dsy) > vh * 0.8) return;
+      var hit = Math.max(dir * v, dir * prev), over = dir > 0 ? sy - max : -sy;
+      if (atEdge(sy, dir, max) && !atEdge(psy, dir, max) && hit > BUMP) return bump(0.1 + hit / 3000);
+      if (over > 2) return bump(over / 60);
+    }
+    if (armed && push > PUSH) bump(0.25 + push / 200);
+  }
+
+  function bump(power) {
+    armed = false;
+    push = 0;
+    toss(Math.max(0.25, Math.min(1, power)));
+  }
+
+  // ležící sníh na krabicích v okně se rozletí do vloček; ty nesou jeho objem, takže
+  // když dopadnou, zase se usadí (napadá znovu)
+  function toss(power) {
+    var room = Math.min(TOSS * quality, MAX * quality - flakes.length), total = 0, i, j, L;
+    for (j = 0; j < visible.length; j++) {
+      L = visible[j];
+      for (i = 0; i < L.n; i++) total += L.h[i];
+    }
+    total *= COL;
+    if (room < 20 || total < 2) return;
+    var per = Math.max(1.5, total / room);   // kolik sněhu (px²) nese jedna vločka
+    for (j = 0; j < visible.length; j++) {
+      L = visible[j];
+      var acc = 0, last = 0, ox = L.x - sx, oy = L.y - sy;
+      for (i = 0; i < L.n; i++) {
+        var h = L.h[i];
+        if (h <= 0) continue;
+        L.h[i] = 0;
+        acc += h * COL;
+        last = i;
+        for (; acc >= per; acc -= per) fly(ox + (i + Math.random()) * COL, oy + L.off[i] - Math.random() * h, per, power);
+      }
+      if (acc > 0.3) fly(ox + (last + 0.5) * COL, oy + L.off[last], acc, power);
+      L.awake = 0;
+      L.spill = [0, 0];
+    }
+    fgDirty = true;
+  }
+
+  // vločka vyletí nahoru a do stran, tím výš, čím prudší bylo drcnutí
+  function fly(x, y, vol, power) {
+    var a = -Math.PI / 2 + (Math.random() - 0.5) * 1.7, s = (90 + Math.random() * 300) * (0.35 + power * 0.65);
+    var p = flake(x, y, Math.cos(a) * s + wind * 0.5, Math.sin(a) * s, false);
+    if (!p) return;
+    p.crystal = false;
+    p.r = 0.8 + Math.random() * 1.5;
+    p.fall = 26 + p.r * 9 + Math.random() * 14;
+    p.drag = 1.1 + Math.random() * 0.9;   // lehčí než vločka z kurzoru: vyletí výš a snáší se déle
+    p.vol = vol;
+    p.age = 1;   // bez náběhu průhlednosti, sníh tam už byl
+  }
+
   // ---- Paměť: závěje přežijí obnovení stránky i přechod jinam a zpět ----
   // sessionStorage["snih"] = { "/cesta": { t: čas uložení, d: { klíč hrany: výšky sloupců } } }
   var saved = null;   // uložené závěje této stránky, které ještě nenašly svůj prvek
@@ -703,6 +811,7 @@
     view();
     emit(dt);
     sweep();
+    jolt(dsy, dt, vh);
 
     // pozadí: paralaxa při posunu stránky, dole a nahoře dokola
     for (i = 0; i < drift.length; i++) {
@@ -796,6 +905,8 @@
       var t = e.touches[0];
       if (!t || !finger) return;
       var dx = t.clientX - finger.x, dy = t.clientY - finger.y;
+      // prst táhne nahoru = stránka jede dolů; na kraji to je tlak za konec stránky
+      if (e.touches.length === 1) shove(-dy, e.target);
       finger.d += Math.sqrt(dx * dx + dy * dy);
       finger.x = t.clientX;
       finger.y = t.clientY;
@@ -805,6 +916,12 @@
           dx * 2 + (Math.random() - 0.5) * 40, dy * 2 + Math.random() * 20, false);
       }
       finger.d %= 14;
+    }, { passive: true });
+
+    // kolečko a touchpad za koncem stránky (na Macu odpruží); zoom gestem (ctrl) a posun do stran ne
+    document.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      shove(e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1), e.target);
     }, { passive: true });
 
     // uložit závěje při odchodu (přechod, obnovení, zavření) i při schování karty

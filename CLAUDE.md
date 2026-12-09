@@ -58,7 +58,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   vyhodí hrst vloček, držené tlačítko sype dál; na dotyku klepnutí a tažení prstem. Vločky se usazují
   na horních hranách „krabic" (viditelný horní rámeček, vlastní pozadí, stín, tlačítka a pole),
   sesouvají se a přes okraje přepadají hroudy na hrany níž; klik na krabici sníh setřese, rychlý
-  průjezd kurzorem ho rozhrne. Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
+  průjezd kurzorem ho rozhrne. Drcnutí o začátek nebo konec stránky (pružení: rychlý dojezd, kolečko,
+  touchpad nebo prst za kraj, ne skok ani posuvné okno uvnitř) rozhodí ležící sníh v okně do vloček,
+  které nesou jeho objem a znovu napadají; pevné plátno se s pružením nehýbe, proto ho nesledujeme. Závěje si pamatuje karta prohlížeče (`sessionStorage["snih"]`, po
   stránkách, klíč hrany = cesta v DOM), takže vydrží obnovení i přechod jinam a zpět; zavřením karty
   zmizí. Ladění (hustota, strop závěje, sypný úhel…) v konstantách nahoře.
   Vypnuto pro `prefers-reduced-motion`.
