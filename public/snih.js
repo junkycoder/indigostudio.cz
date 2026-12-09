@@ -352,6 +352,8 @@
         // které se vkládají až za běhu); počítá se i se skrytými, aby se pořadí neměnilo
         var tag = el.tagName.toLowerCase(), nth = seen[tag] = (seen[tag] || 0) + 1;
         var key = el.id ? "#" + el.id : path + ">" + tag + ":" + nth;
+        // sbalený <details>: obsah kromě nadpisu je skrytý, ale prohlížeč mu rozměry nechává
+        if (parent.tagName === "DETAILS" && !parent.open && tag !== "summary") continue;
         var s = getComputedStyle(el);
         // pevně umístěné prvky se s posunem stránky nehýbou; nabídky a bubliny nad plátnem přeskočit
         if (s.display === "none" || s.position === "fixed") continue;

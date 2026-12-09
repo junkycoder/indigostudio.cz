@@ -356,11 +356,6 @@ async function radio(request, env, url, ctx) {
   const res = await env.ASSETS.fetch(new Request(assetUrl, request));
   const headers = new Headers(res.headers);
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) headers.set(k, v);
-  // malé okno rádia (?okno=1) vkládá vánoční visačka na indigostudio.cz do okna „obraz v obraze" (public/vanoce.js)
-  if (page && url.searchParams.has("okno")) {
-    headers.delete("X-Frame-Options");
-    headers.set("Content-Security-Policy", "frame-ancestors 'self' https://indigostudio.cz https://www.indigostudio.cz");
-  }
   if (res.status === 307) return new Response(null, { status: 301, headers });
   const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   if (!page || !measured(request, url, env)) return out;

@@ -474,50 +474,24 @@
   }
 
   // najetí myší = visačka se nadzvedne a kurzor je ruka, klik = rádio v nové kartě
-  // Rádio v malém samostatném okně, jako „Celá historie" v knize návštěv, jen menší.
-  // Chrome a Edge: okno „obraz v obraze" (bez adresního řádku, drží se nad ostatními okny) s rádiem v režimu
-  // okna (?okno=1) v rámu; jinde vyskakovací okno. Na telefonu, s modifikátorem, nebo když se okno
-  // otevřít nepodaří: celá stránka rádia v nové kartě.
-  var RADIO_W = 420, RADIO_H = 484;
+  // Rádio v malém samostatném okně (obyčejné vyskakovací okno: jde minimalizovat a hraje dál, velikost
+  // drží přesně). Rádio v něm má režim okna (?okno=1, jen skříňka). Okno už otevřené (i z jiné stránky
+  // webu) se jen ukáže, nenačítá se znovu, aby hudba nepřestala hrát. Na telefonu, s modifikátorem,
+  // nebo když prohlížeč okno nepovolí: celá stránka rádia v nové kartě.
+  var RADIO_W = 360, RADIO_H = 420;
   function openRadio(lang, tab) {
-    var full = RADIO_URL + "?lang=" + lang, src = RADIO_URL + "?okno=1&lang=" + lang;
-    var newTab = function () { window.open(full, "_blank", "noopener"); };
-    if (tab || window.matchMedia("(max-width: 760px)").matches) return newTab();
-    var pipApi = window.documentPictureInPicture;
-    if (pipApi) {
-      var open = pipApi.window;
-      // okno „obraz v obraze" smí mít stránka jen jedno: rádio jen ukázat, knihu návštěv nahradit
-      if (open && open.document.documentElement.getAttribute("data-okno") === "radio") return open.focus();
-      pipApi.requestWindow({ width: RADIO_W, height: RADIO_H })
-        .then(function (pip) { radioPip(pip, src); })
-        .catch(function () { radioPopup(src) || newTab(); });
-      return;
-    }
-    radioPopup(src) || newTab();
-  }
-  function radioPopup(src) {
+    var full = RADIO_URL + "?lang=" + lang;
+    if (tab || window.matchMedia("(max-width: 760px)").matches) return window.open(full, "_blank", "noopener");
     var left = Math.round((screen.availLeft || 0) + screen.availWidth - RADIO_W - 40);
     var top = Math.round((screen.availTop || 0) + 80);
-    var win = window.open(src, "indigo-radio", "popup,width=" + RADIO_W + ",height=" + RADIO_H + ",left=" + left + ",top=" + top);
-    if (win) win.focus();
-    return !!win;
-  }
-  function radioPip(pip, src) {
-    var doc = pip.document;
-    doc.documentElement.setAttribute("data-okno", "radio");
-    doc.documentElement.lang = document.documentElement.lang;
-    doc.title = "Rádio Indigo";
-    var style = doc.createElement("style");
-    // barva stránky rádia, ať okno při načítání nebliká
-    style.textContent = "html, body { margin: 0; height: 100%; background: #0f0a22; }" +
-      " @media (prefers-color-scheme: light) { html, body { background: #f4efff; } }" +
-      " iframe { display: block; width: 100%; height: 100%; border: 0; }";
-    doc.head.appendChild(style);
-    var frame = doc.createElement("iframe");
-    frame.src = src;
-    frame.title = "Rádio Indigo";
-    frame.allow = "autoplay";
-    doc.body.appendChild(frame);
+    // prázdná adresa: existující okno stejného jména vrátí beze změny, jinak otevře nové prázdné
+    var win = window.open("", "indigo-radio", "popup,width=" + RADIO_W + ",height=" + RADIO_H + ",left=" + left + ",top=" + top);
+    if (!win) return window.open(full, "_blank", "noopener");
+    try {
+      // nové okno je prázdné (stejný původ), okno s rádiem je cizí původ a čtení adresy vyhodí chybu
+      if (win.location.href === "about:blank") win.location.replace(RADIO_URL + "?okno=1&lang=" + lang);
+    } catch (err) { /* rádio už v okně hraje */ }
+    win.focus();
   }
 
   function radioLinks(tags, lang) {

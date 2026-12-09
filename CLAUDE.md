@@ -31,10 +31,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Větev je v rohu i na telefonu (50vw,
   klidně pod kartami a textem; `banka.webp` se nepoužívá). Z větve visí visačka = reklama na Rádio Indigo
   („Živě", „Vánoční hity nonstop", co právě hraje podle `/radio/stanice.js`); klik na ni mimo ovládací
-  prvky, karty a plochy s pozadím otevře rádio v malém samostatném okně 420×484 jako „Celá historie" u knihy
-  návštěv (Chrome/Edge „obraz v obraze" s rámem `radio.indigostudio.cz/?okno=1&lang=…`, jinde popup; na telefonu
-  nebo s modifikátorem celá stránka v nové kartě). Okno „obraz v obraze" je na stránku jen jedno: rádio
-  a kniha se navzájem nahradí (`data-okno` na `<html>` okna). Místo závěsu
+  prvky, karty a plochy s pozadím otevře rádio v malém samostatném okně 360×420 (`radio.indigostudio.cz/?okno=1&lang=…`,
+  obyčejné vyskakovací okno: jde minimalizovat a hraje dál; „obraz v obraze" minimalizovat nejde a Chrome mu
+  vnucuje dřív použitou velikost, proto ne). Otevřené okno se jen ukáže, nenačte znovu. Na telefonu nebo
+  s modifikátorem celá stránka v nové kartě. Místo závěsu
   (`SPOTS`: pod baňkou, nebo pod pravým koncem větve) vybírá skript podle toho, kde ji nezakrývá obsah;
   na telefonu je menší a připnutá nahoře na větvi (`SPOTS_PHONE`), aby neležela přes nadpis. Na /tynecko
   není (má vlastní visačku s nabídkou). Dřívější hraní „Tiché noci" klikem na větev je pryč; hrací
@@ -51,8 +51,7 @@ Jedna stránka, žádný build step, žádné frameworky.
   srovná hodiny se serverem (`/radio/cas` ve Workeru), přičte zpoždění výstupu (`outputLatency`, AirPlay do
   HomePodu ~2 s; Safari ho nehlásí, proto pod tlačítkem ruční „Zpoždění reproduktoru“ 0–3 s v localStorage
   `radio-delay`, má přednost), odchylku nad 0,25 s za chodu přeladí a novou verzi `stanice.js` (ETag) načte bez přerušení. `?okno=1` = malé okno: jen skříňka
-  (třída `okno` na `<html>`, nastaví ji skript v `<head>`), Worker pro ni povolí rám z indigostudio.cz
-  (`frame-ancestors`, bez `X-Frame-Options`). Na subdoméně se servíruje jen kořen, `/radio/*`
+  (třída `okno` na `<html>`, nastaví ji skript v `<head>`). Na subdoméně se servíruje jen kořen, `/radio/*`
   a pár sdílených souborů (`RADIO_SHARED`), ostatní cesty 302 na indigostudio.cz; `indigostudio.cz/radio`
   301 na subdoménu. Sníh přes `/snih.js` (výjimka z pravidla níže). OG `public/radio/og.png`
   ze `scripts/og-radio.mjs`. Nová skladba = záznam v `SONGS` (melodie, akordy, styl doprovodu, `gain`)
