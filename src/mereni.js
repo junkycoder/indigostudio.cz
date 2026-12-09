@@ -45,6 +45,8 @@ export function measured(request, url, env) {
   if (!env.MERENI || !env.KNIHA) return false;
   if (SKIP_PATHS.has(url.pathname) || url.pathname.startsWith("/lada-poc")) return false;
   if (url.searchParams.has("okno")) return false;
+  // jen prohlížeče (všechny se hlásí jako Mozilla/5.0), ne curl, skripty a stahovače
+  if (!/Mozilla\//.test(request.headers.get("User-Agent") || "")) return false;
   return !optedOut(request);
 }
 

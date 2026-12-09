@@ -229,6 +229,8 @@
   });
   addEventListener("unhandledrejection", (ev) => {
     const r = ev.reason;
+    // přerušený přechod mezi stránkami (View Transitions) je běžný stav prohlížeče, ne chyba webu
+    if (r && (r.name === "AbortError" || /transition/i.test(r.message || ""))) return;
     const at = r && r.stack ? /(https?:\/\/[^\s)]+?):(\d+):\d+/.exec(r.stack) : null;
     reportError(r && r.message ? r.message : String(r), at ? at[1] : location.href, at ? at[2] : 0);
   });
