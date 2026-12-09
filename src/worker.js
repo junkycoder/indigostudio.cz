@@ -71,6 +71,9 @@ const SHORT_LINKS = {
   "/t": "https://indigostudio.cz/tynecko",
   // vánoční přání pro partnery a přátele (jazyk podle prohlížeče zařídí přesměrování české adresy)
   "/pf": "https://indigostudio.cz/?prani",
+  // doporučující odkaz na Starlink (QR kód v obrázku a v článku /starlink, scripts/og-clanky.mjs);
+  // změní-li se kód doporučení, stačí upravit tady, obrázky i QR zůstávají
+  "/starlink": "https://starlink.com/?referral=RC-DF-7355203-43516-42&app_source=qr",
 };
 
 // ----- Rádio Indigo (radio.indigostudio.cz) -----

@@ -6,8 +6,10 @@
 //     tlačítko do košíku, skladem a doručení do boxu) a za ním nákupní taška
 //   navstevnost = /navstevnost: titulek vlevo, vpravo okno prohlížeče s přehledem návštěvnosti
 //     (souhrnné číslo, sloupce za sedm dní, tři zásady měření) a za ním přeškrtnutá sušenka
+//   starlink = /starlink: titulek vlevo, vpravo karta se skenovatelným QR kódem na doporučující odkaz
+//     (indg.cz/starlink) a odměnou za doporučení, nad ní družice se signálem
 // Celovektorové (logo = cesty ze scripts/og*.svg), renderuje sharp.
-// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost] (bez argumentu všechny sady)
+// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost|starlink] (bez argumentu všechny sady)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -351,7 +353,114 @@ function navstevnostSvg(lang) {
 `;
 }
 
-const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg };
+// QR kód na doporučující odkaz Starlinku přes naši zkratku https://indg.cz/starlink (SHORT_LINKS v src/worker.js):
+// krátká adresa = verze 2 (25×25 modulů, oprava chyb M), čte se i z malého náhledu. Matici dal CoreImage
+// (CIQRCodeGenerator) a ověřilo ji dekódování; při změně cíle stačí změnit zkratku, obrázek zůstává.
+const QR_STARLINK = [
+  "1111111001110010101111111",
+  "1000001001111011101000001",
+  "1011101010011000001011101",
+  "1011101010101111101011101",
+  "1011101011101000101011101",
+  "1000001011001001101000001",
+  "1111111010101010101111111",
+  "0000000011001010100000000",
+  "1011111001000110001111100",
+  "1011000001000010000100010",
+  "0010111110001101010101011",
+  "0000100010101000000010001",
+  "0010101000010110111010111",
+  "1100100010101100100101010",
+  "1001011100100011111111011",
+  "1001110101001000001110001",
+  "1010101011001111111110100",
+  "0000000010100101100011000",
+  "1111111000111000101010111",
+  "1000001010110010100011001",
+  "1011101011011111111110100",
+  "1011101010001101111011111",
+  "1011101011100110100001101",
+  "1000001000111001111111001",
+  "1111111010111111010111111"
+];
+// tmavé moduly jako jedna cesta (po řádcích spojené úseky)
+function qrPath(rows, x0, y0, m) {
+  let d = "";
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] !== "1") continue;
+      let w = 1;
+      while (row[x + w] === "1") w++;
+      d += `M${x0 + x * m} ${y0 + y * m}h${w * m}v${m}h-${w * m}z`;
+      x += w - 1;
+    }
+  });
+  return d;
+}
+
+const STARLINK = {
+  cs: { title: ["Používáme", "Starlink"], size: 84, sub: ["Kdy se satelitní internet", "vyplatí malé firmě"], url: "indigostudio.cz/starlink",
+        amount: "1 000 Kč", forWhom: "pro vás i pro nás", scan: "Naskenujte telefonem" },
+  en: { title: ["We use", "Starlink"], size: 84, sub: ["When satellite internet", "makes sense for a small business"], url: "indigostudio.cz/en/starlink",
+        amount: "CZK 1,000", forWhom: "for you and for us", scan: "Scan with your phone" },
+  vi: { title: ["Chúng tôi dùng", "Starlink"], size: 72, sub: ["Khi nào internet vệ tinh", "phù hợp với doanh nghiệp nhỏ"], url: "indigostudio.cz/vi/starlink",
+        amount: "1.000 Kč", forWhom: "cho Quý khách và chúng tôi", scan: "Quét bằng điện thoại" },
+};
+
+function starlinkSvg(lang) {
+  const t = STARLINK[lang];
+  const cx = 790, cy = 58, cw = 344, ch = 516; // karta s QR kódem (rovně, ať se dobře čte)
+  const m = 11, qs = QR_STARLINK.length * m;  // modul 11 px, kód 275 px
+  const qx = cx + (cw - qs) / 2, qy = cy + 150;
+  const ts = t.size;
+  const subY = 290 + ts + 4 + 64;
+  // družice vlevo nad kartou: tělo, dva panely, signál ke kartě
+  const sx = 690, sy = 118;
+  const panel = (x) => `<rect x="${x}" y="${sy - 15}" width="46" height="30" rx="4" fill="${LILAC}" stroke="${INDIGO}" stroke-width="3"/>
+      <path d="M${x + 15.3} ${sy - 15}v30M${x + 30.6} ${sy - 15}v30M${x} ${sy}h46" stroke="${INDIGO}" stroke-width="2"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Share preview článku Používáme Starlink (${lang}). Generuje scripts/og-clanky.mjs, ručně neupravovat. -->
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="${INDIGO}" flood-opacity="0.18"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
+
+  <g transform="translate(66 -168) scale(0.27)">${brandName(lang)}</g>
+  <text x="96" y="214" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(lang === "cs" ? "ČLÁNEK" : lang === "en" ? "ARTICLE" : "BÀI VIẾT")}</text>
+  ${t.title.map((line, i) => `<text x="92" y="${290 + i * (ts + 4)}" font-family="${FONT}" font-size="${ts}" font-weight="700" letter-spacing="-2.2" fill="${INK}">${esc(line)}</text>`).join("\n  ")}
+  <text x="96" y="${subY}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[0])}</text>
+  <text x="96" y="${subY + 42}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[1])}</text>
+  <text x="96" y="572" font-family="${FONT}" font-size="28" font-weight="600" fill="${INDIGO}">${esc(t.url)}</text>
+
+  <!-- družice a signál -->
+  <g transform="rotate(-24 ${sx} ${sy})">
+    ${panel(sx - 74)}
+    ${panel(sx + 28)}
+    <path d="M${sx - 28} ${sy}h10M${sx + 18} ${sy}h10" stroke="${INDIGO}" stroke-width="4"/>
+    <rect x="${sx - 18}" y="${sy - 20}" width="36" height="40" rx="7" fill="${INDIGO}"/>
+    <circle cx="${sx}" cy="${sy + 30}" r="6" fill="${SUN}"/>
+  </g>
+  ${[0, 1, 2].map((i) => `<path d="M${sx + 30 + i * 16} ${sy + 66 + i * 14}a${40 + i * 22} ${40 + i * 22} 0 0 0 ${-34 - i * 18} ${18 + i * 10}" fill="none" stroke="${PINK}" stroke-width="5" stroke-linecap="round" stroke-opacity="${1 - i * 0.25}" transform="rotate(-60 ${sx} ${sy})"/>`).join("\n  ")}
+
+  <!-- karta s QR kódem na doporučující odkaz -->
+  <g filter="url(#sh)">
+    <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="22" fill="#ffffff"/>
+  </g>
+  <rect x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="22" fill="none" stroke="${INDIGO}" stroke-width="3"/>
+  <text x="${cx + cw / 2}" y="${cy + 74}" text-anchor="middle" font-family="${FONT}" font-size="50" font-weight="800" letter-spacing="-1.2" fill="${INDIGO}">${esc(t.amount)}</text>
+  <text x="${cx + cw / 2}" y="${cy + 112}" text-anchor="middle" font-family="${FONT}" font-size="${t.forWhom.length > 20 ? 21 : 25}" font-weight="600" fill="${INK}">${esc(t.forWhom)}</text>
+  <path fill="${INK}" shape-rendering="crispEdges" d="${qrPath(QR_STARLINK, qx, qy, m)}"/>
+  <rect x="${cx + 24}" y="${qy + qs + 22}" width="${cw - 48}" height="52" rx="26" fill="${SUN}"/>
+  <text x="${cx + cw / 2}" y="${qy + qs + 56}" text-anchor="middle" font-family="${FONT}" font-size="23" font-weight="700" fill="${INK}">${esc(t.scan)}</text>
+  ${spark(1166, 600 - 560, 22, SUN)}
+  ${spark(740, 560, 15, PINK)}
+  ${spark(700, 330, 11, INDIGO)}
+</svg>
+`;
+}
+
+const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg, starlink: starlinkSvg };
 const only = process.argv[2];
 if (only && !SETS[only]) throw new Error(`neznámá sada ${only}, povolené: ${Object.keys(SETS).join(", ")}`);
 for (const [set, render] of Object.entries(SETS)) {

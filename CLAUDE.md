@@ -83,8 +83,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   Vypnuto pro `prefers-reduced-motion`.
 - Vánoční share preview (do 6. 1. 2027): `og:image`/`twitter:image` vedou na `og-vanoce(-en|-vi).png`,
   /tynecko na `og-tynecko(-en|-vi).png`; zdroj `scripts/og-vanoce.mjs` (README „Regenerace OG obrázku").
-  Výjimka: /prd, /vyber-ai, /eshop a /navstevnost mají celoročně vlastní `og-prd(-en|-vi).png`, `og-vyber-ai(-en|-vi).png`,
-  `og-eshop(-en|-vi).png` a `og-navstevnost(-en|-vi).png`
+  Výjimka: /prd, /vyber-ai, /eshop, /navstevnost a /starlink mají celoročně vlastní `og-prd(-en|-vi).png`, `og-vyber-ai(-en|-vi).png`,
+  `og-eshop(-en|-vi).png`, `og-navstevnost(-en|-vi).png` a `og-starlink(-en|-vi).png`
   (zdroj `scripts/og-clanky.mjs`), po 6. 1. neměnit.
   Po 6. 1. vrátit na `og.png`/`og-en.png`/`og-vi.png` spolu s odpojením vanoce.js.
 - Vánoční přání pro partnery a přátele (do 6. 1. 2027): `indigostudio.cz/?prani` (i `?pf`, na kterékoli
@@ -190,6 +190,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   + přesměrování podle jazyka (`PAGES`, `languageRedirect`)
 - Zkracovač `indg.cz` (+ `www.`, zóna ve stejném CF účtu, registrace Subreg): stejný Worker,
   `indg.cz/<cesta>` → 302 na `indigostudio.cz/<cesta>`; vlastní zkratky v `SHORT_LINKS` (`src/worker.js`).
+  `indg.cz/starlink` vede na náš doporučující odkaz Starlinku (QR kód v OG obrázku a v článku `/starlink`,
+  matice `QR_STARLINK` v `scripts/og-clanky.mjs`): nový kód doporučení = jen změna cíle v `SHORT_LINKS`.
+  Článek obsahuje reklamu (označená „Reklama“, `rel="sponsored"`); podle podmínek programu doporučení Starlinku
+  ho nepropagovat placenou reklamou a nepoužívat logo Starlinku.
   Nameservery: Cloudflare přiděluje každé zóně vlastní dvojici — `indg.cz` má `alex`/`grace` ve vlastní
   sadě u Subregu (`SUB-20261129121702`), `indigostudio.cz` má `selah`/`syeef` (`SUB-20240522152301`).
   Volba Subregu „DNS přesměrování na Cloudflare" dá doméně tu druhou sadu a zóna pak zůstane „pending".
