@@ -117,7 +117,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   a cookie `mereni=ne` (tlačítko „Neměřit mě“ v knize návštěv, `public/kniha.js`) se neměří ani
   nezapočtou do počítadla. Nový formulář: odeslání započítat
   přes `trackForm` ve `src/worker.js`, rozepsání si skript najde sám (`data-mereni` na `<form>` = název).
-  Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi): změna sběru = změna i tam.
+  Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi) a v kapitole „Jak to děláme my“
+  článku `/navstevnost` (en/vi `/analytics`): změna sběru = změna i tam.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)
 - `public/sluzby.html` (`/en/services`, `/vi/services`) — přehled šesti služeb v kartách
