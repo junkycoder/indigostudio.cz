@@ -1,21 +1,24 @@
 // Měření bez cookies: co se děje na stránce (server část v src/worker.js a src/mereni.js).
 // Otevření stránky zapisuje server, tenhle skript posílá jen čas na stránce, dočtení, kliky,
-// rozepsané formuláře, hledání v nabídce služeb a chyby. Nic neukládá do zařízení (žádné cookies,
-// localStorage ani sessionStorage), ID otevření stránky drží jen v paměti. Skript vkládá Worker.
+// rozepsané formuláře, hledání v nabídce služeb a chyby. Server z nich jen přičítá souhrnné počty.
+// Skript nic neukládá do zařízení (žádné cookies, localStorage ani sessionStorage) a neposílá
+// žádný identifikátor, ani otevření stránky. Vkládá ho Worker.
 (() => {
   const nav = navigator;
   // kdo si sledování nepřeje (Global Privacy Control, Do Not Track), toho neměříme vůbec
   if (nav.globalPrivacyControl || nav.doNotTrack === "1" || window.doNotTrack === "1" || nav.webdriver) return;
-  // zařízení týmu si měření vypnou na /mereni
-  if (/(?:^|;\s*)mereni=ne(?:;|$)/.test(document.cookie)) return;
+  // kdo si měření vypnul (kniha návštěv #jak-pocitame, tým na /mereni), má cookie mereni=ne
+  const optedOut = () => /(?:^|;\s*)mereni=ne(?:;|$)/.test(document.cookie);
+  if (optedOut()) return;
 
   const ENDPOINT = "/api/mereni";
   const IDLE = 5 * 60 * 1000; // po pěti minutách bez pohybu se čas přestane počítat
   const path = location.pathname;
-  const pid = Math.random().toString(36).slice(2, 12).padEnd(8, "0");
 
   function send(events) {
-    const body = JSON.stringify({ p: path, pid, e: events });
+    // vypnutí platí hned, i na stránce, která už je otevřená
+    if (optedOut()) return;
+    const body = JSON.stringify({ p: path, e: events });
     try {
       if (nav.sendBeacon && nav.sendBeacon(ENDPOINT, body)) return;
       fetch(ENDPOINT, { method: "POST", body, keepalive: true, credentials: "same-origin" }).catch(() => {});
@@ -32,7 +35,10 @@
   let since = document.visibilityState === "visible" ? now() : 0;
   let last = now();
   let depth = 0;
-  let sentDepth = -1;
+  // dočtení se posílá jen jako dosažené mezníky (25, 50, 75, 100 % výšky), každý jednou
+  const MILESTONES = [25, 50, 75, 100];
+  let sentMilestones = 0;
+  let first = true;
 
   const settle = (t) => {
     if (since) active += Math.max(0, Math.min(t, last + IDLE) - since);
@@ -76,10 +82,14 @@
     settle(t);
     since = document.visibilityState === "visible" ? t : 0;
     const secs = Math.round((active - sentMs) / 1000);
-    if (secs < 1 && depth <= sentDepth) return;
+    const reached = MILESTONES.filter((m) => depth >= m).length;
+    if (secs < 1 && reached <= sentMilestones) return;
     sentMs += Math.max(0, secs) * 1000;
-    sentDepth = depth;
-    send([{ t: "engage", v: Math.max(0, secs), v2: depth }]);
+    const d = MILESTONES.slice(sentMilestones, reached);
+    sentMilestones = Math.max(sentMilestones, reached);
+    // f: první hlášení z tohoto otevření stránky (server z toho počítá průměr času a podíl dočtení)
+    send([{ t: "engage", v: Math.max(0, secs), d, f: first ? 1 : 0 }]);
+    first = false;
   }
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {

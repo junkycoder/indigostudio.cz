@@ -101,8 +101,11 @@ Jedna stránka, žádný build step, žádné frameworky.
   `indigostudio-mereni` (binding `MERENI`, jurisdikce EU, schéma `migrations/mereni/`), přehled pro tým
   `/mereni` (`public/mereni.html`, klíč = secret `MERENI_KEY`). Otevření stránek zapisuje Worker, skript
   `public/mereni.js` vkládá Worker do každé HTML stránky sám (do stránek ho nepsat) a posílá čas na stránce,
-  dočtení, kliky, rozepsané formuláře, hledání a chyby. Nic se neukládá do zařízení, IP se neukládá,
-  návštěvníka spojuje jen denní otisk se solí z KNIHA. GPC/DNT se neměří. Nový formulář: odeslání započítat
+  dočtení, kliky, rozepsané formuláře, hledání a chyby. **Ukládají se jen souhrnné počty za den** (tabulka
+  `counts`), žádný otisk ani ID návštěvníka, nic do zařízení, žádná IP: po rešerši 9. 12. 2026 je to
+  podmínka, aby měření obstálo bez souhlasu, jednotlivé události s identifikátorem nevracet. GPC/DNT
+  a cookie `mereni=ne` (tlačítko „Neměřit mě“ v knize návštěv, `public/kniha.js`) se neměří ani
+  nezapočtou do počítadla. Nový formulář: odeslání započítat
   přes `trackForm` ve `src/worker.js`, rozepsání si skript najde sám (`data-mereni` na `<form>` = název).
   Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi): změna sběru = změna i tam.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;

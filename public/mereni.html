@@ -7,8 +7,9 @@
 <title>Měření návštěvnosti | Indigo Studio</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!--
-  Interní přehled měření návštěvnosti (src/mereni.js). Stránka sama žádná data nemá: bere je z
-  /api/mereni/prehled s klíčem MERENI_KEY, který si tým uloží do prohlížeče (localStorage tohoto
+  Interní přehled měření návštěvnosti (src/mereni.js). Měření ukládá jen souhrnné počty za den, bez
+  identifikátoru návštěvníka, takže tu nejsou cesty jednotlivých lidí ani „kolik lidí kliklo“.
+  Stránka sama žádná data nemá: bere je z /api/mereni/prehled s klíčem MERENI_KEY, který si tým uloží do prohlížeče (localStorage tohoto
   zařízení). Nikde neodkazovat, Worker ji neměří. Barvy řad ověřené validátorem palety (světlý
   i tmavý režim), u oranžové ve světlém režimu je náhradou tabulka pod grafem.
 -->
@@ -174,7 +175,7 @@
 <div class="wrap" id="app" hidden>
   <div class="top">
     <h1>Měření návštěvnosti <span>indigostudio.cz</span></h1>
-    <span class="live" title="Návštěvníci s&nbsp;událostí za posledních 5 minut"><i aria-hidden="true"></i> Právě teď: <b id="liveN">0</b></span>
+    <span class="live">Dnes: <b id="todayVisits">0</b>&nbsp;<span id="todayVisitsWord">návštěv</span>, <b id="todayViews">0</b>&nbsp;zobrazení</span>
     <span class="spacer"></span>
     <button class="linkbtn" id="optout" type="button"></button>
     <button class="linkbtn" id="logout" type="button">Odhlásit</button>
@@ -202,9 +203,9 @@
 
     <section class="card" aria-labelledby="chartTitle">
       <header>
-        <h2 id="chartTitle">Návštěvníci a zobrazení</h2>
+        <h2 id="chartTitle">Návštěvy a zobrazení</h2>
         <div class="legend" aria-hidden="true">
-          <span><i style="background:var(--s1)"></i>Návštěvníci</span>
+          <span><i style="background:var(--s1)"></i>Návštěvy</span>
           <span><i style="background:var(--s2)"></i>Zobrazení stránek</span>
         </div>
         <span class="spacer" style="flex:1"></span>
@@ -216,7 +217,7 @@
 
     <div class="grid" id="cards"></div>
 
-    <p class="note">Bez cookies a&nbsp;bez ukládání do&nbsp;zařízení návštěvníků. Návštěvník = jedno zařízení za&nbsp;den (denní otisk se solí, která se další den maže), takže součet za&nbsp;víc dní počítá vracející se lidi znovu. Návštěva končí po&nbsp;30 minutách bez otevření stránky. Čas na&nbsp;stránce je jen doba, kdy byla stránka vidět a&nbsp;člověk se během posledních pěti minut pohnul. Prohlížeče s&nbsp;Global Privacy Control nebo Do Not Track se neměří. Data jsou v&nbsp;databázi v&nbsp;EU a&nbsp;drží se 25 měsíců.</p>
+    <p class="note">Jen souhrnné počty za&nbsp;den, bez cookies, bez identifikátoru návštěvníka a&nbsp;bez ukládání do&nbsp;zařízení. Návštěva = otevření stránky, které nepřišlo prokliknutím z&nbsp;našeho webu (z&nbsp;Googlu, z&nbsp;jiného webu, ze záložky). Lidé = počítadlo v&nbsp;knize návštěv: každé zařízení jednou za&nbsp;den, za&nbsp;víc dní součet denních, jen za&nbsp;celý web. Odchody jsou odhad: zobrazení stránky minus prokliky z&nbsp;ní dál. Čas na&nbsp;stránce je jen doba, kdy byla stránka vidět a&nbsp;člověk se během posledních pěti minut pohnul. Země, kraje, zařízení a&nbsp;prohlížeče se počítají jen za&nbsp;celý web. Prohlížeče s&nbsp;Global Privacy Control nebo Do Not Track a&nbsp;ti, kdo si měření vypnuli, se neměří. Data jsou v&nbsp;databázi v&nbsp;EU a&nbsp;drží se 25 měsíců.</p>
   </main>
 </div>
 
@@ -225,12 +226,12 @@
   const KEY = "mereni-klic";
   const $ = (id) => document.getElementById(id);
   const fmt = new Intl.NumberFormat("cs-CZ");
+  const plural = new Intl.PluralRules("cs-CZ");
   const pct = new Intl.NumberFormat("cs-CZ", { style: "percent", maximumFractionDigits: 0 });
   const regionName = new Intl.DisplayNames(["cs"], { type: "region" });
   const langName = new Intl.DisplayNames(["cs"], { type: "language" });
   const dayLabel = new Intl.DateTimeFormat("cs-CZ", { day: "numeric", month: "numeric", timeZone: "UTC" });
   const dayLong = new Intl.DateTimeFormat("cs-CZ", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  const hourOf = new Intl.DateTimeFormat("cs-CZ", { hour: "numeric", hourCycle: "h23", timeZone: "Europe/Prague" });
   const todayPrague = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(new Date());
 
   let state = { od: null, do: null, cesta: null, preset: "30" };
@@ -407,7 +408,10 @@
     for (const b of $("presets").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.p === state.preset));
     $("pathChip").hidden = !r.path;
     $("pathName").textContent = r.path || "";
-    $("liveN").textContent = fmt.format(data.liveTotal || 0);
+    const tv = data.todayTotals?.visits || 0;
+    $("todayVisits").textContent = fmt.format(tv);
+    $("todayVisitsWord").textContent = { one: "návštěva", few: "návštěvy" }[plural.select(tv)] || "návštěv";
+    $("todayViews").textContent = fmt.format(data.todayTotals?.views || 0);
     renderOptout();
     renderTiles();
     renderChart();
@@ -417,15 +421,14 @@
   function renderTiles() {
     const s = data.summary || {};
     const p = data.prev || {};
-    const bounce = ratio(s.bounces, s.visits);
-    const prevBounce = ratio(p.bounces, p.visits);
+    const people = data.range.path ? null : data.people;
     const tiles = [
-      { k: "Návštěvníci", v: s.visitors, pv: p.visitors, f: fmt.format, title: "Zařízení za den; za víc dní je to součet denních" },
-      { k: "Návštěvy", v: s.visits, pv: p.visits, f: fmt.format },
+      { k: "Lidé", v: people ? people.n : null, pv: people ? people.prev : null, f: fmt.format, title: data.range.path ? "Jen za celý web (počítadlo v knize návštěv)" : "Počítadlo v knize návštěv: zařízení za den, za víc dní součet denních" },
+      { k: "Návštěvy", v: s.visits, pv: p.visits, f: fmt.format, title: "Otevření stránky, které nepřišlo z našeho webu" },
       { k: "Zobrazení stránek", v: s.views, pv: p.views, f: fmt.format },
       { k: "Stránek na návštěvu", v: ratio(s.views, s.visits), pv: ratio(p.views, p.visits), f: (x) => x.toLocaleString("cs-CZ", { maximumFractionDigits: 1 }) },
-      { k: "Čas na stránce", v: s.secs, pv: p.secs, f: duration, title: "Průměrný aktivní čas na jedno otevření stránky" },
-      { k: "Odchod po 1 stránce", v: bounce, pv: prevBounce, f: pct.format, lowerIsBetter: true },
+      { k: "Čas na stránce", v: ratio(s.secs, s.engaged), pv: ratio(p.secs, p.engaged), f: duration, title: "Průměrný aktivní čas na jedno otevření stránky" },
+      { k: "Dočteno do konce", v: ratio(s.read, s.engaged), pv: ratio(p.read, p.engaged), f: pct.format, title: "Podíl otevření stránky, při kterých člověk došel až na konec" },
       { k: "Kontakty", v: s.contacts, pv: p.contacts, f: fmt.format, title: "Kliky na e-mail, telefon a WhatsApp" },
       { k: "Odeslané formuláře", v: s.sent, pv: p.sent, f: fmt.format, title: "Poptávky, odběr novinek, kniha návštěv" },
     ];
@@ -458,22 +461,19 @@
   function seriesPoints() {
     const r = data.range;
     if (r.hourly) {
-      const byHour = new Map();
-      for (const row of data.series) {
-        const h = Number(hourOf.format(new Date(row.t * 3600000)));
-        const cur = byHour.get(h) || { visitors: 0, views: 0 };
-        cur.visitors += row.visitors;
-        cur.views += row.views;
-        byHour.set(h, cur);
-      }
-      return Array.from({ length: 24 }, (_, h) => ({ label: h + ":00", long: dayLong.format(new Date(r.from + "T12:00:00Z")) + ", " + h + ":00–" + h + ":59", ...(byHour.get(h) || { visitors: 0, views: 0 }) }));
+      // hodiny jsou už v pražském čase
+      const byHour = new Map(data.series.map((row) => [row.t, row]));
+      return Array.from({ length: 24 }, (_, h) => {
+        const row = byHour.get(h) || { visits: 0, views: 0 };
+        return { label: h + ":00", long: dayLong.format(new Date(r.from + "T12:00:00Z")) + ", " + h + ":00–" + h + ":59", visits: row.visits, views: row.views };
+      });
     }
     const byDay = new Map(data.series.map((row) => [row.t, row]));
     const out = [];
     for (let d = r.from; d <= r.to; d = shift(d, 1)) {
-      const row = byDay.get(d) || { visitors: 0, views: 0 };
+      const row = byDay.get(d) || { visits: 0, views: 0 };
       const date = new Date(d + "T12:00:00Z");
-      out.push({ label: dayLabel.format(date), long: dayLong.format(date), visitors: row.visitors, views: row.views });
+      out.push({ label: dayLabel.format(date), long: dayLong.format(date), visits: row.visits, views: row.views });
     }
     return out;
   }
@@ -502,13 +502,13 @@
     const m = { l: 40, r: 96, t: 12, b: 28 };
     const w = width - m.l - m.r;
     const h = height - m.t - m.b;
-    const max = niceMax(Math.max(1, ...pts.map((p) => Math.max(p.visitors, p.views))));
+    const max = niceMax(Math.max(1, ...pts.map((p) => Math.max(p.visits, p.views))));
     const x = (i) => m.l + (pts.length === 1 ? w / 2 : (i / (pts.length - 1)) * w);
     const y = (v) => m.t + h - (v / max) * h;
 
     const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}`, height, role: "img", tabindex: "0" });
-    const total = pts.reduce((a, p) => ({ visitors: a.visitors + p.visitors, views: a.views + p.views }), { visitors: 0, views: 0 });
-    svg.setAttribute("aria-label", `Graf: ${pts.length} ${data.range.hourly ? "hodin" : "dní"}, celkem ${total.visitors} návštěvníků a ${total.views} zobrazení. Šipkami vlevo a vpravo projdete jednotlivé hodnoty, tabulka je pod grafem.`);
+    const total = pts.reduce((a, p) => ({ visits: a.visits + p.visits, views: a.views + p.views }), { visits: 0, views: 0 });
+    svg.setAttribute("aria-label", `Graf: ${pts.length} ${data.range.hourly ? "hodin" : "dní"}, celkem ${total.visits} návštěv a ${total.views} zobrazení. Šipkami vlevo a vpravo projdete jednotlivé hodnoty, tabulka je pod grafem.`);
 
     // mřížka a osa y
     for (let i = 0; i <= 4; i++) {
@@ -531,7 +531,7 @@
 
     // čáry
     const series = [
-      { key: "visitors", color: "var(--s1)", name: "Návštěvníci" },
+      { key: "visits", color: "var(--s1)", name: "Návštěvy" },
       { key: "views", color: "var(--s2)", name: "Zobrazení" },
     ];
     for (const s of series) {
@@ -617,8 +617,8 @@
     // tabulka jako rovnocenná náhrada grafu
     $("chartTable").replaceChildren(
       el("table", {},
-        el("thead", {}, el("tr", {}, el("th", {}, data.range.hourly ? "Hodina" : "Den"), el("th", {}, "Návštěvníci"), el("th", {}, "Zobrazení"))),
-        el("tbody", {}, pts.slice().reverse().map((p) => el("tr", {}, el("td", {}, data.range.hourly ? p.label : p.long), el("td", {}, fmt.format(p.visitors)), el("td", {}, fmt.format(p.views)))))
+        el("thead", {}, el("tr", {}, el("th", {}, data.range.hourly ? "Hodina" : "Den"), el("th", {}, "Návštěvy"), el("th", {}, "Zobrazení"))),
+        el("tbody", {}, pts.slice().reverse().map((p) => el("tr", {}, el("td", {}, data.range.hourly ? p.label : p.long), el("td", {}, fmt.format(p.visits)), el("td", {}, fmt.format(p.views)))))
       )
     );
   }
@@ -707,110 +707,107 @@
   function renderCards() {
     const d = data;
     const filtered = !!d.range.path;
-    const engage = new Map(d.engagePages.map((r) => [r.path, r]));
-    const pages = d.pages.map((p) => ({ ...p, secs: engage.get(p.path)?.secs, depth: engage.get(p.path)?.depth }));
+    const outflow = new Map(d.outflow.map((r) => [r.path, r.n]));
+    const pages = d.pages.map((p) => ({
+      ...p,
+      secs: ratio(p.secs, p.engaged),
+      read: ratio(p.read, p.engaged),
+      // odchody jen odhadem: zobrazení minus prokliky ze stránky dál (Zpět a nové karty to zkreslí)
+      exits: Math.max(0, p.views - (outflow.get(p.path) || 0)),
+    }));
+    const split = (k) => String(k || "").split("\t");
 
     const cards = [];
 
     cards.push(card("Stránky", [{ name: "Stránky", render: () => list(pages, {
       label: { h: "Stránka", v: (r) => r.path, pick: (r) => r.path },
       columns: [
-        { h: "Návštěvníci", v: n("visitors") },
-        { h: "Zobrazení", v: n("views"), muted: true },
+        { h: "Zobrazení", v: n("views") },
+        { h: "Vstupy", v: n("visits"), muted: true },
         { h: "Čas", v: (r) => duration(r.secs), muted: true },
-        { h: "Dočteno", v: (r) => (r.depth == null ? "–" : Math.round(r.depth) + " %"), muted: true },
+        { h: "Do konce", v: (r) => (r.read == null ? "–" : pct.format(r.read)), muted: true },
       ],
-      bar: (r) => r.visitors, onPick: pick, limit: 12,
-    }) }], { hint: "Kliknutím na stránku se celý přehled zúží jen na ni. Dočteno = průměrně nejhlubší místo stránky." }));
+      bar: (r) => r.views, onPick: pick, limit: 12,
+    }) }], { hint: "Kliknutím na stránku se přehled zúží jen na ni. Vstupy = návštěvy, které začaly na této stránce. Do konce = podíl otevření, při kterých člověk došel až na konec stránky." }));
 
     cards.push(card("Zdroje návštěv", [
       { name: "Zdroje", render: () => list(d.sources, {
-        label: { h: "Zdroj", v: (r) => source(r.source) },
-        columns: [{ h: "Návštěvy", v: n("visits") }, { h: "Odchod po 1 str.", v: (r) => pct.format(ratio(r.bounces, r.visits) || 0), muted: true }],
-        bar: (r) => r.visits, limit: 12,
+        label: { h: "Zdroj", v: (r) => source(r.k) },
+        columns: [{ h: "Návštěvy", v: n("n") }],
+        bar: (r) => r.n, limit: 12,
       }) },
       { name: "Kampaně", render: () => list(d.campaigns, {
-        label: { h: "Kampaň", v: (r) => r.campaign || "(bez názvu)", sub: (r) => [r.source, r.medium].filter(Boolean).join(" / ") },
-        columns: [{ h: "Návštěvy", v: n("visits") }],
-        bar: (r) => r.visits, empty: "Žádné odkazy s utm_ parametry.",
+        label: { h: "Kampaň", v: (r) => split(r.k)[2] || "(bez názvu)", sub: (r) => split(r.k).slice(0, 2).filter(Boolean).join(" / ") },
+        columns: [{ h: "Návštěvy", v: n("n") }],
+        bar: (r) => r.n, empty: "Žádné odkazy s utm_ parametry.",
       }) },
       { name: "Zkratky indg.cz", render: () => list(d.shorts, {
         label: { h: "Zkratka", v: (r) => "indg.cz" + r.path, sub: (r) => (r.name || "").replace(/^https:\/\/indigostudio\.cz/, "") },
-        columns: [{ h: "Otevření", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+        columns: [{ h: "Otevření", v: n("n") }],
         bar: (r) => r.n, empty: "Žádná otevřená zkratka.",
       }) },
-    ], { hint: "Odkud návštěva přišla: kampaň (utm), odkazující web, zkratka indg.cz (QR kódy), jinak přímo." }));
+    ], { hint: "Odkud návštěva přišla: kampaň (utm), odkazující web, jinak přímo (záložka, napsaná adresa, QR kód). Otevření zkratek indg.cz jsou zvlášť." }));
 
     cards.push(card("Kudy lidé chodí", [
-      { name: "Vstupní", render: () => list(d.entries, {
-        label: { h: "První stránka návštěvy", v: (r) => r.path, pick: (r) => r.path },
-        columns: [{ h: "Návštěvy", v: n("n") }, { h: "Odchod hned", v: (r) => pct.format(ratio(r.bounces, r.n) || 0), muted: true }],
-        bar: (r) => r.n, onPick: pick,
+      { name: "Vstupní", render: () => list(pages.filter((p) => p.visits).sort((a, b) => b.visits - a.visits), {
+        label: { h: "Stránka, na které návštěva začala", v: (r) => r.path, pick: (r) => r.path },
+        columns: [{ h: "Návštěvy", v: n("visits") }],
+        bar: (r) => r.visits, onPick: pick,
       }) },
       { name: "Přechody", render: () => list(d.flows, {
         label: { h: "Odkud → kam", v: (r) => r.from_path + "  →  " + r.to_path },
         columns: [{ h: "Kolikrát", v: n("n") }],
         bar: (r) => r.n, limit: 12,
       }) },
-      { name: "Odchodové", render: () => list(d.exits, {
-        label: { h: "Poslední stránka návštěvy", v: (r) => r.path, pick: (r) => r.path },
-        columns: [{ h: "Návštěvy", v: n("n") }],
-        bar: (r) => r.n, onPick: pick,
+      { name: "Odchody (odhad)", render: () => list(pages.filter((p) => p.exits).sort((a, b) => b.exits - a.exits), {
+        label: { h: "Stránka", v: (r) => r.path, pick: (r) => r.path },
+        columns: [{ h: "Odchodů", v: n("exits") }, { h: "Podíl", v: (r) => pct.format(ratio(r.exits, r.views) || 0), muted: true }],
+        bar: (r) => r.exits, onPick: pick,
       }) },
-    ]));
+    ], { hint: "Prokliky mezi stránkami bez vazby na to, kdo kliká. Odchody = zobrazení minus prokliky ze stránky dál, jen odhad." }));
 
-    // kliky po druzích
+    // kliky po druzích (k = druh \t místo \t prvek)
     const byKind = {};
-    for (const c of d.clicks) (byKind[c.kind] ||= []).push(c);
+    for (const c of d.clicks) {
+      const [kind, area, name] = split(c.k);
+      (byKind[kind] ||= []).push({ ...c, area, name });
+    }
     const kinds = ["contact", "link", "menu", "out", "download", "button"].filter((k) => byKind[k]);
     cards.push(card("Na co lidé klikají", kinds.length ? kinds.map((k) => ({ name: KIND_NAMES[k], render: () => list(byKind[k], {
       label: { h: "Prvek", v: (r) => r.name, sub: (r) => [r.area, filtered ? null : r.path].filter(Boolean).join(" · ") },
-      columns: [{ h: "Kliky", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+      columns: [{ h: "Kliky", v: n("n") }],
       bar: (r) => r.n, limit: 12,
     }) })) : [{ name: "", render: () => el("p", { class: "empty" }, "Zatím žádné kliky.") }], { hint: "U každého prvku je místo na stránce (menu, patička, sekce) a stránka." }));
 
-    // formuláře: rozepsané → odeslané
-    cards.push(card("Formuláře", [
-      { name: "Rozepsané a odeslané", render: () => list(d.forms, {
-        label: { h: "Formulář", v: (r) => FORM_NAMES[r.name] || r.name, sub: (r) => (filtered ? null : r.path) },
-        columns: [
-          { h: "Rozepsalo", v: n("started"), muted: true },
-          { h: "Odesláno", v: n("sent") },
-          { h: "Dokončeno", v: (r) => (r.started ? pct.format(Math.min(1, r.sent / r.started)) : "–"), muted: true },
-        ],
-        bar: (r) => Math.max(r.sent, r.started), empty: "Zatím žádný formulář.",
-      }) },
-      { name: "Odkud přišli odesílatelé", render: () => list(d.formSources, {
-        label: { h: "Zdroj", v: (r) => source(r.source), sub: (r) => FORM_NAMES[r.name] || r.name },
-        columns: [{ h: "Odesláno", v: n("n") }],
-        bar: (r) => r.n, empty: "Zatím nic odesláno.",
-      }) },
-    ]));
+    cards.push(card("Formuláře", [{ name: "", render: () => list(d.forms, {
+      label: { h: "Formulář", v: (r) => FORM_NAMES[r.name] || r.name, sub: (r) => (filtered ? null : r.path) },
+      columns: [
+        { h: "Rozepsáno", v: n("started"), muted: true },
+        { h: "Odesláno", v: n("sent") },
+        { h: "Dokončeno", v: (r) => (r.started ? pct.format(Math.min(1, r.sent / r.started)) : "–"), muted: true },
+      ],
+      bar: (r) => Math.max(r.sent, r.started), empty: "Zatím žádný formulář.",
+    }) }], { hint: "Rozepsáno = kolikrát někdo začal formulář vyplňovat, odesláno = kolikrát opravdu prošel." }));
 
     cards.push(card("Co lidé hledají", [{ name: "", render: () => list(d.searches, {
-      label: { h: "Hledaný výraz", v: (r) => r.name },
-      columns: [{ h: "Hledání", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+      label: { h: "Hledaný výraz", v: (r) => r.k },
+      columns: [{ h: "Hledání", v: n("n") }],
       bar: (r) => r.n, limit: 12, empty: "Nikdo nic nehledal.",
     }) }], { hint: "Hledání v nabídce služeb na úvodní stránce. Výrazy s e-mailem nebo číslem se neukládají." }));
 
+    const visitsCol = [{ h: "Návštěvy", v: n("n") }];
     cards.push(card("Odkud jsou", [
-      { name: "Země", render: () => list(d.countries, { label: { h: "Země", v: (r) => country(r.k) }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-      { name: "Kraje", render: () => list(d.regions, { label: { h: "Kraj", v: (r) => r.region, sub: (r) => country(r.country) }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-      { name: "Jazyk prohlížeče", render: () => list(d.blangs, { label: { h: "Jazyk", v: (r) => language(r.k) }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-      { name: "Verze webu", render: () => list(d.langs, { label: { h: "Jazyk stránky", v: (r) => ({ cs: "čeština", en: "angličtina", vi: "vietnamština" })[r.k] || r.k }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-    ]));
+      { name: "Země", render: () => list(d.countries, { label: { h: "Země", v: (r) => country(r.k) }, columns: visitsCol, bar: (r) => r.n }) },
+      { name: "Kraje", render: () => list(d.regions, { label: { h: "Kraj", v: (r) => split(r.k)[1], sub: (r) => country(split(r.k)[0]) }, columns: visitsCol, bar: (r) => r.n }) },
+      { name: "Jazyk prohlížeče", render: () => list(d.blangs, { label: { h: "Jazyk", v: (r) => language(r.k) }, columns: visitsCol, bar: (r) => r.n }) },
+      { name: "Verze webu", render: () => list(d.langs, { label: { h: "Jazyk stránky", v: (r) => ({ cs: "čeština", en: "angličtina", vi: "vietnamština" })[r.k] || r.k }, columns: visitsCol, bar: (r) => r.n }) },
+    ], { hint: filtered ? "Země, kraje a jazyk prohlížeče jsou vždy za celý web." : null }));
 
     cards.push(card("Zařízení", [
-      { name: "Typ", render: () => list(d.devices, { label: { h: "Zařízení", v: (r) => r.k || "?" }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-      { name: "Prohlížeč", render: () => list(d.browsers, { label: { h: "Prohlížeč", v: (r) => r.k || "?" }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-      { name: "Systém", render: () => list(d.oss, { label: { h: "Systém", v: (r) => r.k || "?" }, columns: [{ h: "Návštěvníci", v: n("n") }], bar: (r) => r.n }) },
-    ]));
-
-    cards.push(card("Právě teď", [{ name: "", render: () => list(d.live, {
-      label: { h: "Stránka", v: (r) => r.path, pick: (r) => r.path },
-      columns: [{ h: "Lidé", v: n("n") }],
-      bar: (r) => r.n, onPick: pick, empty: "Posledních 5 minut nikdo.",
-    }) }], { hint: "Stránky s událostí za posledních 5 minut, bez ohledu na zvolené období." }));
+      { name: "Typ", render: () => list(d.devices, { label: { h: "Zařízení", v: (r) => r.k || "?" }, columns: visitsCol, bar: (r) => r.n }) },
+      { name: "Prohlížeč", render: () => list(d.browsers, { label: { h: "Prohlížeč", v: (r) => r.k || "?" }, columns: visitsCol, bar: (r) => r.n }) },
+      { name: "Systém", render: () => list(d.oss, { label: { h: "Systém", v: (r) => r.k || "?" }, columns: visitsCol, bar: (r) => r.n }) },
+    ], { hint: filtered ? "Vždy za celý web." : null }));
 
     cards.push(card("Co nefunguje", [
       { name: "Chybějící stránky", render: () => list(d.notFound, {
@@ -819,8 +816,8 @@
         bar: (r) => r.n, empty: "Žádná chybějící stránka.",
       }) },
       { name: "Chyby skriptů", render: () => list(d.errors, {
-        label: { h: "Chyba", v: (r) => r.name, sub: (r) => [r.area, r.path].filter(Boolean).join(" · ") },
-        columns: [{ h: "Kolikrát", v: n("n") }, { h: "Lidé", v: n("visitors"), muted: true }],
+        label: { h: "Chyba", v: (r) => split(r.k)[0], sub: (r) => [split(r.k)[1], filtered ? null : r.path].filter(Boolean).join(" · ") },
+        columns: [{ h: "Kolikrát", v: n("n") }],
         bar: (r) => r.n, empty: "Žádné chyby.",
       }) },
     ], { hint: "U chybějící stránky je, odkud na ni vede odkaz (naše stránka nebo cizí web)." }));

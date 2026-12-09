@@ -173,3 +173,34 @@
     if (e.key === "Escape" && !panel.hidden) { close(); f.message.focus(); }
   });
 })();
+
+/* „Neměřit mě": tlačítko v sekci Jak měříme návštěvnost (#jak-pocitame). Uloží cookie mereni=ne,
+   podle které server ani skript /mereni.js tento prohlížeč neměří a počítadlo ho nezapočte.
+   Cookie vznikne jen na žádost návštěvníka. Texty v jazyce stránky jsou v data-* atributech. */
+(function () {
+  var box = document.querySelector("[data-mereni-volba]");
+  if (!box) return;
+  var btn = box.querySelector(".mereni-btn");
+  var stav = box.querySelector(".mereni-stav");
+  var d = box.dataset;
+  var nav = navigator;
+  if (nav.globalPrivacyControl || nav.doNotTrack === "1" || window.doNotTrack === "1") {
+    stav.textContent = d.signal;
+    return;
+  }
+  function off() { return /(?:^|;\s*)mereni=ne(?:;|$)/.test(document.cookie); }
+  function render(done) {
+    btn.textContent = off() ? d.on : d.off;
+    stav.textContent = done ? (off() ? d.doneOff : d.doneOn) : (off() ? d.stateOff : "");
+  }
+  btn.addEventListener("click", function () {
+    var domain = /(^|\.)indigostudio\.cz$/.test(location.hostname) ? "; Domain=indigostudio.cz" : "";
+    var secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = off()
+      ? "mereni=; Max-Age=0; Path=/" + domain + secure + "; SameSite=Lax"
+      : "mereni=ne; Max-Age=34560000; Path=/" + domain + secure + "; SameSite=Lax";
+    render(true);
+  });
+  btn.hidden = false;
+  render(false);
+})();

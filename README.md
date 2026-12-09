@@ -109,38 +109,50 @@ Lokálně stejný příkaz s `--local`. Zápis přes web lokálně skončí hlá
 
 ## Měření návštěvnosti bez cookies
 
-Vlastní měření místo Google Analytics: bez cookies, bez ukládání čehokoli do zařízení návštěvníka,
-bez IP adres, data jen v EU (D1 `indigostudio-mereni` založená s `--jurisdiction eu`, binding `MERENI`,
-schéma `migrations/mereni/`). Logika v `src/mereni.js`, skript pro prohlížeč `public/mereni.js`,
-přehled pro tým na `/mereni` (`public/mereni.html`, nikde neodkazovaný, `noindex`).
+Vlastní měření místo Google Analytics: bez cookies, bez identifikátoru návštěvníka, bez ukládání čehokoli
+do zařízení a bez IP adres. Ukládají se **jen souhrnné počty za den** (tabulka `counts`: den, co, stránka,
+upřesnění → kolikrát), data jen v EU (D1 `indigostudio-mereni` založená s `--jurisdiction eu`, binding
+`MERENI`, schéma `migrations/mereni/`). Logika a seznam metrik v `src/mereni.js`, skript pro prohlížeč
+`public/mereni.js`, přehled pro tým na `/mereni` (`public/mereni.html`, nikde neodkazovaný, `noindex`).
 
-- **Otevření stránky** zapisuje Worker na serveru (navigace prohlížeče podle `Sec-Fetch-Dest`, bez robotů
-  a přednačítání, i odpověď 304 z mezipaměti). Funguje bez JavaScriptu i s blokátory. Ukládá cestu,
-  stav (404 i s naší stránkou, odkud na ni vede odkaz), jazyk stránky, doménu odkazujícího webu,
-  `utm_*` (a `gclid`, `fbclid`, `?prani`), zemi a kraj z Cloudflare, typ zařízení, rodinu prohlížeče a systému
-  bez verzí a jazyk prohlížeče.
-- **Co se děje na stránce** posílá `public/mereni.js` (`sendBeacon` na `POST /api/mereni`): aktivní čas
-  a dočtení (při odchodu), kliky na odkazy, tlačítka a menu s místem na stránce (menu, patička, `#sekce`),
-  rozepsané formuláře, hledání v nabídce služeb na úvodu (s e-mailem nebo číslem se zahodí), chyby JS.
-  Skript do HTML vkládá Worker (HTMLRewriter), do stránek ho není potřeba psát. Vlastní název prvku:
-  `data-mereni="…"`, vlastní oblast: `data-mereni-oblast="…"`.
-- **Na serveru** se navíc zapíše odeslaný formulář (jen když projde: poptávka, odběr, kniha) a otevření
-  zkratky `indg.cz/…` (QR kódy); přehled podle ní pozná zdroj návštěvy.
-- **Návštěvník** = denní otisk `sha256(sůl dne + IP + User-Agent)`, stejný jako u počítadla knihy (sůl
-  v D1 `KNIHA`, další den se maže). Dny spolu spojit nejde. Návštěva = otevření stránek bez pauzy delší
-  než 30 minut.
+Proč souhrny: rešerše z 9. 12. 2026 (EDPB 2/2023 odst. 33, ÚOOÚ, CNIL, Digitální omnibus) ukázala, že
+skript s denním otiskem návštěvníka by v Česku bez souhlasu neobstál a otisk je pseudonymní osobní údaj.
+Měření proto běží ve variantě B: co vidí server sám, počítá server; skript posílá jen anonymní počty;
+každý si měření může vypnout. První verze (jednotlivé události s denním otiskem) běžela jen ráno
+9. 12. 2026 a její tabulka `events` je smazaná (`0002_souhrny.sql`). Změna sběru = změna i textu
+„Jak měříme návštěvnost“ v knize návštěv (`#jak-pocitame`, cs/en/vi).
+
+- **Otevření stránky** započte Worker na serveru (navigace prohlížeče podle `Sec-Fetch-Dest`, bez robotů
+  a přednačítání, i odpověď 304 z mezipaměti). Funguje bez JavaScriptu i s blokátory. Počítá zobrazení
+  po hodinách, 404 (s odkazující stránkou nebo doménou) a prokliky mezi stránkami (z Refereru).
+- **Návštěva** = otevření stránky, které nepřišlo prokliknutím z našeho webu. Jen u ní se počítá zdroj
+  (`utm_source`, jinak doména odkazujícího webu, jinak přímo; i `gclid`, `fbclid`, `?prani`), kampaň
+  (`utm_*`) a hrubé údaje o zařízení (země a kraj z Cloudflare, typ zařízení, rodina prohlížeče a systému,
+  jazyk prohlížeče). Údaje o zařízení jen za celý web, ne po stránkách. Odchody přehled jen odhadne
+  (zobrazení minus prokliky dál).
+- **Co se děje na stránce** posílá `public/mereni.js` (`sendBeacon` na `POST /api/mereni`, bez ID):
+  aktivní čas a dosažené mezníky dočtení 25/50/75/100 %, kliky na odkazy, tlačítka a menu s místem
+  na stránce (menu, patička, `#sekce`), rozepsané formuláře, hledání v nabídce služeb na úvodu
+  (s e-mailem nebo číslem se zahodí), chyby JS. Skript do HTML vkládá Worker (HTMLRewriter), do stránek
+  ho není potřeba psát. Vlastní název prvku: `data-mereni="…"`, vlastní oblast: `data-mereni-oblast="…"`.
+- **Na serveru** se navíc započte odeslaný formulář (jen když projde: poptávka, odběr, kniha) a otevření
+  zkratky `indg.cz/…` (QR kódy).
+- **Lidé** v přehledu = počítadlo knihy návštěv (`KNIHA`, tabulka `visits`: denní unikáty z otisku se solí,
+  která se další den maže). Jen za celý web.
 - **Neměří se:** prohlížeče s Global Privacy Control nebo Do Not Track, `/mereni`, `/lada-poc`,
-  kniha v samostatném okně (`?okno`), zařízení týmu s cookie `mereni=ne` (tlačítko „Neměřit tento
-  prohlížeč" v přehledu).
+  kniha v samostatném okně (`?okno`) a kdokoli s cookie `mereni=ne`: návštěvníci si ji uloží tlačítkem
+  „Neměřit mě“ v knize návštěv (`#jak-pocitame`, `public/kniha.js`), tým v přehledu. Takový prohlížeč
+  nezapočte ani počítadlo.
 - **Přehled** bere data z `GET /api/mereni/prehled?od=&do=&cesta=` s hlavičkou
   `Authorization: Bearer <MERENI_KEY>`. Klíč je secret Workeru, prohlížeč týmu si ho pamatuje
   (lze ho předat i odkazem `/mereni#klic=…`, z adresy hned zmizí). Přehled se sám neobnovuje (šetří čtení D1).
-- **Úklid:** události starší než 25 měsíců se mažou jednou denně.
+- **Úklid:** souhrny starší než 25 měsíců se mažou jednou denně.
 
 Jednorázové nastavení:
 
 ```bash
 npx wrangler d1 execute indigostudio-mereni --remote --file=migrations/mereni/0001_mereni.sql
+npx wrangler d1 execute indigostudio-mereni --remote --file=migrations/mereni/0002_souhrny.sql
 npx wrangler secret put MERENI_KEY
 ```
 

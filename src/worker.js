@@ -6,7 +6,7 @@ import { handleOdber } from "./odber.js";
 import { sendToTeam } from "./mail.js";
 import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
 import { handlePalce } from "./palce.js";
-import { handleMereni, measured, mereniRewriter, recordEvent, recordView, trackForm } from "./mereni.js";
+import { handleMereni, measured, mereniRewriter, optedOut, recordEvent, recordView, trackForm } from "./mereni.js";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -266,9 +266,11 @@ export default {
     // podmíněné hlavičky pryč, jinak by assets vrátily 304 a prohlížeč ukázal staré číslo.
     const view = request.method === "GET" || request.method === "HEAD" ? knihaView(url.pathname) : null;
     const countable = isPageView(request);
+    // počítadlo nezapočte, kdo si měření vypnul nebo posílá GPC/DNT (číslo uvidí dál)
+    const counted = countable && !optedOut(request);
     let knihaData = null;
     if (view) {
-      knihaData = loadKniha(env, ctx, request, url, view, countable);
+      knihaData = loadKniha(env, ctx, request, url, view, counted);
       const h = new Headers(request.headers);
       h.delete("If-None-Match");
       h.delete("If-Modified-Since");
@@ -320,7 +322,7 @@ export default {
       return track(greet ? greetingRewriter(url).transform(page) : page);
     }
     // počítadlo návštěvníků: ostatní stránky webu se jen započtou na pozadí (i stránka z mezipaměti, 304)
-    if ((isPage || (res.status === 304 && opened)) && countable) ctx.waitUntil(countVisit(env, request));
+    if ((isPage || (res.status === 304 && opened)) && counted) ctx.waitUntil(countVisit(env, request));
     const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
     return track(greet ? greetingRewriter(url).transform(out) : out);
   },

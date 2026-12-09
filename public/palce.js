@@ -2,6 +2,7 @@
 //   <div class="palce no-print" data-palce="prd"></div>
 // (hodnota = česká adresa článku bez lomítka, stejná ve všech jazycích) a <script src="/palce.js" defer>.
 // Výsledek drží Worker (src/palce.js, začíná na 42). Čtenář = náhodný klíč v localStorage, žádná cookie.
+// Klíč i hlas se uloží až prvním kliknutím na palec, samotné čtení článku do zařízení nic neukládá.
 (() => {
   const box = document.querySelector("[data-palce]");
   if (!box) return;
@@ -19,10 +20,14 @@
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
   let id = store.get("palce-id");
-  if (!/^[a-f0-9]{32}$/.test(id || "")) {
-    id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
-    store.set("palce-id", id);
-  }
+  // klíč čtenáře vznikne až s prvním hlasem
+  const ensureId = () => {
+    if (!/^[a-f0-9]{32}$/.test(id || "")) {
+      id = [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+      store.set("palce-id", id);
+    }
+    return id;
+  };
   const key = `palce:${article}`;
   let mine = Number(store.get(key)) || 0;
   let count = null;
@@ -80,7 +85,7 @@
     mine = next;
     store.set(key, String(mine));
     render();
-    const body = JSON.stringify({ a: article, id, v: next });
+    const body = JSON.stringify({ a: article, id: ensureId(), v: next });
     const req = (pending || Promise.resolve()).then(() =>
       fetch("/api/palce", { method: "POST", headers: { "Content-Type": "application/json" }, body })
         .then((r) => r.json().then((d) => ({ ok: r.ok, d })))

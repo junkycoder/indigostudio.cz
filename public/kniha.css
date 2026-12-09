@@ -181,3 +181,14 @@ html.okno .chat-log { height: auto; }
   .odo .d::before { animation: none; }
 }
 @media print { .chat-form, .chat-status { display: none; } }
+
+/* ---- Tlačítko „Neměřit mě" v sekci Jak měříme návštěvnost (#jak-pocitame, kniha.js) ---- */
+.mereni-volba { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.mereni-btn {
+  font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  padding: 0.5rem 1rem; border-radius: 999px;
+  border: 1.5px solid var(--accent); background: transparent; color: var(--accent);
+}
+.mereni-btn:hover { background: var(--accent-soft, transparent); }
+.mereni-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mereni-stav:empty { display: none; }
