@@ -1,6 +1,6 @@
 ---
 name: clanek
-description: Nový článek na indigostudio.cz. Nejdřív deep research (rešerše na webu s čísly a zdroji) a ověření, jestli zadání sedí s realitou; když nesedí, článek se nepíše. Pak popularizační článek pro majitele malých firem v češtině, angličtině a vietnamštině, nezávislá kontrola faktů a odkazů, a teprve když vše projde, zapojení do webu (menu Články, patičky, PAGES, sitemap, llms.txt, palce, Záznam práce), commit a push. Použij, když uživatel napíše „udělej deep research a článek o…“, „napiš článek na web o…“, „nový článek…“, nebo dá titulek a tezi k ověření.
+description: Nový článek na indigostudio.cz. Nejdřív deep research (rešerše na webu s čísly a zdroji) a ověření, jestli zadání sedí s realitou; když nesedí, článek se nepíše. Pak popularizační článek pro majitele malých firem v češtině, angličtině a vietnamštině, nezávislá kontrola faktů a odkazů, a teprve když vše projde, zapojení do webu (menu Články, patičky, PAGES, sitemap, llms.txt, palce, Záznam práce), commit a push, pak ohlášení (Webmention, fediverse a Bluesky přes Bridgy Fed, příspěvek na firemní LinkedIn po schválení). Použij, když uživatel napíše „udělej deep research a článek o…“, „napiš článek na web o…“, „nový článek…“, nebo dá titulek a tezi k ověření.
 argument-hint: <téma, případně titulek, úhel pohledu, teze k ověření>
 ---
 
@@ -270,6 +270,30 @@ Pak:
   `python3 .claude/skills/clanek/clanek.py --webmention https://indigostudio.cz/{slug}`.
   Většina zdrojů endpoint nemá, to je v pořádku; do předání napiš, kolik oznámení odešlo a kam.
 
+## 8a. Ohlášení na sítích
+
+Web má vlastní účty, které článek nesou dál. Fediverse a Bluesky jdou samy, LinkedIn jen po schválení.
+
+- **Fediverse `@indg@indigostudio.cz` a Bluesky `@indg.cz`** (Bridgy Fed, stránka mostu
+  `https://fed.brid.gy/web/indigostudio.cz`): most si nový článek vezme sám z `/feed.xml` (česká verze,
+  karta s titulkem, perexem a OG obrázkem), obvykle do pár hodin. Nic neposílej ručně a hlavně
+  **neposílej Webmention na fed.brid.gy**: most by tím natrvalo přestal číst kanál a čekal by na oznámení
+  u každého článku. Na konci práce jednou ověř, jestli už příspěvek je venku:
+  `curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did:plc:xbjiqeblo2n7quudqtzcpma2&limit=5"`
+  (hledej `https://indigostudio.cz/{slug}` v `embed.external.uri`). Když tam ještě není, napiš do předání,
+  že ho most převezme sám; článek starší dvou týdnů už most nevezme.
+- **Firemní LinkedIn** (`https://www.linkedin.com/company/indigostudiocz`, ID 145518073): připrav příspěvek
+  za studio („my“, vykání, česky), 3–5 krátkých vět: co článek čtenáři vyřeší, jedno konkrétní číslo
+  nebo zjištění z rešerše, odkaz `https://indigostudio.cz/{slug}` na konci (náhled s OG obrázkem si LinkedIn
+  udělá sám). Bez emoji, vykřičníků a hashtagů, žádná čísla, která v článku nejsou. Koncept ulož do
+  `marketing/linkedin/firma-prispevky.md` (nahoru, s datem a adresou článku) a ukaž ho v chatu.
+  **Zveřejni až po výslovném „ano“ k tomuto konkrétnímu textu** (pravidlo „AI připraví, člověk potvrdí“).
+  Pak v Claude in Chrome: zkontroluj, čí účet je přihlášený (odkaz `/in/…` ve feedu); správcem stránky je
+  Daniel, profil s Klementem příspěvek za firmu nepošle, případně `select_browser` na Danielův profil.
+  Na `https://www.linkedin.com/company/145518073/admin/page-posts/published/` zvol „Začít příspěvek“, ověř,
+  že autor je Indigo Studio (ne Daniel osobně), vlož text, počkej na náhled odkazu a odešli. Do předání
+  dej odkaz na zveřejněný příspěvek. Když „ano“ nepřijde, koncept zůstane v souboru a v předání.
+
 ## 9. Předání
 
 V závěru napiš: adresy článku (odkazy na soubory), seznam kapitol, hlavní zjištění z rešerše,
@@ -279,5 +303,9 @@ Pak nabídni jako další krok:
 - **vlastní OG obrázek** k článku (`scripts/og-clanky.mjs`, vzory `og-prd` a `og-vyber-ai`, návod v README
   „Regenerace OG obrázku“), do té doby má článek obecný obrázek jako ostatní stránky; soubor
   `public/og-<česká adresa>(-en|-vi).png` pak `clanek.py` při dalším sestavení použije sám;
-- **příspěvek na LinkedIn** k článku: koncept do `~/fakan.cz/private/linkedin/prispevky.md`
-  Danielovými slovy, krátké věty, bez emoji, vykřičníků a hashtagů; zveřejnit až po jeho „ano“.
+- **osobní příspěvek Daniela na LinkedIn** k článku (vedle firemního z kroku 8a): koncept do
+  `~/fakan.cz/private/linkedin/prispevky.md` Danielovými slovy, krátké věty, bez emoji, vykřičníků
+  a hashtagů; zveřejnit až po jeho „ano“.
+
+V předání uveď i stav ohlášení: kolik Webmention odešlo, jestli je článek už na Bluesky a ve fediversu,
+a firemní LinkedIn (odkaz na příspěvek, nebo koncept čekající na schválení).

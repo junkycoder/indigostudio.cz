@@ -133,12 +133,19 @@ Jedna stránka, žádný build step, žádné frameworky.
   (`--nanecisto` jen najde endpointy) oznámí cizím webům z `<article>`, že na ně odkazujeme; jen česká verze,
   odkazy `rel="sponsored"` ne.
 - Bridgy Fed (registrováno 10. 12. 2026, `fed.brid.gy/web/indigostudio.cz`): web je účet ve fediversu
-  `@indigostudio.cz@indigostudio.cz` a na Bluesky `indigostudio.cz.web.brid.gy` (`did:plc:xbjiqeblo2n7quudqtzcpma2`).
-  Nové články bere most z `/feed.xml` (jen do dvou týdnů stáří), reakce odtud chodí jako ohlasy ke schválení.
+  `@indg@indigostudio.cz` a na Bluesky `@indg.cz` (`did:plc:xbjiqeblo2n7quudqtzcpma2`, výchozí
+  `indigostudio.cz.web.brid.gy`). Jméno ve fediversu dává `acct:indg@indigostudio.cz` v h-card úvodu (doména
+  za zavináčem musí být indigostudio.cz, jinou most nepovolí). Handle na Bluesky: `indg.cz/.well-known/atproto-did`
+  ve Workeru (`ATPROTO_DID`) + nastavení na fed.brid.gy/settings; přihlášení webu přes IndieAuth (indielogin.com,
+  kód e-mailem na info@ díky `<link rel="me" href="mailto:info@…">` na úvodech). Tlačítko „Update profile“ na stránce
+  mostu zkouší nastavit handle `indigostudio.cz`; dokud ta doména nemá záznam atproto, nic nezmění, takže
+  pro indigostudio.cz atproto-did nezavádět. Nové články bere most z `/feed.xml` (jen do dvou týdnů stáří),
+  na fed.brid.gy neposílat Webmention (most by přestal číst kanál); reakce odtud chodí jako ohlasy ke schválení.
   Profil = h-card úvodu (`u-photo` `podklady/indigo-studio-mark-square.png`, `p-note` = meta description); po změně
-  profilu na stránce mostu tlačítko obnovit. `/.well-known/webfinger` a `host-meta` vede Worker 302 na fed.brid.gy,
-  ohlasy se zdrojem na brid.gy nemají denní strop na odesílatele. Doménu `indigostudio.cz` jako handle na Bluesky
-  most nemá (patřila by případnému vlastnímu účtu). Vypnutí: `#nobridge` v profilu na úvodu nebo e-mail z @indigostudio.cz.
+  profilu na stránce mostu „Update profile“. `/.well-known/webfinger` a `host-meta` vede Worker 302 na fed.brid.gy,
+  ohlasy se zdrojem na brid.gy nemají denní strop na odesílatele. Ohlášení nového článku (sítě, firemní LinkedIn
+  linkedin.com/company/indigostudiocz po schválení) je krok 8a skillu `/clanek`. Vypnutí: `#nobridge` v profilu
+  na úvodu nebo e-mail z @indigostudio.cz.
 - Měření návštěvnosti bez cookies (README „Měření návštěvnosti bez cookies"): `src/mereni.js`, D1
   `indigostudio-mereni` (binding `MERENI`, jurisdikce EU, schéma `migrations/mereni/`), přehled pro tým
   `/mereni` (`public/mereni.html`, klíč = secret `MERENI_KEY`). Otevření stránek zapisuje Worker, skript
