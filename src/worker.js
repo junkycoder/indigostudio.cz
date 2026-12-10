@@ -78,6 +78,8 @@ const articleOf = (pathname) => ARTICLE_PATHS.get(pathname) || null;
 // hodnota = celá cílová adresa, např. "/t": "https://indigostudio.cz/tynecko?utm_source=plakat".
 // Přesměrování je dočasné (302), aby šlo cíl zkratky později změnit bez mezipaměti v prohlížečích.
 const SHORT_HOSTS = ["indg.cz", "www.indg.cz"];
+// účet webu na Bluesky (Bridgy Fed), handle indg.cz
+const ATPROTO_DID = "did:plc:xbjiqeblo2n7quudqtzcpma2";
 const SHORT_LINKS = {
   // kampaň Týnecko (plakáty, vizitky)
   "/t": "https://indigostudio.cz/tynecko",
@@ -171,6 +173,14 @@ const json = (obj, status = 200) =>
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Bluesky: indg.cz je handle účtu webu přemostěného přes Bridgy Fed (ověření domény přes HTTPS,
+    // https://atproto.com/specs/handle). DID patří účtu indigostudio.cz.web.brid.gy, neměnit.
+    if (url.hostname === "indg.cz" && url.pathname === "/.well-known/atproto-did") {
+      return new Response(ATPROTO_DID, {
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600", "Access-Control-Allow-Origin": "*" },
+      });
+    }
 
     // zkracovač: vlastní zkratka, jinak stejná cesta na indigostudio.cz
     if (SHORT_HOSTS.includes(url.hostname)) {
