@@ -266,6 +266,9 @@ Pak:
   `npx wrangler deploy` (Záznam práce se po pushi sám nenasazuje).
 - Po nasazení ověř na ostrém webu: `/{slug}`, `/en/{slug}`, `/vi/{slug}` vrací 200, odkaz je v menu
   na `https://indigostudio.cz/` a na `https://log.indg.cz/`.
+- Až článek na ostrém webu běží, oznam ho webům, na které odkazuje (Webmention, jen česká verze):
+  `python3 .claude/skills/clanek/clanek.py --webmention https://indigostudio.cz/{slug}`.
+  Většina zdrojů endpoint nemá, to je v pořádku; do předání napiš, kolik oznámení odešlo a kam.
 
 ## 9. Předání
 

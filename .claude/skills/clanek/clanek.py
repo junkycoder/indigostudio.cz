@@ -39,12 +39,15 @@ spec.json (cesty k souborům relativně ke spec.json):
 """
 import argparse
 import html as htmlmod
+import ipaddress
 import json
 import pathlib
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
+from html.parser import HTMLParser
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
@@ -148,6 +151,33 @@ def wire(s, prev, new, label, prefix=""):
     return s
 
 
+# Značky microformats2 (h-entry) pro Webmention: příjemce našich oznámení z nich pozná titulek, perex,
+# autora, datum a adresu článku. Neviditelné třídy a prázdné prvky, vzhled stránky se nemění. Opakovatelné.
+MF2 = {"h-entry", "p-name", "p-summary", "e-content", "p-author", "h-card", "dt-published", "u-url"}
+
+
+def microformats(main, url, date):
+    if main.startswith('<main class="h-entry">'):
+        return main
+    main = main.replace("<main>", '<main class="h-entry">', 1)
+    main = re.sub(r'<h1(?: class="([^"]*)")?>', lambda m: f'<h1 class="{m.group(1) + " " if m.group(1) else ""}p-name">', main, count=1)
+    main = main.replace('<p class="lead">', '<p class="lead p-summary">', 1)
+    main = main.replace('<article class="guide">', '<article class="guide e-content">', 1)
+    hidden = []
+    # autor z řádku pod perexem („Daniel Hromada, Indigo Studio · …“), jinak studio
+    main, n = re.subn(r'(<p class="byline">)([^<,·]+?)(,| ·)', lambda m: f'{m.group(1)}<span class="p-author h-card">{m.group(2)}</span>{m.group(3)}', main, count=1)
+    if not n:
+        hidden.append('<span class="p-author h-card" hidden>Indigo Studio</span>')
+    # datum vydání: v nadtitulku „Článek · 9. prosince 2026“, jinak skryté
+    main, n = re.subn(r'(<p class="eyebrow">[^<]*? · )([^<]*\d[^<]*)(</p>)',
+                      lambda m: f'{m.group(1)}<time class="dt-published" datetime="{date}">{m.group(2)}</time>{m.group(3)}', main, count=1)
+    if not n:
+        hidden.append(f'<time class="dt-published" datetime="{date}" hidden></time>')
+    hidden.append(f'<data class="u-url" value="{url}"></data>')
+    main = main.replace("\n    </header>", "\n      " + "\n      ".join(hidden) + "\n    </header>", 1)
+    return main
+
+
 def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
     new = spec["url"]
     head, rest = tpl.split("</head>", 1)
@@ -211,6 +241,8 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
         else:
             main = main.replace(palce_div, palce_div + f'\n\n    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="{spec["palce"]}"></section>', 1)
         check(f'data-ohlasy="{spec["palce"]}"' in main, f"{lang}: ohlasy chybí")
+    main = microformats(main, SITE + new[lang], spec["date"])
+    check('p-name"' in main and 'dt-published"' in main, f"{lang}: microformats: chybí <h1> nebo datum")
     rest, k = re.subn(r"<main>.*?</main>", lambda m: main, rest, count=1, flags=re.S)
     check(k == 1, f"{lang}: v šabloně chybí <main>")
 
@@ -218,7 +250,7 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
     # třídy v článku, které nemají styl (stránka má všechny styly inline)
     style = "".join(re.findall(r"<style>(.*?)</style>", out, re.S))
     used = {c for cl in re.findall(r'class="([^"]+)"', main) for c in cl.split()}
-    bare = sorted(c for c in used - {"guide", "palce", "ohlasy", "no-print", "print-only"}
+    bare = sorted(c for c in used - {"guide", "palce", "ohlasy", "no-print", "print-only"} - MF2
                   if not re.search(r"\." + re.escape(c) + r"(?![\w-])", style))
     if bare:
         print(f"pozor, {lang}: třídy bez stylu: {', '.join(bare)} (doplňte do css nebo použijte existující prvky)")
@@ -481,6 +513,139 @@ def check_links(mains):
     return not broken
 
 
+# ----- Webmention: oznámení webům, na které článek odkazuje (https://www.w3.org/TR/webmention/) -----
+# Spouští se až po nasazení článku: příjemce si článek sám stáhne a ověří, že na něj odkazuje.
+# Oznamuje se jen z české verze (x-default), ať zdroj nedostane tři oznámení o jednom článku.
+WM_UA = "IndigoStudio-Webmention/1.0 (+https://indigostudio.cz)"
+WM_MAX = 1_000_000
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    # oznámení se posílá jen na nalezený endpoint, přesměrování POSTu se nenásleduje
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+class _EndpointParser(HTMLParser):
+    """První <link> nebo <a> s rel="webmention" a atributem href (i prázdným) v pořadí dokumentu."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.href = None
+
+    def handle_starttag(self, tag, attrs):
+        if self.href is not None or tag not in ("a", "link"):
+            return
+        a = dict(attrs)
+        if "webmention" in (a.get("rel") or "").lower().split() and a.get("href") is not None:
+            self.href = a["href"]
+
+    handle_startendtag = handle_starttag
+
+
+class _LinkParser(HTMLParser):
+    """Cizí odkazy uvnitř prvního <article> (bez reklamních rel="sponsored")."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth, self.done, self.links = 0, False, []
+
+    def handle_starttag(self, tag, attrs):
+        if self.done:
+            return
+        if tag == "article":
+            self.depth += 1
+        elif tag == "a" and self.depth:
+            a = dict(attrs)
+            if a.get("href") and "sponsored" not in (a.get("rel") or "").split():
+                self.links.append(a["href"])
+
+    def handle_endtag(self, tag):
+        if tag == "article" and self.depth:
+            self.depth -= 1
+            self.done = self.depth == 0
+
+
+def _public_host(url):
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if not host or host == "localhost" or host.endswith((".localhost", ".local", ".internal")):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        return ip.is_global
+    except ValueError:
+        return "." in host
+
+
+def wm_discover(target):
+    """Endpoint pro Webmention cíle: nejdřív hlavička Link, pak HTML. → (endpoint | None, poznámka)"""
+    req = urllib.request.Request(target, headers={"User-Agent": WM_UA, "Accept": "text/html, application/xhtml+xml;q=0.9, */*;q=0.1"})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            final = r.geturl()
+            for value in r.headers.get_all("Link") or []:
+                for uri, params in re.findall(r"<([^>]*)>((?:\s*;\s*[^;,]+)*)", value):
+                    rel = re.search(r'rel\s*=\s*"([^"]*)"|rel\s*=\s*([^\s;,]+)', params, re.I)
+                    if rel and "webmention" in (rel.group(1) or rel.group(2) or "").lower().split():
+                        return urllib.parse.urljoin(final, uri), "hlavička Link"
+            ctype = r.headers.get_content_type()
+            if ctype not in ("text/html", "application/xhtml+xml"):
+                return None, ctype
+            body = r.read(WM_MAX).decode(r.headers.get_content_charset() or "utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        return None, f"HTTP {e.code}"
+    except Exception as e:  # noqa: BLE001
+        return None, type(e).__name__
+    p = _EndpointParser()
+    try:
+        p.feed(body)
+    except Exception:  # noqa: BLE001
+        pass
+    return (urllib.parse.urljoin(final, p.href), "HTML") if p.href is not None else (None, "bez endpointu")
+
+
+def wm_send(endpoint, source, target):
+    data = urllib.parse.urlencode({"source": source, "target": target}).encode()
+    req = urllib.request.Request(endpoint, data=data, method="POST", headers={
+        "User-Agent": WM_UA, "Content-Type": "application/x-www-form-urlencoded"})
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(req, timeout=20) as r:
+            return r.status, r.headers.get("Location") or ""
+    except urllib.error.HTTPError as e:
+        return e.code, e.read(300).decode("utf-8", "replace").strip()
+    except Exception as e:  # noqa: BLE001
+        return type(e).__name__, ""
+
+
+def webmention(source, dry=False):
+    """Pošle Webmention všem cizím webům, na které vede odkaz z <article> zveřejněného článku."""
+    req = urllib.request.Request(source, headers={"User-Agent": WM_UA})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        page = r.read().decode("utf-8", "replace")
+    if 'class="h-entry"' not in page:
+        print(f"pozor: {source} nemá značky h-entry, příjemci neuvidí autora a titulek")
+    lp = _LinkParser()
+    lp.feed(page)
+    targets = []
+    for href in lp.links:
+        u = urllib.parse.urldefrag(urllib.parse.urljoin(source, href))[0]
+        host = (urllib.parse.urlsplit(u).hostname or "").lower()
+        if u.startswith(("http://", "https://")) and not host.endswith(("indigostudio.cz", "indg.cz")) and u not in targets:
+            targets.append(u)
+    with ThreadPoolExecutor(8) as ex:
+        found = dict(zip(targets, ex.map(wm_discover, targets)))
+    hits = {t: e for t, (e, _) in found.items() if e and _public_host(e)}
+    print(f"{source}: {len(targets)} cizích odkazů, endpoint má {len(hits)}")
+    for t, endpoint in hits.items():
+        if dry:
+            print(f"  endpoint {endpoint}  ← {t}")
+            continue
+        status, note = wm_send(endpoint, source, t)
+        ok = isinstance(status, int) and 200 <= status < 300
+        print(f"  {'OK' if ok else 'CHYBA'} {status} {t}" + (f"  ({note[:120]})" if note else ""))
+    return hits
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("spec", nargs="?")
@@ -490,7 +655,16 @@ def main():
                     help="nic nestaví: porovná čísla v cs/en/vi a ověří odkazy na zdroje")
     ap.add_argument("--feed", action="store_true",
                     help="jen přestaví kanál článků (feed.xml) a nejnovější články na úvodu")
+    ap.add_argument("--webmention", nargs="+", metavar="ADRESA",
+                    help="po nasazení: oznámí webům, na které zveřejněný článek odkazuje (česká adresa článku)")
+    ap.add_argument("--nanecisto", action="store_true",
+                    help="s --webmention jen najde endpointy, nic neposílá")
     a = ap.parse_args()
+
+    if a.webmention:
+        for url in a.webmention:
+            webmention(url if url.startswith("http") else SITE + url, dry=a.nanecisto)
+        return
 
     if a.feed:
         root = pathlib.Path(a.root).resolve()

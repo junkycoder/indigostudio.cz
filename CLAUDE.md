@@ -132,8 +132,14 @@ Jedna stránka, žádný build step, žádné frameworky.
   a úryvek; žádné IP ani profilové obrázky. Nic se neukáže bez schválení odkazem z e-mailu na info@
   (`/api/webmention/moderace`); změněný zveřejněný ohlas jde ke schválení znovu, zmizelý zdroj (404, 410, bez odkazu)
   ohlas skryje. Lajky a sdílení jen jako počet, ohlasy společné pro všechny jazykové verze. Seznam článků = `ARTICLES`
-  v `src/palce.js` + `PAGES`; `clanek.py` sekci u nového článku zapojí sám. Návrh a další fáze (mikroformáty v našich
-  článcích, odesílání oznámení zdrojům, Bridgy): `public/webmention-navrh-2026-12-10-550320a1.html` (neodkazovaná).
+  v `src/palce.js` + `PAGES`; `clanek.py` sekci u nového článku zapojí sám. Návrh a další fáze (Bridgy):
+  `public/webmention-navrh-2026-12-10-550320a1.html` (neodkazovaná).
+- Odesílání Webmention a mikroformáty: články mají značky microformats2 (`h-entry` na `<main>`, `p-name` na H1,
+  `p-summary` perex, `e-content` `<article>`, `p-author h-card` jméno v řádku pod perexem, `dt-published` datum
+  v nadtitulku, skrytý `u-url`), úvody `h-card` studia v patičce (`p.company`). Přidává je `microformats()`
+  v `clanek.py` (i u nového článku). Po nasazení článku `clanek.py --webmention https://indigostudio.cz/<slug>`
+  (`--nanecisto` jen najde endpointy) oznámí cizím webům z `<article>`, že na ně odkazujeme; jen česká verze,
+  odkazy `rel="sponsored"` ne.
 - Měření návštěvnosti bez cookies (README „Měření návštěvnosti bez cookies"): `src/mereni.js`, D1
   `indigostudio-mereni` (binding `MERENI`, jurisdikce EU, schéma `migrations/mereni/`), přehled pro tým
   `/mereni` (`public/mereni.html`, klíč = secret `MERENI_KEY`). Otevření stránek zapisuje Worker, skript
