@@ -2,13 +2,11 @@
    Připojit za doodles.js: <script src="/vanoce.js" defer></script>
    Motivy v /vanoce/ jsou dodané hotové (webp s průhledností) — neupravovat, jen umisťovat.
    Po skončení sezóny (END) skript nic nevloží — stačí ho pak odpojit ze stránek.
-   Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí včetně visačky rádia
+   Stránka s vlastní výzdobou (prvek .xmas, např. /tynecko) se přeskočí
    (/tynecko má na větvi vlastní visačku s nabídkou).
    Sníh (pozadí, z kurzoru, závěje na hranách) je zvlášť v snih.js a načítá ho tenhle skript.
 
-   Reklama na Rádio Indigo: z větve s baňkou visí na provázku visačka „Rádio Indigo, vánoční hity
-   nonstop" s tím, co v rádiu právě hraje (čte /radio/stanice.js, stejný program jako rádio).
-   Klik nebo klepnutí na visačku tam, kde ji nic nezakrývá, otevře radio.indigostudio.cz v nové kartě.
+   Rádio Indigo už na větvi nevisí (visačka překážela), odkaz na něj je v patičce všech stránek.
    Dřív tu větev po kliknutí hrála „Tichou noc"; hrací strojek zůstal jen pro kartu s přáním (?prani).
 
    Hrací strojek (karta s přáním): „Tichá noc" jako z gramofonové desky — syntéza ve Web Audio, žádný
@@ -59,60 +57,9 @@
   /* hudba (koleda z přání): větev se pohupuje do taktu */
   html.xmas-music .xmas-deco { animation: xmas-sway ${(3 * BEAT).toFixed(3)}s ease-in-out infinite alternate; }
   @keyframes xmas-sway { from { rotate: -1.2deg; } to { rotate: 1.2deg; } }
-  /* ---- Visačka Rádia Indigo: visí na zlatém provázku z větve (bod HANG), pohupuje se.
-     Rozměry v em, velikost řídí font-size obalu (na telefonu menší). Obal má nulovou šířku,
-     jeho levý horní roh je bod závěsu, kolem něj se visačka otáčí. ---- */
-  .xmas-radio {
-    position: absolute; width: 0; height: 0; font-size: 9px; pointer-events: none; user-select: none;
-    transform-origin: 0 0; animation: xr-sway 3.6s ease-in-out infinite alternate;
-    filter: drop-shadow(0 0.4em 0.6em rgba(20, 0, 60, 0.35));
-  }
-  @keyframes xr-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
-  .xmas-radio::before {
-    content: ""; position: absolute; left: -0.08em; top: 0; width: 0.16em; height: 3.6em; border-radius: 1px;
-    background: linear-gradient(#e0bd4f, #a8811a);
-  }
-  .xr-tag {
-    position: absolute; left: 0; top: 2.6em; transform: translateX(-50%); transition: transform 0.25s ease;
-    display: flex; flex-direction: column; align-items: center; gap: 0.2em;
-    width: 14em; padding: 2em 1em 1.1em; text-align: center; white-space: nowrap;
-    font: 1em/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #2a018a;
-    /* dírka s mosazným kroužkem, krémový papír, zkosené horní rohy */
-    background:
-      radial-gradient(circle at 50% 1em, transparent 0.32em, #c9a227 0.34em 0.5em, transparent 0.52em),
-      linear-gradient(170deg, #fffdf6, #ffeec6);
-    clip-path: polygon(2.2em 0, calc(100% - 2.2em) 0, 100% 2.2em, 100% 100%, 0 100%, 0 2.2em);
-  }
-  .xr-live { display: inline-flex; align-items: center; gap: 0.45em; font-size: 0.85em; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #d6283f; }
-  .xr-live i { width: 0.65em; height: 0.65em; border-radius: 50%; background: #ff3b5c; animation: xr-live 1.6s ease-in-out infinite; }
-  @keyframes xr-live { 50% { opacity: 0.35; } }
-  .xr-name { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 1.75em; line-height: 1.05; }
-  .xr-sub { font-size: 1.05em; font-weight: 600; color: #3b2a6e; }
-  .xr-now {
-    max-width: 100%; margin-top: 0.3em; padding: 0.25em 0.7em; border-radius: 0.9em; white-space: normal;
-    font-size: 0.95em; font-weight: 600; line-height: 1.25; color: #fff; background: #2a018a;
-  }
-  .xr-url { margin-top: 0.15em; font-size: 0.85em; color: #6c5f8f; }
-  /* odkaz na druhou stanici: jantarová pilulka jako předvolba na skříňce rádia */
-  .xr-pop {
-    margin-top: 0.35em; padding: 0.25em 0.8em; border-radius: 0.9em; font-size: 0.95em; font-weight: 800;
-    color: #3a0d00; background: #ffc24d; box-shadow: 0 0.15em 0 #c98a17; transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .xmas-radio.is-pop .xr-pop { background: #ffd57a; transform: scale(1.06); }
-  html.xmas-radio-hover { cursor: pointer; }
-  .xmas-radio.is-hover .xr-tag { transform: translateX(-50%) translateY(0.25em) scale(1.05); }
-  @media ${PHONE} {
-    .xmas-radio { font-size: 7px; }
-    .xmas-radio::before { height: 2.6em; }
-    .xr-tag { top: 1.6em; width: 15.5em; padding-bottom: 0.9em; }
-    /* pilulka Pop jen na počítači: na telefonu by visačka zasahovala do textu, klepnutí stejně otevře celou
-       stránku rádia s přepínačem stanic */
-    .xr-sub, .xr-url, .xr-pop { display: none; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .xmas-deco img { transition: none; }
-    html.xmas-music .xmas-deco, .xmas-radio, .xr-live i { animation: none; }
-    .xr-tag { transition: none; }
+    html.xmas-music .xmas-deco { animation: none; }
   }
   /* ---- Vánoční přání (?prani): karta v modálním okně nad stránkou ---- */
   html:has(.xmas-greeting[open]) { overflow: hidden; }
@@ -166,7 +113,7 @@
   .xg-go { background: var(--cta-bg, #2a018a); color: var(--on-accent, #fff); border: 1px solid transparent; }
   .xg-go:hover { background: var(--cta-bg-hover, #3b12b0); }
   @media (prefers-reduced-motion: reduce) { .xmas-greeting[open] .xg-card { animation: none; } }
-  @media print { .xmas-deco, .xmas-radio, .xmas-greeting { display: none; } }
+  @media print { .xmas-deco, .xmas-greeting { display: none; } }
   `;
 
   function decorate() {
@@ -420,171 +367,6 @@
     };
   }
 
-  // ---- Visačka Rádia Indigo ----
-  // Visí z větve pod obsahem (jako větev samotná), takže klik hlídá dokument: zásah do visačky
-  // tam, kde není ovládací prvek, lišta, karta ani prvek s vlastním pozadím (ten ji zakrývá).
-  var MOTIF_W = 1448;
-  // místa závěsu v px motivu vetev-roh-ozdoba.webp: pod baňkou, nebo (když tam visačku zakrývá obsah,
-  // třeba karta Poptávka na užším monitoru) pod pravým koncem větve. Na telefonu by visačka pod
-  // větví ležela přes nadpis, proto je menší a připnutá nahoře na větvi, nad začátkem obsahu.
-  var SPOTS = [{ x: 1022, y: 702 }, { x: 1215, y: 1050 }], SPOTS_PHONE = [{ x: 985, y: 40 }];
-  var RADIO_URL = "https://radio.indigostudio.cz/";
-  var RADIO_TEXT = {
-    cs: { live: "Živě", name: "Rádio Indigo", sub: "Vánoční hity nonstop", now: "Hraje: ", soon: "Za chvíli: ", pop: "Nově i\u00a0stanice Pop ›" },
-    en: { live: "Live", name: "Radio Indigo", sub: "Christmas hits, nonstop", now: "Playing: ", soon: "Up next: ", pop: "New: Pop station ›" },
-    vi: { live: "Trực tiếp", name: "Radio Indigo", sub: "Nhạc Giáng sinh liên tục", now: "Đang phát: ", soon: "Sắp phát: ", pop: "Mới: kênh Pop ›" },
-  };
-
-  var CONTROLS = 'a, button, input, select, textarea, label, summary, details, form, dialog, [role="button"], [role="link"], ' +
-    '[tabindex]:not([tabindex="-1"]), [contenteditable], .site-header, .card, .cap-block, .offer, .closing, .item';
-
-  function covered(el) {
-    for (; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
-      if (el.matches(CONTROLS)) return true;
-      var s = getComputedStyle(el), bg = s.backgroundColor;
-      if (s.backgroundImage !== "none" || !(bg === "transparent" || /,\s*0\)$/.test(bg))) return true;
-    }
-    return false;
-  }
-
-  function radioTag(img, t) {
-    var tag = document.createElement("span");
-    tag.className = "xmas-radio";
-    tag.setAttribute("aria-hidden", "true");
-    // reklama na rádio nepatří do úryvků ve vyhledávání ani do AI odpovědí
-    tag.setAttribute("data-nosnippet", "");
-    tag.innerHTML = '<span class="xr-tag"><span class="xr-live"><i></i>' + t.live + "</span>" +
-      '<b class="xr-name">' + t.name + '</b><span class="xr-sub">' + t.sub + "</span>" +
-      '<span class="xr-now" hidden></span><span class="xr-pop">' + t.pop + '</span><span class="xr-url">radio.indigostudio.cz</span></span>';
-    img.insertAdjacentElement("afterend", tag);
-    // vybere místo, kde visačku zakrývá nejméně obsahu (vzorky v rozích a uprostřed), a nechá ji
-    // celou v okně, jinak by šla stránka posouvat do strany
-    var place = function () {
-      var k = img.offsetWidth / MOTIF_W, box = img.getBoundingClientRect(), card = tag.firstChild;
-      var w = card.offsetWidth, h = card.offsetHeight, dy = card.offsetTop, max = document.documentElement.clientWidth - 6;
-      var spots = window.matchMedia && matchMedia(PHONE).matches ? SPOTS_PHONE : SPOTS, best = null;
-      spots.forEach(function (spot) {
-        var x = Math.min(box.left + spot.x * k, max - w / 2), y = box.top + spot.y * k, hits = 0;
-        [[0.5, 0.5], [0.2, 0.2], [0.8, 0.2], [0.2, 0.8], [0.8, 0.8]].forEach(function (p) {
-          var py = y + dy + p[1] * h;
-          if (py >= 0 && py < window.innerHeight && covered(document.elementFromPoint(x - w / 2 + p[0] * w, py))) hits++;
-        });
-        if (!best || hits < best.hits) best = { x: x, y: y, hits: hits };
-      });
-      tag.style.left = img.offsetLeft + best.x - box.left + "px";
-      tag.style.top = img.offsetTop + best.y - box.top + "px";
-    };
-    place();
-    window.addEventListener("resize", place);
-    window.addEventListener("load", place);
-    if (window.ResizeObserver) new ResizeObserver(place).observe(img);
-    return tag;
-  }
-
-  // najetí myší = visačka se nadzvedne a kurzor je ruka, klik = rádio v nové kartě
-  // Rádio v malém samostatném okně (obyčejné vyskakovací okno: jde minimalizovat a hraje dál, velikost
-  // drží přesně). Rádio v něm má režim okna (?okno=1, jen skříňka). Okno už otevřené (i z jiné stránky
-  // webu) se jen ukáže, nenačítá se znovu, aby hudba nepřestala hrát. Na telefonu, s modifikátorem,
-  // nebo když prohlížeč okno nepovolí: celá stránka rádia v nové kartě. Visačka otevírá stanici Vánoce,
-  // pilulka „stanice Pop" stanici Pop; už otevřenému oknu stanici přepne zprávou (bez načtení, hraje dál).
-  var RADIO_W = 360, RADIO_H = 420;
-  function openRadio(lang, tab, id) {
-    var full = RADIO_URL + "?stanice=" + id + "&lang=" + lang;
-    if (tab || window.matchMedia("(max-width: 760px)").matches) return window.open(full, "_blank", "noopener");
-    var left = Math.round((screen.availLeft || 0) + screen.availWidth - RADIO_W - 40);
-    var top = Math.round((screen.availTop || 0) + 80);
-    // prázdná adresa: existující okno stejného jména vrátí beze změny, jinak otevře nové prázdné
-    var win = window.open("", "indigo-radio", "popup,width=" + RADIO_W + ",height=" + RADIO_H + ",left=" + left + ",top=" + top);
-    if (!win) return window.open(full, "_blank", "noopener");
-    try {
-      // nové okno je prázdné (stejný původ), okno s rádiem je cizí původ a čtení adresy vyhodí chybu
-      if (win.location.href === "about:blank") win.location.replace(RADIO_URL + "?okno=1&stanice=" + id + "&lang=" + lang);
-    } catch (err) {
-      // rádio už v okně hraje: jen přepnout stanici
-      win.postMessage({ radio: "station", id: id }, RADIO_URL.replace(/\/$/, ""));
-    }
-    win.focus();
-  }
-
-  function radioLinks(tags, lang) {
-    var root = document.documentElement, hover = null, mx = -1, my = -1, frame = 0;
-    var at = function (x, y, target) {
-      for (var i = 0; i < tags.length; i++) {
-        var r = tags[i].firstChild.getBoundingClientRect();
-        if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom) {
-          return covered(target || document.elementFromPoint(x, y)) ? null : tags[i];
-        }
-      }
-      return null;
-    };
-    // je bod na pilulce stanice Pop?
-    var onPop = function (tag, x, y) {
-      var r = tag.querySelector(".xr-pop").getBoundingClientRect();
-      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
-    };
-    var sync = function (tag) {
-      if (tag !== hover) {
-        if (hover) hover.classList.remove("is-hover", "is-pop");
-        hover = tag;
-        if (tag) tag.classList.add("is-hover");
-        root.classList.toggle("xmas-radio-hover", !!tag);
-      }
-      if (tag) tag.classList.toggle("is-pop", onPop(tag, mx, my));
-    };
-    var recheck = function () {
-      if (frame) return;
-      frame = requestAnimationFrame(function () {
-        frame = 0;
-        sync(mx >= 0 ? at(mx, my) : null);
-      });
-    };
-    document.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      mx = e.clientX;
-      my = e.clientY;
-      recheck();
-    }, { passive: true });
-    document.addEventListener("mouseout", function (e) {
-      if (e.relatedTarget) return;
-      mx = -1;
-      recheck();
-    });
-    window.addEventListener("scroll", function () { if (mx >= 0) recheck(); }, { passive: true });
-    document.addEventListener("click", function (e) {
-      var tag = e.button === 0 && !e.defaultPrevented && at(e.clientX, e.clientY, e.target);
-      if (!tag) return;
-      openRadio(lang, e.metaKey || e.ctrlKey || e.shiftKey, onPop(tag, e.clientX, e.clientY) ? "pop" : "vanoce");
-    });
-  }
-
-  // co v rádiu právě hraje: program stanice z /radio/stanice.js, načtený až v klidu po stránce
-  function nowPlaying(tags, t) {
-    var later = window.requestIdleCallback || function (f) { setTimeout(f, 1500); };
-    later(function () {
-      var script = document.createElement("script");
-      script.src = "/radio/stanice.js";
-      script.onload = function () {
-        var R = window.IndigoRadio;
-        if (!R) return;
-        var update = function () {
-          var air = R.onAir(R.STATIONS[0]), song = air.item.song, text = t.now;
-          if (!song) {
-            song = air.next.song;
-            text = t.soon;
-          }
-          tags.forEach(function (tag) {
-            var n = tag.querySelector(".xr-now");
-            n.textContent = text + song.title;
-            n.hidden = false;
-          });
-        };
-        update();
-        setInterval(update, 5000);
-      };
-      document.head.appendChild(script);
-    });
-  }
-
   // ---- Vánoční přání ----
   // Odkaz pro partnery a přátele: indigostudio.cz/?prani (také ?pf, zkratka indg.cz/pf), funguje na každé
   // stránce a v každém jazyce. Nejdřív se ukáže přání, „Pokračovat na web" ho zavře a parametr z adresy
@@ -706,22 +488,13 @@
     document.head.appendChild(style);
 
     // stránka s vlastní výzdobou (.xmas) si větev kreslí sama
-    var branch = document.querySelector(".xmas") ? null : decorate();
+    if (!document.querySelector(".xmas")) decorate();
     var onMusic = [];
     var music = musicBox(function (on) {
       document.documentElement.classList.toggle("xmas-music", on);
       onMusic.forEach(function (f) { f(on); });
     });
     if (window.HTMLDialogElement) greeting(music, onMusic);
-
-    // visačka Rádia Indigo na větvi s baňkou (jen u výzdoby z tohoto skriptu, ne na /tynecko)
-    if (branch) {
-      var lang = (document.documentElement.lang || "cs").slice(0, 2);
-      if (!RADIO_TEXT[lang]) lang = "cs";
-      var tags = [radioTag(branch, RADIO_TEXT[lang])];
-      radioLinks(tags, lang);
-      nowPlaying(tags, RADIO_TEXT[lang]);
-    }
 
     // sníh má vlastní skript (snih.js); načtený odsud skončí spolu s výzdobou
     var snow = document.createElement("script");

@@ -3,6 +3,16 @@
 (function () {
   "use strict";
 
+  // maskot Klement (avatar.js, mysl ve vlákně avatar-svet.js): jen české stránky (repliky jsou česky);
+  // ne v malém okně knihy návštěv (?okno=1), v přehledu měření a na dárkové stránce /mblue
+  if ((document.documentElement.lang || "cs").slice(0, 2) === "cs" && !/[?&]okno=/.test(location.search) &&
+      !/^\/(mereni|mblue)(\/|\.html|$)/.test(location.pathname)) {
+    var avatar = document.createElement("script");
+    avatar.src = "/avatar.js";
+    avatar.defer = true;
+    document.head.appendChild(avatar);
+  }
+
   // Přepínač jazyka: volbu si zapamatujeme v cookie lang, podle ní Worker při příští
   // návštěvě české adresy přesměruje (nebo nechá češtinu). Technicky nezbytná cookie
   // = uživatelem zvolené nastavení, souhlas nepotřebuje. Bez JS přepínač funguje

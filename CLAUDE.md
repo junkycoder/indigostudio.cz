@@ -29,22 +29,14 @@ Jedna stránka, žádný build step, žádné frameworky.
 - `public/vanoce.js` — sezónní vánoční výzdoba všech stránek (motivy v `public/vanoce/` jsou
   dodané, neupravovat), připojená za doodles.js; po 6. 1. 2027 nic nevloží, pak ji ze stránek odpojit;
   stránku s vlastní výzdobou (`.xmas`, /tynecko) přeskočí. Větev je v rohu i na telefonu (50vw,
-  klidně pod kartami a textem; `banka.webp` se nepoužívá). Z větve visí visačka = reklama na Rádio Indigo
-  („Živě", „Vánoční hity nonstop", co právě hraje podle `/radio/stanice.js`); klik na ni mimo ovládací
-  prvky, karty a plochy s pozadím otevře rádio v malém samostatném okně 360×420 (`radio.indigostudio.cz/?okno=1&stanice=vanoce&lang=…`; jantarová pilulka „Nově i stanice Pop“ na visačce
-  otevře `stanice=pop`, jen na počítači,
-  obyčejné vyskakovací okno: jde minimalizovat a hraje dál; „obraz v obraze" minimalizovat nejde a Chrome mu
-  vnucuje dřív použitou velikost, proto ne). Otevřené okno se jen ukáže, nenačte znovu (stanici mu přepne `postMessage`,
-  radio.js přijímá jen z indigostudio.cz a localhost). Na telefonu nebo
-  s modifikátorem celá stránka v nové kartě. Místo závěsu
-  (`SPOTS`: pod baňkou, nebo pod pravým koncem větve) vybírá skript podle toho, kde ji nezakrývá obsah;
-  na telefonu je menší a připnutá nahoře na větvi (`SPOTS_PHONE`), aby neležela přes nadpis. Na /tynecko
-  není (má vlastní visačku s nabídkou). Dřívější hraní „Tiché noci" klikem na větev je pryč; hrací
+  klidně pod kartami a textem; `banka.webp` se nepoužívá). Visačka s reklamou na Rádio Indigo z větve zmizela
+  10. 12. 2026 (překážela); rádio má odkaz „Rádio Indigo“ v patičce všech stránek (za Knihou návštěv, en/vi
+  s `?lang=`) i na Záznamu práce. Dřívější hraní „Tiché noci" klikem na větev je pryč; hrací
   strojek z gramofonové desky (Web Audio) zůstal jen pro tlačítko koledy v kartě s přáním.
 - Rádio Indigo (`radio.indigostudio.cz`, stejný Worker, route v `wrangler.toml`, `RADIO_HOST` v `src/worker.js`):
   `public/radio/index.html` (stránka, inline CSS), `radio.js` (syntéza nástrojů ve Web Audio, plánování not,
   rozhraní cs/en/vi podle `?lang=` / volby / prohlížeče), `stanice.js` (stanice a noty). Dvě stanice, přepínač
-  na skříňce (volba v localStorage `radio-station`, `?stanice=` ji přebije; visačka posílá `stanice=vanoce`).
+  na skříňce (volba v localStorage `radio-station`, `?stanice=` ji přebije).
   Vánoce se šesti koledami v šesti jazycích (Narodil se Kristus Pán, Jingle Bells, Stille Nacht, Щедрик,
   Adeste Fideles, Nos Galan), jen volná díla, žádné nahrávky; noty z ověřeného zdroje (česká koleda podle
   zápisu na cs/en Wikipedii). Pop: pět původních instrumentálních hitů, které 9. 12. 2026 složilo pět agentů
@@ -109,7 +101,7 @@ Jedna stránka, žádný build step, žádné frameworky.
   za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),
   sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
   jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek. Okno (na úvodu celá
-  sekce) má `data-nosnippet`, stejně jako visačka rádia ve vanoce.js: vzkazy a reklama nepatří do úryvků Googlu.
+  sekce) má `data-nosnippet`: vzkazy nepatří do úryvků Googlu.
 - Kanál článků (Atom): `public/feed.xml`, `public/en/feed.xml`, `public/vi/feed.xml` a sekce „Nejnovější články“
   na úvodu (mezi komentáři `CLANKY-NOVE:START/END`, nejnovější článek s vlastním OG obrázkem přes celou šířku,
   další tři jako karty, odkaz „Odebírat přes RSS“ a kopírování adresy). Obojí skládá
@@ -198,6 +190,16 @@ Jedna stránka, žádný build step, žádné frameworky.
   bez skriptu fungují dál
 - `public/cursors.js` — kurzory jen nad kartami: klasická šipka / ruka s kulatým odznakem
   (značka podle typu karty), připojit hned za doodles.js; nová karta = řádek v `CARDS`
+- Maskot Klement (srdce s korunou ze značky) chodí po českých stránkách: `public/avatar.js` = tělo (SVG, fyzika
+  kroků a skoků po horních hranách krabic, bubliny, zvuky ve Web Audio, měření stránky), `public/avatar-svet.js` =
+  mysl ve Web Workeru (příběh, paměť, znalost webu `SITE`, repliky, otázky v prostoji, reakce na akce návštěvníka).
+  Načítá ho nav.js (ne en/vi, ne `?okno=1`, `/mereni`, `/mblue`), netiskne se. Po třech klicích („Fujlek!“,
+  „Kdesi?“, „Aháá!“) spadne postavička návštěvníka, Klement se ptá „Coceš?“ a vodí ho po webu (za ručičku nebo
+  za sebou, na jinou stránku krajem okna); klik na návštěvníka ukáže, co se naučil. Paměť jen v `sessionStorage["klement"]`
+  (karta), nic na server. Repliky šišlají záměrně a schválil je zadavatel (r → l, ch → c, š zůstává: „Ceš“), neopravovat;
+  vykřičníky a hravý tón jsou u Klementa výjimka z pravidel textů. Nové místo na webu = záznam v `SITE` (sel, label,
+  say, name, fact). Postavičky se nestaví nad ovládací prvky. Kupu sněhu najde přes `window.__snih.piles()` ze snih.js;
+  sněhule do 6. 1. 2027. Ladění: `window.__avatar` (tick, poke).
 - `public/og.png` (zdroj `scripts/og.svg`), `favicon.svg`, `apple-touch-icon.png`
 - Logo (od Veroniky, předloha `scripts/logo-zdroj.png`): `public/logo.svg` (celé se sloganem),
   `logo-horizontal.svg` (lišta), `logo-mark.svg` (srdce s korunou), ke každému `-dark.svg`

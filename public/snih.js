@@ -27,7 +27,15 @@
   if (new Date() >= END || window.__snih) return;
   var mq = window.matchMedia;
   if (!mq || mq("(prefers-reduced-motion: reduce)").matches || !window.requestAnimationFrame) return;
-  window.__snih = true;
+  // jen pro čtení: kde leží sníh (maskot Klement v avatar.js vodí návštěvníka ke kupě sněhu)
+  window.__snih = {
+    piles: function () {
+      return ledges.filter(snowy).map(function (L) {
+        for (var i = 0, v = 0; i < L.n; i++) v += L.h[i];
+        return { el: L.el, vol: v };
+      });
+    },
+  };
 
   // ---- Ladění ----
   var COL = 2;              // šířka sloupce závěje (px)
