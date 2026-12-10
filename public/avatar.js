@@ -493,9 +493,11 @@
       }
       if (Math.abs(st.vx) > 30) st.dir = st.vx > 0 ? 1 : -1;
       if (st.vy > 0) {
-        var nf = feet(), c = cx();
+        var nf = feet(), c = cx(), er = st.extra && rectOf(st.extra);
         for (var i = 0; i < st.landables.length; i++) {
           var r = rectOf(st.landables[i]);
+          // skok na cíl doprovodu: hrany nad cílem cestou dolů přeletí (jinak přistane o kartu výš)
+          if (er && st.landables[i] !== st.extra && r && r.top < er.top - 2 && c > er.left && c < er.right) continue;
           if (r && c > r.left + 8 && c < r.right - 8 && oldFeet <= r.top + 1 && nf >= r.top && r.top > H * 0.6) {
             return land(st.landables[i], r.top);
           }
@@ -1495,6 +1497,7 @@
     btn.classList.remove("carry", "pat");
     youEl.classList.remove("carry", "pat");
     you.hop = null;
+    st.extra = null;
     if (building) { building.el.remove(); men.splice(men.indexOf(building), 1); building = null; }
   }
   function youPulse(cls, ms) {
@@ -1794,7 +1797,7 @@
       dropBall(b);
       sm.on("sm-b3");
       patSnd();
-      return until(function () { return st.mode === "idle"; }).then(function () { return wait(250); });
+      return until(function () { return st.mode === "idle"; }).then(function () { st.extra = null; return wait(250); });
     }).then(function () {
       // 4. ozdoby: střídají se
       var parts = ["sm-eyes", "sm-nose", "sm-btn", "sm-arms", "sm-scarf", "sm-crown"], i = 0;
