@@ -529,7 +529,7 @@ export async function visitorHash(db, day, request, withAgent) {
 
 // ---------- Pomocné ----------
 
-function esc(s) {
+export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
@@ -537,11 +537,11 @@ function multiline(s) {
   return esc(s).replace(/\n/g, "<br>");
 }
 
-function randomHex(bytes) {
+export function randomHex(bytes) {
   return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function sha256(value) {
+export async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }

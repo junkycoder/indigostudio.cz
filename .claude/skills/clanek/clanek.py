@@ -9,7 +9,7 @@ Použití:
 Šablonou je poslední článek v menu Články (jeho hlavička, styly, lišta a patička).
 Skript:
   1. postaví public/<cs>.html, public/en/<slug>.html, public/vi/<slug>.html
-     (meta, hreflang, JSON-LD, styly, menu, přepínač jazyka, patička, <main>, palce),
+     (meta, hreflang, JSON-LD, styly, menu, přepínač jazyka, patička, <main>, palce, ohlasy),
   2. přidá odkaz do menu Články a patičky všech stránek (cs/en/vi),
   3. doplní PAGES (src/worker.js), sitemap.xml, llms.txt a ARTICLES (src/palce.js),
   4. přidá odkaz do hlavičky a patičky Záznamu práce (~/zaznam-prace, cs/en),
@@ -204,6 +204,13 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
         else:
             main = main.replace('    <section class="closing"', f'    <div class="palce no-print" data-palce="{spec["palce"]}"></div>\n\n    <section class="closing"', 1)
         check(f'data-palce="{spec["palce"]}"' in main, f"{lang}: palce chybí (main bez <section class=\"closing\">?)")
+        # ohlasy z jiných webů hned pod palci (obsah vkládá Worker, src/webmention.js; styl /ohlasy.css v hlavičce šablony)
+        palce_div = f'<div class="palce no-print" data-palce="{spec["palce"]}"></div>'
+        if "data-ohlasy=" in main:
+            main = re.sub(r'data-ohlasy="[^"]*"', f'data-ohlasy="{spec["palce"]}"', main)
+        else:
+            main = main.replace(palce_div, palce_div + f'\n\n    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="{spec["palce"]}"></section>', 1)
+        check(f'data-ohlasy="{spec["palce"]}"' in main, f"{lang}: ohlasy chybí")
     rest, k = re.subn(r"<main>.*?</main>", lambda m: main, rest, count=1, flags=re.S)
     check(k == 1, f"{lang}: v šabloně chybí <main>")
 
@@ -211,7 +218,7 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
     # třídy v článku, které nemají styl (stránka má všechny styly inline)
     style = "".join(re.findall(r"<style>(.*?)</style>", out, re.S))
     used = {c for cl in re.findall(r'class="([^"]+)"', main) for c in cl.split()}
-    bare = sorted(c for c in used - {"guide", "palce", "no-print", "print-only"}
+    bare = sorted(c for c in used - {"guide", "palce", "ohlasy", "no-print", "print-only"}
                   if not re.search(r"\." + re.escape(c) + r"(?![\w-])", style))
     if bare:
         print(f"pozor, {lang}: třídy bez stylu: {', '.join(bare)} (doplňte do css nebo použijte existující prvky)")
@@ -556,7 +563,9 @@ def main():
     # 3. PAGES, sitemap, llms.txt, palce
     worker = root / "src/worker.js"
     s = worker.read_text()
-    if f'"{new["cs"]}":' not in s:
+    # hledat jen v PAGES: stejná cesta bývá i jinde (zkratka /starlink v SHORT_LINKS)
+    pages_block = re.search(r"^const PAGES = \{\n.*?^\};", s, re.M | re.S)
+    if check(pages_block, "src/worker.js: nenašel jsem PAGES") and f'"{new["cs"]}":' not in pages_block.group(0):
         m = re.search(r'^  "' + re.escape(prev["cs"]) + r'": "[^"]*",\n', s, re.M)
         if check(m, f"PAGES: chybí řádek {prev['cs']}"):
             s = s[:m.end()] + f'  // {spec["pages_comment"]}\n  "{new["cs"]}": "{en_slug}",\n' + s[m.end():]

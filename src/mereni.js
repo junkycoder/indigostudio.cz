@@ -128,7 +128,7 @@ export async function recordEvent(env, request, url, { type, kind = null, path, 
 export function trackForm(env, ctx, request, url, res, name) {
   if (request.method !== "POST" || request.headers.get("Sec-Fetch-Site") !== "same-origin") return res;
   const location = res.headers.get("Location") || "";
-  const ok = res.status === 200 || (res.status === 303 && /[?&]kniha=ok\b/.test(location));
+  const ok = res.status === 200 || (res.status === 303 && /[?&](?:kniha|ohlas)=ok\b/.test(location));
   if (!ok || !measured(request, url, env)) return res;
   let path = "/";
   try {

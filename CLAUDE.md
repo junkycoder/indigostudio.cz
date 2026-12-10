@@ -121,6 +121,19 @@ Jedna stránka, žádný build step, žádné frameworky.
   stejné ve všech jazycích (výsledek je společný). Výsledek začíná na 42 (přání zadavatele). Logika `src/palce.js`
   (`GET/POST /api/palce`, povolené články v `ARTICLES`), tabulka `votes` v D1 `indigostudio-kniha`
   (`migrations/kniha/0002_palce.sql`). Čtenář = náhodný klíč v localStorage, žádná cookie. Nový článek = řádek v `ARTICLES` + prvek ve třech verzích.
+- Ohlasy z jiných webů (Webmention, W3C) pod všemi články, hned pod palci: prázdný
+  `<section class="ohlasy no-print" id="ohlasy" data-ohlasy="<česká adresa bez />">`, v hlavičce
+  `<link rel="webmention" href="https://indigostudio.cz/api/webmention">` a `<link rel="stylesheet" href="/ohlasy.css">`
+  (Worker u článků posílá endpoint i v hlavičce `Link`). Obsah (seznam, počty lajků a sdílení, ruční formulář
+  „Napsali jste o článku…“, vysvětlení) vkládá Worker podle jazyka adresy, funguje bez JS. Logika `src/webmention.js`
+  (`POST /api/webmention` → 202 a ověření na pozadí; formulář s `form=1` ověří hned a vrátí 303 s `?ohlas=<stav>#ohlasy`),
+  tabulky `mentions` a `mention_hits` v D1 `indigostudio-kniha` (`migrations/kniha/0003_ohlasy.sql`). Ověření stáhne zdroj
+  (5 s, 1 MB), najde odkaz na článek a z mikroformátů (h-entry, h-card) nebo meta značek vezme autora, titulek, datum
+  a úryvek; žádné IP ani profilové obrázky. Nic se neukáže bez schválení odkazem z e-mailu na info@
+  (`/api/webmention/moderace`); změněný zveřejněný ohlas jde ke schválení znovu, zmizelý zdroj (404, 410, bez odkazu)
+  ohlas skryje. Lajky a sdílení jen jako počet, ohlasy společné pro všechny jazykové verze. Seznam článků = `ARTICLES`
+  v `src/palce.js` + `PAGES`; `clanek.py` sekci u nového článku zapojí sám. Návrh a další fáze (mikroformáty v našich
+  článcích, odesílání oznámení zdrojům, Bridgy): `public/webmention-navrh-2026-12-10-550320a1.html` (neodkazovaná).
 - Měření návštěvnosti bez cookies (README „Měření návštěvnosti bez cookies"): `src/mereni.js`, D1
   `indigostudio-mereni` (binding `MERENI`, jurisdikce EU, schéma `migrations/mereni/`), přehled pro tým
   `/mereni` (`public/mereni.html`, klíč = secret `MERENI_KEY`). Otevření stránek zapisuje Worker, skript

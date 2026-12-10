@@ -5,8 +5,9 @@ import { handleStatusboard } from "./statusboard.js";
 import { handleOdber } from "./odber.js";
 import { sendToTeam } from "./mail.js";
 import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
-import { handlePalce } from "./palce.js";
+import { ARTICLES, handlePalce } from "./palce.js";
 import { handleMereni, measured, mereniRewriter, optedOut, recordEvent, recordView, trackForm } from "./mereni.js";
+import { WEBMENTION_ENDPOINT, handleWebmention, loadOhlasy, ohlasyRewriter } from "./webmention.js";
 
 const SECURITY_HEADERS = {
   "X-Content-Type-Options": "nosniff",
@@ -55,11 +56,22 @@ const PAGES = {
   "/eshop": "/ecommerce",
   // článek: měření návštěvnosti bez cookies a co smíte bez souhlasu
   "/navstevnost": "/analytics",
+  // článek: používáme Starlink (ceny, rychlost, kdy se vyplatí, doporučení)
+  "/starlink": "/starlink",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
   "/tynecko": "/tynecko",
 };
+// Články (palce a ohlasy z jiných webů): cesta v kterémkoli jazyce → česká adresa bez lomítka.
+// Seznam článků je ARTICLES v src/palce.js, anglické a vietnamské adresy z PAGES.
+const ARTICLE_PATHS = new Map(
+  [...ARTICLES].flatMap((slug) => {
+    const other = PAGES[`/${slug}`];
+    return other ? [[`/${slug}`, slug], [`/en${other}`, slug], [`/vi${other}`, slug]] : [];
+  })
+);
+const articleOf = (pathname) => ARTICLE_PATHS.get(pathname) || null;
 // ----- Zkracovač indg.cz -----
 // indg.cz/<cesta> vede na indigostudio.cz/<cesta> (i s parametry), takže indg.cz/hosting funguje
 // bez dalšího nastavení. Vlastní zkratky na jiné cíle patří sem: klíč = cesta na indg.cz malými písmeny,
@@ -229,6 +241,12 @@ export default {
       return handlePalce(request, env, url);
     }
 
+    // ohlasy z jiných webů pod články: Webmention, ruční formulář, moderace (src/webmention.js)
+    if (url.pathname === "/api/webmention" || url.pathname.startsWith("/api/webmention/")) {
+      const res = await handleWebmention(request, env, url, ctx, articleOf);
+      return url.pathname === "/api/webmention" ? trackForm(env, ctx, request, url, res, "ohlasy") : res;
+    }
+
     if (url.pathname === "/api/poptavka") {
       if (request.method !== "POST") return json({ error: "Method Not Allowed" }, 405);
       return trackForm(env, ctx, request, url, await handlePoptavka(request, env), "poptavka");
@@ -274,8 +292,11 @@ export default {
     // počítadlo nezapočte, kdo si měření vypnul nebo posílá GPC/DNT (číslo uvidí dál)
     const counted = countable && !optedOut(request);
     let knihaData = null;
-    if (view) {
-      knihaData = loadKniha(env, ctx, request, url, view, counted);
+    // článek dostane do <section data-ohlasy> zveřejněné ohlasy z jiných webů a formulář
+    const article = request.method === "GET" || request.method === "HEAD" ? articleOf(url.pathname) : null;
+    const ohlasyData = article ? loadOhlasy(env, article) : null;
+    if (view) knihaData = loadKniha(env, ctx, request, url, view, counted);
+    if (view || article) {
       const h = new Headers(request.headers);
       h.delete("If-None-Match");
       h.delete("If-Modified-Since");
@@ -293,8 +314,12 @@ export default {
       headers.set("Content-Language", pathLang(url.pathname));
       // česká stránka může pro jiný jazyk prohlížeče odpovědět přesměrováním
       if (url.pathname in PAGES) headers.append("Vary", "Accept-Language, Cookie");
-      // strojově čitelné odkazy pro agenty (RFC 8288)
-      headers.set("Link", '<https://indigostudio.cz/llms.txt>; rel="describedby"; type="text/plain", <https://indigostudio.cz/sitemap.xml>; rel="sitemap"; type="application/xml"');
+      // strojově čitelné odkazy pro agenty (RFC 8288); články ohlašují i adresu pro Webmention
+      headers.set(
+        "Link",
+        '<https://indigostudio.cz/llms.txt>; rel="describedby"; type="text/plain", <https://indigostudio.cz/sitemap.xml>; rel="sitemap"; type="application/xml"' +
+          (article ? `, <${WEBMENTION_ENDPOINT}>; rel="webmention"` : "")
+      );
     }
     // Assets kanonizují adresy (/hosting.html, /hosting/) přes 307; vyhledávačům patří trvalé 301.
     if (res.status === 307) return new Response(null, { status: 301, headers });
@@ -330,6 +355,15 @@ export default {
     }
     // počítadlo návštěvníků: ostatní stránky webu se jen započtou na pozadí (i stránka z mezipaměti, 304)
     if ((isPage || (res.status === 304 && opened)) && counted) ctx.waitUntil(countVisit(env, request));
+    if (article && isPage) {
+      // ohlasy přibývají po schválení — bez validátorů, ať prohlížeč nevrací starou verzi
+      headers.delete("ETag");
+      headers.delete("Last-Modified");
+      headers.set("Cache-Control", "private, no-cache");
+      const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      const page = ohlasyRewriter(ohlasyData, url).transform(out);
+      return track(greet ? greetingRewriter(url).transform(page) : page);
+    }
     const out = new Response(res.body, { status: res.status, statusText: res.statusText, headers });
     return track(greet ? greetingRewriter(url).transform(out) : out);
   },
