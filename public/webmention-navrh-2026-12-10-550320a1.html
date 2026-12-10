@@ -268,12 +268,14 @@ CREATE INDEX IF NOT EXISTS idx_mentions_article ON mentions (article, status, id
     </ul>
   </div>
   <div class="phase">
-    <div><span class="tag">Fáze 3 · připraveno 10. 12., čeká na&nbsp;rozhodnutí</span> <b>Bridgy Fed</b></div>
+    <div><span class="tag ok">Fáze 3 · hotovo 10. 12.</span> <b>Bridgy Fed</b></div>
     <ul>
       <li>Studio účty na&nbsp;Bluesky ani Mastodonu nemá. Klasické Bridgy (zpětné stahování reakcí z&nbsp;vlastních účtů) proto zatím nemá z&nbsp;čeho brát.</li>
       <li>Bridgy Fed (zdarma) udělá účet ze&nbsp;samotného webu. Ve&nbsp;fediversu má adresu <code>@indigostudio.cz@indigostudio.cz</code>, na&nbsp;Bluesky <code>indigostudio.cz.web.brid.gy</code>, později i&nbsp;<code>indigostudio.cz</code>. Nové články z&nbsp;kanálu Atom se&nbsp;tam objeví samy (nejvýš dva týdny staré, starší most nepřebírá). Odpovědi, lajky a&nbsp;sdílení odtud přijdou jako ohlasy ke&nbsp;schválení.</li>
       <li>Připraveno: profil v&nbsp;<code>h-card</code> na&nbsp;úvodu (jméno, adresa, logo, avatar srdce s&nbsp;korunou, popis z&nbsp;meta description), přesměrování <code>/.well-known/webfinger</code> a&nbsp;<code>host-meta</code> na&nbsp;most, ohlasy z&nbsp;brid.gy bez denního stropu na&nbsp;odesílatele.</li>
-      <li>Zbývá: registrace webu na&nbsp;fed.brid.gy (veřejný účet, vypnout jde značkou <code>#nobridge</code> v&nbsp;profilu). Před ní ověřit, jestli most na&nbsp;web vůbec dosáhne: parsery microformats.io z&nbsp;datových center zastaví Cloudflare ještě před Workerem (pravděpodobně Bot Fight Mode v&nbsp;zóně indigostudio.cz). XRay a&nbsp;webmention.rocks projdou.</li>
+      <li>Registrováno 10. 12. na&nbsp;<a href="https://fed.brid.gy/web/indigostudio.cz">fed.brid.gy/web/indigostudio.cz</a>: ve&nbsp;fediversu <code>@indigostudio.cz@indigostudio.cz</code>, na&nbsp;Bluesky <code>indigostudio.cz.web.brid.gy</code> (DID <code>did:plc:xbjiqeblo2n7quudqtzcpma2</code>). Jméno, popis i&nbsp;avatar most převzal z&nbsp;úvodu, kanál Atom našel sám. Vypnout jde značkou <code>#nobridge</code> v&nbsp;profilu na&nbsp;úvodu, nebo e-mailem z&nbsp;adresy @indigostudio.cz.</li>
+      <li>Doménu <code>indigostudio.cz</code> jako adresu na&nbsp;Bluesky jsme mostu nedali: může ji mít jen jeden účet, a&nbsp;kdyby studio jednou založilo vlastní účet na&nbsp;Bluesky, patří spíš jemu.</li>
+      <li>Cloudflare zastaví některé servery z&nbsp;datových center ještě před Workerem (parsery microformats.io; pravděpodobně Bot Fight Mode). Bridgy Fed, XRay a&nbsp;webmention.rocks projdou.</li>
     </ul>
   </div>
 </section>
