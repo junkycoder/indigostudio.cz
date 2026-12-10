@@ -140,6 +140,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   v `clanek.py` (i u nového článku). Po nasazení článku `clanek.py --webmention https://indigostudio.cz/<slug>`
   (`--nanecisto` jen najde endpointy) oznámí cizím webům z `<article>`, že na ně odkazujeme; jen česká verze,
   odkazy `rel="sponsored"` ne.
+- Bridgy Fed (příprava, web zatím neregistrovaný): h-card úvodu má i `u-photo` (`podklady/indigo-studio-mark-square.png`)
+  a `p-note` (meta description) jako profil, `/.well-known/webfinger` a `host-meta` vede Worker 302 na fed.brid.gy
+  (adresa `@indigostudio.cz@indigostudio.cz`), ohlasy se zdrojem na brid.gy nemají denní strop na odesílatele.
+  Registrace webu na fed.brid.gy = veřejný účet ve fediversu a na Bluesky, jen se souhlasem zadavatele.
 - Měření návštěvnosti bez cookies (README „Měření návštěvnosti bez cookies"): `src/mereni.js`, D1
   `indigostudio-mereni` (binding `MERENI`, jurisdikce EU, schéma `migrations/mereni/`), přehled pro tým
   `/mereni` (`public/mereni.html`, klíč = secret `MERENI_KEY`). Otevření stránek zapisuje Worker, skript

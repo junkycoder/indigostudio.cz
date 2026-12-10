@@ -191,7 +191,10 @@ async function receive(request, env, url, ctx, articleOf) {
       .bind(day, sender),
     db.prepare(`SELECT COUNT(*) AS n FROM mentions WHERE status = 'pending' AND checked_at > datetime('now', '-1 hour')`),
   ]);
-  if ((hits.results[0]?.n || 0) > PER_SENDER_DAY) return respond("toomany");
+  // Bridgy (reakce z Bluesky a Mastodonu) posílá vše z několika málo adres; zdroj na brid.gy
+  // podvrhnout nejde, ověření ho stejně stáhne, a strop neschválených za hodinu platí dál
+  const bridgy = /(^|\.)brid\.gy$/.test(new URL(source).hostname);
+  if (!bridgy && (hits.results[0]?.n || 0) > PER_SENDER_DAY) return respond("toomany");
   if ((recent.results[0]?.n || 0) >= PENDING_HOUR) return respond("busy");
 
   const job = { source, target: target.url, article: target.article, origin: url.origin };

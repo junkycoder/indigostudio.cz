@@ -197,6 +197,12 @@ export default {
       return Response.redirect(`https://indigostudio.cz${url.pathname}${url.search}`, 301);
     }
 
+    // Bridgy Fed (https://fed.brid.gy/docs): web jako účet ve fediversu s adresou @indigostudio.cz@indigostudio.cz.
+    // WebFinger a host-meta i s parametry vede na most; ten si profil bere z h-card na úvodu a články z kanálu Atom.
+    if (url.hostname === "indigostudio.cz" && (url.pathname === "/.well-known/webfinger" || url.pathname.startsWith("/.well-known/host-meta"))) {
+      return Response.redirect(`https://fed.brid.gy${url.pathname}${url.search}`, 302);
+    }
+
     // Online nástroje se odstěhovaly do vlastního Workeru (IndigoStudioCZ/nastroje).
     // Dřív sdílené náhledy odkazují na obrázky OG tady, proto je přesměruj na novou adresu.
     if (url.pathname.startsWith("/tools/og/")) {
