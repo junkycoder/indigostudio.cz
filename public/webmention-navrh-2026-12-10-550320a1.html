@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Návrh: Webmention pod články | Indigo Studio</title>
+<!-- unlisted: interní technický návrh, neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  /* Interní návrh: jeden sloupec karet, ukázka sekce pod článkem, technické detaily v kódu. */
+  :root {
+    --bg: #f3f2f7;
+    --card: #ffffff;
+    --fg: #16141f;
+    --muted: #5d5a6e;
+    --line: #dcd9e6;
+    --accent: #2A018A;
+    --accent-fg: #ffffff;
+    --info-bg: #ebe6fb;
+    --info-fg: #2A018A;
+    --ok-bg: #dff5e6;
+    --ok-fg: #0f5a2a;
+    --code-bg: #f0eef6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121019; --card: #1c1a26; --fg: #f1effa; --muted: #a9a5bd; --line: #2f2c3d;
+      --accent: #B899FF; --accent-fg: #14102a; --info-bg: #2a2342; --info-fg: #cdb9ff;
+      --ok-bg: #163322; --ok-fg: #9be3b4; --code-bg: #24212f; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  header { display: grid; gap: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-weight: 800; font-size: 32px; line-height: 1.1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .sum { color: var(--muted); margin: 0; font-size: 17px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card > :first-child { margin-top: 0; }
+  .card > :last-child { margin-bottom: 0; }
+  h2 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 10px; }
+  ul, ol { padding-left: 1.25em; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--muted); }
+  a { color: var(--accent); }
+  a:focus-visible, input:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; margin: 0 0 10px; }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  .verdict { background: var(--info-bg); color: var(--info-fg); border: 0; }
+  .verdict p, .verdict li { color: var(--fg); }
+  .verdict h2 { color: var(--info-fg); }
+  .steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 12px; }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 10px; margin: 0; }
+  .steps > li::before {
+    content: counter(s); width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 13px;
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .steps b { display: block; }
+  .phase { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .phase:first-of-type { border-top: 0; padding-top: 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--info-bg); color: var(--info-fg); }
+  .tag.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  .q { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .q:first-of-type { border-top: 0; }
+  .q .def { font-size: 14px; color: var(--muted); }
+
+  /* ukázka sekce pod článkem: napodobuje vzhled článků (barva značky, karty knihy) */
+  .demo-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .demo { border: 2px dashed var(--line); border-radius: 16px; padding: 18px; }
+  .demo .palce-fake { display: flex; gap: 10px; align-items: center; color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .demo .palce-fake span { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  .ohlasy h3 { font-size: 19px; margin: 0 0 12px; }
+  .ohlasy ol { list-style: none; padding: 0; display: grid; gap: 10px; margin: 0 0 12px; }
+  .ohlasy li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .ohlasy .meta { font-size: 14px; color: var(--muted); }
+  .ohlasy .meta a { font-weight: 600; }
+  .ohlasy .kind { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--info-bg); color: var(--info-fg); margin-right: 6px; }
+  .ohlasy blockquote { margin: 6px 0 0; font-size: 15px; }
+  .ohlasy .count { font-size: 14px; color: var(--muted); }
+  .ohlasy form { display: grid; gap: 8px; margin-top: 14px; }
+  .ohlasy label { font-size: 15px; }
+  .ohlasy .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .ohlasy input { flex: 1 1 220px; min-height: 44px; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); }
+  .ohlasy button { min-height: 44px; font: inherit; font-weight: 600; padding: 8px 18px; border: 0; border-radius: 10px; background: var(--accent); color: var(--accent-fg); cursor: pointer; }
+  .ohlasy details { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .ohlasy summary { cursor: pointer; color: var(--fg); }
+  footer { color: var(--muted); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Interní návrh · 10. 12. 2026</div>
+  <h1>Webmention pod články</h1>
+  <p class="sum">Ohlasy z&nbsp;jiných webů pod našimi články a&nbsp;oznámení zdrojům, že na&nbsp;ně odkazujeme. Vlastní řešení ve&nbsp;Workeru, bez cizích služeb a&nbsp;bez nových závislostí. Nic se&nbsp;nezveřejní bez schválení.</p>
+</header>
+
+<section class="card verdict" aria-labelledby="h-doporuceni">
+  <h2 id="h-doporuceni">Doporučení</h2>
+  <ul>
+    <li>Udělat to ve&nbsp;dvou fázích. Nejdřív příjem, schvalování a&nbsp;zobrazení pod články včetně ručního formuláře. Potom mikroformáty a&nbsp;odesílání oznámení zdrojům. Bluesky a&nbsp;Mastodon přes Bridgy až podle toho, jestli tam budeme mít účty.</li>
+    <li>Realisticky: samo od&nbsp;sebe přijde ohlasů málo. Webmention používá hlavně pár osobních blogů, v&nbsp;Česku ještě méně. Hodnota je jinde: článek o&nbsp;mrtvém internetu dostane živou ukázku „ostrůvku“, kdokoli může ohlásit odkaz ručně formulářem a&nbsp;my dáme vědět webům, které citujeme.</li>
+    <li>Navazuje na&nbsp;to, co už máme: databázi knihy návštěv, schvalování odkazem z&nbsp;e-mailu a&nbsp;vkládání obsahu do&nbsp;stránky Workerem. Proto vlastní endpoint, ne služba webmention.io.</li>
+  </ul>
+  <p class="small">Dnes na&nbsp;webu nic z&nbsp;toho není: žádný endpoint ani mikroformáty v&nbsp;článcích.</p>
+</section>
+
+<section class="card" aria-labelledby="h-ukazka">
+  <h2 id="h-ukazka">Jak to uvidí čtenář</h2>
+  <p>Nová sekce pod palci, před poptávkou. Ve&nbsp;všech jazycích stejná, texty přeložené. Bez JavaScriptu funguje celá.</p>
+  <p class="demo-label">Ukázka, data jsou smyšlená</p>
+  <div class="demo">
+    <div class="palce-fake" aria-hidden="true"><span>Palec nahoru 51</span><span>Palec dolů</span></div>
+    <section class="ohlasy" aria-labelledby="h-ohlasy-demo">
+      <h3 id="h-ohlasy-demo">Ohlasy z&nbsp;jiných webů</h3>
+      <ol>
+        <li>
+          <div class="meta"><span class="kind">odpověď</span><a href="#" onclick="return false">Jan Ukázka</a> na&nbsp;blog.example.cz · 12. 12. 2026</div>
+          <blockquote>Satelit jsme loni zkoušeli na&nbsp;chalupě. Souhlasím s&nbsp;tím, že ve&nbsp;městě s&nbsp;optikou nedává smysl, ale na&nbsp;samotě…</blockquote>
+        </li>
+        <li>
+          <div class="meta"><span class="kind">zmínka</span><a href="#" onclick="return false">Zpravodaj obce Příkladov</a> · 14. 12. 2026</div>
+          <blockquote>Internet na&nbsp;vesnici: co jsme se&nbsp;dozvěděli na&nbsp;besedě</blockquote>
+        </li>
+      </ol>
+      <p class="count">Článek sdílely další 3 weby.</p>
+      <form onsubmit="return false">
+        <label for="demo-url">Napsali jste o&nbsp;článku na&nbsp;svém webu? Vložte adresu stránky, po&nbsp;kontrole ji přidáme.</label>
+        <div class="row">
+          <input id="demo-url" type="url" placeholder="https://" inputmode="url">
+          <button type="submit">Odeslat</button>
+        </div>
+      </form>
+      <details>
+        <summary>Jak ohlasy fungují</summary>
+        <p>Ohlasy přicházejí přes otevřený standard Webmention nebo tímto formulářem. Ukládáme jen to, co je na&nbsp;vaší veřejné stránce: adresu, jméno autora, titulek a&nbsp;krátký úryvek. Zveřejníme je až po&nbsp;schválení. Když stránku smažete nebo odkaz odstraníte, ohlas zmizí. Odebrání můžete chtít i&nbsp;na&nbsp;info@indigostudio.cz.</p>
+      </details>
+    </section>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-prijem">
+  <h2 id="h-prijem">Příjem: jak to funguje</h2>
+  <ol class="steps">
+    <li><div><b>Ohlášení adresy</b>Každý článek má v&nbsp;hlavičce <code>&lt;link rel="webmention" href="https://indigostudio.cz/api/webmention"&gt;</code>. Worker u&nbsp;článků přidá totéž do&nbsp;HTTP hlavičky <code>Link</code>, kterou už posílá kvůli llms.txt a&nbsp;sitemap. Odesílatel hledá nejdřív v&nbsp;hlavičce, pak v&nbsp;HTML.</div></li>
+    <li><div><b>Přijetí</b><code>POST /api/webmention</code> s&nbsp;poli <code>source</code> a&nbsp;<code>target</code>. Hned se&nbsp;kontroluje jen to levné: obě adresy http(s), navzájem různé, cíl je jeden z&nbsp;našich článků v&nbsp;kterémkoli jazyce (seznam jako u&nbsp;palců, kotva za&nbsp;<code>#</code> se&nbsp;ignoruje). Odpověď <code>202</code>, ověření běží na&nbsp;pozadí přes <code>ctx.waitUntil</code>. Chybný požadavek <code>400</code>, zahlcení <code>429</code>.</div></li>
+    <li><div><b>Ověření</b>Worker stáhne zdrojovou stránku s&nbsp;limitem 5&nbsp;s a&nbsp;1&nbsp;MB (doporučení specifikace) a&nbsp;přes HTMLRewriter najde odkaz přesně na&nbsp;cíl. Z&nbsp;mikroformátů vezme autora (<code>h-card</code>), titulek, datum a&nbsp;úryvek do&nbsp;280 znaků. Typ pozná podle třídy odkazu: odpověď <code>u-in-reply-to</code>, líbí se&nbsp;<code>u-like-of</code>, sdílení <code>u-repost-of</code>, záložka <code>u-bookmark-of</code>, jinak zmínka. Stránka bez mikroformátů dostane titulek z&nbsp;<code>&lt;title&gt;</code> a&nbsp;název webu z&nbsp;<code>og:site_name</code>. Bez knihovny, stack zůstane bez závislostí.</div></li>
+    <li><div><b>Schválení</b>Na&nbsp;info@ přijde e-mail s&nbsp;náhledem a&nbsp;odkazem na&nbsp;moderaci, stejně jako u&nbsp;knihy návštěv: GET jen ukáže, Zveřejnit a&nbsp;Skrýt dělá POST, takže je poštovní skenery nespustí. Neschválené ohlasy se&nbsp;po&nbsp;30 dnech samy smažou.</div></li>
+    <li><div><b>Zobrazení</b>Worker vloží schválené ohlasy do&nbsp;prázdného <code>&lt;div data-ohlasy="starlink"&gt;</code> pod palci (HTMLRewriter, stejně jako log knihy). Stránka na&nbsp;databázi nečeká déle než 1,5&nbsp;s, jinak se&nbsp;ukáže jen formulář.</div></li>
+    <li><div><b>Změny a&nbsp;mazání</b>Nové oznámení stejného zdroje záznam znovu ověří a&nbsp;přepíše. Když zdroj vrátí <code>410</code> nebo na&nbsp;cíl už neodkazuje, ohlas se&nbsp;skryje.</div></li>
+  </ol>
+  <h3>Ruční formulář</h3>
+  <p>Posílá na&nbsp;tentýž endpoint: <code>source</code> je vložená adresa, <code>target</code> aktuální článek. Projde stejným ověřením a&nbsp;schválením. Bez JavaScriptu vrátí <code>303</code> zpět na&nbsp;článek s&nbsp;hláškou. Odeslání se&nbsp;započítá přes <code>trackForm</code> v&nbsp;měření návštěvnosti, rozepsání si měření najde samo.</p>
+</section>
+
+<section class="card" aria-labelledby="h-odesilani">
+  <h2 id="h-odesilani">Odesílání: dáme vědět zdrojům</h2>
+  <ul>
+    <li><code>python3 .claude/skills/clanek/clanek.py --webmention &lt;adresa článku&gt;</code> stáhne zveřejněný článek, vezme externí odkazy z&nbsp;<code>&lt;article&gt;</code>, u&nbsp;každého najde endpoint a&nbsp;pošle oznámení. Na&nbsp;konci vypíše, kolik odkazů prošel, kolik mělo endpoint a&nbsp;co odpověděly.</li>
+    <li>Spouští se&nbsp;až po&nbsp;nasazení, protože příjemce si článek sám stahuje. Skill <code>/clanek</code> to přidá jako poslední krok.</li>
+    <li>Jednorázově projet devět stávajících článků. České verze mají dohromady 254 různých externích odkazů, většinou úřady, média a&nbsp;firmy. Endpoint čekáme jen u&nbsp;jednotek z&nbsp;nich.</li>
+    <li>Oznamovat jen z&nbsp;české verze (adresa x-default), ať zdroj nedostane tři oznámení o&nbsp;jednom článku.</li>
+    <li>Před ostrým rozesláním ověřit odesílání na&nbsp;testech <a href="https://webmention.rocks/">webmention.rocks</a>.</li>
+  </ul>
+  <h3>Mikroformáty v&nbsp;článcích</h3>
+  <p>Aby příjemce našich oznámení poznal autora a&nbsp;titulek, články dostanou značky microformats2. JSON-LD zůstává beze změny.</p>
+  <ul>
+    <li><code>h-entry</code> na&nbsp;<code>&lt;main&gt;</code>, <code>p-name</code> na&nbsp;H1, <code>p-summary</code> na&nbsp;perex, <code>e-content</code> na&nbsp;<code>&lt;article&gt;</code>, <code>u-url</code> kanonická adresa.</li>
+    <li><code>dt-published</code>: do&nbsp;řádku s&nbsp;autorem přibude <code>&lt;time&gt;</code> s&nbsp;datem vydání, dnes je datum jen v&nbsp;JSON-LD.</li>
+    <li><code>p-author h-card</code> na&nbsp;jméno autora, <code>h-card</code> studia v&nbsp;patičce úvodu a&nbsp;článků.</li>
+    <li>27 souborů upraví skript. <code>clanek.py</code> staví nový článek z&nbsp;posledního, značky se&nbsp;tedy přenesou samy.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="h-spam">
+  <h2 id="h-spam">Spam a&nbsp;zneužití</h2>
+  <ul>
+    <li>Cílem smí být jen článek ze&nbsp;seznamu. Ostatní stránky webu oznámení nepřijímají.</li>
+    <li>Brzda jako u&nbsp;knihy: počet oznámení z&nbsp;jednoho připojení za&nbsp;den (denní otisk, ne IP) a&nbsp;strop neschválených za&nbsp;hodinu, aby se&nbsp;nezahltila schránka.</li>
+    <li>Jeden záznam na&nbsp;dvojici zdroj a&nbsp;cíl. Opakované oznámení nic nezdvojí.</li>
+    <li>Při stahování zdroje jen http(s), limit času a&nbsp;velikosti, omezený počet přesměrování.</li>
+    <li>Z&nbsp;cizí stránky se&nbsp;ukládá jen prostý text a&nbsp;při výpisu se&nbsp;escapuje. HTML zdroje se&nbsp;do&nbsp;stránky nikdy nevkládá.</li>
+    <li>Nic se&nbsp;neukáže bez schválení člověkem.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="h-soukromi">
+  <h2 id="h-soukromi">Soukromí</h2>
+  <ul>
+    <li>Ukládáme jen údaje z&nbsp;veřejné stránky: adresu zdroje, cíl, jméno a&nbsp;adresu autora, titulek, úryvek do&nbsp;280 znaků, typ, data a&nbsp;stav.</li>
+    <li>IP neukládáme. Brzda používá denní otisk připojení, který s&nbsp;denní solí druhý den ztrácí smysl, stejně jako kniha a&nbsp;palce.</li>
+    <li>Bez profilových obrázků. Obrázek načtený z&nbsp;cizího serveru by prozradil IP našich čtenářů. Jméno a&nbsp;web autora stačí.</li>
+    <li>Ohlas zmizí, když zdroj zmizí nebo odkaz odstraní, a&nbsp;také na&nbsp;žádost.</li>
+    <li>Krátké vysvětlení pro návštěvníky je přímo u&nbsp;sekce („Jak ohlasy fungují“, cs/en/vi).</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="h-site">
+  <h2 id="h-site">Bluesky a&nbsp;Mastodon (později, volitelně)</h2>
+  <ul>
+    <li><a href="https://brid.gy/about">Bridgy</a> je zdarma a&nbsp;posílá odpovědi, lajky a&nbsp;sdílení z&nbsp;Bluesky, Mastodonu, GitHubu, Redditu a&nbsp;Flickru jako webmentions. Do&nbsp;naší sekce by tak chodily reakce na&nbsp;příspěvky, ve&nbsp;kterých článek sdílíme.</li>
+    <li>LinkedIn mezi podporovanými sítěmi není. X, Facebook ani Instagram už nefungují.</li>
+    <li>Potřebuje náš účet na&nbsp;dané síti s&nbsp;odkazem na&nbsp;web. Takový účet dnes na&nbsp;webu nemáme.</li>
+    <li><a href="https://fed.brid.gy/docs">Bridgy Fed</a> by z&nbsp;indigostudio.cz udělal účet, který jde sledovat z&nbsp;Mastodonu a&nbsp;Bluesky (z&nbsp;kanálu Atom a&nbsp;h-card). To je rozhodnutí o&nbsp;komunikaci studia, ne technika.</li>
+  </ul>
+</section>
+
+<section class="card" aria-labelledby="h-data">
+  <h2 id="h-data">Data</h2>
+  <p>Nová tabulka v&nbsp;D1 <code>indigostudio-kniha</code> (sdílí denní sůl s&nbsp;knihou a&nbsp;palci), migrace <code>migrations/kniha/0003_ohlasy.sql</code>:</p>
+<pre><code>CREATE TABLE IF NOT EXISTS mentions (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  article     TEXT NOT NULL,       -- česká adresa bez lomítka, jako u palců
+  target      TEXT NOT NULL,       -- přesná adresa, na kterou zdroj odkazuje (i /en/…, /vi/…)
+  source      TEXT NOT NULL,
+  kind        TEXT NOT NULL DEFAULT 'mention',  -- mention | reply | like | repost | bookmark
+  author      TEXT,
+  author_url  TEXT,
+  title       TEXT,
+  excerpt     TEXT,                -- prostý text, nejvýš 280 znaků
+  published   TEXT,                -- dt-published zdroje, když ho má
+  status      TEXT NOT NULL DEFAULT 'pending',  -- pending | published | hidden | gone
+  mod_hash    TEXT NOT NULL UNIQUE,             -- sha256 odkazu pro moderaci z e-mailu
+  sender      TEXT,                -- denní otisk připojení (brzda), ne IP
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  checked_at  TEXT,
+  UNIQUE (source, target)
+);
+CREATE INDEX IF NOT EXISTS idx_mentions_article ON mentions (article, status, id);</code></pre>
+</section>
+
+<section class="card" aria-labelledby="h-rozsah">
+  <h2 id="h-rozsah">Rozsah a&nbsp;postup</h2>
+  <div class="phase">
+    <div><span class="tag">Fáze 1</span> <b>Příjem, schvalování, zobrazení</b></div>
+    <ul>
+      <li><code>src/webmention.js</code> (nový): příjem, ověření, e-mail a&nbsp;stránka moderace, výpis do&nbsp;článku.</li>
+      <li><code>migrations/kniha/0003_ohlasy.sql</code>, <code>src/worker.js</code>: trasa, hlavička <code>Link</code> u&nbsp;článků, vkládání do&nbsp;stránky, <code>trackForm</code>.</li>
+      <li>27 souborů článků: <code>&lt;link rel="webmention"&gt;</code>, prvek sekce, formulář, styly, texty cs/en/vi.</li>
+      <li><code>clanek.py</code> zapojí sekci i&nbsp;u&nbsp;nového článku, CLAUDE.md popíše, jak to funguje.</li>
+      <li>Test: neodkazovaná testovací stránka u&nbsp;nás, která na&nbsp;článek odkazuje, oznámení, e-mail, schválení, zobrazení, pak smazání stránky a&nbsp;zmizení ohlasu.</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <div><span class="tag">Fáze 2</span> <b>Mikroformáty a&nbsp;odesílání</b></div>
+    <ul>
+      <li>Značky <code>h-entry</code> a&nbsp;<code>h-card</code> v&nbsp;článcích a&nbsp;na&nbsp;úvodu.</li>
+      <li><code>clanek.py --webmention</code>, krok ve&nbsp;skillu <code>/clanek</code>, jednorázové rozeslání za&nbsp;devět článků s&nbsp;přehledem výsledků.</li>
+    </ul>
+  </div>
+  <div class="phase">
+    <div><span class="tag">Fáze 3</span> <b>Bridgy</b> <span class="muted small">jen když založíme účty na&nbsp;Bluesky nebo Mastodonu</span></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="h-otazky">
+  <h2 id="h-otazky">Otázky k&nbsp;rozhodnutí</h2>
+  <p class="small muted">U&nbsp;každé je výchozí volba, podle které se&nbsp;pojede, když nepřijde jiná odpověď.</p>
+  <div class="q"><b>Mají být ohlasy společné pro všechny jazykové verze článku?</b><span class="def">Výchozí: ano, stejně jako palce.</span></div>
+  <div class="q"><b>Lajky a&nbsp;sdílení ukazovat jen jako počet, bez jmen?</b><span class="def">Výchozí: ano. Jménem se&nbsp;ukazují jen odpovědi a&nbsp;zmínky.</span></div>
+  <div class="q"><b>Ruční formulář „pošlete odkaz“ pod každým článkem?</b><span class="def">Výchozí: ano. Bez něj sekce zůstane většinou prázdná.</span></div>
+  <div class="q"><b>Oznámení zdrojům posílat jen z&nbsp;české verze?</b><span class="def">Výchozí: ano.</span></div>
+  <div class="q"><b>Název sekce „Ohlasy z&nbsp;jiných webů“?</b><span class="def">Výchozí: ano; anglicky „Mentions from other sites“, vietnamsky „Phản hồi từ các trang web khác“.</span></div>
+</section>
+
+<footer>Interní návrh Indigo Studio · specifikace <a href="https://www.w3.org/TR/webmention/">W3C Webmention</a> (doporučení z&nbsp;12. 1. 2017)</footer>
+
+</div>
+</body>
+</html>
