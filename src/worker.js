@@ -466,6 +466,9 @@ function languageRedirect(request, url) {
   const target = PAGES[url.pathname];
   if (target === undefined) return null;
 
+  // ?lang=cs = odkaz zvenku chce výslovně českou verzi (Klement chodí jen po českých stránkách).
+  if (url.searchParams.get("lang") === "cs") return null;
+
   // Proklik uvnitř webu (i přepínačem jazyka) nepřesměrováváme — kdo je tu, vybral si sám.
   const referer = request.headers.get("Referer");
   if (referer) {

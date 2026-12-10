@@ -271,6 +271,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   webu, ne pro roboty a náhledy odkazů). Přednost má cookie `lang` z přepínače, jinak
   `Accept-Language`: cs/sk → čeština, vi → vietnamština, en i jakýkoli jiný jazyk → angličtina,
   bez hlavičky čeština. `/en/…` a `/vi/…` se nepřesměrovávají nikdy. 302 + `Vary`.
+  `?lang=cs` na české adrese přesměrování vypne: odkazy zvenku, které mají ukázat českou
+  verzi i cizincům (Klement na Redditu, chodí jen po českých stránkách).
 - Přepínač jazyka = `<details class="nav-group nav-lang">` za hlavní navigací, CSS blok
   „přepínač jazyka" v každé stránce, cookie ukládá `public/nav.js` (technicky nezbytná, bez lišty).
 - Každá stránka má v `<head>` `hreflang` cs/en/vi/x-default (x-default = česká adresa)
