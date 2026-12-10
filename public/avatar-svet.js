@@ -188,7 +188,7 @@ function save() { post({ cmd: "save", mem: mem }); }
 
 // ---- Příkazy tělu a čekání na výsledek ----
 var seq = 0, waits = {}, motorId = 0;
-var MOTOR = { walk: 1, jump: 1, idle: 1, guide: 1, exit: 1, enter: 1 };
+var MOTOR = { walk: 1, jump: 1, idle: 1, guide: 1, exit: 1, enter: 1, build: 1, snowfight: 1 };
 function send(cmd, args) {
   var m = args || {};
   m.cmd = cmd;
@@ -342,10 +342,45 @@ function radio(s) {
     if (!mem.radio) { mem.radio = "asked"; save(); }
   });
 }
+// sněhulák: vybere místo na hraně v okně, oba tam doběhnou a opravdu ho postaví (na stránce zůstane)
+function snowmanHere() { return XMAS && !(mem.snowmen && mem.snowmen[page.path]); }
+function snowman(s) {
+  return ask(s, "Postavíme sněhuláka?", [{ id: "jo", label: "Jo, postavíme" }, { id: "ne", label: "Teď ne" }]).then(function (c) {
+    if (c !== "jo") return c === "ne" ? say(s, "Tak jindy!") : null;
+    return call(s, "snowspot").then(function (r) {
+      if (!r.ok) return say(s, "Tady není místo!");
+      return say(s, "Pojď!")
+        .then(function () { return call(s, "guide", { sel: "@stavba", hold: true }); })
+        .then(function (g) { return g.ok ? call(s, "build") : { ok: false }; })
+        .then(function (b) {
+          if (!b.ok) return say(s, "Hmm!");
+          mem.snowmen = mem.snowmen || {};
+          mem.snowmen[page.path] = b.save;
+          learn("Spolu jsme postavili sněhuláka");
+          pose("happy", 1600);
+          return say(s, "Tadá!").then(function () { return sleep(s, 500); }).then(function () { return say(s, "Je kálovský!"); });
+        });
+    });
+  });
+}
+// koulování: bez ptaní, v prostoji, když oba stojí
+var lastFight = 0;
+function snowfight(s) {
+  lastFight = Date.now();
+  return say(s, pick(["Koulovacka!", "Chyť!", "Pozol!"]))
+    .then(function () { return call(s, "snowfight", { rounds: 3 + Math.floor(Math.random() * 3) }); })
+    .then(function (r) { if (r.ok) { pose("happy", 1400); return say(s, pick(["Mám tě!", "Hihi!", "Tlefa!"])); } });
+}
 function conversation(s) {
   mem.asks = (mem.asks || 0) + 1;
   save();
-  if (mem.radio !== "open" && mem.asks % 3 === 0) return radio(s);
+  // každá třetí otázka je nabídka: rádio, nebo (o Vánocích) sněhulák, střídavě
+  if (mem.asks % 3 === 0) {
+    var r = mem.radio !== "open", m = snowmanHere();
+    if (r && m) return (mem.asks / 3) % 2 ? radio(s) : snowman(s);
+    if (r) return radio(s);
+    if (m) return snowman(s);
+  }
   return ask(s, site.ask || ASK, offer()).then(function (c) { return answer(s, c); });
 }
 function answer(s, c) {
@@ -407,6 +442,7 @@ var KRAVINY = [
       });
     },
   },
+  { id: "snehulak", ok: snowmanHere, run: snowman },
   {
     id: "logo", ok: function () { return page.path !== "/media"; },
     run: function (s) {
@@ -472,7 +508,12 @@ function idleQuestion() {
 setInterval(function () {
   if (!page) return;
   if (script || hidden || Date.now() - lastActivity < IDLE_MS || Date.now() - lastIdleAsk < IDLE_GAP) return;
-  if (body.you === "stand") { lastIdleAsk = Date.now(); idleQuestion(); }
+  if (body.you === "stand") {
+    lastIdleAsk = Date.now();
+    // o Vánocích se občas začnou koulovat (nejvýš jednou za dvě minuty)
+    if (XMAS && !page.reduce && Date.now() - lastFight > 120000 && Math.random() < 0.4) run(snowfight);
+    else idleQuestion();
+  }
   else if (body.you === "none" && !mem.step && !mem.hint) {
     // ještě se neznají: jednou za návštěvu zamává a pozdraví (ať je jasné, že se na něj dá kliknout)
     lastIdleAsk = Date.now();
@@ -634,6 +675,8 @@ onmessage = function (e) {
       mem.pages[page.path] = (mem.pages[page.path] || 0) + 1;
       site = SITE[page.path] || OTHER;
       save();
+      // sněhulák, kterého tu spolu postavili, na stránce stojí dál
+      if (XMAS && mem.snowmen && mem.snowmen[page.path]) post({ cmd: "snowmen", list: [mem.snowmen[page.path]] });
       // které místa z mapy na stránce opravdu jsou
       var sels = Object.keys(site.places).map(function (k) { return site.places[k].sel; });
       var id = send("probe", { sels: sels });
@@ -668,6 +711,8 @@ onmessage = function (e) {
       react(m.kind, m);
       break;
     case "krav": // ladění: __avatar.brain.postMessage({ ev: "krav", id: "snih" })
+      if (m.id === "koule") run(snowfight);
+      if (m.ref) run(function (s) { return goPlace(s, m.ref, m.hold); }); // ladění: { ev: "krav", ref: "#otazky" }
       KRAVINY.forEach(function (k) { if (k.id === m.id) run(function (s) { stay(s); return k.run(s); }); });
       break;
     case "you-poke":

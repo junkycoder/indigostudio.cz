@@ -198,8 +198,14 @@ Jedna stránka, žádný build step, žádné frameworky.
   za sebou, na jinou stránku krajem okna); klik na návštěvníka ukáže, co se naučil. Paměť jen v `sessionStorage["klement"]`
   (karta), nic na server. Repliky šišlají záměrně a schválil je zadavatel (r → l, ch → c, š zůstává: „Ceš“), neopravovat;
   vykřičníky a hravý tón jsou u Klementa výjimka z pravidel textů. Nové místo na webu = záznam v `SITE` (sel, label,
-  say, name, fact). Postavičky se nestaví nad ovládací prvky. Kupu sněhu najde přes `window.__snih.piles()` ze snih.js;
-  sněhule do 6. 1. 2027. Ladění: `window.__avatar` (tick, poke).
+  say, name, fact). Postavičky se nestaví nad ovládací prvky: když na hranu cíle nejde doskočit (na telefonu nad ní
+  bývají odkazy z karty výš), zkusí krabici uvnitř cíle, pak obal, nakonec doběhne pod cíl; nabízí jen místa, která
+  jsou na stránce vidět. Do 6. 1. 2027 sníh (API `window.__snih` ze snih.js: `piles`, `kick`, `take`, `burst`): oba
+  mají sněhule, chůzí a doskokem rozkopávají závěje, v prostoji se občas koulují a Klement nabízí (střídavě s rádiem)
+  postavit sněhuláka. Místo pro něj hledá `snowSpot` (široká hrana, nad ní žádný text ani ovládací prvek), hotový
+  sněhulák se pamatuje po stránkách v `sessionStorage["klement"].snowmen` (kotva = cesta v DOM). Choreografie
+  (`build`, `snowfight`) jsou pohybové příkazy jako chůze; přeruší je klik nebo chycení a po sobě uklidí.
+  Ladění: `window.__avatar` (tick, poke, spot) a `__avatar.brain.postMessage({ ev: "krav", id | ref })`.
 - `public/og.png` (zdroj `scripts/og.svg`), `favicon.svg`, `apple-touch-icon.png`
 - Logo (od Veroniky, předloha `scripts/logo-zdroj.png`): `public/logo.svg` (celé se sloganem),
   `logo-horizontal.svg` (lišta), `logo-mark.svg` (srdce s korunou), ke každému `-dark.svg`

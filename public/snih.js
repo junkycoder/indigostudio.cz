@@ -27,7 +27,8 @@
   if (new Date() >= END || window.__snih) return;
   var mq = window.matchMedia;
   if (!mq || mq("(prefers-reduced-motion: reduce)").matches || !window.requestAnimationFrame) return;
-  // jen pro čtení: kde leží sníh (maskot Klement v avatar.js vodí návštěvníka ke kupě sněhu)
+  // pro maskota Klementa (avatar.js): kde leží sníh (vodí ke kupě), rozkopnutí závěje pod nohama,
+  // nabrání sněhu (koule, sněhulák) a hrst vloček (rozprsklá koule). Souřadnice okna.
   window.__snih = {
     piles: function () {
       return ledges.filter(snowy).map(function (L) {
@@ -35,7 +36,47 @@
         return { el: L.el, vol: v };
       });
     },
+    // noha v bodě (x, y) na hraně: kus závěje odletí ve směru chůze dir a napadá kousek dál
+    kick: function (x, y, dir, power) {
+      return dig(x - 8, x + 8, y, 0.55 * power, function (base, L, vol, n) {
+        for (var i = 0; i < n; i++) {
+          var p = flake(x + (Math.random() - 0.5) * 10, base - sy - 1 - Math.random() * 3,
+            dir * (50 + Math.random() * 150 * power) + (Math.random() - 0.5) * 40, -60 - Math.random() * 170 * power, false);
+          if (!p) break;
+          p.crystal = false;
+          p.r = 0.9 + Math.random() * 1.3;
+          p.vol = vol / n;
+          p.skip = L;
+          p.until = time + 0.35;
+          p.age = 1;
+        }
+      });
+    },
+    // nabere sníh z hrany v rozsahu x0–x1 (koule, sněhulák): vrátí objem v px², sníh z hrany zmizí
+    take: function (x0, x1, y, share) {
+      return dig(x0, x1, y, share || 0.7, null);
+    },
+    burst: function (x, y, n) { burst(x, y, n); },
   };
+  // odebere sníh ze sloupců hran pod úsečkou x0–x1 ve výšce y (hrana do 5 px); fling(base, L, objem, počet vloček)
+  function dig(x0, x1, y, share, fling) {
+    var got = 0;
+    for (var j = 0; j < visible.length; j++) {
+      var L = visible[j], a = Math.max(0, Math.floor((x0 + sx - L.x) / COL)), b = Math.min(L.n - 1, Math.floor((x1 + sx - L.x) / COL));
+      if (a > b) continue;
+      var mid = (a + b) >> 1, base = L.y + L.off[mid];
+      if (Math.abs(y + sy - base) > 5) continue;
+      var g = 0;
+      for (var i = a; i <= b; i++) {
+        if (L.h[i] > 0.15) { var t = L.h[i] * share; L.h[i] -= t; g += t; }
+      }
+      if (g * COL < 0.4) continue;
+      L.awake = 60;
+      if (fling) fling(base, L, g * COL, Math.min(9, Math.ceil(g * COL / 1.5)));
+      got += g * COL;
+    }
+    return got;
+  }
 
   // ---- Ladění ----
   var COL = 2;              // šířka sloupce závěje (px)

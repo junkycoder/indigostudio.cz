@@ -268,6 +268,35 @@
     "@keyframes av-in { from { opacity: 0; transform: scale(.2); } 60% { opacity: 1; } to { opacity: 1; transform: none; } }",
     ".av-root.scan * { pointer-events: none !important; }",
     "@media print { .av-root { display: none !important; } }",
+    // koulování a stavění: nabrat (scoop), hodit (throw), plácat (pat), nést nad hlavou (carry), zásah (hit)
+    ".av.scoop .av-squash, .av-you.scoop .yo-squash { transform: scale(1.08, .86); }",
+    ".av.scoop .av-arm-l, .av-you.scoop .yo-arm-l { animation: none; transform: rotate(-38deg); }",
+    ".av.scoop .av-arm-r, .av-you.scoop .yo-arm-r { animation: none; transform: rotate(38deg); }",
+    ".av.throw .av-arm-r, .av-you.throw .yo-arm-r { animation: av-throw .42s ease-in-out; }",
+    "@keyframes av-throw { 40% { transform: rotate(-165deg); } 75% { transform: rotate(-55deg); } }",
+    ".av.pat .av-arm-r, .av-you.pat .yo-arm-r { animation: av-pat .26s ease-in-out infinite alternate; }",
+    ".av.pat .av-arm-l, .av-you.pat .yo-arm-l { animation: av-pat-l .26s ease-in-out infinite alternate-reverse; }",
+    "@keyframes av-pat { from { transform: rotate(-15deg); } to { transform: rotate(-95deg); } }",
+    "@keyframes av-pat-l { from { transform: rotate(15deg); } to { transform: rotate(95deg); } }",
+    ".av.carry .av-arm-l, .av-you.carry .yo-arm-l { animation: none !important; transform: rotate(150deg) !important; }",
+    ".av.carry .av-arm-r, .av-you.carry .yo-arm-r { animation: none !important; transform: rotate(-150deg) !important; }",
+    ".av-you.hit .yo-squash { animation: av-land .3s ease-out; } .av-you.hit .yo-mouth { opacity: 0; } .av-you.hit .yo-mouth-o { opacity: 1; }",
+    ".av-ball { position: fixed; left: 0; top: 0; z-index: 22; border-radius: 50%; pointer-events: none;" +
+      " background: radial-gradient(circle at 35% 30%, #fff 0 38%, #e6e9f7 72%, #c7cbe4); box-shadow: 0 1px 2px rgba(20, 0, 60, .25); }",
+    ".av-ball::after { content: ''; position: absolute; left: 58%; top: 52%; width: 20%; height: 20%; border-radius: 50%; background: rgba(150, 155, 190, .45); }",
+    // sněhulák: stojí na hraně krabice pod postavičkami, části naskakují při stavění
+    ".av-snowman { position: fixed; left: 0; top: 0; z-index: 19; pointer-events: none; }",
+    ".av-snowman svg { display: block; width: 100%; height: 100%; overflow: visible; }",
+    ".av-snowman g { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }",
+    ".av-snowman g.on { opacity: 1; animation: sm-pop .38s cubic-bezier(.3, 1.6, .5, 1); }",
+    ".av-snowman.done g { opacity: 1; animation: none; }",
+    "@keyframes sm-pop { from { transform: scale(.2); } }",
+    ".sm-ball circle { fill: #fbfcff; stroke: #c3c7e0; stroke-width: 1; }",
+    ".sm-arms path { fill: none; stroke: #7a4a22; stroke-width: 1.8; stroke-linecap: round; }",
+    ".sm-btn circle, .sm-eyes circle { fill: #1b1626; }",
+    ".sm-scarf path { fill: var(--av-body); }",
+    ".sm-nose path { fill: #ff8a1f; stroke: #d9600a; stroke-width: .5; stroke-linejoin: round; }",
+    ".sm-crown path { fill: var(--av-crown); stroke: var(--av-crown-line); stroke-width: .8; stroke-linejoin: round; }",
     "@media (prefers-reduced-motion: reduce) { .av *, .av-tip, .av-you * { animation: none !important; transition: none !important; } }",
     "@media print { .av, .av-tip, .av-you { display: none !important; } }",
   ].join("\n");
@@ -355,6 +384,11 @@
     var p = m[1].split(/[\s,/]+/).filter(Boolean);
     return p.length > 3 ? parseFloat(p[3]) : 1;
   }
+  // krabice s viditelnou horní hranou: rámeček, vlastní pozadí nebo stín
+  function hasEdge(cs) {
+    return (parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== "none" && alpha(cs.borderTopColor) > 0.05) ||
+      alpha(cs.backgroundColor) > 0.05 || cs.boxShadow !== "none";
+  }
   function findPlatforms() {
     var out = [], vh = innerHeight, w = vw();
     var all = document.body.getElementsByTagName("*");
@@ -366,9 +400,7 @@
       if (r.width < 110 || r.height < 26 || r.top < H + 24 || r.top > vh - 70 || r.left < -2 || r.right > w + 2) continue;
       var cs = getComputedStyle(el);
       if (cs.position === "fixed" || cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.5) continue;
-      var edge = (parseFloat(cs.borderTopWidth) >= 1 && cs.borderTopStyle !== "none" && alpha(cs.borderTopColor) > 0.05) ||
-        alpha(cs.backgroundColor) > 0.05 || cs.boxShadow !== "none";
-      if (!edge) continue;
+      if (!hasEdge(cs)) continue;
       var hit = document.elementFromPoint(r.left + r.width / 2, r.top + 3);
       if (!hit || !el.contains(hit)) continue;
       out.push(el);
@@ -413,6 +445,7 @@
     setMode("air");
   }
   function land(el, y) {
+    if (el) puffSnow(cx(), y);
     st.ground = el;
     st.y = y - H * FOOT;
     st.vx = st.vy = 0;
@@ -525,6 +558,8 @@
     } else if (m.cmd === "guide") startGuide(m);
     else if (m.cmd === "exit") startExit(m);
     else if (m.cmd === "enter") startEnter(m);
+    else if (m.cmd === "build") choreo(build);
+    else if (m.cmd === "snowfight") choreo(snowfight);
   }
   // bez pohybu (prefers-reduced-motion): jen výsledek, na místo se odscrolluje
   function still(m) {
@@ -534,6 +569,13 @@
       return finish({ ok: !!el });
     }
     if (m.cmd === "enter" && you.state === "none") placeYouStill();
+    if (m.cmd === "snowfight") return finish({ ok: false });
+    if (m.cmd === "build") {
+      // bez pohybu: sněhulák stojí hned celý
+      if (!plan) return finish({ ok: false });
+      makeMan(plan.el, plan.fx, plan.k, true);
+      return finish({ ok: true, save: { key: domPath(plan.el), fx: plan.fx } });
+    }
     finish({ ok: true, side: 1 });
   }
   function finish(res) {
@@ -546,6 +588,7 @@
     var t = motor.type;
     motor = null;
     if (t === "guide" || t === "exit" || t === "enter") { st.extra = null; st.free = false; setRun(false); releaseYou(); }
+    if (t === "build" || t === "snowfight") endShow();
     if (st.mode === "walk") setMode("idle");
   }
   function ready() {
@@ -559,6 +602,7 @@
     if (!motor) { if (resting) ready(); return; }
     var t = motor.type;
     if (t === "guide") return guideStep();
+    if (t === "build" || t === "snowfight") return; // choreografie (níž) si pohyb řídí sama
     if (!resting) return;
     if (t === "idle" || t === "jump") return finish({ ok: true });
     // walk, exit, enter: dojít (i když cestou spadl z krabice)
@@ -575,6 +619,7 @@
   // ---- doprovod: doběhnout s návštěvníkem na místo ----
   function query(sel) {
     if (sel === "@snih") return snowEl;
+    if (sel === "@stavba") return plan && plan.el;
     try { return document.querySelector(sel); } catch (e) { return null; }
   }
   // prvek k doběhnutí; prázdný (nulová výška) nahradí rodič
@@ -605,6 +650,7 @@
   function maxScroll() { return (document.scrollingElement || document.documentElement).scrollHeight - innerHeight; }
   function trailGap() { return W * 0.6 + YW * 0.65; }
   // ovládací prvky stránky: postavičky se nad ně nestaví (zakryly by je a braly by jim kliky)
+  // nad tyhle se postavičky nestaví (zakryly by je); když u cíle není volno, doprovod doběhne pod něj
   var CONTROLS = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, label, [contenteditable="true"], [role="button"]';
   function controlRects() {
     var out = [];
@@ -631,6 +677,7 @@
   // kam na cíl doskočit: kousek od kraje, ze kterého přibíhá, s místem pro návštěvníka za zády
   // a tak, aby nic nezakryli; null = na téhle hraně takové místo není
   function landingX(r) {
+    if (motor && motor.fx !== undefined) return r.left + motor.fx * r.width; // místo vybrané předem (stavba)
     var d = (r.left + r.right) / 2 >= cx() ? 1 : -1;
     var room = you.state === "hold" ? W * 0.76 + YW * 0.5 : you.state === "trail" ? trailGap() + YW * 0.5 : 0;
     return freeX(r, cx() + d * 40, room, 0, d);
@@ -644,6 +691,7 @@
     if (!el) return finish({ ok: false });
     var r = el.getBoundingClientRect();
     motor.el = el;
+    if (m.sel === "@stavba" && plan) motor.fx = plan.stand;
     motor.phase = "scroll";
     motor.t0 = now;
     motor.tries = 0;
@@ -708,17 +756,38 @@
     }
     if (motor.phase === "approach") {
       if (st.mode === "idle" && now < st.until) return;
-      if (st.ground === motor.el) { setMode("idle"); motor.phase = "arrive"; motor.t0 = now; return; }
-      if (r.top > floorY() - 10 || r.top < H * 0.6 + 4) {
+      if (st.ground === motor.el) {
+        if (motor.fx !== undefined) {
+          var sx2 = r.left + motor.fx * r.width;
+          if (Math.abs(sx2 - cx()) > 4) { if (st.mode !== "walk") walkTo(sx2); return; }
+        }
+        setMode("idle"); motor.phase = "arrive"; motor.t0 = now; return;
+      }
+      if (motor.under || r.top > floorY() - 10 || r.top < H * 0.6 + 4) {
         // na hranu nejde doskočit (je u kraje okna): doběhne pod ni
         var fx = clamp((r.left + r.right) / 2, W / 2 + EDGE, vw() - W / 2 - EDGE);
         if (Math.abs(fx - cx()) > 4) { if (st.mode !== "walk") walkTo(fx); return; }
         setMode("idle"); motor.phase = "arrive"; motor.t0 = now; return;
       }
-      if (++motor.tries > 4) return guideEnd(false);
+      if (++motor.tries > 4) { motor.under = true; return; } // doskok nevychází: doběhne pod cíl
       var lx = landingX(r);
       if (lx === null) {
-        // na hraně by něco zakryli (třeba pole nad polem ve formuláři): o patro výš, na hranu obalu
+        // na hraně by něco zakryli (na telefonu odkazy z patičky karty nad cílem): nejdřív krabice uvnitř cíle
+        var inner = innerLedge(motor.el);
+        if (inner) {
+          motor.el = inner;
+          motor.tries--;
+          var ir = inner.getBoundingClientRect();
+          if (ir.top < H * 0.6 + 4 || ir.top > floorY() - 10) {
+            motor.want = clamp(scrollY + ir.top - innerHeight * 0.42, 0, Math.max(0, maxScroll()));
+            scrollToY(motor.want);
+            motor.phase = "scroll";
+            motor.t0 = now;
+            motor.still = 0;
+          }
+          return;
+        }
+        // pak o patro výš, na hranu obalu (třeba pole nad polem ve formuláři)
         for (var up = motor.el.parentElement, n = 0; up && up !== document.body && n < 5; up = up.parentElement, n++) {
           var ur = rectOf(up);
           if (ur && ur.top < r.top - 4 && ur.width >= W * 2) {
@@ -735,13 +804,28 @@
             return;
           }
         }
-        return guideEnd(false);
+        motor.under = true; // nikde volno: doběhne pod cíl
+        return;
       }
       st.extra = motor.el;
       jumpTo(motor.el, r, lx);
       return;
     }
     if (motor.phase === "arrive" && now - motor.t0 > (you.state === "trail" ? 480 : 260)) guideEnd(true);
+  }
+  // nejvyšší krabice uvnitř cíle, na kterou jde doskočit, aniž by něco zakryli
+  function innerLedge(box) {
+    var all = box.getElementsByTagName("*"), best = null;
+    for (var i = 0; i < all.length && i < 400; i++) {
+      var el = all[i];
+      if (el instanceof SVGElement) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width < W * 2 || r.height < 20) continue;
+      var cs = getComputedStyle(el);
+      if (cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.5 || !hasEdge(cs) || landingX(r) === null) continue;
+      if (!best || r.top < best.top) best = { el: el, top: r.top };
+    }
+    return best && best.el;
   }
   function guideEnd(ok) {
     st.extra = null;
@@ -847,6 +931,7 @@
     return g ? g.top : floorY();
   }
   function landYou(el, gy) {
+    if (el) puffSnow(you.x + YW / 2, gy);
     you.ground = el;
     you.y = gy - YH * FOOT;
     you.vy = you.vx = 0;
@@ -886,6 +971,14 @@
         if (nf >= floorY()) landYou(null, floorY());
       }
     } else if (you.state === "stand") {
+      if (you.hop) {
+        // přeskok na jiné místo stejné hrany (při stavění sněhuláka)
+        var hk = Math.min(1, (now - you.hop.t0) / 450), hy = groundYou();
+        you.x = you.hop.x0 + (you.hop.x1 - you.hop.x0) * hk;
+        you.y = hy - YH * FOOT - Math.sin(hk * Math.PI) * 30;
+        if (hk >= 1) { you.hop = null; youEl.classList.add("land"); setTimeout(function () { youEl.classList.remove("land"); }, 320); }
+        return;
+      }
       var had = you.ground, gy2 = groundYou();
       if (had && !you.ground && gy2 > you.y + YH * FOOT + 2) {
         // krabice pod ním odjela: spadne na zem
@@ -962,6 +1055,8 @@
 
     if (!tip.hidden) placeTip();
     if (you.state !== "none" && you.state !== "coming") renderYou();
+    renderBalls();
+    renderMen();
   }
   function snap(v) { var d = devicePixelRatio || 1; return Math.round(v * d) / d; }
 
@@ -999,6 +1094,9 @@
   function step(dt) {
     stepScroll();
     update(dt);
+    runJobs();
+    stepBalls(dt);
+    snowKick();
     if (you.state === "trail") {
       you.hist.push({ t: now, x: st.x, y: st.y, dir: st.dir, mode: st.mode });
       while (you.hist.length > 2 && now - you.hist[0].t > 700) you.hist.shift();
@@ -1350,6 +1448,373 @@
     return { ok: !!best };
   }
 
+  // ---- sníh pod nohama: chůze ho rozkopává, doskok rozhodí (snih.js, jen o Vánocích) ----
+  var kickT = 0, ykickT = 0;
+  function snowApi() { return window.__snih && window.__snih.kick ? window.__snih : null; }
+  function snowKick() {
+    var S = snowApi();
+    if (!S) return;
+    var gap = st.speed === RUN ? 70 : 110, power = st.speed === RUN ? 1 : 0.6;
+    if (st.mode === "walk" && st.ground && now - kickT > gap) {
+      kickT = now;
+      S.kick(cx() + st.dir * W * 0.12, feet(), st.dir, power);
+    }
+    if ((you.state === "hold" || you.state === "trail") && youEl.classList.contains("walk") && now - ykickT > gap) {
+      ykickT = now;
+      var d = you.state === "trail" ? histAt(now - LAG).dir : st.dir;
+      S.kick(you.x + YW / 2 + d * YW * 0.12, you.y + YH * FOOT, d, power);
+    }
+  }
+  function puffSnow(x, y) {
+    var S = snowApi();
+    if (S) { S.kick(x - 7, y, -1, 0.9); S.kick(x + 7, y, 1, 0.9); }
+  }
+
+  // ---- choreografie (koulování, stavba): čekání na čas snímků a podmínky ----
+  // každý krok si ověří alive(m): když pohyb přebil jiný příkaz (klik, chycení), choreografie skončí
+  var jobs = [], STOP = {};
+  function until(cond) { return new Promise(function (res) { jobs.push({ cond: cond, res: res }); }); }
+  function wait(ms) { var t = now + ms; return until(function () { return now >= t; }); }
+  function runJobs() {
+    for (var i = jobs.length - 1; i >= 0; i--) {
+      if (jobs[i].cond()) { var j = jobs[i]; jobs.splice(i, 1); j.res(); }
+    }
+  }
+  function alive(m) { if (motor !== m) throw STOP; }
+  function choreo(fn) {
+    var m = motor;
+    fn(m).then(function (res) { if (motor === m) finish(res || { ok: true }); }, function (e) {
+      if (e === STOP) return;
+      console.error("Klement:", e);
+      if (motor === m) { endShow(); finish({ ok: false }); }
+    });
+  }
+  // úklid po přerušení: koule pryč, rozestavěný sněhulák pryč
+  function endShow() {
+    balls.slice().forEach(dropBall);
+    btn.classList.remove("carry", "pat");
+    youEl.classList.remove("carry", "pat");
+    you.hop = null;
+    if (building) { building.el.remove(); men.splice(men.indexOf(building), 1); building = null; }
+  }
+  function youPulse(cls, ms) {
+    youEl.classList.remove(cls);
+    void youEl.offsetWidth;
+    youEl.classList.add(cls);
+    clearTimeout(youPulse[cls]);
+    youPulse[cls] = setTimeout(function () { youEl.classList.remove(cls); }, ms);
+  }
+  function hopYouTo(x) {
+    you.hop = { x0: you.x, x1: x, t0: now };
+    if (audio()) boing(ac.currentTime + 0.01, 1.2);
+    return until(function () { return !you.hop; });
+  }
+  // zvuky sněhu: křupnutí (nabrat), švih (hod), plesk (zásah), plácnutí (stavba)
+  function crunch() { if (audio()) noise(ac.currentTime + 0.01, 0.13, "lowpass", 1400, 0.3); }
+  function swoosh() { if (audio()) noise(ac.currentTime + 0.01, 0.22, "bandpass", 2600, 0.12); }
+  function splatSnd() { if (audio()) noise(ac.currentTime + 0.01, 0.1, "lowpass", 800, 0.45); }
+  function patSnd() { if (audio()) noise(ac.currentTime + 0.01, 0.05, "lowpass", 1100, 0.22); }
+
+  // ---- koule ----
+  var balls = [];
+  function makeBall(r) {
+    var el = document.createElement("div");
+    el.className = "av-ball";
+    root.appendChild(el);
+    var b = { el: el, x: -99, y: -99, r: r, fly: null, pos: null, rot: 0 };
+    sizeBall(b, r);
+    balls.push(b);
+    return b;
+  }
+  function sizeBall(b, r) { b.r = r; b.el.style.width = b.el.style.height = (2 * r).toFixed(1) + "px"; }
+  function dropBall(b) { var i = balls.indexOf(b); if (i >= 0) balls.splice(i, 1); b.el.remove(); }
+  // let po oblouku do (tx, ty) za T s
+  function throwBall(b, tx, ty, T) {
+    var g = 1500, f = { x0: b.x, y0: b.y, vx: (tx - b.x) / T, vy: (ty - b.y - 0.5 * g * T * T) / T, g: g, t: 0, T: T };
+    b.fly = f;
+    b.pos = null;
+    return until(function () { return f.t >= f.T; });
+  }
+  function stepBalls(dt) {
+    balls.forEach(function (b) {
+      if (b.fly) {
+        var f = b.fly;
+        f.t = Math.min(f.T, f.t + dt);
+        b.x = f.x0 + f.vx * f.t;
+        b.y = f.y0 + f.vy * f.t + 0.5 * f.g * f.t * f.t;
+        b.rot += f.vx * dt * 3;
+        if (f.t >= f.T) b.fly = null;
+      } else if (b.pos) { var p = b.pos(); b.x = p[0]; b.y = p[1]; }
+    });
+  }
+  function renderBalls() {
+    balls.forEach(function (b) {
+      b.el.style.transform = "translate(" + snap(b.x - b.r) + "px," + snap(b.y - b.r) + "px) rotate(" + Math.round(b.rot) + "deg)";
+    });
+  }
+  function splat(x, y, n) { var S = snowApi(); if (S) S.burst(x, y, n); splatSnd(); }
+  // ruka vpředu (ke druhému) a temeno hlavy
+  function handK() { return { x: cx() + st.dir * W * 0.46, y: st.y + H * 0.5 }; }
+  function headK() { return { x: cx(), y: st.y + H * 0.07 }; }
+  function handY() { var d = cx() >= you.x + YW / 2 ? 1 : -1; return { x: you.x + YW / 2 + d * YW * 0.42, y: you.y + YH * 0.6 }; }
+  function headY() { return { x: you.x + YW / 2, y: you.y + YH * 0.3 }; }
+  function scoopAt(x, y) { var S = snowApi(); if (S) S.take(x - 12, x + 12, y, 0.35); crunch(); }
+
+  // ---- koulování: střídavě po sobě hodí pár koulí, občas vedle ----
+  function snowfight(m) {
+    if (you.state !== "stand") return Promise.resolve({ ok: false });
+    var yc = you.x + YW / 2, d = cx() - yc, start = Promise.resolve();
+    if (Math.abs(d) < 110 || Math.abs(d) > 280) {
+      // odstoupí na 160 px (na své hraně, jinak na druhou stranu)
+      var g = rectOf(st.ground), lo = g ? g.left + W / 2 + 4 : EDGE + W / 2, hi = g ? g.right - W / 2 - 4 : vw() - EDGE - W / 2;
+      var s = d >= 0 ? 1 : -1, tx = yc + s * 160;
+      if (tx < lo || tx > hi) { s = -s; tx = yc + s * 160; }
+      if (tx < lo || tx > hi) return Promise.resolve({ ok: false });
+      walkTo(tx);
+      start = until(function () { return st.mode !== "walk"; }).then(function () { return wait(250); });
+    }
+    var rounds = m.rounds || 4, i = 0;
+    function round() {
+      alive(m);
+      if (i >= rounds) return { ok: true };
+      var fromK = i % 2 === 0;
+      i++;
+      return throwOne(m, fromK).then(function () { return wait(rand(350, 750)); }).then(round);
+    }
+    return start.then(function () {
+      alive(m);
+      if (Math.abs(cx() - (you.x + YW / 2)) < 90) return { ok: false };
+      return round();
+    });
+  }
+  function throwOne(m, fromK) {
+    st.dir = you.x + YW / 2 > cx() ? 1 : -1;
+    if (fromK) { pulse("scoop", 380); scoopAt(cx(), feet()); }
+    else { youPulse("scoop", 380); scoopAt(you.x + YW / 2, you.y + YH * FOOT); }
+    var b;
+    return wait(400).then(function () {
+      alive(m);
+      if (fromK) pulse("throw", 420); else youPulse("throw", 420);
+      return wait(250);
+    }).then(function () {
+      alive(m);
+      var h = fromK ? handK() : handY(), miss = Math.random() < 0.22;
+      var t = fromK ? { x: you.x + YW / 2, y: you.y + YH * 0.45 } : { x: cx(), y: st.y + H * 0.45 };
+      if (miss) { t.x += (t.x > h.x ? 1 : -1) * rand(35, 70); t.y = fromK ? you.y + YH * FOOT : feet(); }
+      b = makeBall(4.5 * W / 56);
+      b.x = h.x; b.y = h.y;
+      swoosh();
+      return throwBall(b, t.x, t.y, clamp(Math.abs(t.x - h.x) / 330, 0.38, 0.7)).then(function () {
+        dropBall(b);
+        splat(t.x, t.y, miss ? 14 : 24);
+        if (miss) return fromK ? pulse("oops", 900) : hopYou();
+        if (fromK) { youPulse("hit", 500); hopYou(); }
+        else { pulse("r-squish", 720); pulse("happy", 1000); if (audio()) giggle(ac.currentTime + 0.08); }
+      });
+    });
+  }
+
+  // ---- sněhulák ----
+  var SM_SVG = '<svg viewBox="0 0 60 70" aria-hidden="true">' +
+    '<g class="sm-ball sm-b1"><circle cx="30" cy="55" r="15"/></g>' +
+    '<g class="sm-arms"><path d="M20.5 32 9 24M12.5 26.4 9 27.6M39.5 32 51 24M47.5 26.4 51 27.6"/></g>' +
+    '<g class="sm-ball sm-b2"><circle cx="30" cy="33" r="11"/></g>' +
+    '<g class="sm-btn"><circle cx="30" cy="30" r="1.3"/><circle cx="30" cy="36" r="1.3"/></g>' +
+    '<g class="sm-ball sm-b3"><circle cx="30" cy="16" r="8.5"/></g>' +
+    '<g class="sm-scarf"><path d="M21.5 23.4c5.5 2.2 11.5 2.2 17 0l.6 3.2c-6 2.3-12.2 2.3-18.2 0Z"/><path d="M33.4 26.1l2.7 7.6-3.6.6-1.5-7.6Z"/></g>' +
+    '<g class="sm-eyes"><circle cx="27" cy="14.5" r="1.3"/><circle cx="33" cy="14.5" r="1.3"/></g>' +
+    '<g class="sm-nose"><path d="M30 16.6 37.5 18.2 30 19.6Z"/></g>' +
+    '<g class="sm-crown"><path d="M25.5 8.6 24.5 3l3.2 2.6L30 1.5l2.3 4.1L35.5 3l-1 5.6Z"/></g>' +
+    "</svg>";
+  var men = [], building = null, plan = null;
+  function makeMan(anchor, fx, k, done) {
+    var e = document.createElement("div");
+    e.className = "av-snowman" + (done ? " done" : "");
+    e.innerHTML = SM_SVG;
+    e.style.width = 60 * k + "px";
+    e.style.height = 70 * k + "px";
+    root.insertBefore(e, root.firstChild);
+    var sm = { el: e, anchor: anchor, fx: fx, k: k, on: function (cls) { e.querySelector("." + cls).classList.add("on"); } };
+    men.push(sm);
+    return sm;
+  }
+  function renderMen() {
+    men.forEach(function (sm) {
+      var r = rectOf(sm.anchor);
+      sm.el.style.visibility = r ? "" : "hidden";
+      if (r) sm.el.style.transform = "translate(" + snap(r.left + sm.fx * r.width - 30 * sm.k) + "px," + snap(r.top - 70 * sm.k + 1) + "px)";
+    });
+  }
+  // kotva sněhuláka pro paměť: cesta v DOM (pořadí potomků od body)
+  function domPath(el) {
+    var p = [];
+    for (; el && el !== document.body; el = el.parentElement) p.unshift(Array.prototype.indexOf.call(el.parentElement.children, el));
+    return p.join("/");
+  }
+  function fromPath(key) {
+    var el = document.body;
+    String(key).split("/").forEach(function (i) { el = el && el.children[+i]; });
+    return el && el !== document.body ? el : null;
+  }
+  function hits(ctl, a, b, top, h) {
+    return ctl.some(function (c) { return c.right > a && c.left < b && c.bottom > top - h * 0.92 && c.top < top - 1; });
+  }
+  // je v bodě opravdový obsah (text, obrázek), ne jen pozadí nebo výplň krabice?
+  var DECOR = ".snih, .xmas-deco, .doodles, .doodles-glow, .doodles-desc, canvas"; // výzdoba: zakrýt nevadí
+  function isContent(el) {
+    if (el instanceof SVGElement || /^(IMG|VIDEO|PICTURE|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName)) return true;
+    for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) return true;
+    return false;
+  }
+  // místo pro sněhuláka na celé stránce (doprovod tam pak dovede): široká hrana krabice, nad ní
+  // co nejmíň obsahu (text, obrázky; výplň jiné krabice nevadí), žádný ovládací prvek a vedle
+  // místo pro oba; z vhodných nejbližší
+  function snowSpot() {
+    plan = null;
+    var k = W / 56, sw = 34 * k, sh = 70 * k, room = W + YW * 0.9 + 8, best = null;
+    var all = document.body.getElementsByTagName("*"), content = [], ctl = [], cands = [];
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (root.contains(el) || (el instanceof SVGElement && el.ownerSVGElement) || el.closest(DECOR)) continue;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (el.matches(CONTROLS)) ctl.push(r);
+      else if (isContent(el)) content.push({ el: el, r: r });
+      if (r.width < sw + room + 20 || r.height < 26 || r.top + scrollY < 160 || el.closest("header, .site-header, nav")) continue;
+      var cs = getComputedStyle(el);
+      if (cs.position === "fixed" || cs.position === "sticky" || cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.5) continue;
+      if (hasEdge(cs)) cands.push({ el: el, r: r });
+    }
+    cands.forEach(function (c) {
+      var r = c.r;
+      for (var x = r.left + sw / 2 + 6; x <= r.right - sw / 2 - 6; x += 18) {
+        var sides = [-1, 1].filter(function (s) {
+          var a = s < 0 ? x - sw / 2 - room : x + sw / 2, b = s < 0 ? x - sw / 2 : x + sw / 2 + room;
+          return a >= r.left + 4 && b <= r.right - 4 && !hits(ctl, a, b, r.top, H);
+        });
+        if (!sides.length || hits(ctl, x - 30 * k, x + 30 * k, r.top, sh)) continue;
+        var n = 0;
+        for (var a = 0; a < 4; a++) for (var b = 0; b < 5; b++) {
+          var px = x - 30 * k + 60 * k * (a + 0.5) / 4, py = r.top - sh + sh * (b + 0.5) / 5;
+          if (content.some(function (t) { return px > t.r.left && px < t.r.right && py > t.r.top && py < t.r.bottom && !t.el.contains(c.el); })) n++;
+        }
+        var score = n * 10 + Math.abs(r.top - feet()) / 60 + Math.abs(x - cx()) / 40;
+        if (!best || score < best.score) best = { el: c.el, r: r, x: x, side: sides[0], score: score, n: n };
+      }
+    });
+    if (!best || best.n > 3) return { ok: false };
+    plan = { el: best.el, k: k, fx: (best.x - best.r.left) / best.r.width,
+      stand: (best.x + best.side * (sw / 2 + W / 2 + 4) - best.r.left) / best.r.width };
+    return { ok: true };
+  }
+  // stavba: spodní kouli Klement s návštěvníkem uplácají ze sněhu kolem, prostřední návštěvník
+  // nabere a hodí nahoru, hlavu Klement vynese výskokem, pak ozdoby (oči, mrkev, knoflíky, ruce,
+  // šála v barvě Indiga a korunka)
+  function build(m) {
+    var P = plan, r = P && rectOf(P.el);
+    if (!r) return Promise.resolve({ ok: false });
+    var k = P.k, x0 = r.left + P.fx * r.width, top = r.top, b;
+    var sm = building = makeMan(P.el, P.fx, k, false);
+    var toMan = x0 > cx() ? 1 : -1;
+    st.dir = toMan;
+    var go = Promise.resolve();
+    if ((you.x + YW / 2 - cx()) * toMan > 0) {
+      // návštěvník stojí, kde má být sněhulák: přeskočí Klementa na druhou stranu
+      go = hopYouTo(clamp(cx() - toMan * (W * 0.5 + YW * 0.45) - YW / 2, r.left - YW * 0.2, r.right - YW * 0.8));
+    }
+    function grow(ball, from, to, steps, ms, where) {
+      var i = 0;
+      return (function next() {
+        alive(m);
+        if (i >= steps) return;
+        i++;
+        sizeBall(ball, (from + (to - from) * i / steps) * k);
+        if (where) where();
+        patSnd();
+        return wait(ms).then(next);
+      })();
+    }
+    return go.then(function () {
+      alive(m);
+      st.dir = toMan;
+      // 1. spodní koule
+      b = makeBall(3 * k);
+      b.pos = function () { return [x0, top - b.r]; };
+      btn.classList.add("pat");
+      youEl.classList.add("pat");
+      return grow(b, 3, 15, 6, 380, function () { var S = snowApi(); if (S) S.take(x0 - 34 * k, x0 + 34 * k, top, 0.3); });
+    }).then(function () {
+      alive(m);
+      btn.classList.remove("pat");
+      youEl.classList.remove("pat");
+      dropBall(b);
+      sm.on("sm-b1");
+      // 2. prostřední: návštěvník
+      youPulse("scoop", 420);
+      scoopAt(you.x + YW / 2, you.y + YH * FOOT);
+      return wait(420);
+    }).then(function () {
+      alive(m);
+      b = makeBall(3 * k);
+      youEl.classList.add("carry");
+      b.pos = function () { var h = headY(); return [h.x, h.y - b.r + 3]; };
+      return grow(b, 3, 11, 4, 300);
+    }).then(function () {
+      alive(m);
+      youEl.classList.remove("carry");
+      youPulse("throw", 420);
+      return wait(220).then(function () { swoosh(); return throwBall(b, x0, top - 33 * k, 0.5); });
+    }).then(function () {
+      alive(m);
+      dropBall(b);
+      sm.on("sm-b2");
+      patSnd();
+      // 3. hlava: Klement ji nabere, vyskočí a položí nahoru
+      pulse("scoop", 420);
+      scoopAt(cx(), feet());
+      return wait(420);
+    }).then(function () {
+      alive(m);
+      b = makeBall(3 * k);
+      btn.classList.add("carry");
+      b.pos = function () { var h = headK(); return [h.x, h.y - b.r + 2]; };
+      return grow(b, 3, 8.5, 3, 300);
+    }).then(function () {
+      alive(m);
+      st.extra = st.ground;
+      if (st.mode === "idle") fall(0, -440);
+      return wait(190);
+    }).then(function () {
+      alive(m);
+      btn.classList.remove("carry");
+      swoosh();
+      return throwBall(b, x0, top - 16 * k, 0.3);
+    }).then(function () {
+      alive(m);
+      dropBall(b);
+      sm.on("sm-b3");
+      patSnd();
+      return until(function () { return st.mode === "idle"; }).then(function () { return wait(250); });
+    }).then(function () {
+      // 4. ozdoby: střídají se
+      var parts = ["sm-eyes", "sm-nose", "sm-btn", "sm-arms", "sm-scarf", "sm-crown"], i = 0;
+      st.dir = x0 > cx() ? 1 : -1;
+      return (function deco() {
+        alive(m);
+        if (i >= parts.length) return;
+        if (i % 2) hopYou(); else pulse("point", 500);
+        sm.on(parts[i]);
+        if (audio()) squeak(ac.currentTime + 0.01, 1100 + i * 90);
+        i++;
+        return wait(380).then(deco);
+      })();
+    }).then(function () {
+      building = null;
+      sm.el.classList.add("done");
+      return { ok: true, save: { key: domPath(P.el), fx: P.fx } };
+    });
+  }
+
   // ---- vlákno (mysl) ----
   var brain = new Worker("/avatar-svet.js");
   function tell(m) { brain.postMessage(m); }
@@ -1358,8 +1823,12 @@
   brain.onmessage = function (e) {
     var m = e.data;
     switch (m.cmd) {
-      case "walk": case "jump": case "idle": case "guide": case "exit": case "enter":
+      case "walk": case "jump": case "idle": case "guide": case "exit": case "enter": case "build": case "snowfight":
         return startMotor(m);
+      case "snowspot": return reply(m.id, snowSpot());
+      case "snowmen":
+        m.list.forEach(function (x) { var a = fromPath(x.key); if (a) makeMan(a, x.fx, W / 56, true); });
+        return;
       case "say": return say(m);
       case "spawn": return spawnYou(m.id, m.quiet);
       case "pose":
@@ -1368,7 +1837,8 @@
       case "yousay": return showMemory(m);
       case "probe":
         var found = {};
-        m.sels.forEach(function (s) { found[s] = !!query(s); });
+        // jen to, co je na stránce opravdu vidět (na telefonu bývá část schovaná)
+        m.sels.forEach(function (s) { found[s] = !!rectOf(query(s)); });
         return reply(m.id, { found: found });
       case "snow": return reply(m.id, snow());
       case "focus":
@@ -1591,7 +2061,7 @@
 
   // ladění v konzoli: __avatar.tick(ms) přetočí simulaci o ms, __avatar.poke() = klik
   window.__avatar = {
-    st: st, you: you, report: report, poke: poke, brain: brain,
+    st: st, you: you, report: report, poke: poke, brain: brain, spot: snowSpot, platforms: findPlatforms,
     motor: function () { return motor; },
     tick: function (ms) { for (var i = 0; i < ms / 16; i++) { now += 16; step(0.016); } render(); },
   };
