@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Klement: jak jsme postavili maskota, který si pamatuje | Indigo Studio</title>
+<!-- unlisted: interní návrh, neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  /* Interní návrh: jeden sloupec karet (po jejich hranách chodí Klement), schéma v monospace. */
+  :root {
+    --bg: #f3f2f7; --card: #ffffff; --fg: #16141f; --muted: #5d5a6e; --line: #dcd9e6;
+    --accent: #2A018A; --accent-fg: #ffffff; --info-bg: #ebe6fb; --info-fg: #2A018A;
+    --ok-bg: #dff5e6; --ok-fg: #0f5a2a; --warn-bg: #fff1d6; --warn-fg: #7a4a00; --code-bg: #f0eef6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121019; --card: #1c1a26; --fg: #f1effa; --muted: #a9a5bd; --line: #2f2c3d;
+      --accent: #B899FF; --accent-fg: #14102a; --info-bg: #2a2342; --info-fg: #cdb9ff;
+      --ok-bg: #163322; --ok-fg: #9be3b4; --warn-bg: #3a2c12; --warn-fg: #f3cf8a; --code-bg: #24212f; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.55;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  header { display: grid; gap: 8px; padding-top: 56px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-weight: 800; font-size: 32px; line-height: 1.1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .sum { color: var(--muted); margin: 0; font-size: 17px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  .card > :first-child { margin-top: 0; }
+  .card > :last-child { margin-bottom: 0; }
+  h2 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 10px; }
+  ul, ol { padding-left: 1.25em; }
+  li { margin: 4px 0; }
+  li::marker { color: var(--muted); }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre { background: var(--code-bg); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 12.5px; line-height: 1.45; margin: 0 0 10px; }
+  pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+  .verdict { background: var(--info-bg); border: 0; }
+  .verdict h2 { color: var(--info-fg); }
+  .steps { counter-reset: s; list-style: none; padding: 0; display: grid; gap: 14px; }
+  .steps > li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 0 10px; margin: 0; }
+  .steps > li::before {
+    content: counter(s); width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent); color: var(--accent-fg); font-weight: 700; font-size: 13px;
+    display: grid; place-items: center; margin-top: 1px;
+  }
+  .steps b { display: block; }
+  .said { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .phase { display: grid; gap: 4px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .phase:first-of-type { border-top: 0; padding-top: 0; }
+  .phase p { margin: 0; }
+  .tag { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--info-bg); color: var(--info-fg); }
+  .tag.ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 0 0 10px; }
+  .grid2 > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .grid2 h3 { margin-top: 0; }
+  .grid2 p { margin: 0; font-size: 15px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+  @media (max-width: 480px) { h1 { font-size: 27px; } .card { padding: 18px 16px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<header>
+  <span class="eyebrow">Interní návrh · 10. 12. 2026</span>
+  <h1>Klement: jak jsme postavili maskota, který si pamatuje</h1>
+  <p class="sum">Postup, architektura a&nbsp;plán, jak z&nbsp;Klementa udělat deterministického asistenta pro web, rozšíření prohlížeče, aplikaci i&nbsp;telefon. Klement po této stránce chodí, klikněte na něj.</p>
+</header>
+
+<section class="card verdict">
+  <h2>Ve zkratce</h2>
+  <ul>
+    <li>Klement (srdce s&nbsp;korunou z&nbsp;loga) a&nbsp;návštěvník (oranžový kulíšek s&nbsp;klíčkem) chodí po českých stránkách indigostudio.cz od 10. 12. 2026.</li>
+    <li>Je <b>deterministický</b>: žádný jazykový model, žádný server. Každá věta je napsaná předem a&nbsp;schválená, náhoda je jen ve výběru z&nbsp;připravených možností a&nbsp;v&nbsp;časování.</li>
+    <li>Má dvě části: <b>tělo</b> (kreslí, chodí, měří stránku) a <b>mysl</b> ve Web Workeru (příběh, paměť, znalost webu). Mluví spolu jen zprávami, takže mysl jde přenést jinam beze změny.</li>
+    <li>Asi 2 800 řádků čistého JavaScriptu, žádné závislosti. Nic se neukládá mimo kartu prohlížeče a&nbsp;nic neodchází na server.</li>
+    <li>Další krok: vyčlenit jádro jako knihovnu. Pak zpětná vazba psaním a&nbsp;diktováním, rozšíření prohlížeče, aplikace a&nbsp;nakonec telefonování za uživatele.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Jak jsme ho vyrobili</h2>
+  <ol class="steps">
+    <li><div><b>Postavička ze značky</b>Srdce s&nbsp;korunou z&nbsp;loga od Veroniky dostalo ruce, nohy a&nbsp;oči v&nbsp;SVG. Chůze, mrkání a&nbsp;výrazy jsou třídy v&nbsp;CSS, barvy se řídí světlým a&nbsp;tmavým režimem.</div></li>
+    <li><div><b>Stránka jako krajina</b>Za zem považuje horní hrany krabic s&nbsp;viditelným rámečkem, pozadím nebo stínem. Skáče po balistické křivce s&nbsp;gravitací, a&nbsp;když krabice zmizí (zavřené menu), spadne o&nbsp;patro níž.</div></li>
+    <li><div><b>Mysl zvlášť</b>Rozhodování se přesunulo do Web Workeru. Tělo hlásí, co vidí (kde stojí, kam se dá skočit), mysl posílá příkazy (jdi, skoč, řekni, zeptej se). Příběh začíná třemi kliky („Fujlek!“, „Kdesi?“, „Aháá!“), pak z&nbsp;nebe spadne postavička návštěvníka a&nbsp;Klement se ptá „Coceš?“.</div></li>
+    <li><div><b>Hlas a&nbsp;šišlání</b>Repliky šišlají záměrně (r → l, ch → c, š zůstává), zvuky se syntetizují ve Web Audio, žádné nahrávky. <span class="said">Zadání: „Ceš a&nbsp;ne Ces.“ Co zadavatel schválí, se neopravuje.</span></div></li>
+    <li><div><b>Vodí po webu</b>Po kliku nabídne místa, vezme návštěvníka za ruku nebo ho vede za sebou. Na daleký cíl oba odběhnou krajem okna, stránka mezitím ujede a&nbsp;u&nbsp;cíle zase přiběhnou. Funguje to i&nbsp;přes stránky. <span class="said">Zadání: „Musí to být dost daleko, aby někam fakt šli, a&nbsp;ne jen si roztomile podali ruce.“</span></div></li>
+    <li><div><b>Pamatuje si</b>Klik na návštěvníka ukáže, co mu Klement ukázal a&nbsp;co se naučil, a&nbsp;místa jdou z&nbsp;té bubliny navštívit znovu. Postavičku návštěvníka jde přetáhnout a&nbsp;hodit.</div></li>
+    <li><div><b>Reaguje na to, co děláte</b>Otevřené menu vyvolá údiv, odkaz zvědavost, reaguje i&nbsp;na rychlé rolování, kopírování a&nbsp;výběr textu. Na chybu ve formuláři řekne „A&nbsp;jéje!“, na nepovedené odeslání „Ups!“ a&nbsp;nabídne napsat e-mail s&nbsp;textem, který jste už napsali. <span class="said">Zadání: „Má reagovat na chybu, co jsem zadal.“</span></div></li>
+    <li><div><b>Nepřekáží</b>Nestaví se nad tlačítka, pole ani odkazy, po kliku nebo chycení přestane, co dělá, a&nbsp;uklidí po sobě. Při omezeném pohybu v&nbsp;systému stojí, netiskne se a&nbsp;čtečky obrazovky ho přeskočí.</div></li>
+    <li><div><b>Hry podle sezóny</b>Do 6. 1. 2027 má sněhule, chůzí rozkopává závěje, v&nbsp;prostoji se s&nbsp;návštěvníkem občas koulují a&nbsp;Klement nabízí společnou stavbu sněhuláka. Sněhulák pak na stránce zůstane.</div></li>
+    <li><div><b>Ladění na telefonu</b>Na iPhonu končil doprovod „Hmm, nikde!“: nad kartou cíle byly odkazy z&nbsp;karty výš, takže neměl kam doskočit. Teď zkusí krabici uvnitř cíle, pak obal, a&nbsp;nakonec doběhne aspoň pod cíl.</div></li>
+  </ol>
+</section>
+
+<section class="card">
+  <h2>Jak jsme pracovali</h2>
+  <ul>
+    <li><b>Krátká kola.</b> Zadavatel zkusí web (i&nbsp;na telefonu), napíše jednu větu nebo pošle snímek obrazovky a&nbsp;oprava jde hned na web. Za den desítky kol.</li>
+    <li><b>Ověřuje stroj, ne člověk.</b> Každou změnu Claude vyzkouší v&nbsp;prohlížeči sám: zrychlený čas (<code>__avatar.tick</code>), spuštění scénáře zprávou (<code>krav</code>), měření, kde postavičky stojí a&nbsp;co zakrývají, snímky obrazovky, okno počítače i&nbsp;telefonu.</li>
+    <li><b>Tón určuje člověk.</b> Šišlání, „Koukej!“, „Ups!“ i&nbsp;to, co se nesmí opravit. Pravidla se zapisují do <code>CLAUDE.md</code> a&nbsp;do paměti, aby platila i&nbsp;příště.</li>
+    <li><b>Nejdřív ukázka, pak provoz.</b> První verze běžela jen lokálně, nasadila se na pokyn („rovnou to nasadíme“). Od té doby jdou do provozu malé ověřené kroky.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Jak to funguje</h2>
+<pre><code>  stránka (DOM)          hlavní vlákno                    Web Worker
+ ┌──────────────┐ měří  ┌────────────────┐ ev: ready, act ┌─────────────────┐
+ │ krabice,     │──────▶│ TĚLO           │───────────────▶│ MYSL            │
+ │ formuláře,   │       │ avatar.js      │                │ avatar-svet.js  │
+ │ sníh (API)   │◀──────│ SVG, fyzika,   │◀───────────────│ příběh, paměť,  │
+ └──────────────┘ kreslí│ bubliny, zvuk  │ cmd: guide, say│ mapa webu SITE  │
+                        └────────────────┘                └────────┬────────┘
+                                                                   │ save
+                                                     sessionStorage (karta)</code></pre>
+
+  <h3>Protokol mezi tělem a&nbsp;myslí</h3>
+  <ul>
+    <li><b>Mysl → tělo: příkazy s&nbsp;číslem.</b> Pohybové (<code>walk</code>, <code>jump</code>, <code>idle</code>, <code>guide</code>, <code>exit</code>, <code>enter</code>, <code>build</code>, <code>snowfight</code>) se navzájem přebíjejí a&nbsp;tělo vrátí výsledek (<code>done</code>: dorazil, nedorazil). Ostatní: <code>say</code>, <code>ask</code> (bublina s&nbsp;volbami), <code>pose</code>, <code>spawn</code>, <code>yousay</code>, <code>probe</code> (co je na stránce vidět), <code>snowspot</code>, <code>focus</code>, <code>nav</code>, <code>save</code>.</li>
+    <li><b>Tělo → mysl: události.</b> <code>init</code> (stránka a&nbsp;paměť), <code>ready</code> (stojí a&nbsp;hlásí stav), <code>poke</code>, <code>grab</code>, <code>you-poke</code>, <code>act</code> (co udělal návštěvník: menu, odkaz, chyba formuláře, odeslání…), <code>activity</code>, <code>vis</code>.</li>
+  </ul>
+
+  <h3>Scénáře místo rozhodovacího stromu</h3>
+  <p>Každé chování je krátký scénář: řekni, zeptej se, podle odpovědi doveď, pochval. Scénář jde kdykoli přerušit (klik, chycení, chyba formuláře má přednost) a&nbsp;nikdy nečeká donekonečna. V&nbsp;prostoji se střídá procházka, otázky (rádio, ukázat kupu sněhu, sněhulák) a&nbsp;občas koulovačka; každá otázka má podmínku a&nbsp;pamatuje si, že už padla.</p>
+
+  <h3>Znalost webu</h3>
+  <p>Mapa <code>SITE</code> má pro každou stránku a&nbsp;místo selektor, štítek do nabídky, repliku na místě, jméno pro paměť a&nbsp;fakt, který se návštěvník naučí. Nové místo je jeden záznam, bez programování.</p>
+
+  <h3>Paměť</h3>
+  <p>Jen <code>sessionStorage["klement"]</code>: krok příběhu, navštívená místa v&nbsp;pořadí, fakta, odbyté otázky, rozjetá cesta na jinou stránku a&nbsp;postavení sněhuláci. Zavřením karty zmizí, žádné cookies, nic na server.</p>
+
+  <h3>Proč deterministický</h3>
+  <div class="grid2">
+    <div><h3>Předvídatelný</h3><p>Stejná situace, stejné možnosti. Každý scénář jde přehrát zrychleně a&nbsp;ověřit.</p></div>
+    <div><h3>Bezpečný pro značku</h3><p>Neřekne nic, co nikdo neschválil. Žádné výmysly, žádné nevhodné odpovědi.</p></div>
+    <div><h3>Levný a&nbsp;rychlý</h3><p>Běží v&nbsp;prohlížeči, bez API, bez čekání na odpověď a&nbsp;bez nákladů na provoz.</p></div>
+    <div><h3>Hranice</h3><p>Nerozumí volnému textu ani řeči. Proto u&nbsp;telefonování navrhuji hybrid, viz níž.</p></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Co z&nbsp;toho udělat: jedno jádro, víc těl</h2>
+  <ul>
+    <li><b>Jádro (mysl)</b> je stavový stroj se scénáři, paměť a&nbsp;protokol, obsah (repliky, mapa, fakta) v&nbsp;JSON. Běží všude, kde je JavaScript: v&nbsp;prohlížeči (Worker), v&nbsp;rozšíření, v&nbsp;iOS (JavaScriptCore) i&nbsp;na Cloudflare Workeru.</li>
+    <li><b>Těla</b> jsou adaptéry na prostředí: web (hotovo), rozšíření (vrstva nad cizí stránkou), aplikace (SwiftUI), hlas (diktování, telefon). Každé tělo umí jen hlásit, co vidí, a&nbsp;vykonávat příkazy.</li>
+    <li><b>Obsah edituje člověk, ne programátor.</b> Repliky schvaluje zadavatel. Postavička a&nbsp;hlas jdou vyměnit: Klement pro nás, vlastní maskot pro klienta na stejném jádru.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Plán</h2>
+  <div class="phase">
+    <span class="tag">Fáze 1</span>
+    <p><b>Jádro jako knihovna.</b> Vyčlenit mysl a&nbsp;protokol z <code>avatar-svet.js</code>, obsah do JSON, testy s&nbsp;pevnou náhodou a&nbsp;zrychleným časem, aby každý scénář proběhl automaticky při každé změně. Web běží dál beze změny.</p>
+  </div>
+  <div class="phase">
+    <span class="tag">Fáze 2</span>
+    <p><b>Zpětná vazba psaním i&nbsp;diktováním.</b> Klik na Klementa nabídne „Řekni mi to“: napsat, nebo nadiktovat (Web Speech API v&nbsp;prohlížeči, na iPhonu systémové diktování). Ke zprávě se přiloží kontext: stránka, co Klement právě dělal, případná chyba formuláře. Odejde až po potvrzení a&nbsp;Klement řekne, že ji předal.</p>
+  </div>
+  <div class="phase">
+    <span class="tag">Fáze 3</span>
+    <p><b>Rozšíření prohlížeče.</b> Klement chodí po jakémkoli webu (krabice najde stejným algoritmem), na známých webech má mapu míst. Paměť zůstává v&nbsp;rozšíření. Z&nbsp;kterékoli stránky jde nahlásit chybu nebo přání.</p>
+  </div>
+  <div class="phase">
+    <span class="tag">Fáze 4</span>
+    <p><b>Aplikace.</b> iOS přes Xcode Cloud a&nbsp;TestFlight, které už máme: Klement jako průvodce aplikací a&nbsp;jedno místo pro požadavky psaním i&nbsp;hlasem.</p>
+  </div>
+  <div class="phase">
+    <span class="tag warn">Fáze 5</span>
+    <p><b>Telefonování za uživatele.</b> Nejcitlivější část, proto zvlášť v&nbsp;další kartě.</p>
+  </div>
+  <div class="phase">
+    <span class="tag ok">Průběžně</span>
+    <p><b>Měření bez sledování.</b> Jen souhrnné denní počty jako u&nbsp;návštěvnosti (kolik doprovodů, sněhuláků, zpráv), žádný identifikátor uživatele.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Telefonování: aby to bylo užitečné i&nbsp;bezpečné</h2>
+  <p>Uživatel řekne Klementovi, co potřebuje (objednat, reklamovat, zjistit stav zakázky). Klement zavolá skutečnému člověku, vede hovor a&nbsp;uživateli pak řekne, co zjistil, v&nbsp;čem je problém a&nbsp;co druhá strana chce.</p>
+  <ul>
+    <li><b>Deterministický rámec, jazykový model jen uvnitř.</b> Volný hovor s&nbsp;člověkem nejde napsat předem. Rámec určí cíl hovoru, co smí Klement sdělit (jen údaje, které uživatel schválil), co smí slíbit (nic bez potvrzení) a&nbsp;kdy hovor ukončit a&nbsp;předat uživateli. Model jen rozumí a&nbsp;formuluje v&nbsp;těchto mezích.</li>
+    <li><b>Člověk potvrzuje dvakrát.</b> Před hovorem (komu, proč, co říct) a&nbsp;po hovoru (shrnutí, závazky). Nic neodejde bez jednoho klepnutí uživatele.</li>
+    <li><b>Otevřeně od první věty.</b> Klement se představí jako AI asistent, který volá za konkrétního člověka. Evropský AI Act (čl. 50) má povinnost informovat, že jde o&nbsp;AI, od srpna 2026; před spuštěním ověřit aktuální znění. Nahrávání a&nbsp;přepis jen s&nbsp;oznámením na začátku hovoru, přepis patří uživateli.</li>
+    <li><b>Volá jen tam, kam chce uživatel.</b> Žádné obchodní hovory na neznámá čísla.</li>
+    <li><b>Technika.</b> Telefonní brána (SIP), rozpoznávání a&nbsp;syntéza řeči v&nbsp;reálném čase, přepis a&nbsp;shrnutí po hovoru. Dodavatele vybrat podle ceny za minutu a&nbsp;kvality češtiny.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Proč ho budou chtít</h2>
+  <ul>
+    <li><b>Postavička je značka.</b> Srdce z&nbsp;loga, ne cizí maskot z&nbsp;katalogu.</li>
+    <li><b>Vztah.</b> Pamatuje si, co jste spolu viděli a&nbsp;postavili, a&nbsp;vrací se k&nbsp;tomu.</li>
+    <li><b>Hravost s&nbsp;respektem.</b> Nikdy nezakryje tlačítko, ustoupí, jde přerušit a&nbsp;s&nbsp;omezeným pohybem stojí.</li>
+    <li><b>Pomáhá.</b> Vodí, vysvětluje, a&nbsp;když se něco pokazí, nabídne cestu dál.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Otevřené otázky</h2>
+  <ul>
+    <li>Má Klement mluvit i&nbsp;na anglických a&nbsp;vietnamských stránkách? Šišlání je česká hra, jinde by potřeboval vlastní hlas.</li>
+    <li>Pro klienty vlastní maskot na stejném jádru, nebo Klement jako služba?</li>
+    <li>Kdo schvaluje repliky a&nbsp;kam chodí zprávy od uživatelů?</li>
+    <li>Telefonování: z&nbsp;jakého čísla, kdo platí minuty, jak dlouho držet přepisy.</li>
+  </ul>
+  <p class="muted small">Zdroj: <code>public/avatar.js</code> (tělo), <code>public/avatar-svet.js</code> (mysl), <code>public/snih.js</code> (sníh). Neodkazovaná stránka.</p>
+</section>
+
+</main>
+<script src="/avatar.js" defer></script>
+</body>
+</html>
