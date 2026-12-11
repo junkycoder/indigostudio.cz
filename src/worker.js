@@ -7,6 +7,7 @@ import { sendToTeam } from "./mail.js";
 import { handleKniha, knihaView, loadKniha, knihaRewriter, countVisit } from "./kniha.js";
 import { ARTICLES, handlePalce } from "./palce.js";
 import { handleMereni, measured, mereniRewriter, optedOut, recordEvent, recordView, trackForm } from "./mereni.js";
+import { handleMcp } from "./mcp.js";
 import { WEBMENTION_ENDPOINT, handleWebmention, loadOhlasy, ohlasyRewriter } from "./webmention.js";
 
 const SECURITY_HEADERS = {
@@ -261,6 +262,11 @@ export default {
     if (url.pathname === "/api/webmention" || url.pathname.startsWith("/api/webmention/")) {
       const res = await handleWebmention(request, env, url, ctx, articleOf);
       return url.pathname === "/api/webmention" ? trackForm(env, ctx, request, url, res, "ohlasy") : res;
+    }
+
+    // MCP server jen pro čtení (src/mcp.js): veřejný obsah webu pro agenty, jen na hlavní doméně
+    if (url.hostname === "indigostudio.cz" && (url.pathname === "/mcp" || url.pathname === "/mcp/")) {
+      return handleMcp(request, env);
     }
 
     if (url.pathname === "/api/poptavka") {

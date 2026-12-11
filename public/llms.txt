@@ -42,6 +42,10 @@ In English: Indigo Studio is a software studio working with clients across the C
 - [Česká republika](https://ceska-republika.indigostudio.cz/): rozcestník českých online služeb (úřady, pojišťovny, doprava, banky, operátoři, doručování, streamování)
 - [GitHub](https://github.com/IndigoStudioCZ): veřejné repozitáře studia
 
+## MCP server
+
+- [MCP](https://indigostudio.cz/mcp): veřejný MCP server jen pro čtení (Streamable HTTP, bez přihlášení). Nástroje `search`, `list_pages`, `get_page` (stránka jako Markdown), `list_articles` a `get_company_info`, ve všech třech jazycích. Claude Code: `claude mcp add --transport http indigostudio https://indigostudio.cz/mcp`
+
 ## Jazykové verze
 
 Celý web je i anglicky a vietnamsky se stejným obsahem. České adresy jsou na kořeni,

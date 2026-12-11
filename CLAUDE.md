@@ -158,6 +158,12 @@ Jedna stránka, žádný build step, žádné frameworky.
   přes `trackForm` ve `src/worker.js`, rozepsání si skript najde sám (`data-mereni` na `<form>` = název).
   Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi) a v kapitole „Jak to děláme my“
   článku `/navstevnost` (en/vi `/analytics`): změna sběru = změna i tam.
+- MCP server jen pro čtení na `https://indigostudio.cz/mcp` (`src/mcp.js`, jen hlavní doména): Streamable HTTP bez relací
+  a bez SSE, odpovědi jako JSON, CORS pro všechny. Nástroje `search`, `list_pages`, `get_page` (stránka z `<main>` převedená
+  na Markdown), `list_articles` (z `feed.xml`) a `get_company_info` (`COMPANY`, údaje z patičky); zdroje llms.txt a kanály.
+  Stránky bere ze `sitemap.xml`, nová stránka nebo článek se tam objeví sám; neodkazované stránky (`/mereni`, `/mblue`…)
+  přes MCP nejdou. Nic nezapisuje ani nečte z D1; změna firemních údajů = i `COMPANY`. GET z prohlížeče ukáže krátký popis.
+  Lokálně konfigurace „indigostudio worker – MCP“ (port 8805). Zmínka je v `llms.txt`.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)
 - `public/sluzby.html` (`/en/services`, `/vi/services`) — přehled šesti služeb v kartách

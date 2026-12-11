@@ -315,6 +315,17 @@
         "8804"
       ],
       "port": 8804
+    },
+    {
+      "name": "indigostudio worker – MCP",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--port",
+        "8805"
+      ],
+      "port": 8805
     }
   ]
 }
