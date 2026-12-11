@@ -244,6 +244,11 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Weby místních podniků (`pho999.indigostudio.cz`, admin a e-maily zadání na `podniky.`) tady
   nejsou: žijí v soukromém repozitáři `IndigoStudioCZ/podniky` (`~/podniky.indigostudio.cz`)
   na Workeru `podniky`. Jejich domény do `wrangler.toml` nepřidávat.
+- Klement jako produkt (`klement.indigostudio.cz` = prezentace, `avatar.indigostudio.cz` = Fabrika na avatary,
+  ukázka, Loď, posádka Indiga) tady není: žije v `~/klement` (repo `IndigoStudioCZ/klement`) na Workeru `klement`
+  (D1 `klement`). Motor tam je fork `public/avatar.js` + `avatar-svet.js` (`motor.js`, `mozek.js`, `postava.js`);
+  Klement na tomto webu dál běží z původních souborů. Domény do `wrangler.toml` nepřidávat. Dev servery obou
+  hostů jsou v `.claude/launch.json`.
 - Květinová burza Benešov (`kvetiny.indigostudio.cz`, pilot tržiště pro květinářství) tady není:
   žije v `~/kvetiny.indigostudio.cz` na Workeru `kvetiny` (D1 `kvetiny`, R2 `kvetiny-foto`).
   Její doménu do `wrangler.toml` nepřidávat.

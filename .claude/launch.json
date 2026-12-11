@@ -57,6 +57,45 @@
       "port": 8787
     },
     {
+      "name": "indigostudio worker – testovací klíč měření",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--var",
+        "MERENI_KEY:lokalni-test",
+        "--port",
+        "8801"
+      ],
+      "port": 8801
+    },
+    {
+      "name": "indigostudio worker – zkracovač indg.cz",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--local-upstream",
+        "indg.cz",
+        "--port",
+        "8797"
+      ],
+      "port": 8797
+    },
+    {
+      "name": "indigostudio worker – rádio",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--local-upstream",
+        "radio.indigostudio.cz",
+        "--port",
+        "8800"
+      ],
+      "port": 8800
+    },
+    {
       "name": "podniky worker (wrangler dev)",
       "runtimeExecutable": "npx",
       "runtimeArgs": [
@@ -149,6 +188,133 @@
         "8795"
       ],
       "port": 8795
+    },
+    {
+      "name": "podniky worker – návrhy",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/podniky.indigostudio.cz",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/podniky.indigostudio.cz",
+        "--local-upstream",
+        "navrh.indigostudio.cz",
+        "--var",
+        "DEV_NAVRH:1",
+        "--persist-to",
+        "/private/tmp/claude-501/-Users-junkycoder--claude-spares-spare-bgNVkk/d4bd0f7d-b728-4c5f-a654-3dc818215734/scratchpad/wrangler-navrhy",
+        "--port",
+        "8796"
+      ],
+      "port": 8796
+    },
+    {
+      "name": "podniky worker – šablony (worktree)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/podniky.indigostudio.cz",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/podniky-sablony",
+        "--local-upstream",
+        "navrh.indigostudio.cz",
+        "--var",
+        "DEV_NAVRH:1",
+        "--port",
+        "8798"
+      ],
+      "port": 8798
+    },
+    {
+      "name": "zaznam-prace worker (wrangler dev)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/zaznam-prace",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/zaznam-prace",
+        "--var",
+        "GITHUB_APP_SLUG:indigo-work-log-test",
+        "--var",
+        "GITHUB_CLIENT_ID:Iv1.testclientid",
+        "--var",
+        "GITHUB_CLIENT_SECRET:test-secret",
+        "--port",
+        "8799"
+      ],
+      "port": 8799
+    },
+    {
+      "name": "nastroje etapa 1 (worktree) – přehled",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/nastroje.indigostudio.cz",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/nastroje-etapa-1",
+        "--local-upstream",
+        "nastroje.indigostudio.cz",
+        "--port",
+        "8802"
+      ],
+      "port": 8802
+    },
+    {
+      "name": "web worktree nastroje-mereni",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/indigostudio.cz",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/indigostudio-nastroje-mereni",
+        "--port",
+        "8803"
+      ],
+      "port": 8803
+    },
+    {
+      "name": "klement worker (wrangler dev)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/klement",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/klement",
+        "--local-upstream",
+        "avatar.indigostudio.cz",
+        "--port",
+        "8795"
+      ],
+      "port": 8795
+    },
+    {
+      "name": "klement worker – prezentace",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/klement",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/klement",
+        "--local-upstream",
+        "klement.indigostudio.cz",
+        "--port",
+        "8804"
+      ],
+      "port": 8804
     }
   ]
 }
