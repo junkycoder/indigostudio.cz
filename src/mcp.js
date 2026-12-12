@@ -192,7 +192,9 @@ export async function handleMcp(request, env) {
       "Indigo Studio MCP server (public website content, guestbook)\n\n" +
       "Endpoint: https://indigostudio.cz/mcp (Streamable HTTP, POST JSON-RPC)\n" +
       `Protocol versions: ${PROTOCOL_VERSIONS.join(", ")}\n` +
-      `Tools: ${TOOLS.map((t) => t.name).join(", ")}\n\n` +
+      `Tools: ${TOOLS.map((t) => t.name).join(", ")}\n` +
+      "Writes: only sign_guestbook (a guestbook message, published after manual approval by the studio)\n" +
+      "Rate limit: 120 requests per minute per IP address\n\n" +
       "Claude Code: claude mcp add --transport http indigostudio https://indigostudio.cz/mcp\n";
     return new Response(request.method === "HEAD" ? null : info, {
       headers: { ...CORS, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" },
