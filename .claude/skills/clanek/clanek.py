@@ -243,7 +243,7 @@ def build_page(lang, spec, base, prev, tpl_url, tpl, og_image, palce_on, css):
         check(f'data-ohlasy="{spec["palce"]}"' in main, f"{lang}: ohlasy chybí")
     main = microformats(main, SITE + new[lang], spec["date"])
     check('p-name"' in main and 'dt-published"' in main, f"{lang}: microformats: chybí <h1> nebo datum")
-    rest, k = re.subn(r"<main>.*?</main>", lambda m: main, rest, count=1, flags=re.S)
+    rest, k = re.subn(r"<main[^>]*>.*?</main>", lambda m: main, rest, count=1, flags=re.S)  # šablona má <main class="h-entry">
     check(k == 1, f"{lang}: v šabloně chybí <main>")
 
     out = head + "</head>" + rest
