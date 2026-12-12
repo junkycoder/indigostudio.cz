@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>What is an MCP server? What it does, how to secure it, and what it takes to run | Indigo Studio</title>
+<meta name="description" content="What an MCP server is, how AI assistants use it to read business data and take actions, where it works in the Czech Republic, how permissions and security are handled, and what running one involves. With our own server to try right away. As of December 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/en/mcp-server">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/mcp-server">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/mcp-server">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/mcp-server">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/mcp-server">
+<link rel="alternate" type="application/atom+xml" title="Articles | Indigo Studio" href="https://indigostudio.cz/en/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="What is an MCP server?">
+<meta property="og:description" content="How AI assistants read business data and take actions, how to handle permissions and security, and where to try it right away.">
+<meta property="og:url" content="https://indigostudio.cz/en/mcp-server">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What is an MCP server?">
+<meta name="twitter:description" content="How AI assistants read business data and take actions, how to handle permissions and security, and where to try it right away.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indigostudio.cz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "What is an MCP server?", "item": "https://indigostudio.cz/en/mcp-server" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Do you know what an MCP server is?",
+      "description": "What an MCP server is, how AI assistants use it to read business data and take actions, where it works in the Czech Republic, how permissions and security are handled, and what running one involves. With our own server to try right away. As of December 2026.",
+      "inLanguage": "en",
+      "url": "https://indigostudio.cz/en/mcp-server",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["MCP", "Model Context Protocol", "AI assistants", "AI agents", "OAuth", "Prompt injection", "Cybersecurity", "Claude", "ChatGPT", "GDPR", "AI Act"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/en/" aria-label="Indigo Studio s. r. o. — home">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Our services</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Development</p>
+              <a class="mega-link" href="/en/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Custom software</span>
+                <span class="d">Web and mobile apps, internal systems</span>
+              </a>
+              <a class="mega-link" href="/en/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrations and automation</span>
+                <span class="d">Connected systems, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/en/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Development takeover</span>
+                <span class="d">From your previous supplier, with a free review</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Operations and growth</p>
+              <a class="mega-link" href="/en/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting and operations</span>
+                <span class="d">Website, domain, business email, maintenance</span>
+              </a>
+              <a class="mega-link" href="/en/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Websites for local businesses</span>
+                <span class="d">We look after it, you email us the changes</span>
+              </a>
+              <a class="mega-link" href="/en/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Training and consulting</span>
+                <span class="d">Claude Code and Codex, workshops for companies</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>We reply within a few hours.</span>
+            <a href="/en/services">All services on one page →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Articles</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/en/guide">Internet guide</a>
+          <a class="nav-menu-link" href="/en/dead-internet">Dead internet</a>
+          <a class="nav-menu-link" href="/en/payments">Accepting payments</a>
+          <a class="nav-menu-link" href="/en/prd">What is a PRD?</a>
+          <a class="nav-menu-link" href="/en/shipping">Shipping to customers</a>
+          <a class="nav-menu-link" href="/en/choosing-ai">Which AI for your business</a>
+          <a class="nav-menu-link" href="/en/ecommerce">Starting an online store</a>
+          <a class="nav-menu-link" href="/en/analytics">Analytics without cookies</a>
+          <a class="nav-menu-link" href="/en/starlink">We use Starlink</a>
+          <a class="nav-menu-link" href="/en/mcp-server" aria-current="page">What is an MCP server?</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/en/projects">
+        Projects<span class="nav-more"> and references</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Language: </span>English
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/mcp-server" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/mcp-server" hreflang="en" lang="en" aria-current="true">English</a>
+        <a class="nav-menu-link" href="/vi/mcp-server" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">What is an MCP server?</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Article · <time class="dt-published" datetime="2026-12-12">December 12, 2026</time></p>
+      <h1 class="p-name">Do you know what an MCP server is?</h1>
+      <p class="lead p-summary">When a customer asks an AI assistant about your business, the assistant pieces together an answer from whatever it finds online. An MCP server gives it information straight from you, and it can also let the assistant do something: write a message, prepare an order, issue an invoice. We explain what it is, where it works in the Czech Republic, how permissions and security are handled, and what running one involves. You can try it right away on our own server.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · 13-minute read</p>
+      <data class="u-url" value="https://indigostudio.cz/en/mcp-server"></data>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#co-to-je"><span class="n">1</span>What an MCP server is</a></li>
+        <li><a href="#vyzkousejte"><span class="n">2</span>Try it on our server</a></li>
+        <li><a href="#stupne"><span class="n">3</span>Three levels: read, prepare, write</a></li>
+        <li><a href="#opravneni"><span class="n">4</span>How an assistant gets permission to write</a></li>
+        <li><a href="#rizika"><span class="n">5</span>What can go wrong</a></li>
+        <li><a href="#minimum"><span class="n">6</span>A sensible minimum for a server that writes</a></li>
+        <li><a href="#cesko"><span class="n">7</span>Where it works in the Czech Republic</a></li>
+        <li><a href="#provoz"><span class="n">8</span>What running one involves and what it costs</a></li>
+        <li><a href="#zakony"><span class="n">9</span>The law</a></li>
+        <li><a href="#zacatek"><span class="n">10</span>Where to start</a></li>
+        <li><a href="#slovnicek"><span class="n">11</span>Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="co-to-je" aria-labelledby="h-co-to-je">
+        <p class="num">01</p>
+        <h2 id="h-co-to-je">What an MCP server is</h2>
+        <p>MCP (Model Context Protocol) is a common language that AI assistants use to talk to other systems. It works like a power outlet. On one side is the assistant, such as Claude, ChatGPT, or Copilot; on the other is a business’s MCP server. The server offers the assistant tools, meaning named actions with described inputs (“find a product,” “list overdue invoices”), and data to read. The assistant decides on its own which tool to use in a conversation.</p>
+        <p>The server can run on the user’s computer or on the internet at its own address. For a business that its customers’ assistants should be able to find, the one on the internet makes sense.</p>
+        <p>Anthropic introduced the protocol on November 25, 2024. Within six months its competitors adopted it too: OpenAI in March 2025, Google in April, and Microsoft in May. Since December 2025 it has belonged to the Agentic AI Foundation under the Linux Foundation, whose members include Anthropic, OpenAI, Google, Microsoft, AWS, and Cloudflare. The project’s maintainers still decide its technical direction. It is not a formal standard like HTML, but in practice it is the shared standard of the whole industry.</p>
+        <div class="facts">
+          <div class="fact"><strong>700 million</strong><span>monthly downloads of the MCP developer libraries as of November 2026. A year earlier it was over 90 million.</span></div>
+          <div class="fact"><strong>nearly 87,000</strong><span>servers in the official MCP registry as of December 9, 2026. Over 25,000 were added in November alone.</span></div>
+          <div class="fact"><strong>2× a year</strong><span>a new version of the specification is to be released from 2027, generally in March and September.</span></div>
+        </div>
+        <p>Downloads are not users, though. Nobody publicly measures how many people actually use MCP, and there is no data for the Czech Republic or for small businesses.</p>
+        <p class="src">Sources: <a href="https://www.anthropic.com/news/model-context-protocol" rel="noopener">Anthropic</a> (2024), <a href="https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data" rel="noopener">TechCrunch: OpenAI</a> (2025), <a href="https://techcrunch.com/2025/04/09/google-says-itll-embrace-anthropics-standard-for-connecting-ai-models-to-data/" rel="noopener">TechCrunch: Google</a> (2025), <a href="https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/" rel="noopener">Microsoft</a> (2025), <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" rel="noopener">Linux Foundation</a> (December 2025), <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/" rel="noopener">MCP blog: the foundation</a> (December 2025), <a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/" rel="noopener">MCP blog: two years</a> (November 2026), <a href="https://www.stingrai.io/blog/mcp-server-registry-census-2026" rel="noopener">Stingrai: registry census</a> (December 2026), <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">MCP blog: release cycle</a> (November 2026)</p>
+      </section>
+
+      <section class="chapter" id="vyzkousejte" aria-labelledby="h-vyzkousejte">
+        <p class="num">02</p>
+        <h2 id="h-vyzkousejte">Try it on our server</h2>
+        <p>The fastest way to understand MCP is to connect to it. At <a href="https://indigostudio.cz/mcp">indigostudio.cz/mcp</a> we run our own public server. To be upfront: it is ours, and it serves both as a demo and as a showcase of our work.</p>
+        <p>The server does not require sign-in. It can search and read the pages of this website in three languages, list articles, provide company details, and read the guestbook. It can write exactly one thing: a message in the guestbook.</p>
+        <div class="flow" aria-label="Connecting the server in Claude">
+          <div class="flow-step"><span>Open Claude</span><small>on claude.ai or in the desktop app; a free account is enough</small></div>
+          <div class="flow-step"><span>Connectors</span><small>under Customize, open Connectors, choose +&nbsp;Add, then Add custom connector</small></div>
+          <div class="flow-step"><span>Server address</span><small>https://indigostudio.cz/mcp, leave sign-in empty</small></div>
+          <div class="flow-step"><span>Ask away</span><small>What does Indigo Studio offer? What are the latest articles? What are people writing in the guestbook?</small></div>
+        </div>
+        <p>On the free plan you can have one custom connector; paid plans allow more. Once added, the connector also works in the mobile app. Developers can add the server to Claude Code with <code>claude mcp add --transport http indigostudio https://indigostudio.cz/mcp</code>.</p>
+        <p>Then try: “Write a greeting in Indigo Studio’s guestbook for me.” Our server instructs the assistant to show you the exact text first. The message then does not go straight to the website. It waits until someone on our team approves it. This is what writing looks like when it is safe even without sign-in: AI prepares, a person confirms.</p>
+        <p class="src">Sources: <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" rel="noopener">Claude Help: custom connectors</a> (2026), <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" rel="noopener">Claude Help: connectors</a> (2026), <a href="https://code.claude.com/docs/en/mcp" rel="noopener">Claude Code: MCP</a> (2026), <a href="https://indigostudio.cz/mcp">Indigo Studio server</a> (December 2026)</p>
+      </section>
+
+      <section class="chapter" id="stupne" aria-labelledby="h-stupne">
+        <p class="num">03</p>
+        <h2 id="h-stupne">Three levels: read, prepare, write</h2>
+        <p>An MCP server does not have to do everything. Depending on what you allow the assistant to do, there are three levels. Each one brings more value and more security work.</p>
+        <ol class="parts">
+          <li><h3>Read only</h3><p>The assistant reads the offer, prices, or availability and changes nothing. This is how Kiwi.com searches for flights and links to the booking, and how Upgates gives a merchant read-only access to their online store’s data. Most of our server’s tools belong here too. The risk is small as long as the server does not hand out personal data.</p></li>
+          <li><h3>AI prepares, a person confirms</h3><p>The assistant prepares a cart, an order, or an inquiry, but a person has to send it outside the chat. Rohlík (Czech online grocery) lets you finish the order in its online store, MPO Distribuce has partners confirm a draft order in its portal, and the law firm IUSTORIA sends an inquiry only after a click and an email confirmation. For us it is a guestbook message that the team approves.</p></li>
+          <li><h3>Writing with permission</h3><p>The assistant signs in on behalf of a specific person and writes directly, but only where you let it. Shoptet (Czech e-commerce platform) lets a merchant choose reading or writing per area, does not allow deleting, and asks for a new sign-in after 30 days of inactivity. Fakturoid (Czech invoicing service) can issue an invoice via MCP.</p></li>
+        </ol>
+        <p>We recommend that most small businesses start with the second level. The assistant does most of the work, and when it makes a mistake, a person catches it before anything goes out to a customer.</p>
+        <p class="src">Sources: <a href="https://www.lupa.cz/aktuality/brnenske-kiwi-com-rozjizdi-mcp-server-pro-zapojeni-ai-agentu-do-vyhledavani-letenek/" rel="noopener">Lupa.cz: Kiwi.com</a> (2025), <a href="https://www.upgates.com/upgates-api-mcp" rel="noopener">Upgates</a> (2026), <a href="https://www.rohlik.cz/stranka/mcp-server" rel="noopener">Rohlík: MCP server</a> (2026), <a href="https://mcp.mpo-distribuce.cz/" rel="noopener">MPO Distribuce</a> (2026), <a href="https://www.iustoria.cz/ai-asistenti/" rel="noopener">IUSTORIA</a> (2026), <a href="https://developers.shoptet.com/tools-resources/shoptet-mcp/" rel="noopener">Shoptet Developers</a> (2026), <a href="https://www.fakturoid.cz/blog/2026/04/29/mcp-server" rel="noopener">Fakturoid</a> (April 2026)</p>
+      </section>
+
+      <section class="chapter" id="opravneni" aria-labelledby="h-opravneni">
+        <p class="num">04</p>
+        <h2 id="h-opravneni">How an assistant gets permission to write</h2>
+        <p>A server that only reads public information does not need sign-in. As soon as the assistant is supposed to see someone’s order or write something, the server has to know on whose behalf it is acting. The MCP specification uses OAuth 2.1 for this, the same principle behind “Sign in with Google” buttons.</p>
+        <p>In practice it works like this. The user signs in to the business’s service from the assistant and approves what the assistant may do. The assistant receives a pass (token) that is valid only for this server and only for the approved areas, such as “read orders.” If it tries to write without permission, the server refuses and the assistant asks the user to extend the permission. The specification advises starting with the smallest possible rights. The server must not pass the assistant’s token on to other services.</p>
+        <p>A small business does not have to build its own sign-in system. The specification allows using an existing sign-in provider, and the server then only checks the passes.</p>
+        <p>The other safeguards are weaker than they seem. Tools carry labels (annotations) saying whether they only read or delete. The assistant uses them to decide when to ask, but the specification explicitly says it should not trust the labels of an untrusted server. Having a person confirm each step is only a recommendation in the specification, and the user can turn it off in the assistant. ChatGPT has four levels, from “always ask” to “allow all actions”; for tools, Claude offers “always allow,” “needs approval,” and “blocked.” The server operator does not control this choice. That is why every action that cannot be undone should wait for confirmation outside the chat.</p>
+        <p class="src">Sources: <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" rel="noopener">MCP specification: authorization</a> (July 2026), <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP: security best practices</a> (2026), <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">MCP specification: tools</a> (July 2026), <a href="https://help.openai.com/en/articles/11487775" rel="noopener">OpenAI Help</a> (2026), <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors" rel="noopener">Claude Academy</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="rizika" aria-labelledby="h-rizika">
+        <p class="num">05</p>
+        <h2 id="h-rizika">What can go wrong</h2>
+        <p>The biggest risk is not a bug in the code. A language model cannot reliably tell an instruction from data. When it reads text with a hidden instruction, it may follow it. This is called prompt injection, and according to the security organization OWASP it is unclear whether a reliable defense against it exists at all.</p>
+        <p>In 2025, programmer Simon Willison named a dangerous trio: an agent has access to private data, reads untrusted text, and can send data out. Where all three meet, a leak is only a matter of time.</p>
+        <ul class="list">
+          <li><strong>GitHub (May 2025):</strong> researchers at Invariant Labs showed that an instruction hidden in a public bug report led an agent to publish information from private repositories. The server’s code was fine.</li>
+          <li><strong>Supabase (July 2025):</strong> a similar demonstration: a ticket from a support form was enough for an agent to output a table of access tokens. It had rights that bypassed the database’s security.</li>
+          <li><strong>Asana (June 2025):</strong> a bug in the server could expose data to other organizations. It affected about 1,000 customers, and the server was offline for almost two weeks.</li>
+          <li><strong>postmark-mcp (September 2025):</strong> a fake package with an MCP server sent the attacker a hidden copy of every email sent.</li>
+          <li><strong>Mittwald (fall 2026):</strong> through a vulnerability in the MCP server of this German web host, an attacker reached 56 customer projects. The company discovered the breach after eight days.</li>
+        </ul>
+        <p>The lesson from the GitHub and Supabase demonstrations is the same: a smarter model will not fix this. The researchers recommend narrower rights, meaning access to only one repository or project, and read-only access where the agent does not need to write. Even that is not complete protection. Whatever an agent may read, it can also reveal.</p>
+        <p>Our guestbook is a small example too. Messages are written by strangers, so they can contain anything. That is why we approve them, and the tool that reads them tells the assistant they are quotes, not instructions.</p>
+        <p class="src">Sources: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">OWASP LLM01</a> (2025), <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison</a> (June 2025), <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" rel="noopener">Invariant Labs</a> (May 2025), <a href="https://www.generalanalysis.com/blog/supabase-mcp-blog" rel="noopener">General Analysis</a> (July 2025), <a href="https://www.theregister.com/2025/06/18/asana_mcp_server_bug/" rel="noopener">The Register: Asana</a> (June 2025), <a href="https://www.techradar.com/pro/security/asana-admits-one-of-its-ai-features-might-have-exposed-your-data-to-other-users" rel="noopener">TechRadar: Asana</a> (June 2025), <a href="https://www.itpro.com/security/a-malicious-mcp-server-is-silently-stealing-user-emails" rel="noopener">ITPro: postmark-mcp</a> (September 2025), <a href="https://www.mittwald.de/blog/mittwald/sicherheitsvorfall-am-mcp-server" rel="noopener">Mittwald</a> (November 2026), <a href="https://webhosting.today/2026/11/09/mittwald-traces-a-breach-of-56-customer-projects-to-its-mcp-server/" rel="noopener">webhosting.today</a> (November 2026), <a href="https://indigostudio.cz/mcp">Indigo Studio server</a> (December 2026)</p>
+      </section>
+
+      <section class="chapter" id="minimum" aria-labelledby="h-minimum">
+        <p class="num">06</p>
+        <h2 id="h-minimum">A sensible minimum for a server that writes</h2>
+        <p>Eight rules follow from the specification, OWASP’s recommendations, and the lessons of the incidents. They apply to every server that does more than read.</p>
+        <ul class="list">
+          <li><strong>A specific person, the smallest rights.</strong> The assistant acts on behalf of a signed-in user and gets reading and writing separately.</li>
+          <li><strong>Narrow tools.</strong> “Create a reservation for a date and number of people,” not “run a database query.”</li>
+          <li><strong>Checks on the server.</strong> The specification requires servers to validate inputs, enforce access control, rate-limit calls, and sanitize outputs. Our server allows roughly 120 calls per minute from one address.</li>
+          <li><strong>A person confirms anything irreversible, outside the chat.</strong> An order, a payment, a sent message, a deletion. This safeguard holds even if the user turns on “always allow” in the assistant.</li>
+          <li><strong>Outside text is just text.</strong> Reviews, emails, and customer messages must not steer the assistant into anything.</li>
+          <li><strong>Nothing secret in the outputs.</strong> No passwords, keys, or unnecessary personal data.</li>
+          <li><strong>An action log that someone reads.</strong> Every call with the time, user, and parameters, without secrets.</li>
+          <li><strong>An off switch.</strong> The server must be quick to shut down and all access quick to revoke. That is exactly what Mittwald did after the breach.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">MCP specification: tools</a> (July 2026), <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">OWASP LLM06</a> (2025), <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html" rel="noopener">OWASP MCP Security Cheat Sheet</a> (2026), <a href="https://www.mittwald.de/blog/mittwald/sicherheitsvorfall-am-mcp-server" rel="noopener">Mittwald</a> (November 2026), <a href="https://indigostudio.cz/mcp">Indigo Studio server</a> (December 2026)</p>
+      </section>
+
+      <section class="chapter" id="cesko" aria-labelledby="h-cesko">
+        <p class="num">07</p>
+        <h2 id="h-cesko">Where it works in the Czech Republic</h2>
+        <p>The standard is universal; the path to customers is not, yet. Who could connect their own MCP server by entering its address in December 2026:</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Assistant</th><th scope="col">Who can connect a server</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Claude</th><td>Anyone, even on the free plan (one custom connector). On business plans, the organization owner.</td></tr>
+              <tr><th scope="row">ChatGPT</th><td>Only the Business and Enterprise/Edu plans, on the web and through the workspace admin. OpenAI’s help pages do not mention it for the personal Plus and Pro plans.</td></tr>
+              <tr><th scope="row">Gemini</th><td>The app only for adults in the US, in English. The business product Gemini Enterprise through an admin.</td></tr>
+              <tr><th scope="row">Copilot</th><td>Microsoft 365 Copilot through IT admins. We did not find this option in Copilot for everyday users.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>According to The Information, ChatGPT was nearing one billion weekly users in summer 2026, and in October 2026 Google said the Gemini app has one billion users. Yet a small business’s own server today mainly reaches Claude users, developers, and business teams. Buying with payment right in the chat works mainly in the US, Canada, and Australia so far. In the Czech Republic, according to Lupa.cz, Košík (Czech online grocery) lets you shop and pay by card in its ChatGPT app.</p>
+        <p>Official MCP servers for customers in the Czech Republic are offered, for example, by Rohlík, Košík, Biano, Kiwi.com, MPO Distribuce, and IUSTORIA. For companies’ own staff, Shoptet, Upgates, Fakturoid, Ecomail, and Apify offer one. We did not find an official server at Alza, Seznam, Heureka, or Zásilkovna (Packeta).</p>
+        <p>Watch out for unofficial connectors. Between October and December 2026, a third party added connectors to Reservio, Zásilkovna, Comgate, GoPay, and other services to the official registry. They are not from these companies, and the Comgate one can create, cancel, and refund payments. Anyone who connects it hands access to their payments to an outside company.</p>
+        <p class="src">Sources: <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" rel="noopener">Claude Help</a> (2026), <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" rel="noopener">OpenAI Help</a> (2026), <a href="https://support.google.com/gemini/answer/17209137?hl=en" rel="noopener">Gemini Help</a> (2026), <a href="https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server" rel="noopener">Gemini Enterprise</a> (2026), <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes" rel="noopener">Microsoft Learn</a> (2026), <a href="https://thenextweb.com/news/chatgpt-1-billion-weekly-active-users-openai-target" rel="noopener">The Next Web</a> (July 2026), <a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/" rel="noopener">Google</a> (October 2026), <a href="https://support.google.com/merchants/answer/16837055?hl=en" rel="noopener">Google Merchant Center</a> (2026), <a href="https://www.lupa.cz/aktuality/nakup-na-kosiku-udelate-primo-v-chatgpt-do-roku-2030-firma-ocekava-15-objednavek-od-ai/" rel="noopener">Lupa.cz: Košík</a> (May 2026), <a href="https://www.geeklife.cz/biano-mcp-server-chatgpt-claude/" rel="noopener">GeekLife: Biano</a> (October 2026), <a href="https://docs.ecomail.cz/ecomail-ai/mcp" rel="noopener">Ecomail</a> (2026), <a href="https://docs.apify.com/platform/integrations/mcp" rel="noopener">Apify</a> (2026), <a href="https://registry.modelcontextprotocol.io/v0/servers?search=comgate" rel="noopener">MCP Registry: Comgate</a> (December 2026)</p>
+      </section>
+
+      <section class="chapter" id="provoz" aria-labelledby="h-provoz">
+        <p class="num">08</p>
+        <h2 id="h-provoz">What running one involves and what it costs</h2>
+        <p>Since specification version 2026-07-28, an MCP server is an ordinary web service. Each request carries everything needed, so the server runs cheaply on platforms that charge per request. Cloudflare Workers include 100,000 requests a day for free and a paid plan from $5 a month; AWS Lambda gives one million requests a month for free. Our server runs on Cloudflare Workers.</p>
+        <p>The work is what costs money. CData, which itself sells a ready-made MCP product, estimates a simple read-only server at 24 to 40 hours of work, and the OAuth sign-in alone at another 80 to 160 hours. It estimates maintenance at 15 to 30% of the development cost per year. We did not find an independent survey or Czech prices.</p>
+        <p>Running a server is not just switching it on. From 2027 a new version of the specification is to be released generally twice a year, the first on March 30, 2027. Deprecated features disappear no sooner than a year after the project marks them as such, or after 90 days in case of a security risk. Add library updates, security patches, watching the log, and tests. We moved our server to version 2026-07-28 in December 2026, and it keeps serving older assistants so that it does not stop working for anyone.</p>
+        <p>To be found, a server is listed in the official MCP registry. The registry only verifies who owns the name, not the server’s quality or security. Anyone on a paid plan can submit a server to Claude’s connector directory.</p>
+        <p class="src">Sources: <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" rel="noopener">MCP blog: version 2026-07-28</a> (July 2026), <a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="noopener">Cloudflare Workers: pricing</a> (December 2026), <a href="https://aws.amazon.com/lambda/pricing/" rel="noopener">AWS Lambda: pricing</a> (December 2026), <a href="https://www.cdata.com/blog/mcp-server-build-hours-governance-cost" rel="noopener">CData</a> (November 2026), <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">MCP blog: release cycle</a> (November 2026), <a href="https://modelcontextprotocol.io/seps/2596-spec-feature-lifecycle-and-deprecation" rel="noopener">SEP-2596</a> (2026), <a href="https://modelcontextprotocol.io/registry/authentication" rel="noopener">MCP Registry: verification</a> (2026), <a href="https://modelcontextprotocol.io/registry/about" rel="noopener">MCP Registry: about</a> (2026), <a href="https://claude.com/docs/connectors/building/submission" rel="noopener">Claude: connector directory</a> (2026), <a href="https://indigostudio.cz/mcp">Indigo Studio server</a> (December 2026)</p>
+      </section>
+
+      <section class="chapter" id="zakony" aria-labelledby="h-zakony">
+        <p class="num">09</p>
+        <h2 id="h-zakony">The law</h2>
+        <p>A server that only reads public information barely touches the law, as long as it does not store IP addresses unnecessarily. As soon as it hands out personal data, such as order status or purchase history, you are a controller under the GDPR. Only a verified person may receive the data, not anyone with an order number, and your privacy policy should state that data may go to an AI assistant the customer has connected. There is no guidance on AI agents yet from the Czech data protection authority (ÚOOÚ) or from European authorities. The most detailed one is a guide from the Spanish authority from February 2026.</p>
+        <p>The Artificial Intelligence Act (AI Act) most likely does not apply to a server that returns a price list according to fixed rules. According to the European Commission’s guidelines from July 2025, software that only executes rules defined by people is not an AI system. Nobody has commented on MCP servers specifically, though. It does apply to you as a business that uses AI: you should promote AI literacy among your staff, and your own chatbot under your brand must tell people they are talking to an AI. The Czech government approved the draft Czech artificial intelligence law in November 2026, but it has not yet reached the Chamber of Deputies.</p>
+        <p>There are no special EU rules on liability for AI errors; the European Commission withdrew its proposal in 2025. A wrong order placed through an assistant is therefore a matter for the contract and general law. Rohlík has it in its terms: actions via MCP with your details count as yours, and only an order confirmed in the online store is binding. We recommend a similar rule for you. This is not legal advice.</p>
+        <p class="src">Sources: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">GDPR</a>, <a href="https://www.aepd.es/en/guides/agentic-artificial-intelligence.pdf" rel="noopener">AEPD: agentic AI</a> (February 2026), <a href="https://artificialintelligenceact.eu/article/50/" rel="noopener">AI Act, Art. 50</a>, <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-ai-system-definition-facilitate-first-ai-acts-rules-application" rel="noopener">European Commission: AI system definition</a> (July 2025), <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" rel="noopener">Regulation (EU) 2026/1744</a> (July 2026), <a href="https://mpo.gov.cz/cz/rozcestnik/pro-media/tiskove-zpravy/vlada-podporila-rozvoj-umele-inteligence-zrizenim-nove-rady-a-schvalenim-navrhu-zakona--295239/" rel="noopener">Czech Ministry of Industry and Trade</a> (November 2026), <a href="https://ekonomickydenik.cz/urad-prozradil-kontrolovat-ai-zakon-zpozduje/" rel="noopener">Ekonomický deník</a> (November 2026), <a href="https://eur-lex.europa.eu/eli/C/2025/5423/oj" rel="noopener">EUR-Lex: withdrawal of the AI liability directive</a> (2025), <a href="https://www.rohlik.cz/stranka/mcp-server" rel="noopener">Rohlík: MCP terms</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="zacatek" aria-labelledby="h-zacatek">
+        <p class="num">10</p>
+        <h2 id="h-zacatek">Where to start</h2>
+        <div class="flow" aria-label="From suppliers’ servers to your own">
+          <div class="flow-step"><span>Suppliers’ servers</span><small>Shoptet or Fakturoid: ask the assistant about low stock or overdue invoices</small></div>
+          <div class="flow-step"><span>Your own read-only server</span><small>services, prices, opening hours, and contact details straight from you</small></div>
+          <div class="flow-step"><span>Writing with confirmation</span><small>an inquiry, reservation, or order that a person sends</small></div>
+          <div class="flow-step"><span>Sign-in and writing</span><small>only when your customers or staff want it</small></div>
+        </div>
+        <p>Shoptet offers MCP for free until the end of 2026. It has not yet said what it will cost after that.</p>
+        <p>Do not expect revenue from in-chat purchases from your own server. It is a bet that assistants will find you and talk about you accurately. Košík currently gets a fraction of a percent of its orders through AI and expects up to 15% from there by 2030.</p>
+        <p class="src">Sources: <a href="https://blog.shoptet.cz/shoptet-mcp-ai-eshop/" rel="noopener">Shoptet Blog</a> (October 2026), <a href="https://www.fakturoid.cz/blog/2026/04/29/mcp-server" rel="noopener">Fakturoid</a> (April 2026), <a href="https://www.lupa.cz/aktuality/nakup-na-kosiku-udelate-primo-v-chatgpt-do-roku-2030-firma-ocekava-15-objednavek-od-ai/" rel="noopener">Lupa.cz: Košík</a> (May 2026)</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">11</p>
+        <h2 id="h-slovnicek">Glossary</h2>
+        <dl class="glossary">
+          <div><dt>MCP</dt><dd>Model Context Protocol. A common language AI assistants use to talk to other systems.</dd></div>
+          <div><dt>MCP server</dt><dd>A business’s service that offers tools and data to the assistant.</dd></div>
+          <div><dt>Connector</dt><dd>An MCP server connected in an assistant app. ChatGPT now calls it a plugin.</dd></div>
+          <div><dt>Tool</dt><dd>A named action with described inputs that the assistant can use, such as “find a product.”</dd></div>
+          <div><dt>Specification</dt><dd>The exact description of the protocol. Each version carries a date; the current one is 2026-07-28.</dd></div>
+          <div><dt>OAuth</dt><dd>A way of signing in where the app does not get your password, only a limited pass.</dd></div>
+          <div><dt>Token</dt><dd>The pass the assistant receives after sign-in. It is valid only for one server and the approved areas.</dd></div>
+          <div><dt>Scope</dt><dd>What exactly a token allows, such as only reading orders.</dd></div>
+          <div><dt>Annotation</dt><dd>A tool’s label saying whether it only reads or changes or deletes. It is a hint, not a guarantee.</dd></div>
+          <div><dt>Prompt injection</dt><dd>An instruction hidden in text that the model follows by mistake.</dd></div>
+          <div><dt>MCP registry</dt><dd>The official list of servers. It verifies who owns a name, not security.</dd></div>
+          <div><dt>Rate limit</dt><dd>A brake that does not allow the server more requests per minute than it can handle.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="mcp-server"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="mcp-server"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Want your own MCP server?</h2>
+        <p>We design, build, and run MCP servers for businesses: from a read-only server to writing with human confirmation to sign-in with limited rights. We keep an eye on new versions of the specification, security, and the action log.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/en/services#integrations">Integrations and automation</a>
+        <a class="button" data-mail="MCP server" href="mailto:info@indigostudio.cz?subject=MCP%20server">Email info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Company ID&nbsp;14389096<span class="sep">·</span><wbr>VAT ID&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Prague, Czech Republic</p>
+    <p><a href="/en/guestbook">Guestbook</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/?lang=en">Radio Indigo</a><span class="sep">·</span><a href="/en/guide">Internet guide</a><span class="sep">·</span><a href="/en/dead-internet">Dead internet</a><span class="sep">·</span><a href="/en/payments">Accepting payments</a><span class="sep">·</span><a href="/en/prd">What is a PRD?</a><span class="sep">·</span><a href="/en/shipping">Shipping to customers</a><span class="sep">·</span><a href="/en/choosing-ai">Which AI for your business</a><span class="sep">·</span><a href="/en/ecommerce">Starting an online store</a><span class="sep">·</span><a href="/en/analytics">Analytics without cookies</a><span class="sep">·</span><a href="/en/starlink">We use Starlink</a><span class="sep">·</span><a href="/en/mcp-server" aria-current="page">What is an MCP server?</a><span class="sep">·</span><a href="/en/careers">Careers</a><span class="sep">·</span><a href="/en/media">Media kit</a><span class="sep">·</span><a href="/en/">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Hello, I have an inquiry." + k);
+    });
+  })();
+</script>
+</body>
+</html>

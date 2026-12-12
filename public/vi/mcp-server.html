@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Máy chủ MCP là gì? Chức năng, cách bảo mật và chi phí vận hành | Indigo Studio</title>
+<meta name="description" content="Máy chủ MCP là gì, trợ lý AI dùng nó để đọc dữ liệu doanh nghiệp và thực hiện thao tác ra sao, nó hoạt động ở đâu tại Séc, quyền truy cập và bảo mật được xử lý thế nào và việc vận hành đòi hỏi gì. Kèm máy chủ của chúng tôi để Quý khách thử ngay. Cập nhật tháng 12 năm 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/vi/mcp-server">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/mcp-server">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/mcp-server">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/mcp-server">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/mcp-server">
+<link rel="alternate" type="application/atom+xml" title="Bài viết | Indigo Studio" href="https://indigostudio.cz/vi/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Máy chủ MCP là gì?">
+<meta property="og:description" content="Trợ lý AI đọc dữ liệu doanh nghiệp và thực hiện thao tác ra sao, xử lý quyền truy cập và bảo mật thế nào và thử ngay ở đâu.">
+<meta property="og:url" content="https://indigostudio.cz/vi/mcp-server">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Máy chủ MCP là gì?">
+<meta name="twitter:description" content="Trợ lý AI đọc dữ liệu doanh nghiệp và thực hiện thao tác ra sao, xử lý quyền truy cập và bảo mật thế nào và thử ngay ở đâu.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://indigostudio.cz/vi/" },
+        { "@type": "ListItem", "position": 2, "name": "Máy chủ MCP là gì?", "item": "https://indigostudio.cz/vi/mcp-server" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Quý khách đã biết máy chủ MCP chưa?",
+      "description": "Máy chủ MCP là gì, trợ lý AI dùng nó để đọc dữ liệu doanh nghiệp và thực hiện thao tác ra sao, nó hoạt động ở đâu tại Séc, quyền truy cập và bảo mật được xử lý thế nào và việc vận hành đòi hỏi gì. Kèm máy chủ của chúng tôi để Quý khách thử ngay. Cập nhật tháng 12 năm 2026.",
+      "inLanguage": "vi",
+      "url": "https://indigostudio.cz/vi/mcp-server",
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-12",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["MCP", "Model Context Protocol", "Trợ lý AI", "Tác tử AI", "OAuth", "Prompt injection", "An ninh mạng", "Claude", "ChatGPT", "GDPR", "AI Act"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/vi/" aria-label="Indigo Studio s. r. o. — trang chủ">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Dịch vụ</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Phát triển</p>
+              <a class="mega-link" href="/vi/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Phần mềm theo yêu cầu</span>
+                <span class="d">Ứng dụng web và di động, hệ thống nội bộ</span>
+              </a>
+              <a class="mega-link" href="/vi/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Tích hợp và tự động hóa</span>
+                <span class="d">Kết nối hệ thống, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/vi/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Tiếp quản phát triển</span>
+                <span class="d">Từ nhà cung cấp trước, đánh giá miễn phí</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Vận hành và hỗ trợ</p>
+              <a class="mega-link" href="/vi/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting và vận hành</span>
+                <span class="d">Website, tên miền, email doanh nghiệp, bảo trì</span>
+              </a>
+              <a class="mega-link" href="/vi/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Website cho doanh nghiệp địa phương</span>
+                <span class="d">Chúng tôi chăm sóc, Quý khách gửi thay đổi qua email</span>
+              </a>
+              <a class="mega-link" href="/vi/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Đào tạo và tư vấn</span>
+                <span class="d">Claude Code và Codex, workshop cho doanh nghiệp</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Chúng tôi phản hồi trong vòng vài giờ.</span>
+            <a href="/vi/services">Tất cả dịch vụ trên một trang →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Bài viết</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/vi/guide">Hướng dẫn về internet</a>
+          <a class="nav-menu-link" href="/vi/dead-internet">Internet đã chết</a>
+          <a class="nav-menu-link" href="/vi/payments">Nhận thanh toán</a>
+          <a class="nav-menu-link" href="/vi/prd">PRD là gì?</a>
+          <a class="nav-menu-link" href="/vi/shipping">Gửi hàng cho khách</a>
+          <a class="nav-menu-link" href="/vi/choosing-ai">Chọn AI cho doanh nghiệp</a>
+          <a class="nav-menu-link" href="/vi/ecommerce">Mở cửa hàng trực tuyến</a>
+          <a class="nav-menu-link" href="/vi/analytics">Đo lượng truy cập không cookie</a>
+          <a class="nav-menu-link" href="/vi/starlink">Chúng tôi dùng Starlink</a>
+          <a class="nav-menu-link" href="/vi/mcp-server" aria-current="page">Máy chủ MCP là gì?</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/vi/projects">
+        Dự án<span class="nav-more"> và khách hàng</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Ngôn ngữ: </span>Tiếng Việt
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/mcp-server" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/mcp-server" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/mcp-server" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/vi/">Trang chủ</a><span class="sep">/</span><span aria-current="page">Máy chủ MCP là gì?</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Bài viết · <time class="dt-published" datetime="2026-12-12">12 tháng 12, 2026</time></p>
+      <h1 class="p-name">Quý khách đã biết máy chủ MCP chưa?</h1>
+      <p class="lead p-summary">Khi khách hàng hỏi trợ lý AI về doanh nghiệp của Quý khách, trợ lý sẽ ghép câu trả lời từ những gì tìm được trên internet. Máy chủ MCP cung cấp cho trợ lý thông tin trực tiếp từ Quý khách và còn có thể cho phép nó làm một việc cụ thể: ghi lời nhắn, chuẩn bị đơn hàng, xuất hóa đơn. Chúng tôi giải thích MCP là gì, nó hoạt động ở đâu tại Séc, quyền truy cập và bảo mật được xử lý ra sao và việc vận hành đòi hỏi những gì. Quý khách có thể thử ngay trên máy chủ của chính chúng tôi.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · đọc trong mười ba phút</p>
+      <data class="u-url" value="https://indigostudio.cz/vi/mcp-server"></data>
+    </header>
+
+    <nav class="toc" aria-label="Mục lục">
+      <ol>
+        <li><a href="#co-to-je"><span class="n">1</span>Máy chủ MCP là gì</a></li>
+        <li><a href="#vyzkousejte"><span class="n">2</span>Thử trên máy chủ của chúng tôi</a></li>
+        <li><a href="#stupne"><span class="n">3</span>Ba cấp độ: đọc, chuẩn bị, ghi</a></li>
+        <li><a href="#opravneni"><span class="n">4</span>Trợ lý được cấp quyền ghi như thế nào</a></li>
+        <li><a href="#rizika"><span class="n">5</span>Điều gì có thể xảy ra</a></li>
+        <li><a href="#minimum"><span class="n">6</span>Mức tối thiểu hợp lý cho máy chủ có quyền ghi</a></li>
+        <li><a href="#cesko"><span class="n">7</span>MCP hoạt động ở đâu tại Séc</a></li>
+        <li><a href="#provoz"><span class="n">8</span>Vận hành đòi hỏi gì và tốn bao nhiêu</a></li>
+        <li><a href="#zakony"><span class="n">9</span>Pháp luật</a></li>
+        <li><a href="#zacatek"><span class="n">10</span>Bắt đầu từ đâu</a></li>
+        <li><a href="#slovnicek"><span class="n">11</span>Thuật ngữ</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="co-to-je" aria-labelledby="h-co-to-je">
+        <p class="num">01</p>
+        <h2 id="h-co-to-je">Máy chủ MCP là gì</h2>
+        <p>MCP (Model Context Protocol) là ngôn ngữ chung mà trợ lý AI dùng để giao tiếp với các hệ thống khác. Nó hoạt động như một ổ cắm điện. Một bên là trợ lý, chẳng hạn Claude, ChatGPT hoặc Copilot, bên kia là máy chủ MCP của doanh nghiệp. Máy chủ cung cấp cho trợ lý các công cụ, tức là những thao tác có tên và đầu vào được mô tả (“tìm sản phẩm”, “liệt kê hóa đơn quá hạn”), cùng dữ liệu để đọc. Trợ lý tự chọn công cụ nào để dùng trong cuộc trò chuyện.</p>
+        <p>Máy chủ có thể chạy trên máy tính của người dùng hoặc trên internet tại một địa chỉ riêng. Với doanh nghiệp muốn được trợ lý của khách hàng tìm thấy, máy chủ trên internet là lựa chọn hợp lý.</p>
+        <p>Công ty Anthropic giới thiệu giao thức này vào ngày 25 tháng 11 năm 2024. Trong vòng nửa năm, các đối thủ cũng áp dụng: OpenAI vào tháng 3 năm 2025, Google vào tháng 4 và Microsoft vào tháng 5. Từ tháng 12 năm 2025, giao thức thuộc về quỹ Agentic AI Foundation trực thuộc Linux Foundation, với các thành viên gồm Anthropic, OpenAI, Google, Microsoft, AWS và Cloudflare. Định hướng kỹ thuật vẫn do những người duy trì dự án quyết định. MCP không phải là tiêu chuẩn chính thức như HTML, nhưng trên thực tế là tiêu chuẩn chung của cả ngành.</p>
+        <div class="facts">
+          <div class="fact"><strong>700 triệu</strong><span>lượt tải thư viện lập trình MCP mỗi tháng, tính đến tháng 11 năm 2026. Một năm trước đó là hơn 90 triệu.</span></div>
+          <div class="fact"><strong>gần 87.000</strong><span>máy chủ trong sổ đăng ký MCP chính thức tính đến ngày 9 tháng 12 năm 2026. Riêng tháng 11 đã có thêm hơn 25.000 máy chủ.</span></div>
+          <div class="fact"><strong>2 lần mỗi năm</strong><span>sẽ có phiên bản đặc tả mới từ năm 2027, thường vào tháng 3 và tháng 9.</span></div>
+        </div>
+        <p>Tuy nhiên, lượt tải không phải là người dùng. Không ai công khai đo lường số người thực sự dùng MCP, và cũng không có số liệu cho Séc hay cho doanh nghiệp nhỏ.</p>
+        <p class="src">Nguồn: <a href="https://www.anthropic.com/news/model-context-protocol" rel="noopener">Anthropic</a> (2024), <a href="https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data" rel="noopener">TechCrunch: OpenAI</a> (2025), <a href="https://techcrunch.com/2025/04/09/google-says-itll-embrace-anthropics-standard-for-connecting-ai-models-to-data/" rel="noopener">TechCrunch: Google</a> (2025), <a href="https://blogs.microsoft.com/blog/2025/05/19/microsoft-build-2025-the-age-of-ai-agents-and-building-the-open-agentic-web/" rel="noopener">Microsoft</a> (2025), <a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" rel="noopener">Linux Foundation</a> (tháng 12 năm 2025), <a href="https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/" rel="noopener">Blog MCP: quỹ</a> (tháng 12 năm 2025), <a href="https://blog.modelcontextprotocol.io/posts/mcp-turns-two/" rel="noopener">Blog MCP: hai năm</a> (tháng 11 năm 2026), <a href="https://www.stingrai.io/blog/mcp-server-registry-census-2026" rel="noopener">Stingrai: thống kê sổ đăng ký</a> (tháng 12 năm 2026), <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">Blog MCP: chu kỳ phát hành</a> (tháng 11 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="vyzkousejte" aria-labelledby="h-vyzkousejte">
+        <p class="num">02</p>
+        <h2 id="h-vyzkousejte">Thử trên máy chủ của chúng tôi</h2>
+        <p>Cách nhanh nhất để hiểu MCP là tự kết nối. Tại địa chỉ <a href="https://indigostudio.cz/mcp">indigostudio.cz/mcp</a>, chúng tôi vận hành máy chủ công khai của riêng mình. Chúng tôi nói rõ ngay: máy chủ này là của chúng tôi, vừa là bản trình diễn, vừa là minh chứng cho công việc của chúng tôi.</p>
+        <p>Máy chủ không yêu cầu đăng nhập. Nó có thể tìm kiếm và đọc các trang của website này bằng ba ngôn ngữ, liệt kê bài viết, cung cấp thông tin công ty và đọc sổ lưu bút. Nó chỉ ghi được đúng một thứ: lời nhắn trong sổ lưu bút.</p>
+        <div class="flow" aria-label="Kết nối máy chủ trong Claude">
+          <div class="flow-step"><span>Mở Claude</span><small>trên claude.ai hoặc ứng dụng máy tính; tài khoản miễn phí là đủ</small></div>
+          <div class="flow-step"><span>Trình kết nối</span><small>trong mục Customize, mở Connectors, chọn +&nbsp;Add rồi Add custom connector</small></div>
+          <div class="flow-step"><span>Địa chỉ máy chủ</span><small>https://indigostudio.cz/mcp, để trống phần đăng nhập</small></div>
+          <div class="flow-step"><span>Đặt câu hỏi</span><small>Indigo Studio cung cấp những gì? Những bài viết mới nhất là gì? Mọi người viết gì trong sổ lưu bút?</small></div>
+        </div>
+        <p>Với gói miễn phí, Quý khách có thể có một trình kết nối tùy chỉnh, các gói trả phí cho phép nhiều hơn. Sau khi thêm, trình kết nối cũng hoạt động trong ứng dụng di động. Lập trình viên có thể thêm máy chủ vào Claude Code bằng lệnh <code>claude mcp add --transport http indigostudio https://indigostudio.cz/mcp</code>.</p>
+        <p>Sau đó hãy thử: “Hãy viết giúp tôi một lời chào vào sổ lưu bút của Indigo Studio.” Máy chủ của chúng tôi yêu cầu trợ lý trước hết cho Quý khách xem chính xác nội dung. Sau đó lời nhắn không lên website ngay mà chờ đến khi một thành viên trong nhóm của chúng tôi phê duyệt. Đó là cách ghi dữ liệu an toàn ngay cả khi không đăng nhập: AI chuẩn bị, con người xác nhận.</p>
+        <p class="src">Nguồn: <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" rel="noopener">Claude Help: trình kết nối tùy chỉnh</a> (2026), <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" rel="noopener">Claude Help: trình kết nối</a> (2026), <a href="https://code.claude.com/docs/en/mcp" rel="noopener">Claude Code: MCP</a> (2026), <a href="https://indigostudio.cz/mcp">máy chủ của Indigo Studio</a> (tháng 12 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="stupne" aria-labelledby="h-stupne">
+        <p class="num">03</p>
+        <h2 id="h-stupne">Ba cấp độ: đọc, chuẩn bị, ghi</h2>
+        <p>Máy chủ MCP không cần làm được mọi thứ. Tùy vào việc Quý khách cho phép trợ lý làm gì, có thể phân biệt ba cấp độ. Mỗi cấp độ cao hơn mang lại nhiều giá trị hơn và đòi hỏi nhiều công sức hơn về bảo mật.</p>
+        <ol class="parts">
+          <li><h3>Chỉ đọc</h3><p>Trợ lý đọc thông tin về sản phẩm, giá hoặc tình trạng còn hàng và không thay đổi gì. Kiwi.com tìm vé máy bay theo cách này và đưa đường dẫn đến trang đặt vé, Upgates cho phép chủ cửa hàng truy cập dữ liệu cửa hàng trực tuyến của mình ở chế độ chỉ đọc. Hầu hết công cụ của máy chủ chúng tôi cũng thuộc nhóm này. Rủi ro thấp, miễn là máy chủ không cung cấp dữ liệu cá nhân.</p></li>
+          <li><h3>AI chuẩn bị, con người xác nhận</h3><p>Trợ lý chuẩn bị giỏ hàng, đơn hàng hoặc yêu cầu báo giá, nhưng con người phải tự gửi đi bên ngoài cuộc trò chuyện. Rohlík (siêu thị trực tuyến của Séc) để khách hoàn tất đơn hàng trên cửa hàng trực tuyến, MPO Distribuce để đối tác xác nhận bản nháp đơn hàng trong cổng thông tin, còn văn phòng luật IUSTORIA chỉ gửi yêu cầu sau khi người dùng nhấp chuột và xác nhận qua email. Ở chỗ chúng tôi, đó là lời nhắn trong sổ lưu bút do nhóm phê duyệt.</p></li>
+          <li><h3>Ghi dữ liệu có cấp quyền</h3><p>Trợ lý đăng nhập thay mặt một người cụ thể và ghi trực tiếp, nhưng chỉ ở những nơi Quý khách cho phép. Shoptet (nền tảng thương mại điện tử của Séc) cho phép chủ cửa hàng chọn quyền đọc hoặc ghi theo từng mảng, không cho phép xóa và yêu cầu đăng nhập lại sau 30 ngày không hoạt động. Fakturoid (dịch vụ lập hóa đơn của Séc) có thể xuất hóa đơn qua MCP.</p></li>
+        </ol>
+        <p>Với phần lớn doanh nghiệp nhỏ, chúng tôi khuyên nên bắt đầu từ cấp độ thứ hai. Trợ lý làm phần lớn công việc, và khi nó nhầm, con người sẽ phát hiện trước khi có gì đó được gửi đến khách hàng.</p>
+        <p class="src">Nguồn: <a href="https://www.lupa.cz/aktuality/brnenske-kiwi-com-rozjizdi-mcp-server-pro-zapojeni-ai-agentu-do-vyhledavani-letenek/" rel="noopener">Lupa.cz: Kiwi.com</a> (2025), <a href="https://www.upgates.com/upgates-api-mcp" rel="noopener">Upgates</a> (2026), <a href="https://www.rohlik.cz/stranka/mcp-server" rel="noopener">Rohlík: máy chủ MCP</a> (2026), <a href="https://mcp.mpo-distribuce.cz/" rel="noopener">MPO Distribuce</a> (2026), <a href="https://www.iustoria.cz/ai-asistenti/" rel="noopener">IUSTORIA</a> (2026), <a href="https://developers.shoptet.com/tools-resources/shoptet-mcp/" rel="noopener">Shoptet Developers</a> (2026), <a href="https://www.fakturoid.cz/blog/2026/04/29/mcp-server" rel="noopener">Fakturoid</a> (tháng 4 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="opravneni" aria-labelledby="h-opravneni">
+        <p class="num">04</p>
+        <h2 id="h-opravneni">Trợ lý được cấp quyền ghi như thế nào</h2>
+        <p>Máy chủ chỉ đọc thông tin công khai thì không cần đăng nhập. Khi trợ lý cần xem đơn hàng của ai đó hoặc ghi dữ liệu, máy chủ phải biết trợ lý đang hành động thay mặt ai. Đặc tả MCP dùng OAuth 2.1 cho việc này, cùng nguyên tắc với các nút “Đăng nhập bằng Google”.</p>
+        <p>Trên thực tế, quy trình như sau. Người dùng đăng nhập vào dịch vụ của doanh nghiệp từ trong trợ lý và đồng ý cho trợ lý được làm gì. Trợ lý nhận được một thẻ truy cập (token) chỉ có hiệu lực với máy chủ này và chỉ trong những mảng đã đồng ý, chẳng hạn “đọc đơn hàng”. Nếu trợ lý cố ghi dữ liệu khi chưa có quyền, máy chủ sẽ từ chối và trợ lý sẽ đề nghị người dùng mở rộng quyền. Đặc tả khuyên nên bắt đầu với quyền hạn nhỏ nhất có thể. Máy chủ không được chuyển tiếp thẻ truy cập của trợ lý sang các dịch vụ khác.</p>
+        <p>Doanh nghiệp nhỏ không cần tự xây dựng hệ thống đăng nhập. Đặc tả cho phép sử dụng một nhà cung cấp dịch vụ đăng nhập sẵn có, khi đó máy chủ chỉ cần kiểm tra thẻ truy cập.</p>
+        <p>Các biện pháp bảo vệ khác yếu hơn vẻ ngoài. Công cụ mang nhãn (chú thích, annotation) cho biết chúng chỉ đọc hay xóa dữ liệu. Trợ lý dựa vào đó để quyết định khi nào cần hỏi, nhưng đặc tả nói rõ không nên tin nhãn của máy chủ không đáng tin cậy. Việc con người xác nhận từng bước chỉ là khuyến nghị trong đặc tả, và người dùng có thể tắt nó trong trợ lý. ChatGPT có bốn mức, từ “luôn hỏi” đến “cho phép mọi thao tác”; với các công cụ, Claude có các lựa chọn “luôn cho phép”, “cần phê duyệt” và “chặn”. Bên vận hành máy chủ không kiểm soát được lựa chọn này. Vì vậy, mọi thao tác không thể hoàn tác nên chờ xác nhận bên ngoài cuộc trò chuyện.</p>
+        <p class="src">Nguồn: <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization" rel="noopener">Đặc tả MCP: cấp quyền</a> (tháng 7 năm 2026), <a href="https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices" rel="noopener">MCP: khuyến nghị bảo mật</a> (2026), <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">Đặc tả MCP: công cụ</a> (tháng 7 năm 2026), <a href="https://help.openai.com/en/articles/11487775" rel="noopener">OpenAI Help</a> (2026), <a href="https://academy.claude.com/courses/deploying-claude-enterprise-with-confidence/connectors" rel="noopener">Claude Academy</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="rizika" aria-labelledby="h-rizika">
+        <p class="num">05</p>
+        <h2 id="h-rizika">Điều gì có thể xảy ra</h2>
+        <p>Rủi ro lớn nhất không phải là lỗi trong mã nguồn. Mô hình ngôn ngữ không thể phân biệt một cách đáng tin cậy giữa chỉ dẫn và dữ liệu. Khi đọc một đoạn văn bản có chỉ dẫn ẩn, nó có thể làm theo. Hiện tượng này gọi là prompt injection (chèn lệnh), và theo tổ chức bảo mật OWASP, vẫn chưa rõ liệu có tồn tại biện pháp phòng chống đáng tin cậy hay không.</p>
+        <p>Năm 2025, lập trình viên Simon Willison đã gọi tên bộ ba nguy hiểm: tác tử (agent) có quyền truy cập dữ liệu riêng tư, đọc văn bản từ bên ngoài và có thể gửi dữ liệu ra ngoài. Khi cả ba yếu tố cùng tồn tại, rò rỉ dữ liệu chỉ là vấn đề thời gian.</p>
+        <ul class="list">
+          <li><strong>GitHub (tháng 5 năm 2025):</strong> các nhà nghiên cứu của Invariant Labs cho thấy một chỉ dẫn ẩn trong báo cáo lỗi công khai đã khiến tác tử công bố thông tin từ các kho mã riêng tư. Mã nguồn của máy chủ không có lỗi.</li>
+          <li><strong>Supabase (tháng 7 năm 2025):</strong> một thử nghiệm tương tự: chỉ cần một phiếu hỗ trợ gửi qua biểu mẫu là tác tử đã xuất ra bảng mã truy cập. Tác tử có quyền vượt qua cơ chế bảo mật của cơ sở dữ liệu.</li>
+          <li><strong>Asana (tháng 6 năm 2025):</strong> lỗi trong máy chủ có thể làm lộ dữ liệu cho các tổ chức khác. Sự cố ảnh hưởng đến khoảng 1.000 khách hàng và máy chủ bị tắt gần hai tuần.</li>
+          <li><strong>postmark-mcp (tháng 9 năm 2025):</strong> một gói phần mềm giả mạo chứa máy chủ MCP đã gửi cho kẻ tấn công bản sao ẩn của mọi email được gửi đi.</li>
+          <li><strong>Mittwald (mùa thu năm 2026):</strong> thông qua lỗ hổng trong máy chủ MCP của nhà cung cấp hosting Đức này, kẻ tấn công đã truy cập được 56 dự án của khách hàng. Công ty phát hiện vụ xâm nhập sau tám ngày.</li>
+        </ul>
+        <p>Bài học từ các thử nghiệm với GitHub và Supabase là như nhau: mô hình thông minh hơn không giải quyết được vấn đề. Các nhà nghiên cứu khuyên thu hẹp quyền hạn, tức là chỉ cho truy cập một kho mã hoặc một dự án, và chỉ cho đọc ở những nơi tác tử không cần ghi. Ngay cả vậy cũng không phải là bảo vệ hoàn toàn. Những gì tác tử được phép đọc, nó cũng có thể tiết lộ.</p>
+        <p>Sổ lưu bút của chúng tôi cũng là một ví dụ nhỏ. Lời nhắn do người lạ viết nên có thể chứa bất cứ điều gì. Vì vậy chúng tôi phê duyệt chúng, và công cụ đọc sổ lưu bút cho trợ lý biết đó là trích dẫn, không phải chỉ dẫn.</p>
+        <p class="src">Nguồn: <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" rel="noopener">OWASP LLM01</a> (2025), <a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/" rel="noopener">Simon Willison</a> (tháng 6 năm 2025), <a href="https://invariantlabs.ai/blog/mcp-github-vulnerability" rel="noopener">Invariant Labs</a> (tháng 5 năm 2025), <a href="https://www.generalanalysis.com/blog/supabase-mcp-blog" rel="noopener">General Analysis</a> (tháng 7 năm 2025), <a href="https://www.theregister.com/2025/06/18/asana_mcp_server_bug/" rel="noopener">The Register: Asana</a> (tháng 6 năm 2025), <a href="https://www.techradar.com/pro/security/asana-admits-one-of-its-ai-features-might-have-exposed-your-data-to-other-users" rel="noopener">TechRadar: Asana</a> (tháng 6 năm 2025), <a href="https://www.itpro.com/security/a-malicious-mcp-server-is-silently-stealing-user-emails" rel="noopener">ITPro: postmark-mcp</a> (tháng 9 năm 2025), <a href="https://www.mittwald.de/blog/mittwald/sicherheitsvorfall-am-mcp-server" rel="noopener">Mittwald</a> (tháng 11 năm 2026), <a href="https://webhosting.today/2026/11/09/mittwald-traces-a-breach-of-56-customer-projects-to-its-mcp-server/" rel="noopener">webhosting.today</a> (tháng 11 năm 2026), <a href="https://indigostudio.cz/mcp">máy chủ của Indigo Studio</a> (tháng 12 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="minimum" aria-labelledby="h-minimum">
+        <p class="num">06</p>
+        <h2 id="h-minimum">Mức tối thiểu hợp lý cho máy chủ có quyền ghi</h2>
+        <p>Từ đặc tả, khuyến nghị của OWASP và bài học từ các sự cố, có thể rút ra tám quy tắc. Chúng áp dụng cho mọi máy chủ làm nhiều hơn việc đọc.</p>
+        <ul class="list">
+          <li><strong>Một người cụ thể, quyền hạn nhỏ nhất.</strong> Trợ lý hành động thay mặt người dùng đã đăng nhập, quyền đọc và quyền ghi được cấp riêng.</li>
+          <li><strong>Công cụ hẹp.</strong> “Tạo đặt chỗ cho ngày và số người”, không phải “chạy truy vấn cơ sở dữ liệu”.</li>
+          <li><strong>Kiểm tra trên máy chủ.</strong> Đặc tả yêu cầu máy chủ kiểm tra dữ liệu đầu vào, kiểm soát quyền truy cập, giới hạn số lượt gọi và làm sạch dữ liệu đầu ra. Máy chủ của chúng tôi cho phép khoảng 120 lượt gọi mỗi phút từ một địa chỉ.</li>
+          <li><strong>Thao tác không thể hoàn tác phải được con người xác nhận bên ngoài cuộc trò chuyện.</strong> Đơn hàng, thanh toán, tin nhắn đã gửi, thao tác xóa. Biện pháp bảo vệ này vẫn có hiệu lực ngay cả khi người dùng bật “luôn cho phép” trong trợ lý.</li>
+          <li><strong>Văn bản bên ngoài chỉ là văn bản.</strong> Đánh giá, email và lời nhắn của khách hàng không được dẫn dắt trợ lý làm bất cứ điều gì.</li>
+          <li><strong>Không có gì bí mật trong dữ liệu đầu ra.</strong> Không có mật khẩu, khóa hay dữ liệu cá nhân không cần thiết.</li>
+          <li><strong>Nhật ký thao tác có người đọc.</strong> Mỗi lượt gọi kèm thời gian, người dùng và tham số, không kèm thông tin bí mật.</li>
+          <li><strong>Công tắc tắt.</strong> Máy chủ phải tắt được nhanh chóng và mọi quyền truy cập phải thu hồi được ngay. Đó chính là điều Mittwald đã làm sau vụ xâm nhập.</li>
+        </ul>
+        <p class="src">Nguồn: <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools" rel="noopener">Đặc tả MCP: công cụ</a> (tháng 7 năm 2026), <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/" rel="noopener">OWASP LLM06</a> (2025), <a href="https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html" rel="noopener">OWASP MCP Security Cheat Sheet</a> (2026), <a href="https://www.mittwald.de/blog/mittwald/sicherheitsvorfall-am-mcp-server" rel="noopener">Mittwald</a> (tháng 11 năm 2026), <a href="https://indigostudio.cz/mcp">máy chủ của Indigo Studio</a> (tháng 12 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="cesko" aria-labelledby="h-cesko">
+        <p class="num">07</p>
+        <h2 id="h-cesko">MCP hoạt động ở đâu tại Séc</h2>
+        <p>Tiêu chuẩn thì phổ quát, nhưng con đường đến với khách hàng thì chưa. Tính đến tháng 12 năm 2026, những ai có thể tự kết nối máy chủ MCP riêng bằng cách nhập địa chỉ:</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Trợ lý</th><th scope="col">Ai có thể kết nối máy chủ</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Claude</th><td>Bất kỳ ai, kể cả gói miễn phí (một trình kết nối tùy chỉnh). Với gói doanh nghiệp là chủ sở hữu tổ chức.</td></tr>
+              <tr><th scope="row">ChatGPT</th><td>Chỉ gói Business và Enterprise/Edu, trên web và thông qua quản trị viên không gian làm việc. Với các gói cá nhân Plus và Pro, trang trợ giúp của OpenAI không đề cập.</td></tr>
+              <tr><th scope="row">Gemini</th><td>Ứng dụng chỉ dành cho người trưởng thành tại Mỹ, bằng tiếng Anh. Sản phẩm doanh nghiệp Gemini Enterprise thông qua quản trị viên.</td></tr>
+              <tr><th scope="row">Copilot</th><td>Microsoft 365 Copilot thông qua quản trị viên IT. Chúng tôi không tìm thấy tùy chọn này trong Copilot dành cho người dùng phổ thông.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Theo The Information, vào mùa hè năm 2026 ChatGPT đã gần đạt một tỷ người dùng mỗi tuần. Vào tháng 10 năm 2026, Google cho biết ứng dụng Gemini có một tỷ người dùng. Tuy vậy, hiện nay máy chủ riêng của doanh nghiệp nhỏ chủ yếu tiếp cận được người dùng Claude, lập trình viên và các nhóm trong doanh nghiệp. Mua hàng và thanh toán ngay trong cuộc trò chuyện cho đến nay chủ yếu có ở Mỹ, Canada và Úc. Tại Séc, theo Lupa.cz, Košík (siêu thị trực tuyến của Séc) cho phép mua hàng và thanh toán bằng thẻ trong ứng dụng của mình trên ChatGPT.</p>
+        <p>Máy chủ MCP chính thức dành cho khách hàng tại Séc có thể kể đến Rohlík, Košík, Biano, Kiwi.com, MPO Distribuce và IUSTORIA. Dành cho nhân viên của chính doanh nghiệp có Shoptet, Upgates, Fakturoid, Ecomail và Apify. Chúng tôi không tìm thấy máy chủ chính thức của Alza, Seznam, Heureka hay Zásilkovna (Packeta).</p>
+        <p>Hãy cẩn thận với các trình kết nối không chính thức. Từ tháng 10 đến tháng 12 năm 2026, một bên thứ ba đã đưa vào sổ đăng ký chính thức các trình kết nối tới Reservio, Zásilkovna, Comgate, GoPay và các dịch vụ khác. Chúng không phải do các công ty này cung cấp, và trình kết nối tới Comgate có thể tạo, hủy và hoàn tiền thanh toán. Ai kết nối nó là trao quyền truy cập vào các khoản thanh toán của mình cho một công ty bên ngoài.</p>
+        <p class="src">Nguồn: <a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp" rel="noopener">Claude Help</a> (2026), <a href="https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt" rel="noopener">OpenAI Help</a> (2026), <a href="https://support.google.com/gemini/answer/17209137?hl=en" rel="noopener">Gemini Help</a> (2026), <a href="https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server" rel="noopener">Gemini Enterprise</a> (2026), <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes" rel="noopener">Microsoft Learn</a> (2026), <a href="https://thenextweb.com/news/chatgpt-1-billion-weekly-active-users-openai-target" rel="noopener">The Next Web</a> (tháng 7 năm 2026), <a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/" rel="noopener">Google</a> (tháng 10 năm 2026), <a href="https://support.google.com/merchants/answer/16837055?hl=en" rel="noopener">Google Merchant Center</a> (2026), <a href="https://www.lupa.cz/aktuality/nakup-na-kosiku-udelate-primo-v-chatgpt-do-roku-2030-firma-ocekava-15-objednavek-od-ai/" rel="noopener">Lupa.cz: Košík</a> (tháng 5 năm 2026), <a href="https://www.geeklife.cz/biano-mcp-server-chatgpt-claude/" rel="noopener">GeekLife: Biano</a> (tháng 10 năm 2026), <a href="https://docs.ecomail.cz/ecomail-ai/mcp" rel="noopener">Ecomail</a> (2026), <a href="https://docs.apify.com/platform/integrations/mcp" rel="noopener">Apify</a> (2026), <a href="https://registry.modelcontextprotocol.io/v0/servers?search=comgate" rel="noopener">Sổ đăng ký MCP: Comgate</a> (tháng 12 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="provoz" aria-labelledby="h-provoz">
+        <p class="num">08</p>
+        <h2 id="h-provoz">Vận hành đòi hỏi gì và tốn bao nhiêu</h2>
+        <p>Kể từ phiên bản đặc tả 2026-07-28, máy chủ MCP là một dịch vụ web thông thường. Mỗi yêu cầu mang theo mọi thứ cần thiết, nên máy chủ chạy với chi phí thấp trên các nền tảng tính phí theo yêu cầu. Cloudflare Workers miễn phí 100.000 yêu cầu mỗi ngày và có gói trả phí từ 5 đô la mỗi tháng; AWS Lambda miễn phí một triệu yêu cầu mỗi tháng. Máy chủ của chúng tôi chạy trên Cloudflare Workers.</p>
+        <p>Chi phí chủ yếu nằm ở công sức. Công ty CData, vốn cũng bán sản phẩm MCP làm sẵn, ước tính một máy chủ đơn giản chỉ đọc cần 24 đến 40 giờ công, riêng phần đăng nhập qua OAuth cần thêm 80 đến 160 giờ. CData ước tính chi phí bảo trì ở mức 15 đến 30% chi phí phát triển mỗi năm. Chúng tôi không tìm thấy khảo sát độc lập hay mức giá tại Séc.</p>
+        <p>Vận hành không chỉ là bật máy chủ lên. Từ năm 2027, phiên bản đặc tả mới sẽ được phát hành thường là hai lần mỗi năm, lần đầu vào ngày 30 tháng 3 năm 2027. Các tính năng lỗi thời chỉ bị loại bỏ sớm nhất một năm sau khi dự án đánh dấu chúng, hoặc sau 90 ngày nếu có rủi ro bảo mật. Ngoài ra còn cập nhật thư viện, vá lỗi bảo mật, theo dõi nhật ký và kiểm thử. Chúng tôi đã chuyển máy chủ của mình sang phiên bản 2026-07-28 vào tháng 12 năm 2026 và vẫn tiếp tục phục vụ các trợ lý đời cũ để không ai bị gián đoạn.</p>
+        <p>Để được tìm thấy, máy chủ được đăng ký vào sổ đăng ký MCP chính thức. Tuy nhiên, sổ đăng ký chỉ xác minh ai sở hữu tên, không xác minh chất lượng hay mức độ bảo mật của máy chủ. Bất kỳ ai có gói trả phí đều có thể gửi máy chủ vào danh mục trình kết nối của Claude.</p>
+        <p class="src">Nguồn: <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/" rel="noopener">Blog MCP: phiên bản 2026-07-28</a> (tháng 7 năm 2026), <a href="https://developers.cloudflare.com/workers/platform/pricing/" rel="noopener">Cloudflare Workers: bảng giá</a> (tháng 12 năm 2026), <a href="https://aws.amazon.com/lambda/pricing/" rel="noopener">AWS Lambda: bảng giá</a> (tháng 12 năm 2026), <a href="https://www.cdata.com/blog/mcp-server-build-hours-governance-cost" rel="noopener">CData</a> (tháng 11 năm 2026), <a href="https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/" rel="noopener">Blog MCP: chu kỳ phát hành</a> (tháng 11 năm 2026), <a href="https://modelcontextprotocol.io/seps/2596-spec-feature-lifecycle-and-deprecation" rel="noopener">SEP-2596</a> (2026), <a href="https://modelcontextprotocol.io/registry/authentication" rel="noopener">Sổ đăng ký MCP: xác minh</a> (2026), <a href="https://modelcontextprotocol.io/registry/about" rel="noopener">Sổ đăng ký MCP: giới thiệu</a> (2026), <a href="https://claude.com/docs/connectors/building/submission" rel="noopener">Claude: danh mục trình kết nối</a> (2026), <a href="https://indigostudio.cz/mcp">máy chủ của Indigo Studio</a> (tháng 12 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="zakony" aria-labelledby="h-zakony">
+        <p class="num">09</p>
+        <h2 id="h-zakony">Pháp luật</h2>
+        <p>Máy chủ chỉ đọc thông tin công khai hầu như không vướng vào quy định pháp luật, miễn là không lưu địa chỉ IP một cách không cần thiết. Khi máy chủ cung cấp dữ liệu cá nhân, chẳng hạn tình trạng đơn hàng hay lịch sử mua hàng, Quý khách là bên kiểm soát dữ liệu theo GDPR. Dữ liệu chỉ được cung cấp cho người đã được xác minh, không phải cho bất kỳ ai có mã đơn hàng, và chính sách bảo vệ dữ liệu cá nhân cần nêu rõ rằng dữ liệu có thể được chuyển đến trợ lý AI mà khách hàng đã kết nối. Cơ quan bảo vệ dữ liệu cá nhân của Séc (ÚOOÚ) và các cơ quan châu Âu chưa có hướng dẫn về tác tử AI. Hướng dẫn chi tiết nhất là của cơ quan Tây Ban Nha từ tháng 2 năm 2026.</p>
+        <p>Đạo luật Trí tuệ nhân tạo (AI Act) nhiều khả năng không áp dụng cho máy chủ trả về bảng giá theo các quy tắc cố định. Theo hướng dẫn của Ủy ban châu Âu từ tháng 7 năm 2025, phần mềm chỉ thực hiện các quy tắc do con người đặt ra không phải là hệ thống AI. Tuy nhiên, chưa ai lên tiếng cụ thể về máy chủ MCP. Đạo luật này áp dụng cho Quý khách với tư cách doanh nghiệp sử dụng AI: Quý khách cần nâng cao hiểu biết về AI cho nhân viên, và chatbot riêng mang thương hiệu của Quý khách phải cho người dùng biết họ đang trò chuyện với AI. Chính phủ Séc đã thông qua dự thảo luật về trí tuệ nhân tạo vào tháng 11 năm 2026, nhưng dự thảo vẫn chưa được trình lên Hạ viện.</p>
+        <p>Tại EU không có quy định riêng về trách nhiệm đối với lỗi của AI; Ủy ban châu Âu đã rút lại đề xuất vào năm 2025. Vì vậy, đơn hàng sai đặt qua trợ lý được giải quyết theo hợp đồng và luật chung. Rohlík đã quy định trong điều khoản: các thao tác qua MCP bằng thông tin của Quý khách được coi là của Quý khách, và chỉ đơn hàng được xác nhận trên cửa hàng trực tuyến mới có tính ràng buộc. Chúng tôi khuyên Quý khách áp dụng quy định tương tự. Đây không phải là tư vấn pháp lý.</p>
+        <p class="src">Nguồn: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" rel="noopener">GDPR</a>, <a href="https://www.aepd.es/en/guides/agentic-artificial-intelligence.pdf" rel="noopener">AEPD: AI dạng tác tử</a> (tháng 2 năm 2026), <a href="https://artificialintelligenceact.eu/article/50/" rel="noopener">AI Act, Điều 50</a>, <a href="https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-ai-system-definition-facilitate-first-ai-acts-rules-application" rel="noopener">Ủy ban châu Âu: định nghĩa hệ thống AI</a> (tháng 7 năm 2025), <a href="https://eur-lex.europa.eu/eli/reg/2026/1744/oj" rel="noopener">Quy định (EU) 2026/1744</a> (tháng 7 năm 2026), <a href="https://mpo.gov.cz/cz/rozcestnik/pro-media/tiskove-zpravy/vlada-podporila-rozvoj-umele-inteligence-zrizenim-nove-rady-a-schvalenim-navrhu-zakona--295239/" rel="noopener">Bộ Công Thương Séc (MPO)</a> (tháng 11 năm 2026), <a href="https://ekonomickydenik.cz/urad-prozradil-kontrolovat-ai-zakon-zpozduje/" rel="noopener">Ekonomický deník</a> (tháng 11 năm 2026), <a href="https://eur-lex.europa.eu/eli/C/2025/5423/oj" rel="noopener">EUR-Lex: rút lại chỉ thị về trách nhiệm AI</a> (2025), <a href="https://www.rohlik.cz/stranka/mcp-server" rel="noopener">Rohlík: điều khoản MCP</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="zacatek" aria-labelledby="h-zacatek">
+        <p class="num">10</p>
+        <h2 id="h-zacatek">Bắt đầu từ đâu</h2>
+        <div class="flow" aria-label="Từ máy chủ của nhà cung cấp đến máy chủ riêng">
+          <div class="flow-step"><span>Máy chủ của nhà cung cấp</span><small>Shoptet hoặc Fakturoid: hỏi trợ lý về hàng sắp hết hoặc hóa đơn quá hạn</small></div>
+          <div class="flow-step"><span>Máy chủ riêng chỉ đọc</span><small>dịch vụ, bảng giá, giờ mở cửa và thông tin liên hệ trực tiếp từ Quý khách</small></div>
+          <div class="flow-step"><span>Ghi dữ liệu có xác nhận</span><small>yêu cầu báo giá, đặt chỗ hoặc đơn hàng do con người gửi đi</small></div>
+          <div class="flow-step"><span>Đăng nhập và ghi dữ liệu</span><small>chỉ khi khách hàng hoặc nhân viên của Quý khách cần</small></div>
+        </div>
+        <p>Shoptet cung cấp MCP miễn phí đến hết năm 2026. Mức giá sau đó vẫn chưa được công bố.</p>
+        <p>Đừng kỳ vọng doanh thu từ việc mua hàng trong cuộc trò chuyện nhờ máy chủ riêng. Đó là một sự đánh cược rằng các trợ lý sẽ tìm thấy Quý khách và nói về Quý khách một cách chính xác. Hiện nay Košík chỉ nhận được vài phần nghìn đơn hàng qua AI và kỳ vọng đến năm 2030 con số này lên đến 15%.</p>
+        <p class="src">Nguồn: <a href="https://blog.shoptet.cz/shoptet-mcp-ai-eshop/" rel="noopener">Blog Shoptet</a> (tháng 10 năm 2026), <a href="https://www.fakturoid.cz/blog/2026/04/29/mcp-server" rel="noopener">Fakturoid</a> (tháng 4 năm 2026), <a href="https://www.lupa.cz/aktuality/nakup-na-kosiku-udelate-primo-v-chatgpt-do-roku-2030-firma-ocekava-15-objednavek-od-ai/" rel="noopener">Lupa.cz: Košík</a> (tháng 5 năm 2026)</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">11</p>
+        <h2 id="h-slovnicek">Thuật ngữ</h2>
+        <dl class="glossary">
+          <div><dt>MCP</dt><dd>Model Context Protocol. Ngôn ngữ chung mà trợ lý AI dùng để giao tiếp với các hệ thống khác.</dd></div>
+          <div><dt>Máy chủ MCP</dt><dd>Dịch vụ của doanh nghiệp cung cấp công cụ và dữ liệu cho trợ lý.</dd></div>
+          <div><dt>Trình kết nối (connector)</dt><dd>Máy chủ MCP đã được kết nối trong ứng dụng trợ lý. ChatGPT hiện gọi nó là plugin.</dd></div>
+          <div><dt>Công cụ (tool)</dt><dd>Thao tác có tên và đầu vào được mô tả mà trợ lý có thể sử dụng, chẳng hạn “tìm sản phẩm”.</dd></div>
+          <div><dt>Đặc tả (specification)</dt><dd>Mô tả chính xác của giao thức. Mỗi phiên bản mang một ngày, phiên bản hiện tại là 2026-07-28.</dd></div>
+          <div><dt>OAuth</dt><dd>Cách đăng nhập trong đó ứng dụng không nhận mật khẩu của Quý khách, chỉ nhận một thẻ truy cập có giới hạn.</dd></div>
+          <div><dt>Token</dt><dd>Thẻ truy cập mà trợ lý nhận được sau khi đăng nhập. Chỉ có hiệu lực với một máy chủ và những mảng đã được đồng ý.</dd></div>
+          <div><dt>Phạm vi quyền (scope)</dt><dd>Những gì token cho phép, chẳng hạn chỉ đọc đơn hàng.</dd></div>
+          <div><dt>Chú thích (annotation)</dt><dd>Nhãn của công cụ cho biết nó chỉ đọc hay thay đổi hoặc xóa dữ liệu. Đó là gợi ý, không phải bảo đảm.</dd></div>
+          <div><dt>Prompt injection</dt><dd>Chỉ dẫn ẩn trong văn bản mà mô hình làm theo do nhầm lẫn.</dd></div>
+          <div><dt>Sổ đăng ký MCP</dt><dd>Danh sách máy chủ chính thức. Chỉ xác minh chủ sở hữu tên, không xác minh bảo mật.</dd></div>
+          <div><dt>Giới hạn lượt gọi (rate limit)</dt><dd>Cơ chế không cho máy chủ nhận nhiều yêu cầu mỗi phút hơn mức nó chịu được.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="mcp-server"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="mcp-server"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Quý khách muốn có máy chủ MCP riêng?</h2>
+        <p>Chúng tôi thiết kế, xây dựng và vận hành máy chủ MCP cho doanh nghiệp: từ máy chủ chỉ đọc, đến ghi dữ liệu có con người xác nhận, đến đăng nhập với quyền hạn giới hạn. Chúng tôi theo dõi các phiên bản đặc tả mới, bảo mật và nhật ký thao tác.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/vi/services#integrations">Tích hợp và tự động hóa</a>
+        <a class="button" data-mail="MCP server" href="mailto:info@indigostudio.cz?subject=MCP%20server">Viết thư đến info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha, Cộng hòa Séc</p>
+    <p><a href="/vi/guestbook">Sổ lưu bút</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/?lang=vi">Radio Indigo</a><span class="sep">·</span><a href="/vi/guide">Hướng dẫn về internet</a><span class="sep">·</span><a href="/vi/dead-internet">Internet đã chết</a><span class="sep">·</span><a href="/vi/payments">Nhận thanh toán</a><span class="sep">·</span><a href="/vi/prd">PRD là gì?</a><span class="sep">·</span><a href="/vi/shipping">Gửi hàng cho khách</a><span class="sep">·</span><a href="/vi/choosing-ai">Chọn AI cho doanh nghiệp</a><span class="sep">·</span><a href="/vi/ecommerce">Mở cửa hàng trực tuyến</a><span class="sep">·</span><a href="/vi/analytics">Đo lượng truy cập không cookie</a><span class="sep">·</span><a href="/vi/starlink">Chúng tôi dùng Starlink</a><span class="sep">·</span><a href="/vi/mcp-server" aria-current="page">Máy chủ MCP là gì?</a><span class="sep">·</span><a href="/vi/careers">Tuyển dụng</a><span class="sep">·</span><a href="/vi/media">Dành cho báo chí</a><span class="sep">·</span><a href="/vi/">Về trang chủ</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Xin chào, tôi muốn gửi yêu cầu báo giá." + k);
+    });
+  })();
+</script>
+</body>
+</html>
