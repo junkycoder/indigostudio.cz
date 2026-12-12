@@ -3,11 +3,20 @@
 // Obsah = veřejné stránky webu ze sitemap.xml (statika z public/ přes ASSETS), kanály článků
 // a firemní údaje z patičky. Nic nezapisuje, nesahá do databází ani na tajné klíče.
 // Nová stránka se objeví sama se záznamem v sitemap.xml, nový článek s kanálem feed.xml.
+// Dvě éry protokolu na jedné adrese: od 2026-07-28 bez handshaku (verze v _meta i v hlavičce každého
+// požadavku, schopnosti přes server/discover, výsledky s resultType a dobou platnosti), starší verze
+// začínají `initialize`. Požadavek `initialize` vždy znamená starou éru.
 
 const ORIGIN = "https://indigostudio.cz";
-const SERVER_INFO = { name: "indigostudio.cz", title: "Indigo Studio", version: "1.0.0", websiteUrl: ORIGIN };
-// nejnovější první; klientovi vracíme jeho verzi, umíme-li ji, jinak tu nejnovější
-const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const SERVER_INFO = { name: "indigostudio.cz", title: "Indigo Studio", version: "1.1.0", websiteUrl: ORIGIN };
+// nejnovější první; při `initialize` vracíme klientovi jeho verzi, umíme-li ji, jinak nejnovější starou
+const MODERN_VERSIONS = ["2026-07-28"];
+const LEGACY_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+const PROTOCOL_VERSIONS = [...MODERN_VERSIONS, ...LEGACY_VERSIONS];
+const META = "io.modelcontextprotocol/";
+// jak dlouho si klient smí pamatovat seznamy a obsah (ms); mění se jen nasazením webu
+const TTL_LIST = 3600000;
+const TTL_READ = 600000;
 const LANGS = ["cs", "en", "vi"];
 const MAX_BODY = 64 * 1024;
 const DEFAULT_MAX_CHARS = 40000;
@@ -77,7 +86,7 @@ const TOOLS = [
     name: "get_company_info",
     title: "Company and contacts",
     description: "Company identifiers (IČO, DIČ, data box, bank account), registered address, phone, e-mail, team contacts and how to send an inquiry.",
-    inputSchema: { type: "object", properties: {} },
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { title: "Company and contacts", ...READ_ONLY },
   },
 ];
@@ -119,7 +128,8 @@ const COMPANY = {
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID",
+  "Access-Control-Allow-Headers":
+    "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Mcp-Method, Mcp-Name, Last-Event-ID",
   "Access-Control-Expose-Headers": "Mcp-Session-Id, Mcp-Protocol-Version",
   "Access-Control-Max-Age": "86400",
 };
@@ -136,6 +146,7 @@ export async function handleMcp(request, env) {
     const info =
       "Indigo Studio MCP server (read-only)\n\n" +
       "Endpoint: https://indigostudio.cz/mcp (Streamable HTTP, POST JSON-RPC)\n" +
+      `Protocol versions: ${PROTOCOL_VERSIONS.join(", ")}\n` +
       `Tools: ${TOOLS.map((t) => t.name).join(", ")}\n\n` +
       "Claude Code: claude mcp add --transport http indigostudio https://indigostudio.cz/mcp\n";
     return new Response(request.method === "HEAD" ? null : info, {
@@ -144,10 +155,7 @@ export async function handleMcp(request, env) {
   }
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...CORS, Allow: "POST" } });
 
-  const version = request.headers.get("Mcp-Protocol-Version");
-  if (version && !PROTOCOL_VERSIONS.includes(version)) {
-    return rpcResponse(rpcError(null, -32600, `Unsupported protocol version ${version}`), 400);
-  }
+  const header = request.headers.get("Mcp-Protocol-Version");
   const body = await request.text();
   if (body.length > MAX_BODY) return rpcResponse(rpcError(null, -32600, "Request too large"), 413);
   let message;
@@ -157,16 +165,76 @@ export async function handleMcp(request, env) {
     return rpcResponse(rpcError(null, -32700, "Parse error"), 400);
   }
 
-  const batch = Array.isArray(message);
-  const messages = batch ? message : [message];
-  if (!messages.length) return rpcResponse(rpcError(null, -32600, "Empty batch"), 400);
-  const replies = (await Promise.all(messages.map((m) => handleMessage(m, env)))).filter(Boolean);
-  // jen notifikace nebo odpovědi klienta → 202 bez těla
-  if (!replies.length) return new Response(null, { status: 202, headers: CORS });
-  return rpcResponse(batch ? replies : replies[0]);
+  // dávky (pole zpráv) zná jen stará éra; nová posílá jednu zprávu na požadavek
+  if (Array.isArray(message)) {
+    if (header && !PROTOCOL_VERSIONS.includes(header)) return unsupportedVersion(null, header);
+    if (MODERN_VERSIONS.includes(header)) return rpcResponse(rpcError(null, -32600, "Batch requests are not supported"), 400);
+    if (!message.length) return rpcResponse(rpcError(null, -32600, "Empty batch"), 400);
+    const replies = (await Promise.all(message.map((m) => handleMessage(m, env, false)))).filter(Boolean);
+    // jen notifikace nebo odpovědi klienta → 202 bez těla
+    if (!replies.length) return new Response(null, { status: 202, headers: CORS });
+    return rpcResponse(replies);
+  }
+
+  const id = message && typeof message === "object" && "id" in message ? message.id : null;
+  const meta = message?.params?._meta;
+  const metaVersion = meta && typeof meta === "object" ? meta[`${META}protocolVersion`] : undefined;
+  for (const v of [metaVersion, header]) {
+    if (v != null && !PROTOCOL_VERSIONS.includes(v)) return unsupportedVersion(id, v);
+  }
+  const modern = message?.method !== "initialize" && (MODERN_VERSIONS.includes(metaVersion) || MODERN_VERSIONS.includes(header));
+  if (modern) return handleModern(request, message, metaVersion, env);
+  const reply = await handleMessage(message, env, false);
+  return reply ? rpcResponse(reply) : new Response(null, { status: 202, headers: CORS });
 }
 
-async function handleMessage(msg, env) {
+// Nová éra (2026-07-28): každý požadavek se ověřuje sám. Hlavičky musí souhlasit s tělem,
+// aby se podle nich dalo směrovat a filtrovat bez čtení těla.
+async function handleModern(request, msg, metaVersion, env) {
+  if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+    return rpcResponse(rpcError(msg?.id ?? null, -32600, "Invalid Request"), 400);
+  }
+  if (!("id" in msg)) return new Response(null, { status: 202, headers: CORS });
+  const params = msg.params && typeof msg.params === "object" ? msg.params : {};
+  const meta = params._meta && typeof params._meta === "object" ? params._meta : {};
+  for (const key of ["protocolVersion", "clientCapabilities"]) {
+    if (meta[`${META}${key}`] == null) return rpcResponse(rpcError(msg.id, -32602, `Missing _meta["${META}${key}"]`), 400);
+  }
+  const checks = [
+    ["MCP-Protocol-Version", metaVersion],
+    ["Mcp-Method", msg.method],
+  ];
+  if (msg.method === "tools/call") checks.push(["Mcp-Name", params.name]);
+  if (msg.method === "resources/read") checks.push(["Mcp-Name", params.uri]);
+  for (const [name, expected] of checks) {
+    const raw = request.headers.get(name);
+    if (raw == null || headerValue(raw) !== String(expected)) {
+      return rpcResponse(rpcError(msg.id, -32020, `Header mismatch: ${name} is missing or does not match the request body`), 400);
+    }
+  }
+  const reply = await handleMessage(msg, env, true);
+  return rpcResponse(reply, reply.error?.code === -32601 ? 404 : 200);
+}
+
+// hodnotu mimo ASCII posílá klient jako =?base64?…?= (UTF-8)
+function headerValue(raw) {
+  const m = /^=\?base64\?([A-Za-z0-9+/=]*)\?=$/i.exec(raw.trim());
+  if (!m) return raw.trim();
+  try {
+    return new TextDecoder().decode(Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0)));
+  } catch {
+    return null;
+  }
+}
+
+function unsupportedVersion(id, requested) {
+  return rpcResponse(
+    rpcError(id, -32022, "Unsupported protocol version", { supported: PROTOCOL_VERSIONS, requested: String(requested) }),
+    400
+  );
+}
+
+async function handleMessage(msg, env, modern) {
   if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0") return rpcError(msg?.id ?? null, -32600, "Invalid Request");
   // odpověď klienta na náš požadavek (žádné neposíláme) nebo notifikace: nic nevracíme
   if (!("method" in msg)) return null;
@@ -174,39 +242,56 @@ async function handleMessage(msg, env) {
   if (isNotification) return null;
   const { id, method } = msg;
   const params = msg.params && typeof msg.params === "object" ? msg.params : {};
+  // nová éra: každý výsledek nese resultType a identitu serveru, seznamy a obsah dobu platnosti pro mezipaměť
+  const ok = (result, ttlMs) =>
+    rpcResult(
+      id,
+      modern
+        ? {
+            resultType: "complete",
+            ...result,
+            ...(ttlMs != null && { ttlMs, cacheScope: "public" }),
+            _meta: { [`${META}serverInfo`]: SERVER_INFO },
+          }
+        : result
+    );
   try {
     switch (method) {
+      case "server/discover":
+        return ok({ supportedVersions: PROTOCOL_VERSIONS, capabilities: { tools: {}, resources: {} }, instructions: INSTRUCTIONS }, TTL_LIST);
       case "initialize": {
+        if (modern) break;
         const asked = params.protocolVersion;
-        return rpcResult(id, {
-          protocolVersion: PROTOCOL_VERSIONS.includes(asked) ? asked : PROTOCOL_VERSIONS[0],
+        return ok({
+          protocolVersion: LEGACY_VERSIONS.includes(asked) ? asked : LEGACY_VERSIONS[0],
           capabilities: { tools: { listChanged: false }, resources: { listChanged: false, subscribe: false } },
           serverInfo: SERVER_INFO,
           instructions: INSTRUCTIONS,
         });
       }
       case "ping":
-        return rpcResult(id, {});
+        // nová éra ping zrušila
+        if (modern) break;
+        return ok({});
       case "tools/list":
-        return rpcResult(id, { tools: TOOLS });
+        return ok({ tools: TOOLS }, TTL_LIST);
       case "tools/call":
-        return rpcResult(id, await callTool(params.name, params.arguments || {}, env));
+        return ok(await callTool(params.name, params.arguments || {}, env));
       case "resources/list":
-        return rpcResult(id, { resources: RESOURCES });
+        return ok({ resources: RESOURCES }, TTL_LIST);
       case "resources/templates/list":
-        return rpcResult(id, { resourceTemplates: [] });
+        return ok({ resourceTemplates: [] }, TTL_LIST);
       case "resources/read": {
         const res = RESOURCES.find((r) => r.uri === params.uri);
-        if (!res) return rpcError(id, -32002, "Resource not found", { uri: params.uri });
+        if (!res) return rpcError(id, modern ? -32602 : -32002, "Resource not found", { uri: params.uri });
         const text = await assetText(env, res.uri);
         if (text == null) return rpcError(id, -32603, "Resource unavailable");
-        return rpcResult(id, { contents: [{ uri: res.uri, mimeType: res.mimeType, text }] });
+        return ok({ contents: [{ uri: res.uri, mimeType: res.mimeType, text }] }, TTL_READ);
       }
       case "prompts/list":
-        return rpcResult(id, { prompts: [] });
-      default:
-        return rpcError(id, -32601, `Method not found: ${method}`);
+        return ok({ prompts: [] }, TTL_LIST);
     }
+    return rpcError(id, -32601, `Method not found: ${method}`);
   } catch (err) {
     if (err instanceof ParamsError) return rpcError(id, -32602, err.message);
     return rpcError(id, -32603, "Internal error");

@@ -167,7 +167,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi) a v kapitole „Jak to děláme my“
   článku `/navstevnost` (en/vi `/analytics`): změna sběru = změna i tam.
 - MCP server jen pro čtení na `https://indigostudio.cz/mcp` (`src/mcp.js`, jen hlavní doména): Streamable HTTP bez relací
-  a bez SSE, odpovědi jako JSON, CORS pro všechny. Nástroje `search`, `list_pages`, `get_page` (stránka z `<main>` převedená
+  a bez SSE, odpovědi jako JSON, CORS pro všechny. Umí obě éry protokolu: 2026-07-28 (bez handshaku, verze v `_meta`
+  i v hlavičkách `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name`, které musí sedět s tělem, `server/discover`, výsledky
+  s `resultType` a `ttlMs`) i starší s `initialize` (2025-11-25 až 2024-11-05). Nová verze = `MODERN_VERSIONS`. Nástroje `search`, `list_pages`, `get_page` (stránka z `<main>` převedená
   na Markdown), `list_articles` (z `feed.xml`) a `get_company_info` (`COMPANY`, údaje z patičky); zdroje llms.txt a kanály.
   Stránky bere ze `sitemap.xml`, nová stránka nebo článek se tam objeví sám; neodkazované stránky (`/mereni`, `/mblue`…)
   přes MCP nejdou. Nic nezapisuje ani nečte z D1; změna firemních údajů = i `COMPANY`. GET z prohlížeče ukáže krátký popis.
