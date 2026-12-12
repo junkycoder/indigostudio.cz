@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Op-art: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 9 z 10 série „Nic se neopakuje“ (op-art podle řady Vega Victora Vasarelyho), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#3a0a5e">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233a0a5e' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23ff006e' d='M0 0h4v4H0zM10 0h12v4H10zM28 0h4v4h-4zM0 10h4v12H0zM28 10h4v12h-4zM0 28h4v4H0zM10 28h12v4H10zM28 28h4v4h-4z'/%3E%3Cpath fill='%23ff8c42' d='M4 4h6v6H4zM22 4h6v6h-6zM4 22h6v6H4zM22 22h6v6h-6z'/%3E%3Cpath fill='%2300c2a8' d='M10 10h12v12H10z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Op-art: obraz na stěně galerie a k němu popiska.
+    Barvy, každá s jednou rolí:
+      #3a0a5e stěna (pozadí stránky, i prázdná pole šachovnice),
+      #ffe14d všechno písmo,
+      #ff006e pole mimo kouli, #ff8c42 prstenec koule, #00c2a8 střed koule (jen v obraze, nikdy text).
+    Písmo: jen Optima. Tučný řez má jedinou roli: odkaz.
+    Rozvržení je obyčejný tok bloků pod sebou, obraz kreslí skript do <canvas>.
+    Zaměření: písmeno se ostře posune; na původním místě ho vyřízne barva stěny,
+    posunutá kopie zůstane žlutá (text-shadow bez rozostření).
+  */
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: #3a0a5e;
+    color: #ffe14d;
+    font-family: Optima, Candara, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  body { margin: 0; }
+  main { max-width: 760px; margin: 0 auto; padding: 6vh 20px 9vh; }
+  /* Obraz s popiskou mají společnou šířku, aby popiska lícovala s pravou hranou obrazu */
+  figure { width: min(100%, max(78vh, 320px)); margin: 0 auto; }
+
+  /* Obraz: čtverec, výška se dopočítá z vnitřního rozměru plátna (šířka = výška) */
+  canvas { display: block; width: 100%; height: auto; }
+
+  /* Galerijní popiska: užší blok u pravého okraje pod obrazem */
+  figcaption { max-width: 27em; margin: 7vh 0 0 auto; }
+  figcaption p { margin: 0 0 1.1em; }
+  .artist { font-size: 1.15em; line-height: 1.35; }
+  h1 {
+    margin: 0 0 .35em;
+    font-size: clamp(34px, 6.2vw, 50px); font-weight: 400; line-height: 1.05;
+  }
+  .facts { font-size: .9em; }
+  .source { font-size: .84em; }
+
+  a { color: inherit; text-decoration: none; font-weight: 700; }
+  a:hover, a:focus-visible {
+    outline: none;
+    color: #3a0a5e;                    /* písmeno vyřízne stěnu */
+    text-shadow: .09em .09em 0 #ffe14d; /* žlutá kopie posunutá dolů doprava, bez rozostření */
+  }
+
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    main { padding: 16px 16px 48px; }
+    figcaption { margin-top: 32px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <figure>
+    <canvas width="720" height="720" role="img" aria-label="Šachovnice čtverců, která se vyboulí do koule. Pole mimo kouli jsou růžová, prstenec koule oranžový a její střed tyrkysový. Vyboulení pomalu sílí a slábne.">Šachovnice čtverců vyboulená do&nbsp;koule.</canvas>
+    <figcaption>
+      <p class="artist">Indigo Studio s.r.o.<br>studio pro Česko i&nbsp;svět</p>
+      <h1>Dýchající mřížka</h1>
+      <p class="facts">2026<br>JavaScript a&nbsp;kreslicí plátno canvas, tři barvy bez přechodu<br><span id="size">720&nbsp;×&nbsp;720&nbsp;px</span></p>
+      <p>Šachovnice čtverců se uprostřed vyboulí, jako by pod ní ležela koule, a&nbsp;pomalu dýchá. Každé pole je čtyřúhelník s&nbsp;rovnými hranami, který prohlížeč v&nbsp;každém snímku spočítá znovu. Žádný kruh, žádný přechod.</p>
+      <p>Stejně přesně stavíme software. Navrhujeme ho na&nbsp;míru, integracemi propojujeme vaše systémy, přebíráme rozpracovaný vývoj, staráme se o&nbsp;hosting a&nbsp;provoz, děláme weby pro podniky a&nbsp;školíme týmy.</p>
+      <p><a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br><a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a><br>Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+      <p class="source">Návrh 9 z&nbsp;10 série <a href="/katalog">Nic se neopakuje</a>. Inspirací je řada Vega malíře <a href="https://en.wikipedia.org/wiki/Victor_Vasarely">Victora Vasarelyho</a>, ve&nbsp;které se mřížka vyboulí do&nbsp;koule, a&nbsp;op-art, který v&nbsp;roce 1965 představila výstava The Responsive Eye v&nbsp;newyorském MoMA.</p>
+    </figcaption>
+  </figure>
+</main>
+<script>
+  // Dýchající mřížka: šachovnice, jejíž vrcholy posune vyboulení do koule.
+  // Kreslí se jen vyplněné čtyřúhelníky (žádné tahy, kruhy ani přechody).
+  (() => {
+    const canvas = document.querySelector("canvas");
+    const ctx = canvas.getContext("2d");
+    const sizeLabel = document.getElementById("size");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+    // Barvy vzoru, každá jeden prstenec
+    const OUTER = "#ff006e"; // pole mimo kouli
+    const RING = "#ff8c42";  // prstenec koule
+    const CORE = "#00c2a8";  // střed koule
+
+    // Ladění (rozměry jako podíl šířky obrazu)
+    const CELLS = 21;                       // polí na šířku i na výšku
+    const CENTER_X = 0.56, CENTER_Y = 0.44; // střed koule
+    const RADIUS = 0.34;                    // poloměr koule
+    const CORE_LIMIT = 0.5;                 // hranice středu jako podíl poloměru
+    const PERIOD = 11000;                   // jeden nádech a výdech v ms
+    const BULGE_MID = 1.75;                 // průměrná síla vyboulení (1 = rovná mřížka)
+    const BULGE_SWING = 0.6;                // o kolik síla kolísá
+    const BULGE_STILL = 2.2;                // síla obrazu, který stojí
+
+    let side = 0;  // šířka obrazu v CSS pixelech
+    let ratio = 0; // devicePixelRatio, pro který je plátno nastavené
+    let scale = 1; // obrazových bodů plátna na jeden CSS pixel
+    let frame = 0;
+
+    // Plátno má tolik obrazových bodů, kolik jich má displej (ostré i na Retině)
+    function fit() {
+      const css = canvas.getBoundingClientRect().width;
+      const dpr = window.devicePixelRatio || 1;
+      if (css === side && dpr === ratio) return false;
+      side = css;
+      ratio = dpr;
+      const px = Math.max(1, Math.round(css * dpr));
+      canvas.width = px;
+      canvas.height = px;
+      scale = px / css;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      const nb = " ";
+      sizeLabel.textContent =
+        `${Math.round(css)}${nb}×${nb}${Math.round(css)}${nb}px, na tomto displeji ${px}${nb}×${nb}${px} obrazových bodů`;
+      return true;
+    }
+
+    // Vyboulení: bod ve vzdálenosti t (podíl poloměru) se posune na 1 − (1 − t)^k.
+    // Střed se zvětší k-krát, okraj koule se stlačí, mimo kouli se nic nehne.
+    function draw(k) {
+      const w = side;
+      const cell = w / CELLS;
+      const cx = CENTER_X * w, cy = CENTER_Y * w, r = RADIUS * w;
+      const n = CELLS + 1;
+      const xs = new Float32Array(n * n);
+      const ys = new Float32Array(n * n);
+
+      for (let j = 0; j < n; j++) {
+        for (let i = 0; i < n; i++) {
+          // rovná mřížka zarovnaná na celé obrazové body, mimo kouli tak hrany nemají polotóny
+          let x = Math.round(i * cell * scale) / scale;
+          let y = Math.round(j * cell * scale) / scale;
+          const dx = x - cx, dy = y - cy;
+          const d = Math.hypot(dx, dy);
+          if (d > 0 && d < r) {
+            const t = d / r;
+            const s = (1 - Math.pow(1 - t, k)) / t;
+            x = cx + dx * s;
+            y = cy + dy * s;
+          }
+          xs[j * n + i] = x;
+          ys[j * n + i] = y;
+        }
+      }
+
+      ctx.clearRect(0, 0, w, w);
+      // Každá barva jednou cestou: pole se dotýkají jen rohy, takže se nepřekrývají
+      const groups = [[OUTER, []], [RING, []], [CORE, []]];
+      for (let j = 0; j < CELLS; j++) {
+        for (let i = 0; i < CELLS; i++) {
+          if ((i + j) % 2) continue; // druhá polovina šachovnice zůstane stěnou
+          const t = Math.hypot((i + 0.5) * cell - cx, (j + 0.5) * cell - cy) / r;
+          groups[t >= 1 ? 0 : t >= CORE_LIMIT ? 1 : 2][1].push(j * n + i);
+        }
+      }
+      for (const [color, cells] of groups) {
+        ctx.beginPath();
+        for (const a of cells) {
+          const b = a + 1, c = a + n + 1, d = a + n;
+          ctx.moveTo(xs[a], ys[a]);
+          ctx.lineTo(xs[b], ys[b]);
+          ctx.lineTo(xs[c], ys[c]);
+          ctx.lineTo(xs[d], ys[d]);
+          ctx.closePath();
+        }
+        ctx.fillStyle = color;
+        ctx.fill();
+      }
+    }
+
+    function tick(now) {
+      fit();
+      draw(BULGE_MID + BULGE_SWING * Math.sin((now / PERIOD) * 2 * Math.PI));
+      frame = requestAnimationFrame(tick);
+    }
+
+    // Při omezeném pohybu obraz stojí a překreslí se jen při změně velikosti
+    function start() {
+      cancelAnimationFrame(frame);
+      if (still.matches) {
+        side = 0;
+        fit();
+        draw(BULGE_STILL);
+      } else {
+        frame = requestAnimationFrame(tick);
+      }
+    }
+
+    still.addEventListener("change", start);
+    addEventListener("resize", () => {
+      if (still.matches && fit()) draw(BULGE_STILL);
+    });
+    start();
+  })();
+</script>
+</body>
+</html>

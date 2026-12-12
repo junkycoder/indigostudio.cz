@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proměnné písmo: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 10 z 10 série „Nic se neopakuje“ (proměnné písmo Skia, kinetická typografie), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#e6ff00">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e6ff00'/%3E%3Cpath d='M4 4h2v15H4zM9 4h5v15H9zM17 4h11v15H17z' fill='%238a2be2'/%3E%3Cpath d='M3 25h26v3H3zM19 21h4v11h-4z' fill='%230b6e70'/%3E%3C/svg%3E">
+<style>
+  /*
+    Proměnné písmo: jedno písmo Skia a jeho dvě osy, tloušťka (wght) a šířka (wdth).
+    Barvy, každá s jednou rolí:
+      pozadí #e6ff00, veškerý text #8a2be2, dráha a jezdec posuvníků #0b6e70.
+    Písmo: jen Skia; nadpisy, odkazy i drobný text od sebe odlišují hodnoty os, ne jiné písmo.
+    Rozsahy os ve Skie jsou nestandardní: "wght" 0.48–3.2, "wdth" 0.62–1.3.
+    Metody: nápis se hýbe přes Web Animations API (element.animate na font-variation-settings),
+    dva vlastní posuvníky ho zastaví a nastaví ručně, úvod je vysoký 100svh a obsah v něm
+    svisle vyrovnává align-content na obyčejném bloku (bez flexu a gridu).
+  */
+  :root {
+    --bg: #e6ff00;
+    --ink: #8a2be2;
+    --rail: #0b6e70;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: Skia, sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+    font-synthesis: none; /* žádné dopočítané tučné písmo, tloušťku řídí jen osa */
+    /* font-weight na osu Skie nestačí, výchozí řez se proto zadává přímo osami */
+    font-variation-settings: "wght" 1, "wdth" 1;
+  }
+  body { margin: 0; padding: 0 clamp(18px, 6vw, 88px); }
+  h1, h2, label, output { font-weight: 400; }
+  p { margin: 0; text-wrap: pretty; } /* bez osamoceného slova na posledním řádku */
+
+  /* Odkazy: bez podtržení, poznají se podle tloušťky; najetí a zaměření je ztuční a rozšíří */
+  a { color: inherit; text-decoration: none; font-variation-settings: "wght" 1.9, "wdth" 1; }
+  a:focus-visible { outline: none; }
+  a:hover, a:focus-visible { font-variation-settings: "wght" 3.2, "wdth" 1.3; }
+
+  /* Úvod na výšku okna (svh: výška při zobrazených lištách prohlížeče), obsah svisle uprostřed */
+  .hero {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-block: 5svh;
+    align-content: center;
+  }
+  h1 {
+    margin: 0 0 .22em;
+    /* nejširší řádek („Studio“ při "wght" 3.2 a "wdth" 1.3) má 4,02 em; výška dvou řádků drží úvod v okně */
+    font-size: min(calc((100vw - 2 * clamp(18px, 6vw, 88px)) / 4.1), 22svh);
+    line-height: .92;
+    white-space: nowrap;
+    font-variation-settings: "wght" 2.4, "wdth" 1;
+  }
+  .lead { max-width: 30em; font-size: 1.2em; line-height: 1.4; }
+
+  /* Ovládání nápisu: ukáže ho skript; bez písma Skia z něj zůstane jen vysvětlení */
+  .controls { max-width: 30rem; margin-top: 2.2em; }
+  .hint { font-size: .9em; }
+  .axis { margin-top: 1.1em; }
+  .axis label, .axis output { font-variation-settings: "wght" 1, "wdth" .62; }
+  /* zaměřený posuvník: jeho popisek ztuční a rozšíří se stejně jako odkaz */
+  .axis:focus-within label, .axis:focus-within output { font-variation-settings: "wght" 3.2, "wdth" 1.3; }
+
+  /* Posuvník: vlastní hranatý vzhled, tenká dráha a vysoký jezdec v jedné barvě */
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none;
+    display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 2px 0 0; padding: 0;
+    border: 0; border-radius: 0; background-color: transparent; color: inherit; font: inherit; cursor: pointer;
+  }
+  input[type="range"]:focus { outline: none; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 8px; border: 0; border-radius: 0; background-color: var(--rail); }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 44px; margin-top: -18px; /* (8 − 44) / 2: jezdec svisle na střed dráhy */
+    border: 0; border-radius: 0; background-color: var(--rail);
+  }
+  input[type="range"]::-moz-range-track { height: 8px; border: 0; border-radius: 0; background-color: var(--rail); }
+  input[type="range"]::-moz-range-thumb { width: 18px; height: 44px; border: 0; border-radius: 0; background-color: var(--rail); }
+
+  /* Obsah pod úvodem */
+  section { max-width: 44rem; margin-top: clamp(56px, 11vh, 132px); }
+  h2 {
+    margin: 0 0 .5em;
+    font-size: clamp(34px, 7vw, 64px); line-height: 1;
+    font-variation-settings: "wght" 2.8, "wdth" .62;
+  }
+  /* Nabídka v jedné větě: každá služba o kus tučnější a širší (--i = pořadí 0 až 5);
+     začíná nad spodní hranicí os, nejtenčí a nejužší řez by byl v textu nečitelný */
+  .specimen { font-size: clamp(25px, 4.6vw, 44px); line-height: 1.18; }
+  .specimen > span {
+    font-variation-settings:
+      "wght" calc(.7 + var(--i) * .5),
+      "wdth" calc(.8 + var(--i) * .1);
+  }
+  .specimen + p, .scale + p { margin-top: 1.2em; }
+  /* slova spojená &nbsp; (skript jim vrátí běžnou mezeru, viz evenSpaces) */
+  .keep { white-space: nowrap; }
+  .contact { font-size: clamp(22px, 4.4vw, 36px); line-height: 1.35; overflow-wrap: anywhere; }
+  .company { margin-top: 1.2em; font-size: .84em; font-variation-settings: "wght" 1, "wdth" .82; }
+
+  footer {
+    max-width: 44rem; margin-top: clamp(56px, 11vh, 132px); padding-bottom: 48px;
+    font-size: .84em; font-variation-settings: "wght" 1, "wdth" .82;
+  }
+  footer p + p { margin-top: .8em; }
+
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 id="title">Indigo<br>Studio</h1>
+  <p class="lead">Navrhujeme a&nbsp;stavíme software na&nbsp;míru pro Česko i&nbsp;svět. Přizpůsobí se vaší firmě stejně, jako se tenhle nápis přizpůsobí vám.</p>
+  <div class="controls" id="controls" role="group" aria-label="Nastavení nápisu" hidden>
+    <p class="hint" id="hint">Nápis se hýbe sám. Jakmile sáhnete na&nbsp;posuvník, zastaví se a&nbsp;nastavíte ho vy.</p>
+    <div class="axis">
+      <label for="wght">Tloušťka</label> <output id="wght-out" for="wght">2,40</output>
+      <input id="wght" type="range" min="0.48" max="3.2" step="0.01" value="2.4">
+    </div>
+    <div class="axis">
+      <label for="wdth">Šířka</label> <output id="wdth-out" for="wdth">1,00</output>
+      <input id="wdth" type="range" min="0.62" max="1.3" step="0.01" value="1">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="sluzby">
+    <h2 id="sluzby">Co pro vás uděláme</h2>
+    <p class="specimen"><span style="--i: 0">Software na&nbsp;míru</span>, <span style="--i: 1">integrace</span>, <span style="--i: 2">převzetí vývoje</span>, <span style="--i: 3">hosting a&nbsp;provoz</span>, <span style="--i: 4">weby pro podniky</span> <span style="--i: 5">a&nbsp;školení</span>.</p>
+    <p>Webové a&nbsp;mobilní aplikace stavíme podle toho, jak vaše firma skutečně pracuje. Propojíme systémy, které si dosud nepředávaly data. Rozpracovaný projekt po&nbsp;jiném dodavateli převezmeme a&nbsp;dotáhneme. Postaráme se o&nbsp;hosting, doménu i&nbsp;firemní e-mail, postavíme web pro kavárnu, dílnu nebo obchod a&nbsp;naučíme váš tým pracovat s&nbsp;AI.</p>
+  </section>
+
+  <section aria-labelledby="skala">
+    <h2 id="skala">Jedno písmo, celá škála</h2>
+    <p class="scale">Proměnné písmo není sada samostatných řezů. Je to jeden soubor, ve&nbsp;kterém se tloušťka a&nbsp;šířka dají nastavit na&nbsp;jakoukoli hodnotu mezi krajními mezemi. Věta s&nbsp;nabídkou nahoře tak postupně přidává na&nbsp;tloušťce i&nbsp;šířce, a&nbsp;přitom je celá v&nbsp;jednom písmu.</p>
+    <p>Prohlížeči se ty vlastnosti zadávají jako osy: wght pro tloušťku a&nbsp;wdth pro šířku. Skia je má v&nbsp;rozsahu 0,48 až 3,2 a&nbsp;0,62 až 1,3.</p>
+  </section>
+
+  <section aria-labelledby="kontakt">
+    <h2 id="kontakt">Napište nám</h2>
+    <p class="contact"><a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br><a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+    <p class="company">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha, IČO&nbsp;14389096, DIČ&nbsp;CZ14389096</p>
+  </section>
+</main>
+
+<footer>
+  <p>Inspirací byla kinetická typografie a&nbsp;proměnná písma, která <a href="https://www.figma.com/resource-library/web-design-trends/">Figma</a> řadí mezi trendy webdesignu roku 2026, a&nbsp;písmo <a href="https://en.wikipedia.org/wiki/Skia_(typeface)">Skia</a>, které pro Apple navrhl Matthew Carter v&nbsp;roce 1994 jako první písmo pro QuickDraw GX, s&nbsp;plynule nastavitelnou tloušťkou i&nbsp;šířkou.</p>
+  <p>Návrh 10 z&nbsp;10 série „Nic se neopakuje“: bez přechodů barev, bez zaoblených rohů a&nbsp;nic dvakrát. Ostatní návrhy najdete <a href="/katalog">v&nbsp;katalogu</a>.</p>
+</footer>
+
+<script>
+  (() => {
+    const title = document.getElementById("title");
+    const controls = document.getElementById("controls");
+    const hint = document.getElementById("hint");
+    const sliders = { wght: document.getElementById("wght"), wdth: document.getElementById("wdth") };
+    const outputs = { wght: document.getElementById("wght-out"), wdth: document.getElementById("wdth-out") };
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const number = new Intl.NumberFormat("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const AXES = { wght: [0.48, 3.2], wdth: [0.62, 1.3] };
+    const NBSP = "\u00a0";
+    const TEXT = {
+      moving: `Nápis se hýbe sám. Jakmile sáhnete na${NBSP}posuvník, zastaví se a${NBSP}nastavíte ho vy.`,
+      still: `Máte zapnutý omezený pohyb, nápis proto stojí. Posuvníky fungují.`,
+      manual: `Nápis teď nastavujete vy. Po${NBSP}obnovení stránky se znovu rozhýbe.`,
+      missing: `Písmo Skia je součástí macOS a${NBSP}toto zařízení ho nemá, proto se nápis nehýbe. Podívejte se na${NBSP}stránku z${NBSP}Macu.`,
+    };
+    let motions = [];
+    let manual = false;
+
+    // Skia je součástí macOS: jinde by se nápis nehýbal a posuvníky by nic neměnily
+    function hasSkia() {
+      const probe = document.createElement("span");
+      probe.textContent = "Indigo Studio mmwwii";
+      probe.style.cssText = "font: 40px monospace; white-space: nowrap; visibility: hidden";
+      document.body.append(probe);
+      const fallback = probe.offsetWidth;
+      probe.style.fontFamily = "Skia, monospace";
+      const skia = probe.offsetWidth;
+      probe.remove();
+      return skia !== fallback;
+    }
+
+    // Skia má neoddělitelnou mezeru úzkou a pevnou (běžná mezera se s osami mění).
+    // Slova spojená &nbsp; proto dostanou běžnou mezeru v obalu, který je nedovolí rozdělit.
+    const JOINED = /[^ \t\n\r\u00a0]*(?:\u00a0[^ \t\n\r\u00a0]*)+/g;
+    function evenSpaces(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (node.data.includes(NBSP) && !node.parentElement.closest("script, .keep")) nodes.push(node);
+      }
+      for (const node of nodes) {
+        const parts = document.createDocumentFragment();
+        let last = 0;
+        for (const match of node.data.matchAll(JOINED)) {
+          parts.append(node.data.slice(last, match.index));
+          const keep = document.createElement("span");
+          keep.className = "keep";
+          keep.textContent = match[0].replaceAll(NBSP, " ");
+          parts.append(keep);
+          last = match.index + match[0].length;
+        }
+        parts.append(node.data.slice(last));
+        node.replaceWith(parts);
+      }
+    }
+
+    function say(text) {
+      hint.textContent = text;
+      evenSpaces(hint);
+    }
+
+    const axes = (wght, wdth) => `"wght" ${wght.toFixed(3)}, "wdth" ${wdth.toFixed(3)}`;
+    const between = ([min, max], t) => min + (max - min) * t;
+
+    // Dráha pohybu: tloušťka jednou tam a zpět, šířka dvakrát; nejširší je písmo při střední tloušťce
+    function keyframes() {
+      const frames = [];
+      const steps = 24;
+      for (let k = 0; k <= steps; k++) {
+        const t = k / steps;
+        frames.push({
+          fontVariationSettings: axes(
+            between(AXES.wght, 0.5 - 0.5 * Math.cos(2 * Math.PI * t)),
+            between(AXES.wdth, 0.5 - 0.5 * Math.cos(4 * Math.PI * t)),
+          ),
+        });
+      }
+      return frames;
+    }
+
+    // Nápis rozdělený na písmena; každé jede po stejné dráze s posunem, takže nápisem běží vlna
+    function splitTitle() {
+      title.setAttribute("aria-label", title.innerText.replace(/\s+/g, " ").trim());
+      for (const node of [...title.childNodes]) {
+        if (node.nodeType !== Node.TEXT_NODE) continue;
+        const letters = document.createDocumentFragment();
+        for (const char of node.textContent) {
+          const letter = document.createElement("span");
+          letter.textContent = char;
+          letter.setAttribute("aria-hidden", "true");
+          letters.append(letter);
+        }
+        node.replaceWith(letters);
+      }
+    }
+
+    function start() {
+      if (motions.length || manual || reduce.matches) return;
+      const frames = keyframes();
+      const duration = 8000;
+      motions = [...title.children].filter((el) => el.tagName === "SPAN").map((letter, i) =>
+        letter.animate(frames, { duration, delay: -i * 420, iterations: Infinity }),
+      );
+      say(TEXT.moving);
+    }
+
+    function stop() {
+      motions.forEach((motion) => motion.cancel());
+      motions = [];
+    }
+
+    // Posuvníky: první pohyb zastaví vlnu, pak nápis drží zadané hodnoty
+    function apply() {
+      const wght = Number(sliders.wght.value);
+      const wdth = Number(sliders.wdth.value);
+      title.style.fontVariationSettings = axes(wght, wdth);
+      outputs.wght.value = number.format(wght);
+      outputs.wdth.value = number.format(wdth);
+    }
+
+    for (const slider of Object.values(sliders)) {
+      slider.addEventListener("input", () => {
+        if (!manual) say(TEXT.manual);
+        manual = true;
+        stop();
+        apply();
+      });
+    }
+
+    if (!hasSkia()) {
+      // bez Skie nápis stojí; místo posuvníků zůstane jen vysvětlení
+      for (const axis of controls.querySelectorAll(".axis")) axis.hidden = true;
+      controls.hidden = false;
+      hint.textContent = TEXT.missing;
+      return;
+    }
+    evenSpaces(document.body);
+    controls.hidden = false;
+    splitTitle();
+    if (reduce.matches) say(TEXT.still);
+    start();
+
+    // Omezený pohyb lze přepnout i za běhu
+    reduce.addEventListener("change", () => {
+      if (reduce.matches) {
+        stop();
+        if (!manual) say(TEXT.still);
+      } else {
+        start();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

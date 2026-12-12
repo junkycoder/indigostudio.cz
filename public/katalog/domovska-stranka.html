@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Domovská stránka: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 7 z 10 série „Nic se neopakuje“ (domovská stránka ve stylu GeoCities), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#800080">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23800080'/%3E%3Cpath fill='%23fa8072' d='M16 3L20 13H12ZM10.4 17H21.6L24 25H8ZM4 25H28V29H4Z'/%3E%3C/svg%3E">
+<!--
+  Domovská stránka: osobní stránka z konce devadesátých let.
+  Vzhled dávají jen prezentační atributy HTML 3.2 (body, font, center, align). Pět pojmenovaných barev
+  (jména z Netscapu a X11; HTML 3.2 z nich zná jen purple), každá s jednou rolí:
+    purple #800080 = pozadí (bgcolor, pod dlaždicí)
+    lemonchiffon #fffacd = text (atribut text; i hvězdičky na dlaždici jsou znaky * písmem textu)
+    aquamarine #7fffd4 = odkazy (link, alink: při klepnutí nezčervenají)
+    khaki #f0e68c = navštívené odkazy (vlink)
+    salmon #fa8072 = velké nadpisy (font color, i cedule „Stránka je ve výstavbě“, která je nadpisem kreslená)
+  Písma: Times New Roman = text, Comic Sans MS = nadpisy (na iOS chybí, zastoupí ho Chalkboard SE).
+  Dlaždice je „okrajová“ jako na GeoCities: 3000 px široká, hvězdičky jen v pruhu u levého okraje,
+  obsah je za pruh odsazený přes <blockquote>, takže se hvězdičky s textem nikde nepotkají.
+  CSS jen na resety a zaměření.
+-->
+<style>
+  html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; } /* iOS jinak při klepnutí ukáže zaoblený podklad */
+  a { text-decoration: none; }
+  /* zaměření a najetí: odkaz se převrátí do negativu; podklad v barvě pozadí, aby se bylo co převracet */
+  a:hover, a:focus-visible { outline: none; background-color: #800080; filter: invert(1); }
+</style>
+</head>
+<body bgcolor="#800080" text="#fffacd" link="#7fffd4" vlink="#f0e68c" alink="#7fffd4" background="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3000' height='210' font-family='Times New Roman, serif' fill='%23fffacd'%3E%3Ctext x='4' y='30' font-size='24'%3E*%3C/text%3E%3Ctext x='27' y='50' font-size='12'%3E*%3C/text%3E%3Ctext x='14' y='86' font-size='18'%3E*%3C/text%3E%3Ctext x='31' y='108' font-size='10'%3E*%3C/text%3E%3Ctext x='5' y='140' font-size='14'%3E*%3C/text%3E%3Ctext x='22' y='172' font-size='26'%3E*%3C/text%3E%3Ctext x='9' y='196' font-size='9'%3E*%3C/text%3E%3C/svg%3E">
+<font face="Times New Roman, serif" size="4">
+<blockquote>
+
+<h1 align="center"><font face="Comic Sans MS, Chalkboard SE, cursive" color="#fa8072" size="7">Vítejte na&nbsp;domovské stránce Indigo Studia</font></h1>
+
+<marquee id="ticker" behavior="alternate" scrollamount="5">Děkujeme, že jste se zastavili. Přijďte zas.</marquee>
+<script>
+  // Běžící řádek: při omezeném pohybu stojí, myš nad ním ho podrží (jako na GeoCities).
+  // Odráží se tam a zpět (alternate), takže i zastavený zůstane celý vidět.
+  (function () {
+    var ticker = document.getElementById("ticker");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var held = false;
+    function update() {
+      if (reduce.matches || held) ticker.stop(); else ticker.start();
+    }
+    ticker.addEventListener("mouseenter", function () { held = true; update(); });
+    ticker.addEventListener("mouseleave", function () { held = false; update(); });
+    reduce.addEventListener("change", update);
+    window.addEventListener("load", update); // Safari umí .stop() až po prvním vykreslení
+    update();
+  })();
+</script>
+
+<h2 align="center"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 200' fill='%23fa8072'%3E%3Crect x='4' y='4' width='472' height='192' fill='none' stroke='%23fa8072' stroke-width='8'/%3E%3Cpath d='M70 22L79.7 54H60.3ZM55.4 70H84.6L93.1 98H46.9ZM42.7 112H97.3L104 134H36ZM22 134H118V144H22Z'/%3E%3Cpath d='M20 152H28L20 160ZM20 180L48 152H68L40 180ZM60 180L88 152H108L80 180ZM100 180L128 152H148L120 180ZM140 180L168 152H188L160 180ZM180 180L208 152H228L200 180ZM220 180L248 152H268L240 180ZM260 180L288 152H308L280 180ZM300 180L328 152H348L320 180ZM340 180L368 152H388L360 180ZM380 180L408 152H428L400 180ZM420 180L448 152H460V160L440 180Z'/%3E%3Cg font-family='Comic Sans MS, Chalkboard SE, cursive' font-weight='bold' font-size='42'%3E%3Ctext x='132' y='82'%3ESTR%C3%81NKA JE%3C/text%3E%3Ctext x='132' y='134'%3EVE V%C3%9DSTAVB%C4%9A%3C/text%3E%3C/g%3E%3C/svg%3E" width="276" height="115" alt="Stránka je ve výstavbě"></h2>
+<p align="center">Tahle stránka je návrh 7 z&nbsp;10 v&nbsp;sérii „Nic se neopakuje“, takže je ve&nbsp;výstavbě doopravdy.<br>
+Barvy, písma i&nbsp;zarovnání jí dávají jen atributy HTML&nbsp;3.2 z&nbsp;roku 1997.</p>
+
+<h2 align="center"><font face="Comic Sans MS, Chalkboard SE, cursive" color="#fa8072" size="6">O&nbsp;nás</font></h2>
+<p align="center">Jsme Indigo Studio, softwarové studio pro Česko i&nbsp;svět.<br>
+Děláme software na&nbsp;míru a&nbsp;integrace, převezmeme rozpracovaný vývoj,<br>
+postaráme se o&nbsp;hosting a&nbsp;provoz, postavíme web pro váš podnik a&nbsp;vyškolíme váš tým.<br>
+Podrobnosti najdete na&nbsp;stránce <a href="https://indigostudio.cz/sluzby"><b>Naše&nbsp;služby</b></a>.</p>
+
+<h2 align="center"><font face="Comic Sans MS, Chalkboard SE, cursive" color="#fa8072" size="6">Napište nám</font></h2>
+<p align="center">E-mail: <a href="mailto:info@indigostudio.cz"><b>info@indigostudio.cz</b></a><br>
+Telefon: <a href="tel:+420777407690"><b>+420&nbsp;777&nbsp;407&nbsp;690</b></a><br>
+Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha<br>
+IČO 14389096, DIČ CZ14389096</p>
+<p align="center"><font size="5">Než odejdete, <a href="https://indigostudio.cz/kniha-navstev"><b>podepište se do&nbsp;knihy návštěv</b></a>.</font></p>
+
+<br>
+<center>
+<font size="5">Webring „Nic se neopakuje“</font><br>
+<a href="/katalog/teletext"><b>«&nbsp;předchozí (Teletext)</b></a> | <a href="/katalog"><b>seznam</b></a> | <a href="/katalog/sutnar"><b>další (Sutnar)&nbsp;»</b></a>
+</center>
+<br>
+
+<p align="center"><font size="3">Inspirovaly nás osobní stránky na&nbsp;<a href="https://en.wikipedia.org/wiki/GeoCities"><b>GeoCities</b></a> (1994–2009) a&nbsp;<a href="https://www.cameronsworld.net"><b>Cameron’s World</b></a>, koláž, kterou z&nbsp;archivů GeoCities v&nbsp;roce 2015 poskládal Cameron Askin.<br>
+Poslední úprava 12.&nbsp;prosince 2026.</font></p>
+
+</blockquote>
+</font>
+</body>
+</html>

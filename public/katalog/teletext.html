@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teletext: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 6 z 10 série „Nic se neopakuje“ (teletext), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000000'/%3E%3Cpath fill='%23ff00ff' d='M2 3h4v1H2zM10 3h4v1h-4zM1 4h6v1H1zM9 4h6v1H9zM1 5h14v3H1zM2 8h12v1H2zM3 9h10v1H3zM4 10h8v1H4zM5 11h6v1H5zM6 12h4v1H6zM7 13h2v1H7z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Teletext: celá stránka je jedna obrazovka 40 sloupců × 24 řádků, jedno písmo (Andale Mono).
+    Sedm barev, každá s jednou rolí:
+      #000000 pozadí, #ffff00 nadpisy, #00ffff běžný text,
+      #ff00ff mozaiková grafika, #00ff00 záhlaví stránky (číslo, datum, hodiny),
+      #ff0000 odkazy Fastext, #0000ff pruh pod titulkem.
+    Znak má 12 × 21 px; obrazovka má pevnou velikost a oknu ji přizpůsobí vlastnost zoom.
+    V textu je za spojovníkem ve slovech „e-mail“ a „e-shop“ neviditelný spojovač slov (U+2060),
+    aby se řádek nezalomil uprostřed slova.
+    Andale Mono nemá znaky mozaiky 2 × 3 (šestinky), proto je mozaika z mezer s barvou pozadí:
+    každý řádek znaků má tři podřádky po 7 px, mezera v písmu 10 px je široká půl znaku.
+  */
+  :root {
+    --bg: #000000;
+    --title: #ffff00;
+    --text: #00ffff;
+    --mosaic: #ff00ff;
+    --head: #00ff00;
+    --fastext: #ff0000;
+    --stripe: #0000ff;
+    --cell: 12px; /* šířka znaku Andale Mono ve 20 px */
+    --row: 21px;  /* výška řádku */
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: "Andale Mono", monospace;
+  }
+  body { margin: 0; }
+
+  /* Obrazovka: 40 znaků + 4 px rezervy, aby se řádek o 40 znacích nikdy nezalomil */
+  .tv { width: 484px; margin: 0 auto; font-size: 20px; line-height: var(--row); }
+  h1, h2, h3, p { margin: 0; font: inherit; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Řádek 1: záhlaví; mezery se zachovávají, aby sloupce seděly */
+  .head { color: var(--head); white-space: break-spaces; }
+
+  /* Řádek 2 a 3: titulek a pod ním pruh */
+  h1 { padding: 0 var(--cell); color: var(--title); }
+  .stripe { height: var(--row); background-color: var(--stripe); }
+
+  /* Řádky 4 až 22: stránky; každá má právě 19 řádků */
+  .page { box-sizing: border-box; min-height: calc(19 * var(--row)); padding: 0 var(--cell); }
+  h2, h3 { color: var(--title); }
+  h2 { margin-bottom: var(--row); }
+  .gap { margin-top: var(--row); }
+  #p100 { padding-top: var(--row); } /* mozaika nemá doléhat na pruh */
+
+  /*
+    Mozaika: podřádky po 7 px, každý vybarví celou šířku (zhasnuté šestinky černě, rozsvícené purpurově).
+    Písmo 10 px je vyšší než podřádek, takže barva přeteče o 4 px dolů a další podřádek ji přemaluje;
+    mezi podřádky tak nevznikne spára. Přesah posledního podřádku ořízne obal.
+  */
+  .mosaic { height: calc(9 * var(--row)); overflow: hidden; color: var(--mosaic); font-size: 10px; line-height: 11px; }
+  .mosaic div { height: 7px; white-space: break-spaces; }
+  .mosaic .off { background-color: var(--bg); }
+  .mosaic .on { background-color: var(--mosaic); }
+  /* Text vedle mozaiky: záporný horní okraj ho v běžném toku vrátí o 9 řádků vzhůru */
+  .beside { height: calc(9 * var(--row)); margin: calc(-9 * var(--row)) 0 0 calc(15 * var(--cell)); }
+
+  /* Odkazy v obsahu stojí každý na vlastním řádku, aby šly zvětšit */
+  .link { display: block; width: fit-content; }
+
+  /* Podstránky služeb */
+  .subpage { min-height: calc(15 * var(--row)); }
+  .subpage h3 + p { margin-bottom: var(--row); }
+
+  /* Tlačítka bez výchozího vzhledu */
+  button {
+    -webkit-appearance: none; appearance: none;
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background-color: transparent; color: inherit;
+    font: inherit; text-align: left; vertical-align: top; cursor: pointer;
+  }
+  .controls button { margin-left: calc(4 * var(--cell)); }
+
+  /* Řádek 24: Fastext, čtyři pole po 10 znacích */
+  .fastext { height: var(--row); margin-top: var(--row); }
+  .fastext button { box-sizing: border-box; width: calc(10 * var(--cell)); padding-left: var(--cell); color: var(--fastext); }
+
+  /* Zaměření: dvojitá výška písma jako u teletextu, roste od spodní hrany a přepíše řádek nad sebou */
+  a:focus-visible, button:focus-visible {
+    outline: none;
+    transform: scaleY(2); transform-origin: 50% 100%;
+    background-color: var(--bg);
+  }
+  @media (hover: hover) {
+    a:hover, button:hover { transform: scaleY(2); transform-origin: 50% 100%; background-color: var(--bg); }
+  }
+  a:focus, button:focus { outline: none; }
+
+  /* Bez JavaScriptu obrazovku zmenší aspoň pro úzká okna; se skriptem počítá zoom přesně */
+  @media (max-width: 520px) { .tv { zoom: .72; } }
+  @media (max-width: 370px) { .tv { zoom: .6; } }
+</style>
+</head>
+<body>
+<div class="tv">
+
+<p class="head">P<span id="page-no">100</span>  Indigo Studio   <span id="date">-- --.--.</span> <span id="clock">--:--:--</span></p>
+<h1>Software na&nbsp;míru pro Česko i&nbsp;svět</h1>
+<div class="stripe"></div>
+
+<main>
+  <section class="page" id="p100" data-page="100" aria-label="Úvod">
+    <div class="mosaic" role="img" aria-label="Srdce s korunou, značka Indigo Studia, složené z mozaikové grafiky">
+<div><span class="off">   </span><span class="on">  </span><span class="off">        </span><span class="on">  </span><span class="off">        </span><span class="on">  </span><span class="off">   </span></div>
+<div><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on">  </span><span class="off">   </span></div>
+<div><span class="off">    </span><span class="on"> </span><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on">  </span><span class="off">   </span><span class="on"> </span><span class="off">    </span></div>
+<div><span class="off">    </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off"> </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off"> </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off">    </span></div>
+<div><span class="off">    </span><span class="on">  </span><span class="off"> </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off"> </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off"> </span><span class="on"> </span><span class="off">  </span><span class="on"> </span><span class="off"> </span><span class="on">  </span><span class="off">    </span></div>
+<div><span class="off">    </span><span class="on"> </span><span class="off"> </span><span class="on"> </span><span class="off">    </span><span class="on"> </span><span class="off">    </span><span class="on"> </span><span class="off">    </span><span class="on"> </span><span class="off"> </span><span class="on"> </span><span class="off">    </span></div>
+<div><span class="off">    </span><span class="on"> </span><span class="off">                  </span><span class="on"> </span><span class="off">    </span></div>
+<div><span class="off">    </span><span class="on"> </span><span class="off">                  </span><span class="on"> </span><span class="off">    </span></div>
+<div><span class="off">    </span><span class="on">      </span><span class="off">        </span><span class="on">      </span><span class="off">    </span></div>
+<div><span class="off">  </span><span class="on">   </span><span class="off">    </span><span class="on">   </span><span class="off">    </span><span class="on">   </span><span class="off">    </span><span class="on">   </span><span class="off">  </span></div>
+<div><span class="off"> </span><span class="on">  </span><span class="off">        </span><span class="on">      </span><span class="off">        </span><span class="on">  </span><span class="off"> </span></div>
+<div><span class="on">  </span><span class="off">           </span><span class="on">  </span><span class="off">           </span><span class="on">  </span></div>
+<div><span class="on">  </span><span class="off">                        </span><span class="on">  </span></div>
+<div><span class="on">  </span><span class="off">                        </span><span class="on">  </span></div>
+<div><span class="on">  </span><span class="off">                        </span><span class="on">  </span></div>
+<div><span class="off"> </span><span class="on">  </span><span class="off">                      </span><span class="on">  </span><span class="off"> </span></div>
+<div><span class="off"> </span><span class="on">   </span><span class="off">                    </span><span class="on">   </span><span class="off"> </span></div>
+<div><span class="off">  </span><span class="on">   </span><span class="off">                  </span><span class="on">   </span><span class="off">  </span></div>
+<div><span class="off">   </span><span class="on">   </span><span class="off">                </span><span class="on">   </span><span class="off">   </span></div>
+<div><span class="off">    </span><span class="on">   </span><span class="off">              </span><span class="on">   </span><span class="off">    </span></div>
+<div><span class="off">     </span><span class="on">   </span><span class="off">            </span><span class="on">   </span><span class="off">     </span></div>
+<div><span class="off">      </span><span class="on">   </span><span class="off">          </span><span class="on">   </span><span class="off">      </span></div>
+<div><span class="off">       </span><span class="on">   </span><span class="off">        </span><span class="on">   </span><span class="off">       </span></div>
+<div><span class="off">        </span><span class="on">   </span><span class="off">      </span><span class="on">   </span><span class="off">        </span></div>
+<div><span class="off">         </span><span class="on">   </span><span class="off">    </span><span class="on">   </span><span class="off">         </span></div>
+<div><span class="off">          </span><span class="on">        </span><span class="off">          </span></div>
+<div><span class="off">            </span><span class="on">    </span><span class="off">            </span></div>
+    </div>
+    <p class="beside">Jsme malé softwarové studio se dvěma partnery a&nbsp;sítí prověřených specialistů. Postaráme se o&nbsp;software od návrhu po&nbsp;dlouhodobý provoz, nebo jen o&nbsp;tu část, kterou potřebujete.</p>
+    <p class="gap">Návrh 6 z&nbsp;10 série „Nic se neopakuje“ vychází z&nbsp;teletextu. Jeho písmo a&nbsp;mozaiku popisuje stránka:</p>
+    <a class="link gap" href="https://en.wikipedia.org/wiki/Teletext_character_set" hreflang="en">Wikipedie: Teletext character set</a>
+    <p class="gap">Stránky 200 až 400 přepínáte červeným řádkem dole.</p>
+  </section>
+
+  <section class="page" id="p200" data-page="200" aria-labelledby="h200">
+    <h2 id="h200">Služby</h2>
+    <div class="subpage" data-sub>
+      <h3>Software na&nbsp;míru</h3>
+      <p>Webové a&nbsp;mobilní aplikace i&nbsp;interní systémy, které sedí na&nbsp;vaše procesy, místo tabulek a&nbsp;krabicových řešení.</p>
+      <h3>Integrace</h3>
+      <p>Propojíme nástroje, které spolu nemluví, třeba e-&#8288;shop, účetnictví nebo firemní chat, aby si data předávaly samy.</p>
+    </div>
+    <div class="subpage" data-sub>
+      <h3>Převzetí vývoje</h3>
+      <p>Dodavatel skončil nebo vývojář odešel? Převezmeme software a&nbsp;postaráme se, aby fungoval dál.</p>
+      <h3>Hosting a&nbsp;provoz</h3>
+      <p>Hosting webu, doména a&nbsp;firemní e-&#8288;mail na&nbsp;jednom místě. Běžící software hlídáme a&nbsp;udržujeme.</p>
+    </div>
+    <div class="subpage" data-sub>
+      <h3>Weby pro podniky</h3>
+      <p>Jednoduchý web pro restauraci, obchod nebo řemeslo. Postaráme se o&nbsp;něj a&nbsp;změny stačí poslat e-&#8288;mailem.</p>
+      <h3>Školení</h3>
+      <p>Naučíme váš tým pracovat s&nbsp;AI nástroji pro vývoj a&nbsp;poradíme s&nbsp;technickými rozhodnutími.</p>
+    </div>
+    <p class="controls gap" hidden>Podstránka <span id="sub-no">1</span>/3<button type="button" id="sub-next">Další</button><button type="button" id="sub-hold">Zastavit</button></p>
+  </section>
+
+  <section class="page" id="p300" data-page="300" aria-labelledby="h300">
+    <h2 id="h300">Postup</h2>
+    <h3>1 Napíšete, co řešíte</h3>
+    <p>Stačí pár vět e-&#8288;mailem, přes WhatsApp nebo po&nbsp;telefonu. Ozveme se nejpozději do&nbsp;několika hodin.</p>
+    <h3 class="gap">2 Nezávazná nabídka</h3>
+    <p>Rozsah, termín a&nbsp;cenu dostanete e-&#8288;mailem. U&nbsp;převzetí vývoje začínáme revizí zdarma.</p>
+    <h3 class="gap">3 Práce po&nbsp;částech</h3>
+    <p>Hotové části ukazujeme průběžně, takže na&nbsp;konci nečekají žádná překvapení.</p>
+    <p class="gap">Postup je stejný u&nbsp;všech služeb.</p>
+  </section>
+
+  <section class="page" id="p400" data-page="400" aria-labelledby="h400">
+    <h2 id="h400">Kontakt</h2>
+    <p>Indigo Studio s.r.o.<br>Chudenická 1059/30<br>102 00 Praha<br>IČO 14389096<br>DIČ CZ14389096</p>
+    <a class="link gap" href="mailto:info@indigostudio.cz">info@indigostudio.cz</a>
+    <a class="link gap" href="tel:+420777407690">+420 777 407 690</a>
+    <p>Na&nbsp;tomto čísle jsme i&nbsp;na&nbsp;WhatsAppu.</p>
+    <p class="gap">Mluvíme česky, anglicky a&nbsp;vietnamsky. Odpovídáme nejpozději do&nbsp;několika hodin.</p>
+  </section>
+</main>
+
+<nav class="fastext" aria-label="Fastext"><button type="button" data-goto="100">Úvod</button><button type="button" data-goto="200">Služby</button><button type="button" data-goto="300">Postup</button><button type="button" data-goto="400">Kontakt</button></nav>
+
+</div>
+
+<script>
+  (() => {
+    const tv = document.querySelector(".tv");
+    const pages = [...document.querySelectorAll("[data-page]")];
+    const keys = [...document.querySelectorAll("[data-goto]")];
+    const subs = [...document.querySelectorAll("[data-sub]")];
+    const pageNo = document.getElementById("page-no");
+    const subNo = document.getElementById("sub-no");
+    const next = document.getElementById("sub-next");
+    const hold = document.getElementById("sub-hold");
+    const dateEl = document.getElementById("date");
+    const clockEl = document.getElementById("clock");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)");
+    const ROTATE_MS = 12000;
+    let current = "100", sub = 0, timer = 0, held = false;
+
+    // Obrazovka 40 × 24 se celá vejde do okna: zoom podle užšího rozměru, svisle na střed
+    const SCREEN_W = 484, SCREEN_H = 24 * 21;
+    function fit() {
+      const w = document.documentElement.clientWidth, h = window.innerHeight;
+      // zoom zaokrouhlený tak, aby podřádek mozaiky (7 px) vyšel na celé pixely displeje a hrany šestinek byly ostré
+      const step = 7 * (window.devicePixelRatio || 1);
+      const fitted = Math.min(w / (SCREEN_W + 24), h / (SCREEN_H + 42));
+      const zoom = Math.max(1, Math.floor(fitted * step)) / step;
+      tv.style.zoom = zoom;
+      document.body.style.paddingTop = Math.max(0, Math.floor((h - SCREEN_H * zoom) / 2)) + "px";
+    }
+
+    // Podstránky 1/3 až 3/3 se střídají samy, pokud je návštěvník nezastavil nebo nechce pohyb
+    function setSub(i) {
+      sub = (i + subs.length) % subs.length;
+      subs.forEach((s, j) => { s.hidden = j !== sub; });
+      subNo.textContent = sub + 1;
+    }
+    function stopRotation() { clearInterval(timer); timer = 0; }
+    function startRotation() {
+      stopRotation();
+      if (current === "200" && !held && !calm.matches) timer = setInterval(() => setSub(sub + 1), ROTATE_MS);
+    }
+    function syncMotion() {
+      hold.hidden = calm.matches;
+      startRotation();
+    }
+
+    // Fastext: zobrazí jednu stránku, ostatní skryje atributem hidden
+    function show(n) {
+      current = n;
+      pages.forEach((p) => { p.hidden = p.dataset.page !== n; });
+      keys.forEach((k) => {
+        if (k.dataset.goto === n) k.setAttribute("aria-current", "page");
+        else k.removeAttribute("aria-current");
+      });
+      pageNo.textContent = n;
+      if (n === "200") setSub(0);
+      startRotation();
+    }
+
+    // Živé hodiny v záhlaví, krok vždy na začátku další sekundy
+    const DAYS = ["Ne", "Po", "Út", "St", "Čt", "Pá", "So"];
+    const two = (n) => String(n).padStart(2, "0");
+    function tick() {
+      const d = new Date();
+      dateEl.textContent = `${DAYS[d.getDay()]} ${two(d.getDate())}.${two(d.getMonth() + 1)}.`;
+      clockEl.textContent = `${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`;
+      setTimeout(tick, 1000 - d.getMilliseconds());
+    }
+
+    keys.forEach((k) => k.addEventListener("click", () => show(k.dataset.goto)));
+    next.addEventListener("click", () => { setSub(sub + 1); startRotation(); });
+    hold.addEventListener("click", () => {
+      held = !held;
+      hold.textContent = held ? "Spustit" : "Zastavit";
+      startRotation();
+    });
+    calm.addEventListener("change", syncMotion);
+    window.addEventListener("resize", fit);
+
+    document.querySelector(".controls").hidden = false;
+    fit();
+    syncMotion();
+    show("100");
+    tick();
+  })();
+</script>
+</body>
+</html>
