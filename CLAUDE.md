@@ -175,7 +175,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   Stránky bere ze `sitemap.xml`, nová stránka nebo článek se tam objeví sám; neodkazované stránky (`/mereni`, `/mblue`…)
   přes MCP nejdou. Jediný zápis je kniha návštěv: `sign_guestbook` volá `addEntry` ze `src/kniha.js` (stejné brzdy
   jako formulář, schválení z e-mailu s „(MCP)“ v předmětu), `read_guestbook` čte jen schválené zápisy. Bez přihlášení,
-  jiný zápis ani čtení z D1 tam nepatří (víc až s OAuth). Změna firemních údajů = i `COMPANY`. GET z prohlížeče ukáže krátký popis.
+  jiný zápis ani čtení z D1 tam nepatří (víc až s OAuth). Brzda 120 volání za minutu z jedné IP (`MCP_LIMIT`,
+  `[[ratelimits]]` ve `wrangler.toml`), pak 429. Změna firemních údajů = i `COMPANY`. GET z prohlížeče ukáže krátký popis.
   Lokálně konfigurace „indigostudio worker – MCP“ (port 8805). Zmínka je v `llms.txt`.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)

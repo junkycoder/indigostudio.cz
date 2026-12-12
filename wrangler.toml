@@ -107,3 +107,14 @@ binding = "ASSETS"
 run_worker_first = true
 # neexistující cesty → vlastní hezká 404 (public/404.html) se stavem 404
 not_found_handling = "404-page"
+
+# ----- Brzda MCP serveru (src/mcp.js) -----
+# Specifikace MCP chce, aby server s nástroji omezoval počet volání. Počítá se po IP adrese
+# v rámci datacentra Cloudflare; AI asistenti v cloudu sdílejí adresy, proto štědře.
+[[ratelimits]]
+name = "MCP_LIMIT"
+namespace_id = "4261"
+
+  [ratelimits.simple]
+  limit = 120
+  period = 60

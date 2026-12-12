@@ -200,6 +200,18 @@ export async function handleMcp(request, env) {
   }
   if (request.method !== "POST") return new Response(null, { status: 405, headers: { ...CORS, Allow: "POST" } });
 
+  // brzda proti zahlcení (specifikace: server s nástroji musí omezovat počet volání), 120 za minutu z jedné IP
+  if (env.MCP_LIMIT) {
+    const key = request.headers.get("CF-Connecting-IP") || "unknown";
+    const { success } = await env.MCP_LIMIT.limit({ key }).catch(() => ({ success: true }));
+    if (!success) {
+      return new Response(JSON.stringify(rpcError(null, -32000, "Too many requests. Try again in a minute.")), {
+        status: 429,
+        headers: { ...CORS, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "60" },
+      });
+    }
+  }
+
   const header = request.headers.get("Mcp-Protocol-Version");
   const body = await request.text();
   if (body.length > MAX_BODY) return rpcResponse(rpcError(null, -32600, "Request too large"), 413);
