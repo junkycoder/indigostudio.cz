@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog návrhů | Indigo Studio</title>
+<!-- unlisted: veřejný, ale neodkazovaný katalog návrhů stylu (indigostudio.cz/katalog, indg.cz/katalog); web na něj nikde neodkazuje -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ff7a1a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23ff7a1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%230a2a26' d='M3 2h3v5l5-5h3l-6 6 6 6h-3L6 9v5H3z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Přehled série. Platí pro něj táž pravidla jako pro návrhy: bez přechodů, bez zaoblených rohů
+    a nic si nepůjčuje od pěti návrhů. Vlastní jsou mu: mandarinková a tmavě tyrkysová,
+    písmo Gill Sans, svislý titulek (writing-mode), titulek připnutý přes position: fixed,
+    čísla položek přes ::marker a obrysové písmo se šipkou ::after při najetí a zaměření.
+  */
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    background-color: #ff7a1a;
+    color: #0a2a26;
+    font-family: "Gill Sans", "Gill Sans MT", sans-serif;
+    font-size: 20px;
+    line-height: 1.45;
+    word-spacing: .1em; /* Gill Sans má úzkou mezeru, slova za tečkou splývala */
+  }
+  body { margin: 0; padding: 7vh 5vw 9vh; }
+
+  /* titulek svisle, připnutý k levému okraji okna; obsah mu nechává místo odsazením */
+  h1 {
+    position: fixed; top: 7vh; left: 4vw;
+    margin: 0; writing-mode: vertical-rl; /* bez otočení: otáčení patří Plakátu */
+    font-size: clamp(54px, 11vw, 132px); line-height: 1; font-weight: 600; white-space: nowrap;
+  }
+  .content { margin-left: calc(clamp(54px, 11vw, 132px) + 8vw); max-width: 38em; }
+  .intro { margin: 0 0 2.4em; font-size: 1.15em; }
+
+  ol { margin: 0; padding-left: 1.6em; }
+  li { margin: 0 0 1.5em; padding-left: .4em; }
+  li::marker { font-size: 1.6em; font-weight: 300; }
+  li a {
+    font-size: 1.6em; font-weight: 600; line-height: 1.15;
+    color: inherit; text-decoration: none;
+  }
+  /* najetí a zaměření: písmo zůstane jen obrysem */
+  li a:hover, li a:focus-visible { color: transparent; -webkit-text-stroke: 2px #0a2a26; outline: none; }
+  li a:hover::after, li a:focus-visible::after { content: "\2009\2192"; }
+  li p { margin: .2em 0 0; }
+
+  footer { margin-top: 3em; font-size: .8em; }
+
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    body { padding-top: 5vh; }
+  }
+</style>
+</head>
+<body>
+<h1>Katalog</h1>
+<main class="content">
+  <p class="intro">Ukázky stylu z&nbsp;dílny Indigo Studia. Všechny dodržují dvě pravidla: žádný přechod barev a&nbsp;žádný zaoblený roh. Od druhého návrhu platí i&nbsp;třetí: nic se neopakuje. Barva, písmo ani metoda se neobjeví ve dvou návrzích a&nbsp;tenhle přehled si také nic nepůjčuje.</p>
+  <ol>
+    <li><a href="/katalog/ostre-hrany">Ostré hrany</a><p>Plné barvy, pravé úhly a&nbsp;ostré stíny. Stránka sama spočítá, že nemá zaoblení ani přechody.</p></li>
+    <li><a href="/katalog/plakat">Plakát</a><p>Risografický tisk ve&nbsp;dvou barvách. Kde se překrývají, vznikne indigo. Pohyb myši posune soutisk.</p></li>
+    <li><a href="/katalog/terminal">Terminál</a><p>Příručka studia v&nbsp;příkazovém řádku. Zkuste napsat „pomoc“.</p></li>
+    <li><a href="/katalog/noviny">Noviny</a><p>Titulní strana zpravodaje sázená do&nbsp;sloupců, bez jediného řádku JavaScriptu.</p></li>
+    <li><a href="/katalog/vykres">Výkres</a><p>Technický výkres softwaru na&nbsp;míru. Čáry se rýsují při posouvání.</p></li>
+  </ol>
+  <footer>Indigo Studio s.r.o., prosinec 2026</footer>
+</main>
+</body>
+</html>

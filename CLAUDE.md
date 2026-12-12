@@ -84,6 +84,12 @@ Jedna stránka, žádný build step, žádné frameworky.
   vanoce.js: fotka `public/prani/daniel-veronika.webp`, text cs/en/vi, tlačítko koledy, „Pokračovat na web"
   zavře a parametr z adresy zmizí). Náhled odkazu (titulek, popis, `og-prani(-en|-vi).jpg`) dosazuje
   Worker (`GREETING_META`), po 6. 1. sám přestane. Fotka do webu vždy bez metadat (iPhone ukládá GPS).
+- Katalog návrhů stylu: `public/katalog/` = `/katalog` (i `indg.cz/katalog` přes zkracovač), veřejný,
+  ale neodkazovaný: `noindex`, mimo `PAGES` a `sitemap.xml`, jen česky, bez vanoce.js a Klementa. Přehled
+  `index.html` + jeden soubor na návrh (Ostré hrany, Plakát, Terminál, Noviny, Výkres). Pravidla série: žádný
+  přechod barev, žádný zaoblený roh a „nic se neopakuje“: barva, písmo ani metoda (rozvržení, výzdoba,
+  interakce, zaměření) se neobjeví ve dvou návrzích ani v přehledu, uvnitř návrhu má každá barva i písmo
+  jednu roli. Nový návrh = soubor + položka v přehledu; barvy, písma a metody předem porovnat s ostatními.
 - Vánoční dárek pro klienta mBlue (iOS aplikace mBlue, repo `~/mblue-ios`): `public/mblue.html` = `/mblue`
   (zkratka `indg.cz/mblue` jde sama přes zkracovač), média v `public/mblue/` (dodané podklady, video bez
   osobních údajů). Jen česky, `noindex`, mimo `PAGES` a `sitemap.xml`, bez vanoce.js. Odkaz ke stažení
