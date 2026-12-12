@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Titulky: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 13 z 15 série „Nic se neopakuje“ (úvodní titulky z vystřiženého papíru podle Saula Basse, animace SVG), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#d9a836">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23d9a836' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23660505' d='M16 31 3 17l3-8 6-1 4 5 4-5 6 1 3 8z'/%3E%3Cpath fill='%230d9eff' d='M9 9 8 1l4 4 4-4 4 4 4-4-1 8-7 3z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Titulky: úvodní titulková sekvence z vystřiženého papíru, pod ní závěrečné titulky.
+    Barvy, každá s jednou rolí:
+      #d9a836 pozadí (stránka i plátno, SVG je průhledné),
+      #660505 vystřižené tvary (pruhy v sekvenci, ikona tlačítka, rožek u odkazu, zubatý pruh při zaměření),
+      #2e2e66 všechen text (i titulky v SVG),
+      #0d9eff jediný zvýrazněný tvar v sekvenci (na konci koruna nad srdcem).
+    Písma: Copperplate jen titulky a nadpisy, Trebuchet MS běžný text.
+    Animace SVG: pruhy mění body (<animate attributeName="points"> s calcMode="spline"),
+    scény se řetězí přes begin="….end+0.4s", titulky zapíná a vypíná <set>.
+    Zaměření: pod odkazem nebo tlačítkem se objeví zubatý pruh papíru (background-image s data: SVG).
+  */
+  :root {
+    /* ustřižený rožek v pravém horním rohu odkazu: poznávací značka odkazu bez podtržení */
+    --corner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpolygon fill='%23660505' points='0,1 10,0 9,10'/%3E%3C/svg%3E");
+    /* zubatý pruh papíru stříhaný entlovacími nůžkami, jeden zub na dlaždici */
+    --pinked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6' preserveAspectRatio='none'%3E%3Cpolygon fill='%23660505' points='0,2 5,0 10,2 10,4 5,6 0,4'/%3E%3C/svg%3E");
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: #d9a836;
+    color: #2e2e66;
+    fill: #2e2e66; /* výchozí výplň SVG je barva textu: titulky v plátně ji zdědí, nic není černé */
+    font-family: "Trebuchet MS", sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  body { margin: 0; }
+  /* Celá stránka je sazba titulků: všechno na středové ose */
+  main { max-width: 1200px; margin: 0 auto; padding: 2vh 20px 12vh; text-align: center; }
+
+  /* Plátno 3 : 2 se vejde na výšku okna i s tlačítkem pod ním */
+  .screen > svg { display: block; width: min(100%, calc((100vh - 130px) * 1.5)); height: auto; margin: 0 auto; }
+  .cut { fill: #660505; }
+  .spot { fill: #0d9eff; }
+  .screen text {
+    font-family: Copperplate, "Copperplate Gothic Light", serif;
+    text-anchor: middle;
+  }
+
+  /* Tlačítko bez rámu: vystřižená ikona a text, žádné výchozí zaoblení */
+  button {
+    -webkit-appearance: none; appearance: none;
+    margin: 1.4vh 0 0; padding: .3em .15em .5em;
+    border: 0; border-radius: 0;
+    background-color: transparent;
+    color: inherit; font: inherit; font-size: 1.05em; line-height: 1.3;
+    cursor: pointer;
+  }
+  button svg { width: 1.1em; height: .9em; margin-right: .5em; vertical-align: -.05em; }
+  .hint { margin: .2em auto 0; max-width: 32em; font-size: .85em; }
+
+  /* Závěrečné titulky */
+  .credits { max-width: 34em; margin: 14vh auto 0; }
+  h1, h2 {
+    font-family: Copperplate, "Copperplate Gothic Light", serif;
+    font-weight: 400; line-height: 1.1;
+  }
+  h1 { margin: 0; font-size: clamp(40px, 8vw, 76px); }
+  h2 { margin: 2.6em 0 .6em; font-size: clamp(24px, 4vw, 32px); }
+  p { margin: 0 0 1em; }
+  .tagline { font-size: 1.2em; margin-top: .3em; }
+
+  /* Odkaz bez podtržení: pozná se podle ustřiženého rožku */
+  a {
+    color: inherit; text-decoration: none;
+    padding-right: .5em;
+    background-image: var(--corner);
+    background-repeat: no-repeat;
+    background-position: right .12em;
+    background-size: .38em .38em;
+  }
+  a:focus-visible, button:focus-visible { outline: none; }
+  /* Zaměření a najetí: pod textem zubatý pruh papíru (svislé odsazení řádek neposune) */
+  a:hover, a:focus-visible {
+    padding-bottom: .34em;
+    background-image: var(--corner), var(--pinked);
+    background-repeat: no-repeat, repeat-x;
+    background-position: right .12em, left bottom;
+    background-size: .38em .38em, .5em .3em;
+  }
+  button:hover, button:focus-visible {
+    background-image: var(--pinked);
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: .5em .3em;
+  }
+
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    main { padding: 12px 16px 64px; }
+    .credits { margin-top: 64px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="screen">
+    <svg id="sequence" viewBox="0 0 1200 800" role="img" aria-label="Úvodní titulky z vystřiženého papíru. Titulky: Indigo Studio uvádí. Software na míru. Integrace. Převzetí vývoje. Hosting a provoz. Weby pro podniky. Školení. Indigo Studio, pro Česko i svět. Mezi titulky se vínové pruhy proměňují ve sloupce, zipy, regál a schody, jeden modrý tvar putuje s nimi. Na konci se pruhy složí do srdce a modrý tvar do koruny nad ním, do znaku studia.">
+    <polygon class="cut" points="425,298 457,264 479,222 471,168 418,232 373,302">
+      <animate id="scA" attributeName="points" begin="0s" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.040;0.200;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="131,-44 123,-38 132,-35 126,-45 133,-37 124,-42;131,-44 123,-38 132,-35 126,-45 133,-37 124,-42;92,-44 84,132 93,315 165,285 172,133 163,-42;92,-44 84,132 93,315 165,285 172,133 163,-42"/>
+      <animate id="scB" attributeName="points" begin="scA.end+0.4s" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.010;0.270;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="92,-44 84,132 93,315 165,285 172,133 163,-42;92,-44 84,132 93,315 165,285 172,133 163,-42;-36,146 328,136 687,144 714,87 332,93 -43,94;-36,146 328,136 687,144 714,87 332,93 -43,94"/>
+      <animate id="scC" attributeName="points" begin="scB.end+0.4s" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.010;0.270;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="-36,146 328,136 687,144 714,87 332,93 -43,94;-36,146 328,136 687,144 714,87 332,93 -43,94;565,111 780,106 1004,112 1011,67 789,59 556,66;565,111 780,106 1004,112 1011,67 789,59 556,66"/>
+      <animate id="scD" attributeName="points" begin="scC.end+0.4s" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.010;0.270;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="565,111 780,106 1004,112 1011,67 789,59 556,66;565,111 780,106 1004,112 1011,67 789,59 556,66;227,486 222,456 230,417 71,424 78,453 70,478;227,486 222,456 230,417 71,424 78,453 70,478"/>
+      <animate id="scE" attributeName="points" begin="scD.end+0.4s" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.010;0.430;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="227,486 222,456 230,417 71,424 78,453 70,478;227,486 222,456 230,417 71,424 78,453 70,478;425,298 457,264 479,222 471,168 418,232 373,302;425,298 457,264 479,222 471,168 418,232 373,302"/>
+    </polygon>
+    <polygon class="cut" points="599,483 517,393 426,296 373,302 484,429 603,550">
+      <animate attributeName="points" begin="scA.begin" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.205;0.365;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="313,-38 322,-35 316,-45 323,-37 314,-42 320,-36;313,-38 322,-35 316,-45 323,-37 314,-42 320,-36;274,-38 283,220 277,451 362,487 353,213 359,-36;274,-38 283,220 277,451 362,487 353,213 359,-36"/>
+      <animate attributeName="points" begin="scB.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.035;0.295;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="274,-38 283,220 277,451 362,487 353,213 359,-36;274,-38 283,220 277,451 362,487 353,213 359,-36;1238,144 860,152 450,147 488,205 852,206 1245,198;1238,144 860,152 450,147 488,205 852,206 1245,198"/>
+      <animate attributeName="points" begin="scC.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.035;0.295;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1238,144 860,152 450,147 488,205 852,206 1245,198;1238,144 860,152 450,147 488,205 852,206 1245,198;986,124 797,130 591,131 611,169 791,176 993,174;986,124 797,130 591,131 611,169 791,176 993,174"/>
+      <animate attributeName="points" begin="scD.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.035;0.295;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="986,124 797,130 591,131 611,169 791,176 993,174;986,124 797,130 591,131 611,169 791,176 993,174;394,487 402,417 393,356 250,366 242,416 250,478;394,487 402,417 393,356 250,366 242,416 250,478"/>
+      <animate attributeName="points" begin="scE.begin" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.030;0.450;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="394,487 402,417 393,356 250,366 242,416 250,478;394,487 402,417 393,356 250,366 242,416 250,478;599,483 517,393 426,296 373,302 484,429 603,550;599,483 517,393 426,296 373,302 484,429 603,550"/>
+    </polygon>
+    <polygon class="cut" points="598,245 535,208 466,169 483,223 538,263 602,299">
+      <animate attributeName="points" begin="scA.begin" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.095;0.255;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="512,-35 506,-45 513,-37 504,-42 510,-36 505,-35;512,-35 506,-45 513,-37 504,-42 510,-36 505,-35;473,-35 467,155 474,371 543,350 549,164 544,-35;473,-35 467,155 474,371 543,350 549,164 544,-35"/>
+      <animate attributeName="points" begin="scB.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.060;0.320;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="473,-35 467,155 474,371 543,350 549,164 544,-35;473,-35 467,155 474,371 543,350 549,164 544,-35;-35,264 356,259 744,265 775,214 365,206 -44,213;-35,264 356,259 744,265 775,214 365,206 -44,213"/>
+      <animate attributeName="points" begin="scC.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.060;0.320;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="-35,264 356,259 744,265 775,214 365,206 -44,213;-35,264 356,259 744,265 775,214 365,206 -44,213;542,240 773,241 1011,233 1014,194 779,192 535,186;542,240 773,241 1011,233 1014,194 779,192 535,186"/>
+      <animate attributeName="points" begin="scD.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.060;0.320;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="542,240 773,241 1011,233 1014,194 779,192 535,186;542,240 773,241 1011,233 1014,194 779,192 535,186;574,479 565,393 572,304 414,286 422,385 414,484;574,479 565,393 572,304 414,286 422,385 414,484"/>
+      <animate attributeName="points" begin="scE.begin" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.050;0.470;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="574,479 565,393 572,304 414,286 422,385 414,484;574,479 565,393 572,304 414,286 422,385 414,484;598,245 535,208 466,169 483,223 538,263 602,299;598,245 535,208 466,169 483,223 538,263 602,299"/>
+    </polygon>
+    <polygon class="cut" points="598,300 663,259 718,227 734,167 663,204 602,244">
+      <animate attributeName="points" begin="scA.begin" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.260;0.420;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="696,-45 703,-37 694,-42 700,-36 695,-35 703,-43;696,-45 703,-37 694,-42 700,-36 695,-35 703,-43;657,-45 664,243 655,508 739,534 734,245 742,-43;657,-45 664,243 655,508 739,534 734,245 742,-43"/>
+      <animate attributeName="points" begin="scB.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.085;0.345;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="657,-45 664,243 655,508 739,534 734,245 742,-43;657,-45 664,243 655,508 739,534 734,245 742,-43;1236,267 837,273 411,274 451,318 831,325 1243,323;1236,267 837,273 411,274 451,318 831,325 1243,323"/>
+      <animate attributeName="points" begin="scC.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.085;0.345;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1236,267 837,273 411,274 451,318 831,325 1243,323;1236,267 837,273 411,274 451,318 831,325 1243,323;993,323 798,315 580,322 599,366 788,360 999,360;993,323 798,315 580,322 599,366 788,360 999,360"/>
+      <animate attributeName="points" begin="scD.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.085;0.345;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="993,323 798,315 580,322 599,366 788,360 999,360;993,323 798,315 580,322 599,366 788,360 999,360;737,486 744,360 736,222 594,238 586,360 595,487;737,486 744,360 736,222 594,238 586,360 595,487"/>
+      <animate attributeName="points" begin="scE.begin" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.070;0.490;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="737,486 744,360 736,222 594,238 586,360 595,487;737,486 744,360 736,222 594,238 586,360 595,487;598,300 663,259 718,227 734,167 663,204 602,244;598,300 663,259 718,227 734,167 663,204 602,244"/>
+    </polygon>
+    <polygon class="cut" points="598,554 716,427 825,298 773,294 683,393 602,489">
+      <animate attributeName="points" begin="scA.begin" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.150;0.310;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="893,-37 884,-42 890,-36 885,-35 893,-43 884,-36;893,-37 884,-42 890,-36 885,-35 893,-43 884,-36;854,-37 845,143 851,348 924,321 932,142 923,-36;854,-37 845,143 851,348 924,321 932,142 923,-36"/>
+      <animate attributeName="points" begin="scB.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.110;0.370;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="854,-37 845,143 851,348 924,321 932,142 923,-36;854,-37 845,143 851,348 924,321 932,142 923,-36;-38,385 302,386 637,378 664,333 308,331 -45,325;-38,385 302,386 637,378 664,333 308,331 -45,325"/>
+      <animate attributeName="points" begin="scC.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.110;0.370;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="-38,385 302,386 637,378 664,333 308,331 -45,325;-38,385 302,386 637,378 664,333 308,331 -45,325;560,425 776,432 1001,430 1005,378 782,378 550,384;560,425 776,432 1001,430 1005,378 782,378 550,384"/>
+      <animate attributeName="points" begin="scD.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.110;0.370;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="560,425 776,432 1001,430 1005,378 782,378 550,384;560,425 776,432 1001,430 1005,378 782,378 550,384;916,484 908,323 916,172 758,170 767,332 761,477;916,484 908,323 916,172 758,170 767,332 761,477"/>
+      <animate attributeName="points" begin="scE.begin" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.090;0.510;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="916,484 908,323 916,172 758,170 767,332 761,477;916,484 908,323 916,172 758,170 767,332 761,477;598,554 716,427 825,298 773,294 683,393 602,489;598,554 716,427 825,298 773,294 683,393 602,489"/>
+    </polygon>
+    <polygon class="cut" points="825,298 782,231 729,167 722,228 745,258 775,299">
+      <animate attributeName="points" begin="scA.begin" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.315;0.475;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1074,-42 1080,-36 1075,-35 1083,-43 1074,-36 1081,-38;1074,-42 1080,-36 1075,-35 1083,-43 1074,-36 1081,-38;1035,-42 1041,199 1036,427 1122,435 1113,199 1120,-38;1035,-42 1041,199 1036,427 1122,435 1113,199 1120,-38"/>
+      <animate attributeName="points" begin="scB.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.135;0.395;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1035,-42 1041,199 1036,427 1122,435 1113,199 1120,-38;1035,-42 1041,199 1036,427 1122,435 1113,199 1120,-38;1237,394 890,386 510,393 549,443 880,437 1243,437;1237,394 890,386 510,393 549,443 880,437 1243,437"/>
+      <animate attributeName="points" begin="scC.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.135;0.395;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1237,394 890,386 510,393 549,443 880,437 1243,437;1237,394 890,386 510,393 549,443 880,437 1243,437;988,450 804,448 599,442 619,488 796,494 996,497;988,450 804,448 599,442 619,488 796,494 996,497"/>
+      <animate attributeName="points" begin="scD.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.135;0.395;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="988,450 804,448 599,442 619,488 796,494 996,497;988,450 804,448 599,442 619,488 796,494 996,497;1080,478 1088,292 1080,107 939,120 933,291 940,485;1080,478 1088,292 1080,107 939,120 933,291 940,485"/>
+      <animate attributeName="points" begin="scE.begin" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.110;0.530;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1080,478 1088,292 1080,107 939,120 933,291 940,485;1080,478 1088,292 1080,107 939,120 933,291 940,485;825,298 782,231 729,167 722,228 745,258 775,299;825,298 782,231 729,167 722,228 745,258 775,299"/>
+    </polygon>
+    <polygon class="spot" points="512,173 494,44 540,112 560,76 584,108 600,26 616,108 640,76 660,112 706,44 688,173 600,226">
+      <animate attributeName="points" begin="scA.begin" dur="4.0s" fill="freeze" calcMode="spline" keyTimes="0;0.420;0.560;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60;603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60 603,-60;568,246 568,176 577,176 586,176 594,176 603,176 612,176 620,176 629,176 638,176 638,246 603,246;568,246 568,176 577,176 586,176 594,176 603,176 612,176 620,176 629,176 638,176 638,246 603,246"/>
+      <animate attributeName="points" begin="scB.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.120;0.380;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="568,246 568,176 577,176 586,176 594,176 603,176 612,176 620,176 629,176 638,176 638,246 603,246;568,246 568,176 577,176 586,176 594,176 603,176 612,176 620,176 629,176 638,176 638,246 603,246;574,470 574,62 579,62 584,62 589,62 594,62 599,62 604,62 609,62 614,62 614,470 594,470;574,470 574,62 579,62 584,62 589,62 594,62 599,62 604,62 609,62 614,62 614,470 594,470"/>
+      <animate attributeName="points" begin="scC.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.180;0.460;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="574,470 574,62 579,62 584,62 589,62 594,62 599,62 604,62 609,62 614,62 614,470 594,470;574,470 574,62 579,62 584,62 589,62 594,62 599,62 604,62 609,62 614,62 614,470 594,470;300,300 300,254 380,254 460,254 540,254 620,254 700,254 780,254 860,254 940,254 940,300 620,300;300,300 300,254 380,254 460,254 540,254 620,254 700,254 780,254 860,254 940,254 940,300 620,300"/>
+      <animate attributeName="points" begin="scD.begin" dur="4.2s" fill="freeze" calcMode="spline" keyTimes="0;0.200;0.460;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="300,300 300,254 380,254 460,254 540,254 620,254 700,254 780,254 860,254 940,254 940,300 620,300;300,300 300,254 380,254 460,254 540,254 620,254 700,254 780,254 860,254 940,254 940,300 620,300;1004,110 1004,18 1026,25 1048,32 1070,39 1092,46 1073,53 1054,60 1035,67 1016,74 1016,110 1010,110;1004,110 1004,18 1026,25 1048,32 1070,39 1092,46 1073,53 1054,60 1035,67 1016,74 1016,110 1010,110"/>
+      <animate attributeName="points" begin="scE.begin" dur="3.4s" fill="freeze" calcMode="spline" keyTimes="0;0.300;0.620;1" keySplines="0 0 1 1;.8 0 .2 1;0 0 1 1" values="1004,110 1004,18 1026,25 1048,32 1070,39 1092,46 1073,53 1054,60 1035,67 1016,74 1016,110 1010,110;1004,110 1004,18 1026,25 1048,32 1070,39 1092,46 1073,53 1054,60 1035,67 1016,74 1016,110 1010,110;512,173 494,44 540,112 560,76 584,108 600,26 616,108 640,76 660,112 706,44 688,173 600,226;512,173 494,44 540,112 560,76 584,108 600,26 616,108 640,76 660,112 706,44 688,173 600,226"/>
+    </polygon>
+    <text x="600" y="660" font-size="84" visibility="hidden">Indigo Studio<set attributeName="visibility" to="visible" begin="scA.begin+1.5s" dur="2.5s"/></text>
+    <text x="600" y="738" font-size="52" visibility="hidden">uvádí<set attributeName="visibility" to="visible" begin="scA.begin+2.2s" dur="1.8s"/></text>
+    <text x="600" y="636" font-size="64" visibility="hidden">Software na míru<set attributeName="visibility" to="visible" begin="scB.begin+1.2s" dur="3.0s"/></text>
+    <text x="600" y="726" font-size="64" visibility="hidden">Integrace<set attributeName="visibility" to="visible" begin="scB.begin+2.0s" dur="2.2s"/></text>
+    <text x="600" y="636" font-size="64" visibility="hidden">Převzetí vývoje<set attributeName="visibility" to="visible" begin="scC.begin+1.2s" dur="3.0s"/></text>
+    <text x="600" y="726" font-size="64" visibility="hidden">Hosting a&nbsp;provoz<set attributeName="visibility" to="visible" begin="scC.begin+2.0s" dur="2.2s"/></text>
+    <text x="600" y="636" font-size="64" visibility="hidden">Weby pro podniky<set attributeName="visibility" to="visible" begin="scD.begin+1.2s" dur="3.0s"/></text>
+    <text x="600" y="726" font-size="64" visibility="hidden">Školení<set attributeName="visibility" to="visible" begin="scD.begin+2.0s" dur="2.2s"/></text>
+    <text x="600" y="676" font-size="84" visibility="hidden">Indigo Studio<set attributeName="visibility" to="visible" begin="scE.begin+2.1s"/></text>
+    <text x="600" y="750" font-size="52" visibility="hidden">pro Česko i&nbsp;svět<set attributeName="visibility" to="visible" begin="scE.begin+2.7s"/></text>
+    </svg>
+    <button type="button" id="replay"><svg aria-hidden="true" viewBox="0 0 13 16"><polygon class="cut" points="0,1 3,0 3,6 13,0 12,16 3,10 3,16 1,15"/></svg><span id="replay-label">Přehrát znovu</span></button>
+    <p class="hint" id="hint">Titulky trvají asi dvacet vteřin. Na&nbsp;konci zůstane znak studia.</p>
+  </div>
+
+  <section class="credits" aria-labelledby="studio">
+    <h1 id="studio">Indigo Studio</h1>
+    <p class="tagline">studio pro Česko i&nbsp;svět</p>
+    <p>Navrhujeme software na&nbsp;míru, integracemi propojujeme vaše systémy, přebíráme rozpracovaný vývoj, staráme se o&nbsp;hosting a&nbsp;provoz, stavíme weby pro podniky a&nbsp;školíme týmy.</p>
+
+    <h2>Kontakt</h2>
+    <p><a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br><a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+    <p>Indigo Studio s.r.o.<br>Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+
+    <h2>Jak to vzniklo</h2>
+    <p>Inspirací jsou úvodní titulky, které <a href="https://en.wikipedia.org/wiki/Saul_Bass">Saul Bass</a> navrhl k&nbsp;filmu <a href="https://www.artofthetitle.com/title/the-man-with-the-golden-arm/">The Man with the Golden Arm</a> (1955): bílé papírové pruhy na&nbsp;černém pozadí se v&nbsp;nich objevují, mizí, skládají se do&nbsp;abstraktních obrazců a&nbsp;nakonec do&nbsp;znaku filmu.</p>
+    <p>Naši sekvenci hraje sám prohlížeč, bez videa. Každý pruh je mnohoúhelník se stejným počtem bodů a&nbsp;animace SVG ho plynule převede z&nbsp;jedné polohy do&nbsp;druhé. Scény na&nbsp;sebe navazují a&nbsp;titulky se v&nbsp;nich zapínají a&nbsp;vypínají. Skript jen přehraje sekvenci znovu, nebo ji při omezeném pohybu zastaví na&nbsp;posledním záběru.</p>
+    <p>Návrh 13 z&nbsp;15 série <a href="/katalog">Nic se neopakuje</a>: bez přechodů barev, bez zaoblených rohů a&nbsp;nic dvakrát.</p>
+  </section>
+</main>
+<script>
+  // Titulková sekvence: přehrání znovu a omezený pohyb.
+  // Pohyb sám řídí animace SVG v dokumentu, skript jen posouvá jeho hodiny.
+  (() => {
+    const screen = document.getElementById("sequence");
+    const label = document.getElementById("replay-label");
+    const hint = document.getElementById("hint");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const END = 22; // s: poslední titulek naskočí ve 21 s, pak už se nic nemění
+    const NBSP = " ";
+    const TEXT = {
+      moving: `Titulky trvají asi dvacet vteřin. Na${NBSP}konci zůstane znak studia.`,
+      still: `Máte zapnutý omezený pohyb, proto vidíte jen poslední záběr. Tlačítkem titulky přehrajete.`,
+    };
+
+    // Poslední záběr: srdce s korunou a jméno studia, hodiny stojí
+    function lastFrame() {
+      screen.pauseAnimations();
+      screen.setCurrentTime(END);
+      label.textContent = "Přehrát";
+      hint.textContent = TEXT.still;
+    }
+
+    // Přehrát od začátku (i při omezeném pohybu, protože o to návštěvník sám požádal)
+    function play() {
+      screen.setCurrentTime(0);
+      screen.unpauseAnimations();
+      label.textContent = "Přehrát znovu";
+    }
+
+    document.getElementById("replay").addEventListener("click", play);
+
+    // Omezený pohyb lze přepnout i za běhu
+    still.addEventListener("change", () => {
+      if (still.matches) {
+        lastFrame();
+      } else {
+        screen.unpauseAnimations();
+        label.textContent = "Přehrát znovu";
+        hint.textContent = TEXT.moving;
+      }
+    });
+    if (still.matches) lastFrame();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocta čtverci: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 15 z 15 série „Nic se neopakuje“ (vnořené čtverce podle řady Homage to the Square Josefa Alberse), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#8c0757">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238c0757' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23d962b5' d='M3 5h26v26H3z'/%3E%3Cpath fill='%23ff73f1' d='M7 10h18v18H7z'/%3E%3Cpath fill='%23f6a6ff' d='M11 15h10v10H11z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Pocta čtverci: obraz ze čtverců vnořených do sebe, vnitřní posunuté dolů.
+    Barvy, každá s jednou rolí:
+      #8c0757 podklad: pozadí stránky a zároveň vnější čtverec obrazu (stránka je vnější čtverec),
+      #d962b5 druhý čtverec, #ff73f1 třetí čtverec, #f6a6ff vnitřní čtverec (jen v obraze),
+      #73e3ff všechno písmo.
+    Písmo: jen Palatino.
+    Rozvržení podle obrazu: sloupec textu lícuje s druhým čtvercem (80 % šířky obrazu)
+    a stránka má nahoře třikrát víc místa než dole, stejně jako vnitřní čtverce.
+    Animace: <animate> atributů x, y, width, height spouští klik nebo zaměření obrazu (události SMIL),
+    jednou i samo po otevření stránky. JavaScript jen zastaví obraz při omezeném pohybu.
+    Zaměření a najetí: nad písmeny se objeví čtverečky (text-emphasis).
+  */
+  :root {
+    --ground: #8c0757;
+    --ink: #73e3ff;
+    /* strana obrazu: na telefonu celá šířka, na počítači podle výšky okna */
+    --side: min(100%, max(70vh, 340px));
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--ground);
+    color: var(--ink);
+    fill: none; /* HTML prvky by jinak zdědily černou výplň, která se v obraze nepoužívá */
+    font-family: Palatino, "Palatino Linotype", "Book Antiqua", serif;
+    font-size: 19px;
+    line-height: 1.65;
+  }
+  /* nahoře třikrát víc místa než dole, jako u vnitřních čtverců */
+  body { margin: 0; padding: 9vh 0 3vh; }
+  p, h1 { margin-top: 0; }
+
+  /* sloupec textu široký jako druhý čtverec obrazu, takže s ním lícuje vlevo i vpravo */
+  .col { width: calc(var(--side) * .8); margin-left: auto; margin-right: auto; }
+
+  .brand { margin-bottom: 0; font-size: .9em; }
+
+  /* Obraz: čtverec, výšku dopočítá prohlížeč z viewBox */
+  #obraz { display: block; width: var(--side); height: auto; margin: 0 auto; cursor: pointer; }
+  #obraz:focus { outline: none; } /* zaměření ukazují čtverečky nad popiskem pod obrazem */
+
+  .hint { margin: .9em auto 3.2em; }
+  .if-still { display: none; }
+
+  h1 { margin-bottom: .55em; font-size: clamp(32px, 7.4vw, 56px); font-weight: 400; line-height: 1.12; }
+  .contact { margin-top: 2em; font-size: 1.2em; line-height: 1.55; }
+  .company { font-size: .9em; }
+  footer { margin-top: 3.2em; font-size: .8em; line-height: 1.7; }
+
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: none; }
+  /* Zaměření a najetí: plné čtverečky nad písmeny; u obrazu nad výzvou v popisku */
+  a:hover, a:focus-visible,
+  #obraz:hover + .hint .cue, #obraz:focus-visible + .hint .cue {
+    -webkit-text-emphasis: "\25A0";
+    text-emphasis: "\25A0";
+  }
+
+  /* Omezený pohyb: obraz stojí (zastaví ho skript), popisek to řekne a obraz nevypadá jako tlačítko */
+  @media (prefers-reduced-motion: reduce) {
+    #obraz { cursor: default; }
+    .if-motion { display: none; }
+    .if-still { display: inline; }
+  }
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    body { padding-top: 6vh; padding-bottom: 2vh; }
+    .hint { margin-bottom: 2.6em; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="col brand">Indigo Studio, software pro Česko i&nbsp;svět</p>
+</header>
+
+<main>
+  <!-- Obraz: vnější čtverec 100 × 100 má barvu stránky, druhý, třetí a vnitřní čtverec jsou
+       posunuté dolů (po stranách 10, nahoře 16, dole 4). Po kliknutí nebo zaměření se rozestoupí
+       do řady stejně velkých čtverců a pak se vrátí; vnitřní vychází i vrací se první,
+       tedy od středu k okraji. -->
+  <svg id="obraz" viewBox="0 0 100 100" tabindex="0" role="img"
+       aria-label="Obraz Pocta čtverci: na tmavě purpurovém podkladu tři růžové čtverce vnořené do sebe, od sytého po nejsvětlejší uprostřed, vnitřní posunuté dolů. Po kliknutí nebo zaměření se rozestoupí do řady vedle sebe a pak se vrátí.">
+    <rect width="100" height="100" fill="#8c0757"/>
+    <rect x="10" y="16" width="80" height="80" fill="#d962b5">
+      <animate attributeName="y" values="16;16;17.88;23;30;37;42.12;44;44;42.12;37;30;23;17.88;16" keyTimes="0;0.114;0.143;0.171;0.2;0.229;0.257;0.286;0.829;0.857;0.886;0.914;0.943;0.971;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="width" values="80;80;76.25;66;52;38;27.75;24;24;27.75;38;52;66;76.25;80" keyTimes="0;0.114;0.143;0.171;0.2;0.229;0.257;0.286;0.829;0.857;0.886;0.914;0.943;0.971;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="height" values="80;80;76.25;66;52;38;27.75;24;24;27.75;38;52;66;76.25;80" keyTimes="0;0.114;0.143;0.171;0.2;0.229;0.257;0.286;0.829;0.857;0.886;0.914;0.943;0.971;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+    </rect>
+    <rect x="20" y="32" width="60" height="60" fill="#ff73f1">
+      <animate attributeName="x" values="20;20;21.21;24.5;29;33.5;36.79;38;38;36.79;33.5;29;24.5;21.21;20;20" keyTimes="0;0.057;0.086;0.114;0.143;0.171;0.2;0.229;0.743;0.771;0.8;0.829;0.857;0.886;0.914;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="y" values="32;32;32.8;35;38;41;43.2;44;44;43.2;41;38;35;32.8;32;32" keyTimes="0;0.057;0.086;0.114;0.143;0.171;0.2;0.229;0.743;0.771;0.8;0.829;0.857;0.886;0.914;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="width" values="60;60;57.59;51;42;33;26.41;24;24;26.41;33;42;51;57.59;60;60" keyTimes="0;0.057;0.086;0.114;0.143;0.171;0.2;0.229;0.743;0.771;0.8;0.829;0.857;0.886;0.914;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="height" values="60;60;57.59;51;42;33;26.41;24;24;26.41;33;42;51;57.59;60;60" keyTimes="0;0.057;0.086;0.114;0.143;0.171;0.2;0.229;0.743;0.771;0.8;0.829;0.857;0.886;0.914;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+    </rect>
+    <rect x="30" y="48" width="40" height="40" fill="#f6a6ff">
+      <animate attributeName="x" values="30;32.41;39;48;57;63.59;66;66;63.59;57;48;39;32.41;30;30" keyTimes="0;0.029;0.057;0.086;0.114;0.143;0.171;0.657;0.686;0.714;0.743;0.771;0.8;0.829;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="y" values="48;47.73;47;46;45;44.27;44;44;44.27;45;46;47;47.73;48;48" keyTimes="0;0.029;0.057;0.086;0.114;0.143;0.171;0.657;0.686;0.714;0.743;0.771;0.8;0.829;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="width" values="40;38.93;36;32;28;25.07;24;24;25.07;28;32;36;38.93;40;40" keyTimes="0;0.029;0.057;0.086;0.114;0.143;0.171;0.657;0.686;0.714;0.743;0.771;0.8;0.829;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+      <animate attributeName="height" values="40;38.93;36;32;28;25.07;24;24;25.07;28;32;36;38.93;40;40" keyTimes="0;0.029;0.057;0.086;0.114;0.143;0.171;0.657;0.686;0.714;0.743;0.771;0.8;0.829;1" dur="7s" begin="1s; obraz.click; obraz.focusin" restart="whenNotActive"/>
+    </rect>
+  </svg>
+  <p class="col hint">
+    <span class="if-motion"><span class="cue">Klikněte na&nbsp;obraz</span> nebo na&nbsp;něj přejděte klávesou Tab: čtverce se rozestoupí do&nbsp;řady a&nbsp;vrátí se.</span>
+    <span class="if-still"><span class="cue">Obraz stojí</span>, protože máte zapnutý omezený pohyb. Jinak by se čtverce po&nbsp;kliknutí rozestoupily do&nbsp;řady a&nbsp;vrátily se.</span>
+  </p>
+
+  <div class="col">
+    <h1>Žádná barva nestojí sama</h1>
+    <p>Každá růžová působí jinak uprostřed obrazu a&nbsp;jinak, když stojí sama. Barvu mění to, co ji obklopuje. Čtverce se proto na&nbsp;chvíli rozestoupí do&nbsp;řady, každý sám na&nbsp;stejném podkladu, a&nbsp;pak se vrátí od&nbsp;středu k&nbsp;okraji, v&nbsp;pořadí, v&nbsp;jakém Josef Albers obvykle maloval.</p>
+    <p>Se softwarem je to stejné. Web, e-shop, sklad a&nbsp;účetnictví se navzájem ovlivňují a&nbsp;změna v&nbsp;jedné části se projeví i&nbsp;v&nbsp;ostatních. Proto se díváme na&nbsp;celek: navrhujeme software na&nbsp;míru, integracemi propojujeme vaše systémy, přebíráme rozpracovaný vývoj, staráme se o&nbsp;hosting a&nbsp;provoz, děláme weby pro podniky a&nbsp;školíme týmy.</p>
+    <p class="contact">Napište na&nbsp;<a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a> nebo zavolejte na&nbsp;<a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>.</p>
+    <p class="company">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+  </div>
+</main>
+
+<footer class="col">
+  <p>Návrh 15 z&nbsp;15 série <a href="/katalog">Nic se neopakuje</a>. Inspirací je řada Homage to the Square (Pocta čtverci), kterou Josef Albers, autor knihy Interaction of Color z&nbsp;roku 1963, maloval od&nbsp;roku 1950 až do&nbsp;své smrti v&nbsp;roce 1976: tři nebo čtyři vnořené čtverce, dole s&nbsp;menším okrajem než nahoře. Obraz nahoře je vlastní a&nbsp;žádné Albersovo dílo nenapodobuje. Zdroje na&nbsp;Wikipedii: <a href="https://en.wikipedia.org/wiki/Homage_to_the_Square">Homage to the Square</a> a&nbsp;<a href="https://en.wikipedia.org/wiki/Josef_Albers">Josef Albers</a>.</p>
+</footer>
+
+<script>
+  // Omezený pohyb: animace SMIL nezastaví CSS, proto je zastaví skript.
+  // Obraz pak stojí ve výchozím rozložení (čtverce vnořené do sebe) a nic se samo nehýbe.
+  (() => {
+    const art = document.getElementById("obraz");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const RUN = 7;   // délka jednoho přeskládání v sekundách (dur)
+    const FIRST = 1; // čas prvního přeskládání po otevření stránky (begin)
+    let stopped = false;
+
+    // skok za konec každého běhu, i toho prvního: čtverce jsou zpátky v obraze
+    const skip = () => art.setCurrentTime(Math.max(art.getCurrentTime(), FIRST) + RUN + 0.5);
+
+    function apply() {
+      if (still.matches) {
+        art.pauseAnimations();
+        skip();
+        stopped = true;
+      } else if (stopped) {
+        skip(); // klik z doby, kdy obraz stál, se po vypnutí omezeného pohybu dodatečně nepřehraje
+        art.unpauseAnimations();
+        stopped = false;
+      }
+    }
+
+    still.addEventListener("change", apply);
+    apply();
+  })();
+</script>
+</body>
+</html>

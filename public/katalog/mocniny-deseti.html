@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mocniny deseti: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 14 z 15 série „Nic se neopakuje“ (mocniny deseti podle filmu Powers of Ten, animace viewBox v SVG), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0909b2">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230909b2' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23a6b8ff' stroke-width='2' d='M4 4h24v24H4zM12 12h8v8h-8z'/%3E%3Cpath fill='%23ffab73' d='M15 15h2v2h-2z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Mocniny deseti: kamera se každých deset sekund vzdálí desetkrát, od telefonu na stole až po Zemi.
+    Barvy, každá s jednou rolí:
+      #0909b2 pozadí scény a stránky (i voda, ulice a výřezy, kde je vidět pozadí),
+      #c7ff73 text, #a6b8ff rámeček měřítka, #36d946 zeleň a pevnina, #ffab73 předměty a stavby.
+    Písma: PT Sans text, PT Mono jen údaj o měřítku (10ⁿ m).
+    Metody: „kamera“ je <animate attributeName="viewBox"> na vnořeném <svg>, hodnoty rozložené
+    exponenciálně dopočítá skript; rámeček měřítka je druhé vnořené <svg>, jehož animace se opakuje
+    každou úroveň a její události SMIL (beginEvent, repeatEvent, endEvent) přepisují údaj pod scénou.
+    Úvod je vysoký jako okno (dvh), zaměření zvětší odkaz vlastností scale.
+  */
+  :root {
+    --bg: #0909b2;
+    --ink: #c7ff73;
+    --frame: #a6b8ff;
+    --land: #36d946;
+    --thing: #ffab73;
+    /* šířka sloupce: scéna se i s údajem vejde do výšky okna */
+    --col: clamp(17rem, 100dvh - 17.5rem, 40rem);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "PT Sans", sans-serif;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  body { margin: 0; padding: 0 clamp(16px, 5vw, 64px); }
+  .intro, main, footer { width: min(100%, var(--col)); margin: 0 auto; }
+  p { margin: 0; }
+
+  /* Úvod na výšku okna: scéna, údaj o měřítku a ovládání */
+  .intro {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100dvh;
+    /* na úzkém a vysokém displeji zbude pod scénou místo: obsah se posune doprostřed výšky */
+    padding: clamp(14px, (100dvh - min(100vw - 2 * clamp(16px, 5vw, 64px), var(--col)) - 18rem) / 2, 22dvh) 0 24px;
+  }
+  h1 { margin: 0 0 .45em; font-size: clamp(26px, 4.6vw, 40px); line-height: 1.1; }
+  .stage { display: block; width: 100%; height: auto; }
+
+  /* Scéna: barvy výplní a tahů podle role */
+  svg { fill: none; }
+  .bg { fill: var(--bg); }
+  .cut { stroke: var(--bg); }
+  .land { fill: var(--land); }
+  .rim { stroke: var(--land); }
+  .thing { fill: var(--thing); }
+  .edge { stroke: var(--thing); }
+  .ink { fill: var(--ink); }
+  .frame { stroke: var(--frame); }
+  .screen { font-weight: 700; }
+
+  .readout { margin-top: .5em; line-height: 1.2; }
+  .power { font-family: "PT Mono", monospace; font-size: clamp(32px, 6vw, 50px); white-space: nowrap; }
+  .power sup { font-size: .55em; line-height: 0; vertical-align: .8em; }
+  .what { display: block; margin-top: .2em; }
+  .controls { margin-top: .5em; }
+  .hint { margin-top: .6em; font-size: .9em; }
+
+  /* Tlačítka: jen text, bez výchozího zaobleného vzhledu */
+  button {
+    -webkit-appearance: none; appearance: none;
+    margin: 0 1.1em 0 0; padding: .35em 0;
+    border: 0; border-radius: 0; background: none;
+    color: inherit; font: inherit; font-weight: 700; cursor: pointer;
+    transform-origin: 0 50%;
+  }
+  button[aria-disabled="true"] { font-weight: 400; cursor: default; }
+
+  /* Obsah pod úvodem */
+  section { margin-top: clamp(40px, 8vh, 96px); }
+  h2 { margin: 0 0 .4em; font-size: clamp(24px, 3.6vw, 32px); line-height: 1.15; }
+  section p + p { margin-top: .9em; }
+  .contact { font-size: 1.25em; line-height: 1.6; }
+  .company { margin-top: .9em; font-size: .86em; }
+
+  /* Odkazy stojí na vlastním řádku, aby je zaměření mohlo zvětšit */
+  a {
+    display: block; width: fit-content;
+    color: inherit; text-decoration: none; font-weight: 700;
+    transform-origin: 0 50%;
+  }
+  a:focus-visible, button:focus-visible { outline: none; }
+  a:hover, a:focus-visible, button:hover, button:focus-visible { scale: 1.16; }
+  button[aria-disabled="true"]:hover { scale: none; }
+
+  footer { margin-top: clamp(48px, 9vh, 110px); padding-bottom: 48px; font-size: .86em; }
+  footer p + p, footer a + p { margin-top: .9em; }
+
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro">
+  <h1>Mocniny deseti</h1>
+
+  <svg class="stage" id="stage" viewBox="-12 -12 1024 1024" role="img" aria-labelledby="stage-title stage-desc">
+    <title id="stage-title">Od telefonu na&nbsp;stole až po&nbsp;Zemi</title>
+    <desc id="stage-desc">Kamera se každých deset sekund vzdálí desetkrát: telefon s&nbsp;naším webem na&nbsp;stole, pracovní stůl, kancelář, ulice, čtvrť, jihovýchod Prahy, Praha, Česko a&nbsp;nakonec Země. Světle modrý rámeček ukazuje, kam kamera viděla o&nbsp;úroveň dřív.</desc>
+
+    <!-- Obě animace jsou přímo v hlavním <svg>, aby měly společné hodiny (vnořené <svg> má v Chromu vlastní);
+         na cíl ukazují přes href. Hodnoty rozložené exponenciálně doplní skript. -->
+    <animate id="camera" href="#scene" attributeName="viewBox" dur="83s" fill="freeze" values="-0.05 -0.05 0.1 0.1;-0.05 -0.05 0.1 0.1"/>
+    <animate id="tick" href="#frame" attributeName="viewBox" dur="10s" repeatCount="8.3" fill="freeze" values="-0.5 -0.5 1 1;-0.5 -0.5 1 1"/>
+
+    <!-- Scéna v metrech, počátek v telefonu na stole; kamera mění jen viewBox -->
+    <svg id="scene" x="0" y="0" width="1000" height="1000" viewBox="-0.05 -0.05 0.1 0.1">
+      <!-- 10⁷ až 10⁵ m: Země, Česko a Praha v kilometrech (ortografická projekce se středem v Praze) -->
+      <g transform="scale(1000)">
+        <circle class="rim" r="6371" stroke-width="40"/>
+        <path class="land" d="M-1774 1306L-1821 1236L-1895 1136L-2023 1117L-2025 924L-1908 746L-1877 572L-1882 478L-1768 446L-1683 478L-1598 508L-1496 542L-1394 573L-1286 598L-1230 475L-1208 367L-1195 301L-1265 161L-1381 75L-1400 1L-1264 -10L-1170 34L-1165 -90L-1117 -45L-1033 -28L-914 -85L-884 -175L-782 -198L-712 -255L-656 -360L-563 -404L-494 -402L-424 -401L-381 -442L-382 -509L-404 -622L-357 -796L-233 -854L-338 -877L-442 -903L-511 -1011L-521 -1178L-497 -1340L-431 -1398L-338 -1454L-247 -1512L-157 -1636L-96 -1752L-14 -1889L59 -2069L115 -2108L168 -2147L226 -2186L282 -2226L336 -2267L370 -2293L403 -2319L454 -2311L506 -2305L579 -2244L653 -2223L729 -2204L778 -2207L828 -2210L918 -2183L1010 -2158L1128 -2018L1090 -1946L1048 -1875L1175 -1804L1197 -1894L1215 -1983L1250 -2056L1184 -2151L1119 -2247L1201 -2224L1286 -2203L1331 -2253L1373 -2303L1414 -2353L1453 -2405L1510 -2441L1567 -2479L1621 -2518L1617 -2590L1610 -2662L1670 -2673L1730 -2687L1790 -2702L1798 -2787L1650 -2874L1595 -2982L1534 -3086L1646 -3054L1758 -3025L1714 -3102L1667 -3178L1685 -3231L1700 -3285L1653 -3357L1637 -3420L1618 -3481L1596 -3541L1571 -3598L1544 -3654L1531 -3704L1515 -3753L1498 -3801L1478 -3848L1449 -3886L1420 -3923L1389 -3959L1357 -3993L1403 -4017L1447 -4044L1490 -4072L1531 -4102L1651 -4115L1769 -4128L1776 -4175L1781 -4222L1783 -4269L1787 -4314L1789 -4359L1789 -4405L1786 -4452L1796 -4491L1804 -4530L1810 -4570L1777 -4618L1742 -4665L1705 -4711L1667 -4757L1610 -4789L1552 -4819L1494 -4848L1435 -4874L1434 -4931L1427 -4989L1416 -5047L1382 -5089L1346 -5130L1306 -5170L1265 -5210L1221 -5249L1161 -5277L1101 -5303L1039 -5328L977 -5352L913 -5373L850 -5406L785 -5437L717 -5466L647 -5493L575 -5519L520 -5556L462 -5592L400 -5626L335 -5658L267 -5689L196 -5718L264 -5750L336 -5779L424 -5793L515 -5804L608 -5813L703 -5818L801 -5821L903 -5816L1006 -5808L1110 -5797L1216 -5782L1322 -5764L1449 -5752L1577 -5735L1708 -5713L1840 -5686L2041 -5675L2248 -5648L2459 -5607L2364 -5581L2265 -5550L2161 -5512L2204 -5439L2239 -5366L2268 -5292L2346 -5240L2422 -5186L2496 -5130L2569 -5071L2765 -5011L2962 -4937L3159 -4851L3106 -4934L3047 -5015L3182 -4999L3314 -4978L3504 -4902L3692 -4814L3804 -4725L3915 -4632L4024 -4535L4131 -4435L4246 -4340L4359 -4240L4526 -4073L4586 -4120L4666 -4065L4744 -4008L4808 -3916L4869 -3823L4780 -3878L4688 -3931L4632 -3914L4606 -3888L4607 -3825L4603 -3762L4719 -3598L4819 -3446L4890 -3456L4853 -3573L4812 -3688L4912 -3551L5008 -3409L5083 -3388L5144 -3378L5201 -3366L5300 -3257L5394 -3143L5488 -3010L5578 -2872L5657 -2697L5730 -2519L5796 -2337L5837 -2191L5874 -2042L5905 -1893L5926 -1766L5944 -1639L6005 -1569L6061 -1499L6112 -1428L6163 -1341L6206 -1253L6235 -1104L6260 -954L6282 -791L6299 -626L6264 -743L6231 -691L6188 -640L6220 -511L6248 -381L6272 -251L6294 -174L6312 -97L6340 -74L6358 -52L6369 -31L6359 9L6341 48L6311 2L6272 -45L6241 -155L6205 -266L6163 -376L6116 -487L6064 -597L6048 -445L6027 -294L5948 -380L5862 -466L5798 -450L5731 -435L5693 -286L5649 -138L5677 90L5670 296L5657 502L5636 709L5650 867L5659 1025L5681 1164L5699 1302L5661 1462L5619 1621L5554 1573L5484 1524L5419 1455L5350 1384L5277 1312L5203 1205L5124 1097L5048 945L4925 1011L4797 1074L4715 1001L4587 985L4500 1039L4411 1092L4317 1181L4221 1268L4127 1332L4032 1394L3906 1388L3778 1379L3660 1515L3525 1531L3389 1544L3300 1470L3115 1446L3061 1541L3166 1622L3270 1700L3374 1764L3476 1850L3615 1811L3717 1715L3805 1533L3809 1439L3874 1531L3937 1622L4061 1578L4182 1610L4143 1860L4121 2036L4005 2222L3881 2404L3752 2632L3623 2754L3491 2874L3322 3030L3148 3181L3001 3273L2950 3166L2898 3056L2803 2903L2635 2772L2465 2634L2391 2527L2316 2419L2216 2328L2115 2234L1967 2120L1930 1971L1912 2135L1897 2160L1805 2074L1713 1986L1792 2109L1870 2231L1977 2368L2083 2502L2188 2624L2293 2741L2313 2873L2403 2974L2492 3072L2581 3168L2723 3237L2864 3302L2985 3379L3124 3373L3281 3283L3435 3190L3586 3093L3733 2993L3729 3122L3723 3249L3638 3467L3546 3679L3405 3868L3258 4051L3100 4231L2939 4404L2822 4552L2703 4695L2678 4793L2651 4888L2689 4982L2724 5070L2719 5149L2713 5225L2705 5296L2500 5439L2294 5571L2087 5694L2010 5769L1933 5838L1855 5904L1778 5964L1672 6036L1566 6100L1379 6162L1195 6216L1014 6261L842 6288L670 6310L499 6327L357 6326L304 6307L249 6283L192 6253L145 6219L97 6181L48 6138L-3 6091L-96 6026L-192 5954L-290 5874L-228 5798L-165 5716L-101 5627L-123 5541L-146 5451L-196 5368L-246 5281L-391 5148L-451 5048L-510 4944L-569 4836L-591 4710L-612 4580L-723 4555L-942 4510L-1083 4410L-1222 4306L-1341 4296L-1460 4283L-1612 4302L-1806 4316L-2016 4241L-2200 4223L-2382 4200L-2547 4072L-2709 3939L-2815 3847L-2919 3752L-2972 3569L-3130 3370L-3234 3188L-3252 3078L-3268 2967L-3157 2896L-3118 2768L-3078 2638L-3110 2421L-3034 2301L-2956 2180L-2799 2090L-2641 1995L-2527 1959L-2413 1921L-2255 1772L-2167 1594L-1999 1505L-1901 1413L-1804 1319Z M-5748 -2115L-5674 -2183L-5576 -2343L-5471 -2499L-5373 -2565L-5324 -2495L-5269 -2426L-5206 -2360L-5095 -2492L-4958 -2531L-4843 -2561L-4785 -2472L-4743 -2368L-4682 -2470L-4587 -2502L-4551 -2455L-4513 -2408L-4534 -2309L-4553 -2208L-4496 -2179L-4438 -2151L-4389 -2099L-4339 -2049L-4203 -2119L-4167 -2047L-4132 -1929L-4093 -1812L-4048 -1695L-3961 -1746L-3837 -1924L-3780 -2048L-3719 -2170L-3584 -2344L-3546 -2451L-3504 -2557L-3415 -2689L-3322 -2816L-3209 -2963L-3090 -3102L-3087 -3179L-3081 -3256L-3072 -3332L-3007 -3433L-2939 -3531L-2942 -3597L-2941 -3662L-2939 -3728L-3062 -3680L-3184 -3629L-3328 -3556L-3491 -3504L-3652 -3450L-3785 -3429L-3915 -3409L-3968 -3460L-3846 -3550L-3721 -3636L-3601 -3694L-3554 -3797L-3502 -3898L-3447 -3997L-3389 -4094L-3327 -4188L-3227 -4251L-3126 -4311L-3028 -4322L-2929 -4330L-2840 -4277L-2746 -4226L-2718 -4169L-2687 -4112L-2498 -4107L-2360 -4064L-2217 -4026L-2207 -4085L-2220 -4137L-2232 -4189L-2240 -4242L-2246 -4295L-2249 -4350L-2249 -4404L-2081 -4396L-1911 -4385L-2037 -4437L-2157 -4492L-2134 -4550L-2108 -4607L-2079 -4664L-2047 -4721L-2012 -4777L-1976 -4824L-1938 -4871L-1899 -4917L-1857 -4962L-1758 -4996L-1660 -5026L-1563 -5052L-1513 -5091L-1460 -5128L-1407 -5163L-1351 -5198L-1294 -5231L-1236 -5263L-1175 -5290L-1112 -5316L-1049 -5340L-985 -5363L-920 -5384L-849 -5396L-778 -5407L-707 -5416L-637 -5422L-567 -5427L-501 -5429L-436 -5428L-372 -5426L-308 -5423L-246 -5454L-181 -5484L-113 -5512L-40 -5622L46 -5723L116 -5741L60 -5769L1 -5795L1 -5851L1 -5905L-89 -5931L-184 -5954L-281 -5974L-383 -5991L-488 -6005L-386 -6059L-276 -6107L-158 -6150L-252 -6138L-344 -6125L-461 -6094L-574 -6060L-681 -6022L-733 -5977L-781 -5930L-872 -5898L-960 -5864L-1046 -5828L-1138 -5813L-1230 -5795L-1323 -5775L-1416 -5753L-1572 -5748L-1733 -5735L-1861 -5713L-1990 -5686L-2121 -5654L-2298 -5635L-2478 -5604L-2619 -5562L-2762 -5515L-2841 -5502L-2920 -5486L-2988 -5483L-3053 -5478L-3117 -5469L-3188 -5455L-3310 -5396L-3431 -5331L-3572 -5251L-3711 -5165L-3865 -5053L-4016 -4934L-4143 -4835L-4267 -4729L-4388 -4618L-4544 -4466L-4696 -4306L-4844 -4138L-4935 -4029L-5023 -3919L-5098 -3820L-5172 -3720L-5301 -3533L-5425 -3341L-5491 -3230L-5556 -3118L-5643 -2957L-5725 -2794L-5784 -2670L-5845 -2533L-5904 -2393L-5961 -2243L-6014 -2092L-6062 -1940L-6110 -1787L-6155 -1632L-6195 -1473L-6231 -1314L-6259 -1150L-6281 -986L-6265 -1029L-6244 -1176L-6219 -1321L-6190 -1467L-6152 -1583L-6110 -1697L-6063 -1811L-6035 -1937L-6003 -2063L-5967 -2188L-5927 -2256L-5872 -2333L-5808 -2407L-5781 -2515L-5750 -2622L-5786 -2598L-5752 -2703L-5712 -2808L-5631 -2970L-5540 -3127L-5445 -3280L-5387 -3348L-5324 -3413L-5283 -3452L-5240 -3489L-5243 -3445L-5242 -3400L-5297 -3274L-5348 -3147L-5413 -2997L-5370 -2979L-5412 -2844L-5449 -2709L-5524 -2543L-5607 -2426L-5706 -2227Z M-6209 -565L-6209 -389L-6203 -213L-6192 -37L-6163 96L-6128 228L-6088 359L-6082 521L-6073 684L-6041 956L-5992 1121L-5938 1286L-5874 1473L-5804 1657L-5779 1826L-5750 1993L-5678 2251L-5605 2404L-5527 2555L-5446 2704L-5330 2871L-5208 3035L-5079 3195L-4973 3347L-4862 3496L-4829 3606L-4792 3715L-4855 3741L-4911 3764L-4960 3782L-4946 3856L-4927 3926L-4904 3993L-4931 3996L-4951 3996L-4962 3994L-5024 3918L-5082 3843L-5136 3769L-5082 3843L-5025 3916L-5041 3896L-5052 3882L-5057 3875L-5047 3888L-5033 3906L-5058 3874L-5079 3846L-5098 3821L-5080 3845L-5056 3876L-5027 3914L-4921 4047L-4807 4181L-4685 4318L-4551 4458L-4413 4595L-4512 4498L-4610 4397L-4707 4294L-4802 4187L-4939 4025L-5069 3860L-5191 3694L-5306 3526L-5396 3387L-5478 3253L-5552 3125L-5612 3016L-5667 2910L-5719 2808L-5766 2709L-5827 2577L-5882 2447L-5934 2320L-5978 2203L-6019 2088L-6058 1974L-6093 1860L-6127 1747L-6185 1527L-6236 1304L-6279 1078L-6307 898L-6330 718L-6354 466L-6367 212L-6371 -41L-6369 -177L-6363 -312L-6362 -342L-6360 -372L-6358 -411L-6352 -449L-6337 -573L-6318 -695L-6292 -726L-6254 -724L-6234 -644Z"/>
+        <path class="bg" d="M-1755 1300L-1657 1260L-1564 1283L-1470 1306L-1343 1234L-1230 1135L-1258 1041L-1156 939L-1030 883L-924 778L-904 692L-768 700L-674 734L-572 678L-446 611L-377 649L-327 773L-273 842L-128 968L-28 1024L40 1090L126 1176L94 1308L129 1334L180 1273L222 1217L176 1110L226 1064L331 1125L293 1039L199 988L130 902L14 870L-83 715L-177 625L-174 514L-72 483L-73 549L-10 583L151 725L292 819L403 890L411 1044L486 1148L590 1271L604 1346L637 1430L711 1466L752 1418L773 1459L745 1342L830 1310L823 1245L755 1177L702 1073L704 1007L795 1062L794 974L875 952L959 950L994 1022L986 1090L1044 1202L1087 1195L1125 1342L1190 1364L1327 1381L1423 1371L1419 1295L1597 1341L1730 1251L1832 1188L1889 1205L1882 1330L1907 1444L1878 1607L1868 1719L1833 1805L1674 1867L1540 1856L1445 1909L1320 1929L1194 1946L1088 1927L982 1905L791 1866L658 1906L524 1944L476 2116L336 2087L197 2056L54 1932L-124 1878L-299 1809L-408 1760L-321 1647L-345 1560L-305 1453L-418 1393L-579 1424L-756 1406L-888 1395L-1020 1382L-1157 1413L-1296 1442L-1479 1458L-1646 1428L-1759 1321Z M1206 862L1103 793L1062 744L1082 662L1118 543L1175 419L1229 260L1366 285L1383 360L1495 434L1605 334L1677 278L1789 312L1962 380L2162 492L2106 630L1968 662L1829 691L1656 663L1548 733L1437 800L1279 847Z M2583 -313L2505 -146L2437 -86L2487 109L2540 217L2687 312L2809 382L2802 555L2861 704L3032 694L3131 625L3228 554L3156 413L3036 300L2942 169L2898 57L2784 6L2669 -48L2717 -201L2723 -345L2637 -345Z M-233 -865L-338 -883L-442 -903L-355 -951L-270 -999L-213 -1095L-196 -1006L-161 -884L-118 -739L-102 -617L-21 -594L66 -672L118 -805L132 -949L203 -1029L213 -1150L151 -1289L172 -1388L229 -1456L283 -1525L351 -1726L439 -1758L508 -1680L435 -1567L355 -1455L369 -1282L420 -1166L498 -1164L575 -1163L640 -1189L704 -1217L783 -1198L863 -1181L808 -1152L751 -1125L662 -1098L573 -1074L513 -1011L522 -945L577 -808L500 -821L423 -835L402 -678L349 -551L270 -491L222 -533L127 -496L31 -461L-21 -428L-73 -472L-158 -463L-237 -444L-279 -502L-288 -558L-267 -690L-250 -778Z"/>
+        <path class="land" d="M-1413 -199L-1329 -204L-1245 -211L-1114 -192L-990 -178L-909 -197L-902 -274L-859 -357L-942 -418L-942 -486L-966 -592L-1003 -657L-1049 -781L-990 -893L-957 -953L-1021 -962L-1085 -973L-1000 -1065L-1110 -1093L-1186 -1000L-1213 -869L-1254 -754L-1191 -794L-1219 -698L-1148 -646L-1150 -509L-1248 -522L-1262 -468L-1289 -395L-1333 -361L-1251 -328L-1210 -295L-1282 -290L-1317 -264Z M-1637 -420L-1529 -431L-1395 -436L-1341 -548L-1310 -632L-1287 -752L-1349 -782L-1444 -731L-1547 -719L-1583 -637L-1582 -542L-1650 -507Z M-1702 -1953L-1702 -2056L-1664 -2149L-1536 -2188L-1488 -2148L-1439 -2109L-1388 -2072L-1296 -2064L-1272 -2000L-1246 -1936L-1341 -1834L-1450 -1823L-1555 -1824L-1617 -1856L-1660 -1905Z M-2702 -2250L-2718 -2329L-2731 -2407L-2740 -2486L-2653 -2653L-2556 -2814L-2388 -2965L-2213 -3108L-2097 -3185L-1979 -3259L-1879 -3345L-1776 -3426L-1732 -3503L-1684 -3576L-1633 -3646L-1578 -3712L-1520 -3775L-1475 -3829L-1427 -3881L-1376 -3930L-1269 -3967L-1198 -3945L-1126 -3928L-1054 -3913L-980 -3902L-953 -3882L-926 -3865L-898 -3848L-870 -3832L-840 -3818L-811 -3805L-781 -3792L-751 -3782L-725 -3770L-699 -3758L-673 -3748L-647 -3739L-620 -3731L-594 -3724L-567 -3717L-540 -3712L-544 -3684L-545 -3655L-545 -3626L-544 -3596L-540 -3566L-535 -3536L-528 -3505L-549 -3440L-566 -3374L-579 -3306L-707 -3143L-840 -2979L-971 -2870L-1109 -2765L-1188 -2656L-1266 -2546L-1350 -2533L-1435 -2522L-1521 -2514L-1608 -2508L-1705 -2495L-1803 -2485L-1901 -2478L-2000 -2474L-2117 -2471L-2234 -2472L-2392 -2398L-2550 -2327Z M51 -2848L12 -2892L-25 -2937L-54 -3036L-78 -3134L-40 -3145L-4 -3156L32 -3169L67 -3182L102 -3172L138 -3163L174 -3154L211 -3147L194 -3071L172 -2995L135 -2945L95 -2896Z M1445 -2673L1362 -2677L1279 -2684L1198 -2693L1165 -2798L1128 -2901L1123 -2982L1113 -3062L1099 -3141L1116 -3189L1130 -3237L1142 -3285L1152 -3332L1206 -3233L1217 -3170L1225 -3105L1229 -3039L1230 -2972L1276 -2871L1317 -2768Z M-178 1328L-42 1314L94 1297L50 1384L51 1471L-29 1428L-170 1372Z M-445 959L-399 1045L-424 1185L-512 1212L-522 1102L-531 991Z M-416 768L-408 835L-444 943L-489 873L-476 808Z M817 1540L939 1541L1061 1538L1038 1575L922 1592L812 1584Z M1591 1453L1731 1384L1776 1338L1742 1436L1662 1490L1607 1493Z M-2888 -3199L-2680 -3244L-2468 -3291L-2416 -3367L-2361 -3441L-2303 -3512L-2208 -3587L-2111 -3658L-2076 -3719L-2039 -3777L-1999 -3834L-1958 -3888L-1915 -3941L-1886 -3990L-1856 -4037L-1823 -4083L-1789 -4128L-1962 -4164L-2127 -4206L-2194 -4144L-2258 -4079L-2320 -4010L-2379 -3937L-2461 -3864L-2540 -3786L-2616 -3705L-2690 -3618L-2840 -3567L-2860 -3491L-2877 -3414L-2891 -3336L-2902 -3257Z M-1536 -4063L-1521 -4104L-1503 -4145L-1483 -4186L-1462 -4225L-1440 -4264L-1302 -4275L-1165 -4281L-1040 -4253L-912 -4227L-903 -4201L-893 -4176L-882 -4152L-870 -4128L-856 -4105L-842 -4083L-826 -4062L-809 -4042L-792 -4022L-773 -4004L-797 -3978L-820 -3951L-842 -3922L-862 -3893L-934 -3900L-1005 -3910L-1075 -3923L-1145 -3939L-1213 -3959L-1270 -3979L-1325 -4002L-1378 -4027L-1430 -4054Z M-1941 -4675L-1887 -4723L-1831 -4770L-1773 -4815L-1714 -4858L-1654 -4898L-1592 -4937L-1485 -4955L-1379 -4968L-1276 -4975L-1174 -4978L-1190 -4937L-1203 -4897L-1214 -4857L-1269 -4834L-1323 -4810L-1377 -4783L-1431 -4755L-1484 -4725L-1536 -4693L-1588 -4659L-1686 -4636L-1784 -4608L-1883 -4575L-1982 -4538L-1971 -4583L-1957 -4629Z M3549 -4996L3518 -5074L3479 -5152L3591 -5079L3702 -5004L3798 -4919L3892 -4831L3768 -4882L3659 -4941Z M3842 -4880L3850 -4911L3920 -4880L3989 -4846L4078 -4794L4166 -4739L4250 -4664L4334 -4587L4438 -4481L4541 -4372L4585 -4301L4627 -4229L4734 -4089L4559 -4271L4441 -4404L4318 -4533L4165 -4675L3986 -4796L3889 -4843Z"/>
+        <path class="bg" d="M-173.3 -24.8L-165.2 -32.4L-154.7 -29.8L-143.8 -36.2L-128.8 -43.6L-111.8 -41L-93.9 -51.8L-76.1 -61.5L-61.8 -74.6L-40.6 -82.2L-20.2 -91L-14.5 -112.1L3.6 -105.4L6.5 -94.3L20.5 -89.9L33 -107.7L52.7 -96.8L63.4 -80.2L85.3 -77.2L101.6 -70.8L117.9 -66.7L126.3 -69.1L135.8 -57.1L118.4 -42.2L132.9 -29.2L144 -15.1L158.5 -5.5L165.2 -20.1L173.5 -48.2L189.3 -42.1L204 -28.2L226.7 -31.3L228.3 -9.1L239.6 3.7L255.1 -0.3L274.1 7.6L288.1 13.6L293.7 25.5L312.2 46.8L280 65.2L272.3 70.1L259.4 88.5L249.2 105.7L221 129.2L190.3 130.3L177.2 156.4L172.4 140.9L155.6 144.8L135.8 143.1L111.5 138.1L63.6 119.9L41.7 117.9L31.7 142.4L12.6 161.4L-14.6 167L-33.7 161.3L-50.4 142.3L-67.8 122.1L-94.5 102.8L-109.4 88.1L-121.6 77.8L-144.8 52.8L-145.9 40.5L-146.7 18.2L-159.2 3.4L-166 -7.9L-172.8 -17Z"/>
+        <path class="thing" d="M-9.48 -10.91L-0.57 -13.9L5.13 -12.01L9.41 -6.46L12.77 -4.24L11.57 1.32L8.01 6.89L2.29 9.12L-4.15 8.56L-9.16 12.22L-14.16 10.21L-17.01 5.76L-20.57 1.29L-21.69 -2.6L-18.4 -5.37L-16.25 -8.7L-13.4 -10.36Z"/>
+        <path class="cut" stroke-width=".25" d="M-10.24 16.89L-9.66 12.45L-9.22 6.89L-8.14 1.33L-8.06 -2.01L-8.35 -4.57L-6.99 -5.34L-4.14 -5.67L-5.21 -6.79L-7.7 -7.01L-9.48 -7.57L-10.19 -10.91L-9.82 -16.47"/>
+      </g>
+
+      <!-- 10⁴ m: jihovýchod Prahy, zjednodušeně (lesopark s nádrží, parky, hlavní silnice) -->
+      <path class="land" d="M600 700L2400 450L3900 900L4300 2000L2500 2400L1000 2000ZM-2600 -3600L-1300 -3900L-900 -2900L-2300 -2600ZM-4800 300L-3600 100L-3400 1400L-4600 1600Z"/>
+      <path class="bg" d="M1300 1300L2200 1100L3300 1250L3350 1420L2200 1350L1350 1480Z"/>
+      <path class="cut" stroke-width="40" d="M-6000 -1500L-2000 -1250L2500 -1100L6000 -600M-1800 -6000L-1500 -2000L-900 1500L-1200 6000"/>
+      <path class="cut" stroke-width="50" d="M-6000 3800L-3000 2900L0 2700L3500 800L6000 -2500"/>
+
+      <!-- 10³ m: čtvrť, ulice v síti a park -->
+      <path class="land" d="M280 -470H455V-205H280Z"/>
+      <path class="cut" stroke-width="12" d="M36 -700V700M-700 150H700M260 -700V700M-420 -700V700M-700 330H700M470 -700V700"/>
+      <path class="cut" stroke-width="14" d="M-700 -168H700M-190 -700V700M-700 -360H700"/>
+      <path class="cut" stroke-width="16" d="M-700 -12H700"/>
+      <path class="cut" stroke-width="22" d="M-700 430L520 -700"/>
+
+      <!-- 10² m: ulice, dvůr a stromy -->
+      <path class="land" d="M-46 14H22V44H-46Z"/>
+      <circle class="land" cx="-41" cy="-16" r="3"/>
+      <circle class="land" cx="-22" cy="-17" r="2.4"/>
+      <circle class="land" cx="-4" cy="-16" r="3.4"/>
+      <circle class="land" cx="14" cy="-17" r="2.8"/>
+
+      <!-- 10¹ m: kancelář v domě, okna do ulice -->
+      <path class="bg" d="M-4.5 -3.6H3.5V2.4H-4.5ZM-3.6 -4.1H-2.4V-3.5H-3.6ZM-0.6 -4.1H0.6V-3.5H-0.6ZM1.8 -4.1H2.8V-3.5H1.8Z"/>
+      <path class="thing" d="M2.6 -2.8H3.3V1.6H2.6ZM-0.35 0.45H0.1V0.9H-0.35ZM-0.35 0.96H0.1V1.04H-0.35ZM-4.3 -3.4H-3.5V-2.6H-4.3Z"/>
+      <circle class="thing" cx="-2.8" cy="1.2" r="0.6"/>
+      <circle class="land" cx="-3.9" cy="-3" r="0.42"/>
+
+      <!-- 10⁰ m: pracovní stůl a věci na něm -->
+      <path class="thing" d="M-1 -0.45H0.6V0.35H-1Z"/>
+      <path class="bg" d="M-0.56 -0.3H-0.25V-0.08H-0.56ZM-0.56 -0.326H-0.25V-0.312H-0.56ZM0.14 -0.06H0.35V0.237H0.14ZM0.368 -0.232H0.392V-0.208H0.368Z"/>
+      <circle class="bg" cx="0.33" cy="-0.22" r="0.042"/>
+      <path class="thing" d="M-0.535 -0.285H-0.275V-0.17H-0.535ZM-0.465 -0.155H-0.345V-0.095H-0.465ZM0.3 0H0.308V0.14H0.3Z"/>
+
+      <!-- 10⁻¹ m: telefon s naším webem -->
+      <path class="bg" d="M-0.03575 -0.0735H0.03575V0.0735H-0.03575Z"/>
+      <path class="edge" stroke-width="0.0008" d="M-0.0325 -0.07H0.0325V0.07H-0.0325Z"/>
+      <path class="thing" d="M-0.0063 -0.066H0.0063V-0.0623H-0.0063Z"/>
+      <g class="ink" transform="scale(.001)">
+        <text x="-28" y="-38" font-size="4.2">indigostudio.cz</text>
+        <text class="screen" x="-28" y="-12" font-size="7.4">Indigo Studio</text>
+        <text x="-28" y="-3" font-size="4.2">software pro Česko i&nbsp;svět</text>
+        <text x="-28" y="9" font-size="4.2">info@indigostudio.cz</text>
+      </g>
+    </svg>
+
+    <!-- Rámeček měřítka: každou úroveň se zmenší z celé scény na desetinu, jako záběr, ze kterého kamera odjela -->
+    <svg id="frame" x="0" y="0" width="1000" height="1000" viewBox="-0.5 -0.5 1 1" overflow="visible">
+      <path class="frame" stroke-width="3" vector-effect="non-scaling-stroke" d="M-0.5 -0.5H0.5V0.5H-0.5Z"/>
+    </svg>
+  </svg>
+
+  <p class="readout" aria-live="polite"><span class="power">10<sup id="exp">−1</sup>&nbsp;m</span><span class="what" id="what">Telefon na&nbsp;stole, rámeček měří 10&nbsp;cm</span></p>
+  <p class="controls" id="motion">
+    <button type="button" id="pause">Pozastavit</button>
+    <button type="button" id="restart">Od začátku</button>
+  </p>
+  <p class="controls" id="steps" hidden>
+    <button type="button" id="nearer">Blíž</button>
+    <button type="button" id="farther">Dál</button>
+  </p>
+  <p class="hint" id="hint">Kamera se každých deset sekund vzdálí desetkrát. Rámeček ukazuje, kam viděla o&nbsp;úroveň dřív.</p>
+</header>
+
+<main>
+  <section aria-labelledby="detail">
+    <h2 id="detail">Od displeje po&nbsp;zeměkouli</h2>
+    <p>Každá úroveň je desetkrát větší než ta předchozí a&nbsp;rámeček měří vždy tolik, kolik ukazuje údaj pod scénou. Kresby jsou zjednodušené: stůl, kancelář, ulice a&nbsp;čtvrť jsou ilustrační, Praha, Česko a&nbsp;pevnina mají přibližně skutečný tvar i&nbsp;velikost.</p>
+    <p>Software stavíme stejně, od jednoho tlačítka na&nbsp;displeji po&nbsp;provoz pro Česko i&nbsp;svět. Děláme software na&nbsp;míru, integrace, převzetí vývoje, hosting a&nbsp;provoz, weby pro podniky a&nbsp;školení.</p>
+  </section>
+
+  <section aria-labelledby="kontakt">
+    <h2 id="kontakt">Napište nám</h2>
+    <p class="contact"><a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+    <p class="company">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha, IČO&nbsp;14389096, DIČ&nbsp;CZ14389096</p>
+  </section>
+</main>
+
+<footer>
+  <p>Inspirací je film Powers of Ten, který v&nbsp;roce 1977 natočili Charles a&nbsp;Ray Eamesovi: od pikniku v&nbsp;Chicagu se v&nbsp;něm kamera každých deset sekund vzdálí desetkrát.</p>
+  <a href="https://en.wikipedia.org/wiki/Powers_of_Ten_(film_series)">Powers of Ten na&nbsp;Wikipedii</a>
+  <p>Návrh 14 z&nbsp;15 série „Nic se neopakuje“: bez přechodů barev, bez zaoblených rohů a&nbsp;nic dvakrát.</p>
+  <a href="/katalog">Ostatní návrhy v&nbsp;katalogu</a>
+</footer>
+
+<script>
+  (() => {
+    const stage = document.getElementById("stage");
+    const scene = document.getElementById("scene");
+    const camera = document.getElementById("camera");
+    const tick = document.getElementById("tick");
+    const exp = document.getElementById("exp");
+    const what = document.getElementById("what");
+    const hint = document.getElementById("hint");
+    const motion = document.getElementById("motion");
+    const steps = document.getElementById("steps");
+    const pause = document.getElementById("pause");
+    const restart = document.getElementById("restart");
+    const nearer = document.getElementById("nearer");
+    const farther = document.getElementById("farther");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const NBSP = " ";
+
+    // Úrovně od 10⁻¹ m do 10⁷ m: popisek a šířka rámečku slovy
+    const LEVELS = [
+      ["Telefon na stole", "10 cm"],
+      ["Pracovní stůl", "1 m"],
+      ["Kancelář", "10 m"],
+      ["Ulice", "100 m"],
+      ["Čtvrť", "1 km"],
+      ["Jihovýchod Prahy", "10 km"],
+      ["Praha", "100 km"],
+      ["Česko", "1 000 km"],
+      ["Země", "10 000 km"],
+    ];
+    const TEXT = {
+      moving: `Kamera se každých deset sekund vzdálí desetkrát. Rámeček ukazuje, kam viděla o${NBSP}úroveň dřív.`,
+      still: `Máte zapnutý omezený pohyb, kamera proto stojí. Úroveň přepnete tlačítky Blíž a${NBSP}Dál.`,
+      end: "Pracujeme pro Česko i svět.",
+    };
+
+    // Časování: na každé úrovni 3 s stání, pak 7 s vzdalování; konec 3 s na Zemi
+    const HOLD = 3;
+    const STEP = 10;
+    const TRAVEL = STEP - HOLD;
+    const FRAMES = 40; // mezikroků na jedno vzdálení
+    const COUNT = LEVELS.length;
+    const TOTAL = (COUNT - 1) * STEP + HOLD;
+
+    // Rovnoměrné vzdalování: velikost záběru roste exponenciálně (stejný poměr za stejný čas),
+    // exponent se na začátku a konci každého úseku plynule rozjede a zastaví
+    const ease = (u) => u * u * (3 - 2 * u);
+    const num = (v) => String(Number(v.toPrecision(7)));
+    const box = (size) => [-size / 2, -size / 2, size, size].map(num).join(" ");
+    const side = (i) => 10 ** (i - 1);
+
+    function keyed(times, values, total) {
+      return {
+        values: values.join(";"),
+        keyTimes: times.map((t) => (t / total).toFixed(6)).join(";"),
+      };
+    }
+
+    // Kamera: celá cesta od telefonu po Zemi
+    {
+      const times = [0];
+      const values = [box(side(0))];
+      for (let i = 0; i < COUNT - 1; i++) {
+        times.push(i * STEP + HOLD);
+        values.push(box(side(i)));
+        for (let k = 1; k <= FRAMES; k++) {
+          times.push(i * STEP + HOLD + (TRAVEL * k) / FRAMES);
+          values.push(box(10 ** (i - 1 + ease(k / FRAMES))));
+        }
+      }
+      times.push(TOTAL);
+      values.push(box(side(COUNT - 1)));
+      const track = keyed(times, values, TOTAL);
+      camera.setAttribute("dur", `${TOTAL}s`);
+      camera.setAttribute("keyTimes", track.keyTimes);
+      camera.setAttribute("values", track.values);
+    }
+
+    // Rámeček: jedna úroveň, opakovaná; poslední opakování skončí v klidu na celé scéně
+    {
+      const times = [0, HOLD];
+      const values = [box(1), box(1)];
+      for (let k = 1; k <= FRAMES; k++) {
+        times.push(HOLD + (TRAVEL * k) / FRAMES);
+        values.push(box(10 ** ease(k / FRAMES)));
+      }
+      const track = keyed(times, values, STEP);
+      tick.setAttribute("dur", `${STEP}s`);
+      tick.setAttribute("repeatCount", String(COUNT - 1 + HOLD / STEP));
+      tick.setAttribute("keyTimes", track.keyTimes);
+      tick.setAttribute("values", track.values);
+    }
+
+    let level = 0;
+
+    // Údaj pod scénou: 10ⁿ m a popisek úrovně
+    function show(i, end = false) {
+      level = i;
+      const n = i - 1;
+      exp.textContent = n < 0 ? `−${-n}` : String(n);
+      const size = LEVELS[i][1].replace(" ", NBSP);
+      what.textContent = `${LEVELS[i][0]}, rámeček měří ${size}` + (end ? `. ${TEXT.end}` : "");
+    }
+
+    // Údaj přepisují jen události animace rámečku (začátek, každé opakování, konec)
+    tick.addEventListener("beginEvent", () => {
+      if (!reduce.matches) show(0);
+    });
+    tick.addEventListener("repeatEvent", (event) => {
+      if (reduce.matches) return;
+      const i = event.detail || Math.round(stage.getCurrentTime() / STEP);
+      show(Math.min(i, COUNT - 1));
+    });
+    tick.addEventListener("endEvent", () => {
+      if (reduce.matches) return;
+      show(COUNT - 1, true);
+      pause.hidden = true;
+    });
+
+    pause.addEventListener("click", () => {
+      if (stage.animationsPaused()) {
+        stage.unpauseAnimations();
+        pause.textContent = "Pozastavit";
+      } else {
+        stage.pauseAnimations();
+        pause.textContent = "Pokračovat";
+      }
+    });
+    restart.addEventListener("click", () => {
+      stage.setCurrentTime(0);
+      stage.unpauseAnimations();
+      pause.textContent = "Pozastavit";
+      pause.hidden = false;
+      show(0);
+    });
+
+    // Omezený pohyb: kamera bez animace, úroveň se přepíná skokem nastavením viewBox
+    function jump(i) {
+      level = Math.max(0, Math.min(COUNT - 1, i));
+      scene.setAttribute("viewBox", box(side(level)));
+      show(level, level === COUNT - 1);
+      nearer.setAttribute("aria-disabled", String(level === 0));
+      farther.setAttribute("aria-disabled", String(level === COUNT - 1));
+    }
+    nearer.addEventListener("click", () => jump(level - 1));
+    farther.addEventListener("click", () => jump(level + 1));
+
+    function applyMotion() {
+      if (reduce.matches) {
+        stage.pauseAnimations();
+        camera.remove();
+        stage.setCurrentTime(HOLD / 2); // rámeček v klidu na okraji scény
+        motion.hidden = true;
+        steps.hidden = false;
+        hint.textContent = TEXT.still;
+        jump(level);
+      } else {
+        if (!camera.isConnected) stage.insertBefore(camera, tick);
+        scene.setAttribute("viewBox", box(side(0)));
+        motion.hidden = false;
+        pause.hidden = false;
+        pause.textContent = "Pozastavit";
+        steps.hidden = true;
+        hint.textContent = TEXT.moving;
+        stage.setCurrentTime(0);
+        stage.unpauseAnimations();
+        show(0);
+      }
+    }
+    reduce.addEventListener("change", applyMotion);
+    if (reduce.matches) applyMotion();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Metro: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 12 z 15 série „Nic se neopakuje“ (schéma linek podle newyorského metra Massima Vignelliho a Joan Charysyn), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e8e1d3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e8e1d3' d='M0 0h32v32H0z'/%3E%3Cg fill='none' stroke-width='4'%3E%3Cpath stroke='%230d6eff' d='M0 5L6 11H26L32 5'/%3E%3Cpath stroke='%23a209b2' d='M0 16H32'/%3E%3Cpath stroke='%2309b22b' d='M0 27L6 21H26L32 27'/%3E%3C/g%3E%3Cpath fill='%23e8e1d3' stroke='%23234d8c' stroke-width='3' d='M11.5 6.5h9v19h-9z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Metro: služby studia jako schéma linek. Vlaky jezdí po linkách a stojí ve stanicích.
+    Barvy, každá s jednou rolí:
+      --bg   #e8e1d3 pozadí (stránka, okno stanice, vnitřek přestupní stanice, lem vlaku)
+      --ink  #234d8c text, značky stanic a popisky
+      --l1   #0d6eff linka 1 Vývoj a její vlak
+      --l2   #a209b2 linka 2 Provoz a její vlak
+      --l3   #09b22b linka 3 Podniky a týmy a její vlak
+    Písmo: jen Helvetica Neue. Tučný řez = názvy stanic, nadpisy a odkazy.
+    Metody: schéma v inline SVG jen s úhly 45° a 90° (ostré ohyby, výchozí miter), vlaky jedou přes
+    <animateMotion> s <mpath> a rotate="auto" a ve stanicích stojí (keyPoints + keyTimes spočítané
+    z délky linky), dvě rozvržení schématu (na šířku a na výšku pro telefon) přepíná JS podle matchMedia,
+    stanice jsou odkazy <a> v SVG a otevírají <dialog> přes showModal(), ::backdrop v barvě pozadí,
+    kontakty na „tabuli výstupů“ v SVG, tlačítko Zastavit/Rozjet vlaky přes pauseAnimations().
+    Zaměření: značka stanice dostane tlustší tah (stroke-width) a písmo se změní v obrys
+    přes paint-order: stroke (výplň v barvě pozadí, tah v barvě textu).
+  */
+  :root {
+    --bg: #e8e1d3;
+    --ink: #234d8c;
+    --l1: #0d6eff;
+    --l2: #a209b2;
+    --l3: #09b22b;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+    color: var(--ink);
+    fill: var(--ink); /* písmo v SVG dědí barvu textu */
+    font-family: "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+  body { margin: 0 auto; max-width: 1120px; padding: 32px clamp(16px, 4vw, 48px) 56px; }
+  h1, h2, p { margin: 0; }
+  h1 { font-size: clamp(42px, 9vw, 96px); line-height: 1; font-weight: 700; }
+  .lead { margin-top: .6em; max-width: 31em; font-size: clamp(18px, 2.1vw, 22px); }
+  a { color: inherit; text-decoration: none; }
+
+  /* Schéma: viewBox a souřadnice dosazuje skript podle šířky okna */
+  .map { display: block; width: 100%; height: auto; margin-top: 12px; overflow: visible; }
+  .track { fill: none; stroke-width: 9; }
+  .track.l1, .key .l1 path { stroke: var(--l1); }
+  .track.l2, .key .l2 path { stroke: var(--l2); }
+  .track.l3, .key .l3 path { stroke: var(--l3); }
+  .key path { stroke-width: 9; }
+  .key text { font-size: 20px; }
+  /* vlak: dva vozy v barvě linky, lem v barvě pozadí ho oddělí od koleje */
+  .train { pointer-events: none; }
+  .train rect { stroke: var(--bg); stroke-width: 3; }
+  .train.l1 rect { fill: var(--l1); }
+  .train.l2 rect { fill: var(--l2); }
+  .train.l3 rect { fill: var(--l3); }
+  /* stanice: příčná čárka, přestupní stanice hranatý sál */
+  .bar { fill: none; stroke: var(--ink); stroke-width: 4; }
+  .hall { fill: var(--bg); stroke: var(--ink); stroke-width: 4; }
+  .station text { font-size: 24px; font-weight: 700; }
+  .station .studio-name { font-size: 29px; }
+
+  /* Zaměření a najetí: tlustší tah značky, písmo jako obrys */
+  .map a:focus, .board a:focus, button:focus { outline: none; }
+  .station:is(:hover, :focus-visible) :is(.bar, .hall) { stroke-width: 10; }
+  :is(.station, .board a):is(:hover, :focus-visible) text {
+    fill: var(--bg);
+    stroke: var(--ink);
+    stroke-width: 3px;
+    paint-order: stroke; /* tah pod výplní: zůstane vidět jen vnější polovina, obrys */
+  }
+
+  /* Tlačítka (zastavit vlaky, zpět na schéma): značka v SVG, při zaměření ztloustne */
+  button {
+    appearance: none; border: 0; border-radius: 0; margin: 0;
+    background-color: transparent; color: inherit;
+    font: inherit; font-weight: 700;
+    padding: 8px 0; cursor: pointer;
+  }
+  button svg { width: 22px; height: 22px; margin-right: 10px; vertical-align: -5px; overflow: visible; }
+  button svg path { fill: var(--bg); stroke: var(--ink); stroke-width: 3; }
+  button:is(:hover, :focus-visible) svg path { stroke-width: 8; }
+  .motion { margin-top: 8px; }
+
+  /* Tabule výstupů: kontakty a zdroje jako odkazy v SVG */
+  .board { display: block; width: 100%; max-width: 460px; height: auto; margin-top: 36px; overflow: visible; }
+  .board text { font-size: 22px; }
+  .board .head { font-size: 27px; font-weight: 700; }
+  .board .rule { stroke: var(--ink); stroke-width: 4; }
+  .board a text { font-weight: 700; }
+
+  .note { margin-top: 36px; max-width: 42em; font-size: 15px; }
+  .note + .note { margin-top: .8em; }
+
+  /* Okno stanice: přes celou stránku v barvě pozadí, jako cedule na nástupišti */
+  dialog {
+    border: 0; padding: 0;
+    width: min(34em, 100% - 32px); max-width: none;
+    background-color: var(--bg); color: var(--ink);
+  }
+  dialog::backdrop { background-color: var(--bg); }
+  .sheet { padding: 0 0 8px; }
+  .band { display: block; width: 100%; height: 30px; }
+  .band .l1 { fill: var(--l1); }
+  .band .l2 { fill: var(--l2); }
+  .band .l3 { fill: var(--l3); }
+  .kicker { margin-top: 18px; font-weight: 700; }
+  dialog h2 { margin: .1em 0 .45em; font-size: clamp(34px, 7vw, 58px); line-height: 1.05; font-weight: 700; }
+  #detail-body p { margin-bottom: .8em; }
+  .back { margin-top: 8px; }
+
+  @media (max-width: 699px) {
+    html { font-size: 17px; }
+    body { padding-top: 24px; }
+    .map { max-width: 440px; margin-left: auto; margin-right: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Indigo Studio</h1>
+  <p class="lead">Software na&nbsp;míru pro Česko i&nbsp;svět. Tři linky, šest služeb a&nbsp;jedna přestupní stanice. Vyberte stanici a&nbsp;ukáže se, co v&nbsp;ní najdete.</p>
+</header>
+
+<main>
+  <svg class="map" id="map" viewBox="0 0 1000 560" role="group" aria-label="Schéma služeb Indigo Studia: tři linky, šest konečných stanic a přestupní stanice Indigo Studio"></svg>
+  <noscript><p>Schéma potřebuje JavaScript. Služby: software na&nbsp;míru, integrace, převzetí vývoje, hosting a&nbsp;provoz, weby pro podniky a&nbsp;školení.</p></noscript>
+  <button class="motion" id="motion" type="button"><svg viewBox="0 0 22 22" aria-hidden="true"><path d=""/></svg><span>Zastavit vlaky</span></button>
+
+  <svg class="board" viewBox="0 0 520 240" role="group" aria-labelledby="board-title">
+    <text class="head" id="board-title" x="0" y="26">Výstupy</text>
+    <path class="rule" d="M0 44H520" aria-hidden="true"/>
+    <text x="0" y="88">E-mail</text>
+    <a href="mailto:info@indigostudio.cz"><text x="170" y="88">info@indigostudio.cz</text></a>
+    <text x="0" y="124">Telefon</text>
+    <a href="tel:+420777407690"><text x="170" y="124">+420&nbsp;777&nbsp;407&nbsp;690</text></a>
+    <text x="0" y="160">Inspirace</text>
+    <a href="https://www.moma.org/collection/works/89300"><text x="170" y="160">MoMA</text></a>
+    <a href="https://www.nytransitmuseum.org/vignelli/"><text x="170" y="196">New York Transit Museum</text></a>
+    <text x="0" y="232">Další návrhy</text>
+    <a href="/katalog"><text x="170" y="232">Katalog</text></a>
+  </svg>
+</main>
+
+<footer>
+  <p class="note">Návrh 12 z&nbsp;15 série „Nic se neopakuje“: bez přechodů, bez zaoblených rohů a&nbsp;každá barva, písmo i&nbsp;metoda jen jednou. Inspirací je schéma newyorského metra, které v&nbsp;srpnu 1972 vydal městský dopravní úřad a&nbsp;navrhla ho kancelář Unimark International (Massimo Vignelli, Bob Noorda a&nbsp;hlavní designérka Joan Charysyn): linky v&nbsp;jasných barvách jen pod úhly 45° a&nbsp;90°, jaké u&nbsp;mapy londýnského metra ustálil Harry Beck, a&nbsp;bez zeměpisných podrobností. Stanice tu místo teček značí příčné čárky a&nbsp;hranatý přestupní sál.</p>
+  <p class="note">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha, IČO&nbsp;14389096, DIČ&nbsp;CZ14389096</p>
+</footer>
+
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="sheet">
+    <svg class="band" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="l1" x="0" width="100"/><rect class="l2" x="0" width="100"/><rect class="l3" x="0" width="100"/>
+    </svg>
+    <p class="kicker" id="detail-kicker"></p>
+    <h2 id="detail-title"></h2>
+    <div id="detail-body"></div>
+    <form method="dialog"><button class="back"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 3H19V19H3Z"/></svg>Zpět na&nbsp;schéma</button></form>
+  </div>
+</dialog>
+
+<script>
+  // Schéma linek: data, dvě rozvržení, vlaky přes animateMotion a okno stanice.
+  (() => {
+    const NS = "http://www.w3.org/2000/svg";
+    const map = document.getElementById("map");
+    const dialog = document.getElementById("detail");
+    const motionButton = document.getElementById("motion");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = matchMedia("(max-width: 699px)");
+
+    // Ladění
+    const SPEED = 110; // rychlost vlaku v jednotkách schématu za sekundu
+    const DWELL = 1.8; // stání ve stanici v sekundách
+    const BAR = 16;    // polovina délky příčné čárky
+    const REST = 1;    // snímek pro omezený pohyb: všechny vlaky v té chvíli stojí ve stanici
+
+    // Neoddělitelná mezera za jednoslabičnými předložkami a spojkami
+    const nb = (s) => s.replace(/(?<=^|\s)([aikosuvzAIKOSUVZ]|ve|na|do|po) /g, "$1 ");
+
+    // Linky: stanice od začátku koleje, fáze = u které zastávky vlak začíná (0 západ, 1 přestup, 2 východ)
+    const LINES = {
+      1: { name: "Vývoj", stations: ["na-miru", "studio", "integrace"], phase: 0 },
+      2: { name: "Provoz", stations: ["prevzeti", "studio", "hosting"], phase: 1 },
+      3: { name: "Podniky a týmy", stations: ["weby", "studio", "skoleni"], phase: 2 },
+    };
+
+    // Stanice: název a text do okna (jen pravdivé údaje ze stránky služeb)
+    const STATIONS = {
+      studio: {
+        name: "Indigo Studio",
+        text: [
+          "Indigo Studio s.r.o. navrhuje, staví a provozuje software pro Česko i svět. Napište nám, co řešíte, stačí pár vět.",
+          "info@indigostudio.cz, +420\u00a0777\u00a0407\u00a0690, na stejném čísle i WhatsApp.",
+          "Chudenická 1059/30, 102\u00a000 Praha, IČO\u00a014389096, DIČ\u00a0CZ14389096.",
+        ],
+      },
+      "na-miru": {
+        name: "Software na míru",
+        text: [
+          "Webové a mobilní aplikace, které sedí na vaše procesy, místo tabulek a krabicových řešení.",
+          "Interní systémy, portály i rozšíření pro Chrome a Safari.",
+        ],
+      },
+      integrace: {
+        name: "Integrace",
+        text: [
+          "Propojíme nástroje, které spolu nemluví, a ušetříme vám opakovanou ruční práci.",
+          "Napojení přes API, automatizace v Google Tabulkách a přehledy z vašich dat.",
+        ],
+      },
+      prevzeti: {
+        name: "Převzetí vývoje",
+        text: [
+          "Dodavatel skončil nebo vývojář odešel. Software převezmeme a postaráme se, aby fungoval dál.",
+          "Revize kódu, serverů a účtů je zdarma.",
+        ],
+      },
+      hosting: {
+        name: "Hosting a provoz",
+        text: [
+          "Hosting webu, doména a firemní e-mail na jednom místě. Běžící software hlídáme a udržujeme.",
+          "Aktualizace, zálohy a sledování výpadků.",
+        ],
+      },
+      weby: {
+        name: "Weby pro podniky",
+        text: [
+          "Jednoduchý web pro restauraci, obchod nebo řemeslo. Postaráme se o něj a změny stačí poslat e-mailem.",
+          "Bez cookie lišty a cizích serverů.",
+        ],
+      },
+      skoleni: {
+        name: "Školení",
+        text: [
+          "Naučíme váš tým pracovat s AI nástroji pro vývoj a poradíme s technickými rozhodnutími.",
+          "Workshopy a konzultace pro firmy i začátečníky.",
+        ],
+      },
+    };
+
+    // Rozvržení. Koleje jsou lomené čáry jen pod úhly 45° a 90°, zastávky leží na kolejích.
+    // Za konečnou kolej pokračuje o půl vlaku, aby vlak stál celý na koleji.
+    const LAYOUTS = {
+      // na šířku: linky se uprostřed sbíhají do svazku, přestupní sál je v jeho středu
+      wide: {
+        view: [0, 20, 1000, 520],
+        lines: {
+          1: [[300, 96], [300, 180], [380, 260], [620, 260], [700, 180], [900, 180]],
+          2: [[100, 280], [740, 280], [790, 330], [940, 330]],
+          3: [[150, 390], [290, 390], [380, 300], [620, 300], [680, 360], [680, 500]],
+        },
+        stops: {
+          1: [[300, 117], [500, 260], [879, 180]],
+          2: [[121, 280], [500, 280], [919, 330]],
+          3: [[171, 390], [500, 300], [680, 479]],
+        },
+        hall: [474, 242, 52, 76],
+        labels: {
+          studio: [500, 224, "middle"],
+          "na-miru": [326, 125, "start"],
+          integrace: [879, 150, "middle"],
+          prevzeti: [100, 252, "start"],
+          hosting: [940, 378, "end"],
+          weby: [150, 434, "start"],
+          skoleni: [706, 487, "start"],
+        },
+        key: [40, 48, 32], // legenda: x, y první řádky, rozestup
+      },
+      // na výšku (telefon): svazek svisle vlevo, konečné schodovitě, popisky vpravo
+      narrow: {
+        view: [0, 62, 420, 936],
+        lines: {
+          1: [[50, 80], [50, 354], [96, 400], [96, 560], [50, 606], [50, 880]],
+          2: [[116, 190], [116, 770]],
+          3: [[182, 300], [182, 354], [136, 400], [136, 560], [182, 606], [182, 660]],
+        },
+        stops: {
+          1: [[50, 101], [96, 480], [50, 859]],
+          2: [[116, 211], [116, 480], [116, 749]],
+          3: [[182, 321], [136, 480], [182, 639]],
+        },
+        hall: [78, 454, 76, 52],
+        labels: {
+          studio: [170, 490, "start"],
+          "na-miru": [76, 109, "start"],
+          integrace: [76, 867, "start"],
+          prevzeti: [142, 219, "start"],
+          hosting: [142, 757, "start"],
+          weby: [208, 329, "start"],
+          skoleni: [208, 647, "start"],
+        },
+        key: [34, 924, 30],
+      },
+    };
+
+    const make = (name, attrs, parent) => {
+      const node = document.createElementNS(NS, name);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+      if (parent) parent.append(node);
+      return node;
+    };
+    const lineOf = (id) => Object.keys(LINES).find((n) => LINES[n].stations.includes(id));
+
+    // Vrstvy: koleje, stanice, vlaky (nad stanicemi, stojí v nich), legenda
+    const tracks = make("g", { "aria-hidden": "true" }, map);
+    const stations = make("g", {}, map);
+    const trains = make("g", { "aria-hidden": "true" }, map);
+    const key = make("g", { class: "key", "aria-hidden": "true" }, map);
+
+    const parts = { track: {}, motion: {}, mark: {}, label: {}, key: {} };
+
+    for (const n of Object.keys(LINES)) {
+      parts.track[n] = make("path", { id: `line-${n}`, class: `track l${n}` }, tracks);
+
+      // vlak: dva vozy kolem počátku, osa x míří po koleji (rotate="auto")
+      const train = make("g", { class: `train l${n}` }, trains);
+      make("rect", { x: -21, y: -9, width: 20, height: 18 }, train);
+      make("rect", { x: 1, y: -9, width: 20, height: 18 }, train);
+      const motion = make("animateMotion", { "calcMode": "linear", "repeatCount": "indefinite", "rotate": "auto" }, train);
+      make("mpath", { href: `#line-${n}` }, motion);
+      parts.motion[n] = motion;
+
+      const row = make("g", { class: `l${n}` }, key);
+      parts.key[n] = [make("path", {}, row), make("text", {}, row)];
+      parts.key[n][1].textContent = nb(`${n} ${LINES[n].name}`);
+    }
+
+    // stanice v pořadí pro klávesnici: přestupní sál, pak linka po lince
+    const order = ["studio", ...Object.values(LINES).flatMap((l) => l.stations.filter((s) => s !== "studio"))];
+    for (const id of order) {
+      const link = make("a", { href: `#${id}`, class: "station", "aria-haspopup": "dialog" }, stations);
+      parts.mark[id] = make(id === "studio" ? "rect" : "path", { class: id === "studio" ? "hall" : "bar" }, link);
+      const label = make("text", id === "studio" ? { class: "studio-name" } : {}, link);
+      label.textContent = nb(STATIONS[id].name);
+      parts.label[id] = label;
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        openStation(id);
+      });
+    }
+
+    // Délka lomené čáry a vzdálenost bodu na ní od začátku
+    function measure(points, at) {
+      let total = 0, found = null, dir = null;
+      for (let i = 1; i < points.length; i++) {
+        const [ax, ay] = points[i - 1], [bx, by] = points[i];
+        const seg = Math.hypot(bx - ax, by - ay);
+        if (at && found === null) {
+          const d = Math.hypot(at[0] - ax, at[1] - ay);
+          if (Math.abs(d + Math.hypot(bx - at[0], by - at[1]) - seg) < 0.01) {
+            found = total + d;
+            dir = [(bx - ax) / seg, (by - ay) / seg];
+          }
+        }
+        total += seg;
+      }
+      return { total, found, dir };
+    }
+
+    // Jízdní řád jednoho vlaku: tam a zpět, v každé zastávce stojí DWELL sekund.
+    // keyPoints = poloha na koleji (0 až 1), keyTimes = kdy tam je; mezi zastávkami stálá rychlost.
+    function timetable(points, stops, phase) {
+      const { total } = measure(points);
+      const at = stops.map((s) => measure(points, s).found / total);
+      const loop = [0, 1, 2, 1];
+      const seq = [...loop.slice(phase), ...loop.slice(0, phase)];
+      seq.push(seq[0]);
+      const keyPoints = [], times = [];
+      let t = 0;
+      for (let i = 0; i < 4; i++) {
+        const here = at[seq[i]], next = at[seq[i + 1]];
+        keyPoints.push(here, here);
+        times.push(t, (t += DWELL));
+        t += (Math.abs(next - here) * total) / SPEED;
+      }
+      keyPoints.push(at[seq[4]]);
+      times.push(t);
+      const fmt = (x) => +x.toFixed(5);
+      return {
+        dur: `${t.toFixed(3)}s`,
+        keyPoints: keyPoints.map(fmt).join(";"),
+        keyTimes: times.map((x, i) => (i === times.length - 1 ? 1 : fmt(x / t))).join(";"),
+      };
+    }
+
+    function applyLayout() {
+      const layout = LAYOUTS[narrow.matches ? "narrow" : "wide"];
+      map.setAttribute("viewBox", layout.view.join(" "));
+
+      for (const n of Object.keys(LINES)) {
+        const points = layout.lines[n];
+        parts.track[n].setAttribute("d", "M" + points.map((p) => p.join(" ")).join("L"));
+        const table = timetable(points, layout.stops[n], LINES[n].phase);
+        for (const [k, v] of Object.entries(table)) parts.motion[n].setAttribute(k, v);
+
+        // příčné čárky konečných: kolmo na kolej v místě zastávky
+        LINES[n].stations.forEach((id, i) => {
+          if (id === "studio") return;
+          const [x, y] = layout.stops[n][i];
+          const [dx, dy] = measure(points, [x, y]).dir;
+          parts.mark[id].setAttribute("d", `M${x - dy * BAR} ${y + dx * BAR}L${x + dy * BAR} ${y - dx * BAR}`);
+        });
+
+        const [kx, ky, gap] = layout.key;
+        const y = ky + (n - 1) * gap;
+        parts.key[n][0].setAttribute("d", `M${kx} ${y}H${kx + 36}`);
+        parts.key[n][1].setAttribute("x", kx + 48);
+        parts.key[n][1].setAttribute("y", y + 7);
+      }
+
+      const [hx, hy, hw, hh] = layout.hall;
+      for (const [k, v] of Object.entries({ x: hx, y: hy, width: hw, height: hh })) parts.mark.studio.setAttribute(k, v);
+
+      for (const [id, [x, y, anchor]] of Object.entries(layout.labels)) {
+        parts.label[id].setAttribute("x", x);
+        parts.label[id].setAttribute("y", y);
+        parts.label[id].setAttribute("text-anchor", anchor);
+      }
+    }
+
+    // Okno stanice: jedno <dialog>, obsah podle vybrané stanice
+    const band = [...dialog.querySelectorAll(".band rect")];
+    function openStation(id) {
+      const lines = id === "studio" ? ["1", "2", "3"] : [lineOf(id)];
+      document.getElementById("detail-kicker").textContent = nb(
+        id === "studio"
+          ? "Přestupní stanice linek 1, 2 a 3"
+          : `Linka ${lines[0]} ${LINES[lines[0]].name}, konečná`
+      );
+      document.getElementById("detail-title").textContent = nb(STATIONS[id].name);
+      const body = document.getElementById("detail-body");
+      body.replaceChildren(...STATIONS[id].text.map((t) => {
+        const p = document.createElement("p");
+        p.textContent = nb(t);
+        return p;
+      }));
+      // pruh nahoře: barvy linek, které stanicí projíždějí
+      band.forEach((rect, i) => {
+        const slot = lines.indexOf(String(i + 1));
+        rect.style.display = slot < 0 ? "none" : "";
+        rect.setAttribute("y", (slot * 30) / lines.length);
+        rect.setAttribute("height", 30 / lines.length);
+      });
+      dialog.showModal();
+    }
+    // klepnutí mimo obsah (na pozadí okna) okno zavře
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    // Zastavit a rozjet vlaky; při omezeném pohybu stojí ve stanicích
+    const ICON_PAUSE = "M5 3V19H9V3ZM13 3V19H17V3Z";
+    const ICON_PLAY = "M5 3L19 11L5 19Z";
+    function showMotionState() {
+      const paused = map.animationsPaused();
+      motionButton.querySelector("path").setAttribute("d", paused ? ICON_PLAY : ICON_PAUSE);
+      motionButton.querySelector("span").textContent = paused ? "Rozjet vlaky" : "Zastavit vlaky";
+    }
+    function followSystem() {
+      if (still.matches) {
+        map.pauseAnimations();
+        map.setCurrentTime(REST);
+      } else {
+        map.unpauseAnimations();
+      }
+      showMotionState();
+    }
+    motionButton.addEventListener("click", () => {
+      if (map.animationsPaused()) map.unpauseAnimations();
+      else map.pauseAnimations();
+      showMotionState();
+    });
+
+    applyLayout();
+    narrow.addEventListener("change", applyLayout);
+    still.addEventListener("change", followSystem);
+    followSystem();
+  })();
+</script>
+</body>
+</html>
