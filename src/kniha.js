@@ -5,6 +5,8 @@
 //                                formulář: odpovědí je 303 zpět (from = home | book) s ?kniha=<stav>#chat.
 //   GET  /api/kniha/moderace?t=  stránka pro tým: náhled zápisu, odpověď, Zveřejnit / Uložit / Smazat
 //   POST /api/kniha/moderace     provede akci; GET nic nemění, poštovní skenery odkazy z e-mailů otevírají
+//   Zapsat (sign_guestbook) a číst (read_guestbook) umí i MCP server (src/mcp.js) přes addEntry
+//   a latestEntries; zápis od AI asistenta prochází stejnými brzdami i schválením.
 //
 // Počítadlo: unikátní návštěvníci za den napříč celým webem (jen skutečné otevření stránky v prohlížeči,
 // bez robotů a přednačítání). Bez cookies a bez ukládání IP: otisk = sha256(denní sůl + IP + prohlížeč),
@@ -115,12 +117,22 @@ async function submit(request, env, url) {
   // honeypot — bot vyplní skryté pole; tváříme se, že je odesláno
   if (typeof body?.company === "string" && body.company.trim() !== "") return respond("ok");
 
-  const name = clean(body?.name, MAX.name, false);
-  const place = clean(body?.place, MAX.place, false);
-  const message = clean(body?.message, MAX.message, true);
-  if (!name || !message) return respond("missing", 400);
+  const code = await addEntry(env, request, { name: body?.name, place: body?.place, message: body?.message, lang });
+  return respond(code, ENTRY_STATUS[code]);
+}
 
-  if (!env.KNIHA || !(env.RESEND_API_KEY || env.SEB)) return respond("unavailable", 503);
+const ENTRY_STATUS = { ok: 200, missing: 400, toomany: 429, busy: 429, unavailable: 503 };
+
+// Zápis ke schválení: společný pro formulář výše i MCP server (src/mcp.js, via = "mcp").
+// Vrací stav z STATES. Brzdy platí pro obě cesty stejně, na web jde zápis až po schválení z e-mailu.
+export async function addEntry(env, request, { name, place, message, lang, via }) {
+  name = clean(name, MAX.name, false);
+  place = clean(place, MAX.place, false);
+  message = clean(message, MAX.message, true);
+  lang = pickLang(lang);
+  if (!name || !message) return "missing";
+
+  if (!env.KNIHA || !(env.RESEND_API_KEY || env.SEB)) return "unavailable";
   const db = env.KNIHA;
 
   const visitor = await visitorHash(db, today(), request, false);
@@ -128,8 +140,8 @@ async function submit(request, env, url) {
     db.prepare(`SELECT COUNT(*) AS n FROM entries WHERE visitor = ?1 AND created_at > datetime('now', '-1 day')`).bind(visitor),
     db.prepare(`SELECT COUNT(*) AS n FROM entries WHERE status = 'pending' AND created_at > datetime('now', '-1 hour')`),
   ]);
-  if ((mine.results[0]?.n || 0) >= PER_VISITOR_DAY) return respond("toomany", 429);
-  if ((recent.results[0]?.n || 0) >= PENDING_HOUR) return respond("busy", 429);
+  if ((mine.results[0]?.n || 0) >= PER_VISITOR_DAY) return "toomany";
+  if ((recent.results[0]?.n || 0) >= PENDING_HOUR) return "busy";
 
   const token = randomHex(32);
   const row = await db
@@ -141,14 +153,39 @@ async function submit(request, env, url) {
     .first();
 
   try {
-    await sendModeration(env, { name, place, message, lang, link: `${url.origin}/api/kniha/moderace?t=${token}` });
+    const origin = new URL(request.url).origin;
+    await sendModeration(env, { name, place, message, lang, via, link: `${origin}/api/kniha/moderace?t=${token}` });
   } catch (err) {
     // bez e-mailu by zápis nikdo neschválil — raději ho nenecháme viset
     console.log("kniha send error:", err && err.message);
     await db.prepare(`DELETE FROM entries WHERE id = ?1`).bind(row.id).run();
-    return respond("unavailable", 502);
+    return "unavailable";
   }
-  return respond("ok");
+  return "ok";
+}
+
+// text pro návštěvníka podle stavu zápisu (MCP ho vrací agentovi)
+export function entryText(lang, code) {
+  return T[pickLang(lang)][code] || T[pickLang(lang)].invalid;
+}
+
+// nejnovější schválené zápisy (MCP nástroj read_guestbook); stejné údaje, jaké ukazuje web
+export async function latestEntries(env, limit) {
+  if (!env.KNIHA) return null;
+  const { results } = await env.KNIHA.prepare(
+    `SELECT name, place, message, lang, reply, created_at FROM entries
+      WHERE status = 'published' ORDER BY id DESC LIMIT ?1`
+  )
+    .bind(limit)
+    .all();
+  return results.map((e) => ({
+    name: e.name,
+    place: e.place || null,
+    message: e.message,
+    lang: e.lang,
+    date: utc(e.created_at).toISOString(),
+    reply: e.reply || null,
+  }));
 }
 
 // formulář bez JS: zpět na úvod nebo stránku knihy, výsledek ukáže Worker podle ?kniha=
@@ -165,16 +202,19 @@ function clean(value, max, multiline) {
   return s.replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b\u200e\u200f\u2028\u2029\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, max).trim();
 }
 
-async function sendModeration(env, { name, place, message, lang, link }) {
+async function sendModeration(env, { name, place, message, lang, via, link }) {
   const text =
     `Nový zápis v knize návštěv indigostudio.cz čeká na schválení.\n\n` +
     `Jméno:  ${name}\n` +
     (place ? `Odkud:  ${place}\n` : "") +
-    `Jazyk:  ${LANG_NAMES[lang]}\n\n` +
+    `Jazyk:  ${LANG_NAMES[lang]}\n` +
+    (via === "mcp" ? `Cesta:  MCP server (napsal AI asistent návštěvníka)\n` : "") +
+    `\n` +
     `Vzkaz:\n${message}\n\n` +
     `Zveřejnit, odpovědět nebo smazat:\n${link}\n\n` +
     `—\nBez schválení se zápis na webu neukáže a po ${PENDING_DAYS} dnech se sám smaže.\n`;
-  await sendToTeam(env, { from: MAIL_FROM, subject: `Kniha návštěv — ${name}`, text, tag: "kniha" });
+  const subject = `Kniha návštěv${via === "mcp" ? " (MCP)" : ""} — ${name}`;
+  await sendToTeam(env, { from: MAIL_FROM, subject, text, tag: "kniha" });
 }
 
 // ---------- Moderace (jen pro tým, odkaz z e-mailu) ----------

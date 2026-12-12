@@ -44,7 +44,7 @@ In English: Indigo Studio is a software studio working with clients across the C
 
 ## MCP server
 
-- [MCP](https://indigostudio.cz/mcp): veřejný MCP server jen pro čtení (Streamable HTTP, bez přihlášení). Nástroje `search`, `list_pages`, `get_page` (stránka jako Markdown), `list_articles` a `get_company_info`, ve všech třech jazycích. Claude Code: `claude mcp add --transport http indigostudio https://indigostudio.cz/mcp`
+- [MCP](https://indigostudio.cz/mcp): veřejný MCP server (Streamable HTTP, bez přihlášení, verze protokolu 2026-07-28 i starší). Nástroje `search`, `list_pages`, `get_page` (stránka jako Markdown), `list_articles`, `get_company_info` a `read_guestbook` ve všech třech jazycích; jediný zápis `sign_guestbook` (vzkaz do knihy návštěv, zveřejní se až po schválení týmem). Claude Code: `claude mcp add --transport http indigostudio https://indigostudio.cz/mcp`
 
 ## Jazykové verze
 

@@ -107,7 +107,8 @@ Jedna stránka, žádný build step, žádné frameworky.
   D1 `indigostudio-kniha` (binding `KNIHA`, schéma `migrations/kniha/`). Zprávy jdou na web až po schválení
   odkazem z e-mailu na info@ (Resend); odpověď studia píše `@indg.cz`. Počítadlo = unikátní návštěvníci
   za den bez cookies (denní sůl). Log, lidi a čísla vkládá Worker do prvků s `data-kniha` (HTMLRewriter),
-  sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Emoji jsou výjimka z pravidla „bez emoji"
+  sdílené `public/kniha.css` a `public/kniha.js` (odeslání, emoji). Psát a číst umí i MCP server (`sign_guestbook`,
+  `read_guestbook`). Emoji jsou výjimka z pravidla „bez emoji"
   jen v tomto okně (přání zadavatele). Odkaz „Kniha návštěv" je v patičce všech stránek. Okno (na úvodu celá
   sekce) má `data-nosnippet`: vzkazy nepatří do úryvků Googlu.
 - Kanál článků (Atom): `public/feed.xml`, `public/en/feed.xml`, `public/vi/feed.xml` a sekce „Nejnovější články“
@@ -166,13 +167,15 @@ Jedna stránka, žádný build step, žádné frameworky.
   přes `trackForm` ve `src/worker.js`, rozepsání si skript najde sám (`data-mereni` na `<form>` = název).
   Text o měření pro návštěvníky je v knize návštěv (`#jak-pocitame`, cs/en/vi) a v kapitole „Jak to děláme my“
   článku `/navstevnost` (en/vi `/analytics`): změna sběru = změna i tam.
-- MCP server jen pro čtení na `https://indigostudio.cz/mcp` (`src/mcp.js`, jen hlavní doména): Streamable HTTP bez relací
+- MCP server na `https://indigostudio.cz/mcp` (`src/mcp.js`, jen hlavní doména): Streamable HTTP bez relací
   a bez SSE, odpovědi jako JSON, CORS pro všechny. Umí obě éry protokolu: 2026-07-28 (bez handshaku, verze v `_meta`
   i v hlavičkách `MCP-Protocol-Version`/`Mcp-Method`/`Mcp-Name`, které musí sedět s tělem, `server/discover`, výsledky
   s `resultType` a `ttlMs`) i starší s `initialize` (2025-11-25 až 2024-11-05). Nová verze = `MODERN_VERSIONS`. Nástroje `search`, `list_pages`, `get_page` (stránka z `<main>` převedená
   na Markdown), `list_articles` (z `feed.xml`) a `get_company_info` (`COMPANY`, údaje z patičky); zdroje llms.txt a kanály.
   Stránky bere ze `sitemap.xml`, nová stránka nebo článek se tam objeví sám; neodkazované stránky (`/mereni`, `/mblue`…)
-  přes MCP nejdou. Nic nezapisuje ani nečte z D1; změna firemních údajů = i `COMPANY`. GET z prohlížeče ukáže krátký popis.
+  přes MCP nejdou. Jediný zápis je kniha návštěv: `sign_guestbook` volá `addEntry` ze `src/kniha.js` (stejné brzdy
+  jako formulář, schválení z e-mailu s „(MCP)“ v předmětu), `read_guestbook` čte jen schválené zápisy. Bez přihlášení,
+  jiný zápis ani čtení z D1 tam nepatří (víc až s OAuth). Změna firemních údajů = i `COMPANY`. GET z prohlížeče ukáže krátký popis.
   Lokálně konfigurace „indigostudio worker – MCP“ (port 8805). Zmínka je v `llms.txt`.
 - `public/doodles.js` — sdílené animované pozadí (malůvky), připojit `<script src="/doodles.js" defer>`;
   pro čtečky jeden statický popis motivů na konci `<body>` (bez aria-live)

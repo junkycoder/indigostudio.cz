@@ -264,7 +264,7 @@ export default {
       return url.pathname === "/api/webmention" ? trackForm(env, ctx, request, url, res, "ohlasy") : res;
     }
 
-    // MCP server jen pro čtení (src/mcp.js): veřejný obsah webu pro agenty, jen na hlavní doméně
+    // MCP server (src/mcp.js): veřejný obsah webu a kniha návštěv pro agenty, jen na hlavní doméně
     if (url.hostname === "indigostudio.cz" && (url.pathname === "/mcp" || url.pathname === "/mcp/")) {
       return handleMcp(request, env);
     }
