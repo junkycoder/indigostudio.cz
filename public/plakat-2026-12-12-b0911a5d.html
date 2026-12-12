@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plakát: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 2 z 5 série „Nic se neopakuje“, plakát ve stylu risografu; neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffc9e1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff3f8'/%3E%3Crect x='3' y='11' width='18' height='18' fill='%2300a6d6'/%3E%3Crect x='11' y='3' width='18' height='18' fill='%23ff2e93' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<style>
+  /*
+    Plakát: dvoubarevný tisk na risografu.
+    Papír, dvě barvy tisku (růžová a azurová) a stůl, na kterém arch leží. Každá barva má jednu roli:
+    růžovou se tiskne všechno písmo, azurovou jediná plocha, papír je papír (i v zrnu a ve vybrání
+    písma při zaměření), stůl je okolí archu. Kde se růžová položí přes azurovou, vznikne násobením
+    (mix-blend-mode: multiply) třetí, tmavě modrá barva; tu nikde nedeklarujeme, vzniká sama.
+    Rozvržení: arch s absolutně umístěnými prvky, rozměry v jednotkách kontejneru (cqw), takže se celý
+    plakát zmenšuje jako obrázek. Žádný přechod, žádné zaoblení, žádné rozmazání.
+  */
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background: #ffc9e1;           /* stůl */
+    color: #ff2e93;                /* růžová barva tisku */
+    fill: currentColor;
+    font-family: "Avenir Next", Avenir, "Nunito Sans", sans-serif;
+  }
+  body { margin: 0; }
+
+  /* Rám archu je kontejner, podle jehož šířky se počítá všechno na plakátu. */
+  .frame {
+    width: min(92vw, max(62vh, 360px), 680px);
+    margin: 5vh auto;
+    container-type: inline-size;
+  }
+  /* Arch A: poměr stran 1 : √2 přes výšku v cqw. */
+  .sheet {
+    position: relative;
+    width: 100cqw;
+    height: 141.4cqw;
+    background: #fff3f8;           /* papír */
+    overflow: hidden;
+    isolation: isolate;            /* násobení barev zůstane na papíře, stůl se ho netýká */
+  }
+
+  /* Dvě tiskové vrstvy, každá přes celý arch; násobí se s tím, co leží pod nimi. */
+  .ink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    mix-blend-mode: multiply;
+  }
+  /* Růžová vrstva má výchozí drobný posun soutisku; skript ho podle ukazatele mění. */
+  .ink-pink {
+    left: calc(0.55cqw + var(--dx, 0) * 1.5cqw);
+    top: calc(0.4cqw + var(--dy, 0) * 1.5cqw);
+  }
+  .field {
+    position: absolute;
+    left: 0;
+    top: 51cqw;
+    width: 100cqw;
+    height: 91cqw;
+    background: #00a6d6;           /* azurová barva tisku */
+  }
+
+  /* Futura: velký plakátový text. Úzký řez titulku se z rodiny vlastností font-stretch nevybere,
+     proto ho pojmenujeme přes local() (systémové písmo, nic se nestahuje). */
+  @font-face {
+    font-family: "Futura Poster";
+    src: local("Futura-CondensedExtraBold"), local("Futura Condensed ExtraBold");
+  }
+  .mark, .offer, .contact { font-family: Futura, "Century Gothic", "URW Gothic", sans-serif; }
+  .title { font-family: "Futura Poster", Futura, "Century Gothic", "URW Gothic", sans-serif; }
+  /* Avenir Next: drobný text (dědí se z html). */
+
+  .mark {
+    position: absolute; left: 6cqw; top: 5.5cqw; margin: 0;
+    font-size: 5.6cqw; font-weight: 700; line-height: 1;
+  }
+  .title {
+    position: absolute; left: 5cqw; top: 19.5cqw; margin: 0;
+    font-size: 23cqw; font-weight: 800; line-height: .86;
+    transform: rotate(-6deg);
+    transform-origin: 0 100%;
+  }
+  .offer {
+    position: absolute; left: 6cqw; top: 64cqw; width: 86cqw; margin: 0;
+    font-size: 5cqw; font-weight: 500; line-height: 1.16;
+  }
+  .lead {
+    position: absolute; left: 6cqw; top: 85cqw; width: 82cqw; margin: 0;
+    font-size: 3.6cqw; font-weight: 500; line-height: 1.42;
+  }
+  .contact {
+    position: absolute; left: 6cqw; top: 103.5cqw; margin: 0;
+    font-size: 6.4cqw; font-weight: 700; line-height: 1.2;
+  }
+  .colophon {
+    position: absolute; left: 6cqw; top: 122cqw; width: 88cqw; margin: 0;
+    font-size: 3cqw; font-weight: 500; line-height: 1.45;
+  }
+
+  /* Vzorek soutisku: růžový čtverec na azurové ploše, celý vytištěný indigem. */
+  .swatch {
+    position: absolute; left: 82cqw; top: 104.5cqw; width: 12cqw; height: 12cqw;
+    background: #ff2e93;
+  }
+
+  /* Odkazy: při najetí a zaměření se pod nimi vytiskne růžová a písmo se vybere do papíru,
+     takže na azurové ploše čte jako azurové na tmavě modré; zároveň se nakloní. */
+  a { color: inherit; text-decoration: none; display: inline-block; padding: 0 .12em; margin: 0 -.12em; }
+  a:hover, a:focus-visible {
+    background: #ff2e93;
+    color: #fff3f8;
+    transform: skewX(-12deg);
+    outline: none;
+  }
+
+  /* Úzký arch (telefon): drobný text by v poměru A byl pod 12 px, proto se arch protáhne
+     a drobné písmo zvětší; rozhoduje šířka kontejneru, ne okna. */
+  @container (max-width: 480px) {
+    .sheet { height: 166cqw; }
+    .field { height: 116cqw; }
+    .lead { top: 85.5cqw; width: 86cqw; font-size: 4.4cqw; line-height: 1.4; }
+    .contact { top: 113.5cqw; }
+    .swatch { top: 114cqw; }
+    .colophon { top: 134cqw; font-size: 3.6cqw; }
+  }
+
+  /* Zrno papíru: řídké body barvy papíru z šumu feTurbulence, leží nad tiskem. */
+  .grain {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<main class="frame">
+  <div class="sheet">
+    <div class="ink ink-aqua" aria-hidden="true">
+      <div class="field"></div>
+    </div>
+
+    <div class="ink ink-pink">
+      <p class="mark"><a href="https://indigostudio.cz/">Indigo Studio</a></p>
+      <h1 class="title">Software<br>na&nbsp;míru.</h1>
+      <p class="offer">K&nbsp;tomu integrace, převzetí vývoje, hosting a&nbsp;provoz, weby pro podniky a&nbsp;školení.</p>
+      <p class="lead">Navrhneme, postavíme a&nbsp;provozujeme software pro firmy v&nbsp;Česku i&nbsp;ve&nbsp;světě. Stavíme po&nbsp;malých částech, které si hned vyzkoušíte.</p>
+      <div class="swatch" aria-hidden="true"></div>
+      <p class="contact"><a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br><a href="tel:+420777407690">+420 777 407 690</a></p>
+      <p class="colophon">Indigo Studio s.r.o., IČO&nbsp;14389096, DIČ&nbsp;CZ14389096, Chudenická 1059/30, 102 00 Praha. Návrh 2 z&nbsp;5: růžová přes azurovou dává indigo. Pohněte myší a&nbsp;soutisk ujede.</p>
+    </div>
+
+    <svg class="grain" aria-hidden="true" focusable="false">
+      <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="11"/>
+        <!-- barva bodu = papír, průhlednost jen tam, kde je šum nejsilnější -->
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.953  0 0 0 0 0.973  0 0 0 28 -19.9"/>
+      </filter>
+      <rect width="100%" height="100%" fill="#fff3f8" filter="url(#grain)"/>
+    </svg>
+  </div>
+</main>
+
+<script>
+  // Soutisk: pohyb myši posouvá růžovou vrstvu proti azurové, jako když arch v tiskárně ujede.
+  // Dotyk se ignoruje (posouvá stránku), při omezeném pohybu se nehýbe nic.
+  (() => {
+    const pink = document.querySelector(".ink-pink");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let targetX = 0, targetY = 0, x = 0, y = 0, frame = 0;
+    const step = () => {
+      x += (targetX - x) * 0.12;
+      y += (targetY - y) * 0.12;
+      pink.style.setProperty("--dx", x.toFixed(3));
+      pink.style.setProperty("--dy", y.toFixed(3));
+      frame = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.002 ? requestAnimationFrame(step) : 0;
+    };
+    addEventListener("pointermove", (event) => {
+      if (still.matches || event.pointerType === "touch") return;
+      targetX = (event.clientX / innerWidth - 0.5) * 2;
+      targetY = (event.clientY / innerHeight - 0.5) * 2;
+      if (!frame) frame = requestAnimationFrame(step);
+    });
+  })();
+</script>
+</body>
+</html>

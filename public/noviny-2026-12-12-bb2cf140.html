@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noviny: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh stylu 4 z 5 (Noviny): bez přechodů, bez zaoblených rohů, nic se neopakuje; neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2fbd5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2fbd5'/%3E%3Cpath d='M4 5h24v5H4zM4 13h11v14H4zM17 13h11v14H17z' fill='%232b1a0e'/%3E%3C/svg%3E">
+<style>
+  /*
+    Noviny: titulní strana firemního zpravodaje.
+    Barvy, každá s jednou rolí:
+      papír #f2fbd5, tisk #2b1a0e (všechno tištěné, i plocha inzerátu),
+      popisky a datum #6b5236, červená značka ukázkového vydání #d1123f.
+    Písma, každé s jednou rolí:
+      Bodoni 72 = titul novin, Baskerville = titulky (i iniciála),
+      Charter = sazba textu, Cochin = popisky a nadtitulky v kapitálkách.
+    Metody: vícesloupcová sazba s column-rule, obtékání (float, iniciála), linky jen <hr>
+    a text-decoration, sazba do bloku s dělením slov, :target pro druhou stranu, žádný JavaScript.
+  */
+  /* Charter má neoddělitelnou mezeru dvakrát širší než běžnou; tu jednu (neviditelnou) znakovou pozici bere z Cochinu */
+  @font-face { font-family: "Charter Nbsp"; src: local("Cochin"); unicode-range: U+00A0; }
+  :root {
+    --paper: #f2fbd5;
+    --ink: #2b1a0e;
+    --caption: #6b5236;
+    --mark: #d1123f;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    background-color: var(--paper); color: var(--ink); -webkit-text-size-adjust: 100%;
+    font-family: "Charter Nbsp", Charter, "Bitstream Charter", serif;
+  }
+  body { margin: 0 auto; max-width: 1080px; padding: 20px 28px 48px; font-size: 18px; line-height: 1.5; }
+  a { color: inherit; text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; }
+  a:hover { text-decoration-thickness: 2px; }
+  /* zaměření z klávesnice: dvojité podtržení místo rámečku */
+  a:focus-visible { outline: none; text-decoration-style: double; text-decoration-thickness: 2px; }
+
+  /* Hlava novin: titul, řádek s datem, silná linka přes celou šířku */
+  .masthead { text-align: center; }
+  h1 {
+    margin: 0; font-family: "Bodoni 72", serif; font-weight: 700;
+    font-size: clamp(46px, 10.4vw, 128px); line-height: .95;
+  }
+  .dateline {
+    margin: 10px 0 0;
+    font-family: Cochin, serif; font-variant-caps: all-small-caps; font-size: 21px;
+    color: var(--caption);
+  }
+  .masthead hr { height: 5px; margin: 8px 0 0; border: 0; color: var(--ink); background-color: var(--ink); }
+  .dateline .mark { color: var(--mark); font-weight: 700; }
+
+  /* Hlavní článek: titulek přes celou šířku, text ve sloupcích se svislými linkami */
+  .lead { margin-top: 36px; }
+  h2 {
+    margin: 0; font-family: Baskerville, serif; font-weight: 700;
+    font-size: clamp(31px, 5vw, 58px); line-height: 1.06;
+  }
+  .deck {
+    margin: 14px 0 26px; max-width: 40em;
+    font-family: Baskerville, serif; font-style: italic; font-size: 22px; line-height: 1.35;
+  }
+  .columns {
+    columns: 3 15em; column-gap: 34px;
+    column-rule: 1px solid var(--ink);
+    text-align: justify; -webkit-hyphens: auto; hyphens: auto;
+  }
+  .columns p { margin: 0 0 .8em; orphans: 2; widows: 2; }
+  .columns p:first-child::first-letter {
+    float: left; margin: .08em .1em 0 0;
+    font-family: Baskerville, serif; font-weight: 700; font-size: 4.3em; line-height: .78;
+  }
+  .columns .turn { margin: 0; text-align: right; font-style: italic; }
+
+  /* Krátce: všechny služby v jednom odstavci, inzerát obtéká text zprava */
+  .brief { display: flow-root; margin-top: 44px; }
+  .brief p { margin: 0; text-align: justify; -webkit-hyphens: auto; hyphens: auto; }
+  .runin { font-family: Cochin, serif; font-variant-caps: all-small-caps; font-size: 1.25em; font-weight: 400; color: var(--caption); }
+  .ad {
+    float: right; width: 38%; margin: 4px 0 18px 34px; padding: 22px 24px 24px;
+    background-color: var(--ink); color: var(--paper);
+  }
+  .ad h3 { margin: 0 0 8px; font-family: Baskerville, serif; font-size: 28px; line-height: 1.1; }
+  .ad p { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+  .ad p + p { margin-top: 12px; }
+  .ad .contact { font-size: 20px; font-weight: 700; line-height: 1.6; }
+
+  /* Strana 2: skrytá, dokud na ni nevede odkaz (:target); titulní strana se pak schová */
+  #strana-2:not(:target) { display: none; }
+  body:has(#strana-2:target) #strana-1 { display: none; }
+  #strana-2 { max-width: 34em; margin: 36px auto 0; }
+  #strana-2 .from { margin: 0 0 10px; font-family: Cochin, serif; font-variant-caps: all-small-caps; font-size: 18px; color: var(--caption); }
+  #strana-2 p { margin: 0 0 .9em; }
+  #strana-2 h2 { margin-bottom: 18px; font-size: clamp(28px, 4vw, 42px); }
+
+  /* Tiráž */
+  .colophon { margin-top: 56px; font-family: Cochin, serif; font-size: 15px; line-height: 1.55; color: var(--caption); }
+  .colophon p { margin: 0; }
+
+  @media (max-width: 640px) {
+    body { padding: 14px 16px 40px; font-size: 17px; }
+    .dateline { font-size: 18px; }
+    .deck { font-size: 19px; }
+    .ad { float: none; width: auto; margin: 0 0 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <h1>Indigový zpravodaj</h1>
+  <p class="dateline">Sobota 12.&nbsp;prosince&nbsp;2026 · Pro&nbsp;Česko&nbsp;i&nbsp;svět · <span class="mark">Ukázkové&nbsp;vydání</span></p>
+  <hr>
+</header>
+
+<main>
+  <article id="strana-1">
+    <section class="lead">
+      <h2>Software na&nbsp;míru začíná rozhovorem, ne&nbsp;katalogem</h2>
+      <p class="deck">Indigo Studio navrhuje, staví a&nbsp;provozuje aplikace, weby a&nbsp;integrace. Postup má čtyři kroky a&nbsp;žádný se nepřeskakuje.</p>
+      <div class="columns">
+        <p>Každý projekt ve&nbsp;studiu začíná rozhovorem. Zajímá nás, co má software vyřešit, kdo s&nbsp;ním bude denně pracovat a&nbsp;co naopak řešit nemusí. Hotový seznam funkcí na&nbsp;začátku nepotřebujete, stačí popsat, co vás dnes zdržuje.</p>
+        <p>Z&nbsp;rozhovoru vznikne návrh: rozsah, termín a&nbsp;cena přehledně na&nbsp;jednom místě. Vývoj začíná, až když návrh dává smysl oběma stranám.</p>
+        <p>Vývoj běží po&nbsp;malých částech. Každou z&nbsp;nich si vyzkoušíte dřív, než přijde další, takže směr se dá opravit včas, a&nbsp;ne až při předání.</p>
+        <p>Po&nbsp;spuštění o&nbsp;software dál pečujeme. Provoz, úpravy i&nbsp;další rozvoj zůstávají v&nbsp;jedněch rukou.</p>
+        <p class="turn"><a href="#strana-2">Pokračování na&nbsp;straně 2</a></p>
+      </div>
+    </section>
+
+    <section class="brief" aria-label="Krátce o službách">
+      <aside class="ad">
+        <h3>Poptáváte software?</h3>
+        <p>Napište nám, co potřebujete, a&nbsp;ozveme se.</p>
+        <p class="contact"><a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br><a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+        <p>Hledáme také obchodního partnera na&nbsp;provizi 10&nbsp;%. Podrobnosti najdete na&nbsp;stránce <a href="https://indigostudio.cz/kariera">Kariéra</a>.</p>
+      </aside>
+      <p><strong class="runin">Krátce</strong> <strong>Software na&nbsp;míru.</strong> Webové a&nbsp;mobilní aplikace podle toho, jak vaše firma skutečně pracuje. <strong>Integrace.</strong> Systémy, které spolu dosud nemluvily, si začnou předávat data samy. <strong>Převzetí vývoje.</strong> Rozpracovaný projekt po&nbsp;jiném dodavateli převezmeme a&nbsp;dotáhneme. <strong>Hosting a&nbsp;provoz.</strong> Statické weby, doména, migrace a&nbsp;firemní e-mail. <strong>Weby pro podniky.</strong> Jednoduchý web pro kavárnu, dílnu nebo obchod ve&nbsp;vaší obci. <strong>Školení.</strong> Praktická školení o&nbsp;AI a&nbsp;nástrojích pro celé týmy.</p>
+    </section>
+  </article>
+
+  <article id="strana-2">
+    <p class="from">Pokračování ze strany 1</p>
+    <h2>Rozhovor, návrh, vývoj, provoz</h2>
+    <p>Studio pracuje pro zadavatele v&nbsp;Česku i&nbsp;ve&nbsp;světě. Domluvit se můžete e-mailem, telefonem nebo přes WhatsApp, podle toho, co vám vyhovuje.</p>
+    <p>Když projekt rozpracoval jiný dodavatel, nemusíte začínat od&nbsp;nuly. Převezmeme ho, zorientujeme se v&nbsp;kódu a&nbsp;dotáhneme ho.</p>
+    <p>Kromě vývoje nabízíme hosting statických webů a&nbsp;školení pro týmy, které chtějí s&nbsp;AI a&nbsp;novými nástroji pracovat rychleji.</p>
+    <p><a href="#strana-1">Zpět na&nbsp;titulní stranu</a></p>
+  </article>
+</main>
+
+<footer class="colophon">
+  <p>Indigový zpravodaj, ukázkové vydání ze dne 12.&nbsp;12.&nbsp;2026. Vydává Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha, IČO 14389096, DIČ CZ14389096. Redakce: <a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a>, <a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>. Návrh stylu 4 z&nbsp;5: bez přechodů, bez zaoblených rohů a&nbsp;nic se neopakuje.</p>
+</footer>
+
+</body>
+</html>

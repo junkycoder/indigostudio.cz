@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terminál: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 3 z 5 série „Nic se neopakuje“ (terminál), neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#04150c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2304150c'/%3E%3Cpath d='M3 4l4 4-4 4' fill='none' stroke='%23ffb31a' stroke-width='2'/%3E%3Crect x='8' y='11' width='5' height='2' fill='%236dffa8'/%3E%3C/svg%3E">
+<style>
+  /*
+    Terminál: stránka jako manuálová stránka v příkazové řádce.
+    Čtyři barvy, každá s jednou rolí:
+      pozadí, výstup počítače (veškerý text, který „vypíše“ stroj),
+      vstup člověka (výzva, psaný příkaz, kurzor) a komentáře.
+    Jedno písmo (Menlo), rozměry v jednotkách ch, rámečky jen z rámečkových znaků.
+    Rámované části mají nejvýš 36 znaků, aby se vešly na telefon.
+  */
+  :root {
+    --bg: #04150c;
+    --out: #6dffa8;
+    --in: #ffb31a;
+    --note: #2f8f5b;
+    color-scheme: dark;
+  }
+  html {
+    background: var(--bg); color: var(--out);
+    font-family: Menlo, Consolas, monospace;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    font-size: clamp(12px, 4vw, 18px); line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1, h2, p, pre, dl, dd { margin: 0; }
+  h1, h2, pre { font: inherit; }
+  pre { white-space: pre; }
+  main { max-width: 72ch; margin: 0 auto; padding: 3ch 2ch 6ch; }
+  section, .echo, .man, .shell { margin-top: 1.5em; margin-top: 1lh; }
+
+  a { color: inherit; text-decoration: none; }
+  /* Zaměření a najetí: inverzní zobrazení, jako výběr v terminálu */
+  a:hover, a:focus-visible { background: var(--out); color: var(--bg); outline: none; }
+  ::selection { background: var(--out); color: var(--bg); }
+
+  .note { color: var(--note); }
+  .prompt, .typed, .cmd { color: var(--in); }
+
+  /* Jediná animace: první příkaz se dopíše znak po znaku */
+  .typed {
+    display: inline-block; vertical-align: bottom;
+    width: 17ch; overflow: hidden; white-space: nowrap;
+    animation: type 1.1s steps(17, end) .5s both;
+  }
+  @keyframes type { from { width: 0; } }
+
+  /* Manuálová stránka */
+  .man h1 { white-space: pre; }
+  .man h2 { font-weight: bold; }
+  .body { padding-left: 4ch; }
+  .hang { padding-left: 8ch; text-indent: -4ch; }
+  .flags dt { padding-left: 4ch; }
+  .flags dd { margin: 0 0 .75em 10ch; }
+  .flags dd:last-child { margin-bottom: 0; }
+  var { font-style: italic; }
+  /* přepínače a název příkazu se nelámou za spojovníkem */
+  .nobr { white-space: nowrap; }
+  /* kresby ze znaků mají přirozenou výšku řádku, aby svislé čáry navazovaly */
+  .motd, .table { line-height: normal; }
+  .table { padding-left: 1ch; }
+  .man-foot { margin-top: 1.5em; margin-top: 1lh; }
+
+  /* Příkazový řádek */
+  .shell { cursor: text; }
+  .log pre { white-space: pre-wrap; }
+  .cmdline:focus-within .prompt { background: var(--in); color: var(--bg); }
+  .cmdline input {
+    -webkit-appearance: none; appearance: none;
+    width: calc(100% - 6ch); margin: 0; padding: 0;
+    border: 0; border-radius: 0; outline: none;
+    background: transparent; color: var(--in); caret-color: var(--in);
+    font-family: inherit; font-size: max(1em, 16px); line-height: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typed { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<pre class="motd" aria-hidden="true"> /\  /\  /\    INDIGO STUDIO
+ | \/  \/ |    software na míru
+ |________|    pro Česko i svět
+ /\      /\
+/  \    /  \
+\   \  /   /
+ \   \/   /
+  \      /
+   \    /
+    \  /
+     \/</pre>
+<p class="note"># Vítejte v&nbsp;terminálu Indigo Studia. Níže je naše příručka, úplně dole můžete psát příkazy.</p>
+
+<p class="echo"><span class="prompt">~ $</span> <span class="typed">man indigo-studio</span></p>
+
+<article class="man">
+<h1>INDIGO-STUDIO(1)   Příručka studia</h1>
+
+<section>
+<h2>NÁZEV</h2>
+<p class="body"><span class="nobr">indigo-studio</span> – softwarové studio pro Česko i&nbsp;svět</p>
+</section>
+
+<section>
+<h2>POUŽITÍ</h2>
+<p class="body hang"><span class="nobr">indigo-studio</span> <span class="nobr">[--na-miru]</span> <span class="nobr">[--integrace]</span> <span class="nobr">[--prevzeti]</span> <span class="nobr">[--hosting]</span> <span class="nobr">[--podniky]</span> <span class="nobr">[--skoleni]</span> <var>zadání</var></p>
+<p class="body note"># Například: <span class="nobr">indigo-studio --na-miru</span> "rezervace pro vaši dílnu"</p>
+</section>
+
+<section>
+<h2>POPIS</h2>
+<p class="body">Navrhneme, postavíme a&nbsp;provozujeme aplikace, weby a&nbsp;integrace. Stavíme po&nbsp;malých částech, které si průběžně zkoušíte, a&nbsp;mluvíme bez žargonu.</p>
+<p class="body">Spuštění bez přepínačů začíná rozhovorem: zjistíme, co má software vyřešit a&nbsp;co ne.</p>
+</section>
+
+<section>
+<h2>SLUŽBY</h2>
+<dl class="flags">
+  <dt>--na-miru</dt><dd>Software na&nbsp;míru. Webové a&nbsp;mobilní aplikace podle toho, jak vaše firma skutečně pracuje.</dd>
+  <dt>--integrace</dt><dd>Integrace. Propojíme systémy, které spolu dnes nemluví, a&nbsp;ubereme ruční přepisování.</dd>
+  <dt>--prevzeti</dt><dd>Převzetí vývoje. Převezmeme rozpracovaný projekt po&nbsp;jiném dodavateli a&nbsp;dotáhneme ho.</dd>
+  <dt>--hosting</dt><dd>Hosting a&nbsp;provoz. Statické weby, doména, migrace a&nbsp;firemní e-mail.</dd>
+  <dt>--podniky</dt><dd>Weby pro podniky. Jednoduchý web pro kavárnu, dílnu nebo obchod.</dd>
+  <dt>--skoleni</dt><dd>Školení. Praktická školení o&nbsp;AI a&nbsp;nástrojích pro týmy.</dd>
+</dl>
+</section>
+
+<section>
+<h2>KONTAKT</h2>
+<p class="body">Napište, co potřebujete:</p>
+<p class="body"><a href="mailto:info@indigostudio.cz">mailto:info@indigostudio.cz</a><br><a href="tel:+420777407690">tel:+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+<pre class="table"><span aria-hidden="true">┌─────────┬──────────────────────┐</span>
+<span aria-hidden="true">│</span> název   <span aria-hidden="true">│</span> Indigo Studio s.r.o. <span aria-hidden="true">│</span>
+<span aria-hidden="true">├─────────┼──────────────────────┤</span>
+<span aria-hidden="true">│</span> IČO     <span aria-hidden="true">│</span> 14389096             <span aria-hidden="true">│</span>
+<span aria-hidden="true">├─────────┼──────────────────────┤</span>
+<span aria-hidden="true">│</span> DIČ     <span aria-hidden="true">│</span> CZ14389096           <span aria-hidden="true">│</span>
+<span aria-hidden="true">├─────────┼──────────────────────┤</span>
+<span aria-hidden="true">│</span> sídlo   <span aria-hidden="true">│</span> Chudenická 1059/30   <span aria-hidden="true">│</span>
+<span aria-hidden="true">│</span>         <span aria-hidden="true">│</span> 102 00 Praha         <span aria-hidden="true">│</span>
+<span aria-hidden="true">└─────────┴──────────────────────┘</span></pre>
+</section>
+
+<section>
+<h2>VIZ TAKÉ</h2>
+<p class="body"><a href="https://indigostudio.cz/">https://indigostudio.cz</a></p>
+</section>
+
+<pre class="man-foot">12. prosince 2026   INDIGO-STUDIO(1)</pre>
+</article>
+
+<section class="shell" aria-label="Příkazový řádek">
+  <p class="note"># Návrh 3 z&nbsp;5: terminál. Bez přechodů, bez zaoblených rohů a&nbsp;nic se neopakuje.</p>
+  <p class="note" id="hint"># Napište příkaz, třeba pomoc, a&nbsp;stiskněte Enter.</p>
+  <div class="log" id="log" aria-live="polite"></div>
+  <form class="cmdline" id="cmdline" autocomplete="off" hidden>
+    <label class="prompt" for="cmd">~ $</label> <input id="cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="send" aria-describedby="hint">
+  </form>
+  <noscript><p class="note"># Příkazy potřebují JavaScript. Příručka výše je celá i&nbsp;bez něj.</p></noscript>
+</section>
+
+</main>
+
+<script>
+  // Příkazový řádek: pár příkazů, historie šipkami, doplnění tabulátorem.
+  (() => {
+    const form = document.getElementById("cmdline");
+    const input = document.getElementById("cmd");
+    const log = document.getElementById("log");
+    const shell = document.querySelector(".shell");
+    const man = document.querySelector(".man");
+    form.hidden = false;
+
+    // bez diakritiky, malými písmeny, jedna mezera
+    const normalize = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim().replace(/\s+/g, " ");
+
+    // výstup příkazu: blok <pre>, části jsou text nebo odkaz [href, text]
+    const block = (...parts) => {
+      const pre = document.createElement("pre");
+      for (const part of parts) {
+        if (typeof part === "string") { pre.append(part); continue; }
+        const a = document.createElement("a");
+        a.href = part[0];
+        a.textContent = part[1];
+        pre.append(a);
+      }
+      return pre;
+    };
+
+    const commands = {
+      pomoc: () => block(
+        "Dostupné příkazy:\n" +
+        "  sluzby    co pro vás uděláme\n" +
+        "  kontakt   e-mail a telefon\n" +
+        "  firma     IČO, DIČ a sídlo\n" +
+        "  man       přejde na příručku\n" +
+        "  vycistit  smaže výpis\n" +
+        "Šipka nahoru vrátí předchozí příkaz,\n" +
+        "Tab doplní rozepsaný příkaz."
+      ),
+      sluzby: () => block(
+        "--na-miru    software na míru\n" +
+        "--integrace  propojení systémů\n" +
+        "--prevzeti   převzetí vývoje\n" +
+        "--hosting    hosting a provoz\n" +
+        "--podniky    weby pro podniky\n" +
+        "--skoleni    školení pro týmy\n" +
+        "Podrobnosti jsou v příručce výše."
+      ),
+      kontakt: () => block(
+        "Napište, co potřebujete:\n",
+        ["mailto:info@indigostudio.cz", "mailto:info@indigostudio.cz"], "\n",
+        ["tel:+420777407690", "tel:+420 777 407 690"]
+      ),
+      firma: () => block(
+        "Indigo Studio s.r.o.\n" +
+        "IČO 14389096, DIČ CZ14389096\n" +
+        "Chudenická 1059/30, 102 00 Praha"
+      ),
+      man: () => {
+        man.scrollIntoView({ block: "start" });
+        return block("Příručka je nahoře, posunuli jsme vás k ní.");
+      },
+      vycistit: () => { log.replaceChildren(); return null; },
+    };
+    const aliases = {
+      help: "pomoc", "?": "pomoc", napoveda: "pomoc",
+      contact: "kontakt", ico: "firma", "man indigo-studio": "man",
+      clear: "vycistit", cls: "vycistit",
+    };
+
+    const history = [];
+    let back = 0;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const raw = input.value;
+      input.value = "";
+      if (!raw.trim()) return;
+      history.push(raw);
+      back = 0;
+
+      // ozvěna zadaného příkazu
+      const echo = document.createElement("p");
+      const prompt = document.createElement("span");
+      prompt.className = "prompt";
+      prompt.textContent = "~ $";
+      const cmd = document.createElement("span");
+      cmd.className = "cmd";
+      cmd.textContent = raw;
+      echo.append(prompt, " ", cmd);
+      log.append(echo);
+
+      const key = normalize(raw);
+      const name = commands[key] ? key : aliases[key];
+      const result = name
+        ? commands[name]()
+        : block("Příkaz „" + raw.trim() + "“ neznáme. Napište pomoc.");
+      if (result && name !== "vycistit") log.append(result);
+      if (name !== "man") form.scrollIntoView({ block: "nearest" });
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+        if (!history.length) return;
+        e.preventDefault();
+        back = Math.max(0, Math.min(history.length, back + (e.key === "ArrowUp" ? 1 : -1)));
+        input.value = back ? history[history.length - back] : "";
+      } else if (e.key === "Tab" && !e.shiftKey && input.value.trim()) {
+        // doplní jen jednoznačný a nedopsaný začátek, jinak Tab přesune zaměření jako obvykle
+        const start = normalize(input.value);
+        const found = Object.keys(commands).filter((c) => c.startsWith(start));
+        if (found.length === 1 && found[0] !== start) { e.preventDefault(); input.value = found[0]; }
+      }
+    });
+
+    // psaní kdekoli na stránce jde rovnou do příkazového řádku
+    document.addEventListener("keydown", (e) => {
+      if (e.target === input || e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+      input.focus();
+    });
+
+    // klepnutí do oblasti příkazového řádku zaměří pole (ne při výběru textu nebo na odkaz)
+    shell.addEventListener("click", (e) => {
+      if (e.target.closest("a") || String(getSelection())) return;
+      input.focus();
+    });
+  })();
+</script>
+</body>
+</html>
