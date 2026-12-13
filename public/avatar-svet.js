@@ -13,9 +13,11 @@
    poke (klik na Klementa), grab (chycen myší), you-poke (klik na návštěvníka: ukáže svou paměť),
    act (co návštěvník udělal: klik na odkaz, menu, psaní, odeslání, rychlé scrollování…; Klement
    na to jásá, diví se nebo se dětsky zaujme), activity (návštěvník něco dělá), vis (karta skrytá).
-   Zprávy vlákno → stránka (cmd): pohyb (walk, jump, idle, guide, exit, enter), say (bublina,
-   případně s volbami pro návštěvníka), yousay (bublina návštěvníka: co ho Klement naučil),
-   spawn (návštěvník přiletí), pose, probe, snow, focus, nav, save. Pohybový příkaz je vždycky jen jeden, nový nahradí starý. */
+   Zprávy vlákno → stránka (cmd): pohyb (walk, jump, idle, guide, exit, enter, build, snowfight,
+   screenball = koule do monitoru), say (bublina, případně s volbami pro návštěvníka), yousay
+   (bublina návštěvníka: co ho Klement naučil), spawn (návštěvník přiletí), pose, probe, snow,
+   glass (setřít nebo shodit koule ze skla), focus, nav, save. Pohybový příkaz je vždycky jen jeden,
+   nový nahradí starý. */
 "use strict";
 
 var TEL = "tel:+420777407690";
@@ -188,7 +190,7 @@ function save() { post({ cmd: "save", mem: mem }); }
 
 // ---- Příkazy tělu a čekání na výsledek ----
 var seq = 0, waits = {}, motorId = 0;
-var MOTOR = { walk: 1, jump: 1, idle: 1, guide: 1, exit: 1, enter: 1, build: 1, snowfight: 1 };
+var MOTOR = { walk: 1, jump: 1, idle: 1, guide: 1, exit: 1, enter: 1, build: 1, snowfight: 1, screenball: 1 };
 function send(cmd, args) {
   var m = args || {};
   m.cmd = cmd;
@@ -371,6 +373,53 @@ function snowfight(s) {
     .then(function () { return call(s, "snowfight", { rounds: 3 + Math.floor(Math.random() * 3) }); })
     .then(function (r) { if (r.ok) { pose("happy", 1400); return say(s, pick(["Mám tě!", "Hihi!", "Tlefa!"])); } });
 }
+// koule do monitoru: v prostoji, když stojí oba; Klement trefí sklo „do obličeje“ a návštěvník
+// (jeho postavička) vybere, jak zareaguje: hodí ji zpátky, setře ji, chce další, nebo ho zarazí
+// („Nech toho“ platí do konce návštěvy)
+var GLASS_HIT = ["Plesk! Mám tě!", "Tlefa do okna!", "Hihi, lovnou do obliceje!", "Bác! Pžímo do skla!"];
+function screenball(s, n) {
+  n = n || 1;
+  mem.glassAt = Date.now();
+  save();
+  return call(s, "screenball").then(function (r) {
+    if (!r.ok) return;
+    if (!mem.glass) { mem.glass = 1; learn("Klement trefí i monitor"); }
+    if (body.you !== "stand") return say(s, pick(GLASS_HIT));
+    return ask(s, pick(GLASS_HIT), [
+      { id: "zpet", label: "Hodím ti ji zpátky" },
+      { id: "setru", label: "Setřu to" },
+      { id: "jeste", label: "Ještě jednu" },
+      { id: "nech", label: "Nech toho" },
+    ]).then(function (c) {
+      if (c === "zpet") {
+        return call(s, "snowfight", { rounds: 1, you: true, sure: true }).then(function (f) {
+          if (!f.ok) return say(s, "Tady není místo!");
+          return say(s, pick(["Au! Jsme kvit!", "Hihi, tlefa!"]));
+        });
+      }
+      if (c === "setru") {
+        return call(s, "glass", { act: "wipe" }).then(function (w) {
+          if (!w.ok) return say(s, "Uz je cisto!");
+          pose("happy", 1400);
+          return say(s, pick(["Cisto!", "Jako nové!"]));
+        });
+      }
+      if (c === "jeste") {
+        if (n >= 3) { pose("oops", 1300); return say(s, "Uz mě bolí luka!"); }
+        pose("happy", 1200);
+        return say(s, "Hulá!").then(function () { return screenball(s, n + 1); });
+      }
+      if (c === "nech") {
+        mem.glass = "ne";
+        save();
+        post({ cmd: "glass", act: "slide" });
+        pose("oops", 1300);
+        return say(s, "Plomiň!").then(function () { return say(s, "Uz nebudu!"); });
+      }
+    });
+  });
+}
+function glassOk() { return XMAS && !page.reduce && mem.glass !== "ne" && Date.now() - (mem.glassAt || 0) > 150000; }
 function conversation(s) {
   mem.asks = (mem.asks || 0) + 1;
   save();
@@ -510,8 +559,10 @@ setInterval(function () {
   if (script || hidden || Date.now() - lastActivity < IDLE_MS || Date.now() - lastIdleAsk < IDLE_GAP) return;
   if (body.you === "stand") {
     lastIdleAsk = Date.now();
-    // o Vánocích se občas začnou koulovat (nejvýš jednou za dvě minuty)
-    if (XMAS && !page.reduce && Date.now() - lastFight > 120000 && Math.random() < 0.4) run(snowfight);
+    // o Vánocích občas hodí kouli do monitoru (nejvýš jednou za dvě a půl minuty i přes stránky)
+    if (glassOk() && Math.random() < 0.3) run(screenball);
+    // nebo se začnou koulovat (nejvýš jednou za dvě minuty)
+    else if (XMAS && !page.reduce && Date.now() - lastFight > 120000 && Math.random() < 0.4) run(snowfight);
     else idleQuestion();
   }
   else if (body.you === "none" && !mem.step && !mem.hint) {
@@ -545,6 +596,8 @@ var REACT = {
   resize: { poses: ["wow"], snd: "wow", lines: ["Jéé, natahuje se to!"], p: 0.6 },
   "you-drag": { poses: ["wow"], snd: "wow", lines: ["Ty lítáš!", "Wíí!"], p: 0.9, gap: 1200 },
   "you-land": { poses: ["happy"], snd: "yay", lines: ["Hop!", "Dobže!"], p: 0.5, gap: 1200 },
+  // návštěvník setřel kouli ze skla kurzorem nebo prstem
+  wiped: { poses: ["happy"], snd: "yay", lines: ["Cisto!", "Jako nové!"], p: 0.8 },
 };
 var lastReact = 0, lastKind = {}, lastReactSay = 0, saidOnce = {};
 function failed(s, mail) {
@@ -712,6 +765,7 @@ onmessage = function (e) {
       break;
     case "krav": // ladění: __avatar.brain.postMessage({ ev: "krav", id: "snih" })
       if (m.id === "koule") run(snowfight);
+      if (m.id === "sklo") run(screenball);
       if (m.ref) run(function (s) { return goPlace(s, m.ref, m.hold); }); // ladění: { ev: "krav", ref: "#otazky" }
       KRAVINY.forEach(function (k) { if (k.id === m.id) run(function (s) { stay(s); return k.run(s); }); });
       break;

@@ -3,7 +3,9 @@
    nebo prstem a hodit. Po třech klicích („Fujlek!“, „Kdesi?“, „Aháá!“) shora spadne postavička
    návštěvníka a Klement se ptá, co chce. Pak ho vodí po webu: oba doběhnou na místo (někdy za
    ručičku, jindy jde návštěvník za ním), na jinou stránku odejdou krajem okna a na nové přijdou.
-   V prostoji se Klement sám ptá na kraviny (rádio, kupa sněhu, kdo kreslil logo…).
+   V prostoji se Klement sám ptá na kraviny (rádio, kupa sněhu, kdo kreslil logo…), o Vánocích se
+   s návštěvníkem koulují a občas hodí kouli do monitoru: rozplácne se o sklo (setře ji kurzor, prst
+   nebo rukavice návštěvníka).
 
    Mysl je ve vlákně (avatar-svet.js, Web Worker): příběh, paměť, znalost webu a všechna
    rozhodnutí. Tady je jen to, co vlákno neumí: kreslení, fyzika kroků a skoků, měření stránky
@@ -297,6 +299,36 @@
     ".sm-scarf path { fill: var(--av-body); }",
     ".sm-nose path { fill: #ff8a1f; stroke: #d9600a; stroke-width: .5; stroke-linejoin: round; }",
     ".sm-crown path { fill: var(--av-crown); stroke: var(--av-crown-line); stroke-width: .8; stroke-linejoin: round; }",
+    // koule do monitoru: míří na návštěvníka (přimhouří oči, kouká z obrazovky ven), koule letí k oknu
+    // (nad bublinami) a rozplácne se o sklo: vrstva nad postavičkami, pod bublinami
+    ".av.aim .av-eyes { transform: scaleY(.55); }",
+    ".av.aim .av-tilt { transform: rotate(-6deg); }",
+    ".av.aim .av-cheek { opacity: .95; }",
+    ".av-ball.near { z-index: 28; box-shadow: 0 6px 14px rgba(20, 0, 60, .28); }",
+    ".av-glass { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 25; pointer-events: none; overflow: hidden; }",
+    // na bílé stránce výraznější okraj a stín, ať je sníh vidět; v tmavém režimu jemnější
+    ".av-splat { position: absolute; left: 0; top: 0; filter: drop-shadow(0 3px 6px rgba(30, 20, 80, .4)); }",
+    ".sp-edge { stop-color: #a9b4df; } .sp-halo { fill: rgba(150, 165, 222, .42); }",
+    "@media (prefers-color-scheme: dark) { .av-splat { filter: drop-shadow(0 2px 4px rgba(30, 20, 80, .3)); } .sp-edge { stop-color: #c5cdea; } .sp-halo { fill: rgba(205, 214, 242, .5); } }",
+    ".av-splat svg { display: block; width: 100%; height: 100%; overflow: visible; }",
+    // středy SVG jsou v 0 0 (viewBox kolem nuly): rozplácnutí i kapky rostou od místa dopadu
+    ".sp-in, .sp-drop { transform-box: view-box; transform-origin: 0 0; }",
+    ".sp-in { animation: sp-hit .42s cubic-bezier(.2, 1.5, .45, 1) both; }",
+    "@keyframes sp-hit { 0% { transform: scale(.3); } 40% { transform: scale(1.14, .9); } 70% { transform: scale(.96, 1.04); } 100% { transform: none; } }",
+    ".sp-drop { animation: sp-spray .34s ease-out both; }",
+    "@keyframes sp-spray { from { transform: scale(.15); opacity: 0; } 30% { opacity: 1; } }",
+    ".sp-hi { fill: #fff; opacity: .85; }",
+    ".sp-speck { fill: #cdd4ec; }",
+    ".sp-drip { stroke: #e6eaf7; stroke-linecap: round; } .sp-bead { fill: #f2f4fc; }",
+    ".av-flash { position: absolute; left: 0; top: 0; width: 100%; height: 100%; animation: sp-flash .4s ease-out forwards; }",
+    "@keyframes sp-flash { from { opacity: 1; } to { opacity: 0; } }",
+    // rukavice návštěvníka (zelená jako jeho sněhule), stírá sklo
+    ".av-mitt { position: absolute; left: 0; top: 0; --boot: #19b36b; --boot-line: #0b7344; filter: drop-shadow(0 3px 4px rgba(20, 0, 60, .3)); }",
+    ".av-mitt svg { display: block; width: 100%; height: 100%; animation: av-in .3s cubic-bezier(.3, 1.7, .55, 1) both; }",
+    ".av-mitt.off svg { animation: sp-flash .3s ease-out forwards; }",
+    ".mt-hand, .mt-thumb { fill: var(--boot); stroke: var(--boot-line); stroke-width: 1.4; stroke-linejoin: round; }",
+    ".mt-band { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .1 6; }",
+    ".mt-cuff { fill: #fff; stroke: #d6d1e6; stroke-width: 1.2; }",
     "@media (prefers-reduced-motion: reduce) { .av *, .av-tip, .av-you * { animation: none !important; transition: none !important; } }",
     "@media print { .av, .av-tip, .av-you { display: none !important; } }",
   ].join("\n");
@@ -312,7 +344,8 @@
     '<div class="av-you" aria-hidden="true" hidden>' + SVG_YOU + "</div>" +
     '<button class="av" type="button" aria-label="Klement, maskot Indigo Studia">' + SVG + "</button>" +
     '<div class="av-tip tail" role="status" hidden></div>' +
-    '<div class="av-tip av-you-say tail" role="group" aria-label="Co chcete?" hidden><p class="av-mem-h"></p><div class="av-choices"></div><div class="av-mem-x"></div></div>';
+    '<div class="av-tip av-you-say tail" role="group" aria-label="Co chcete?" hidden><p class="av-mem-h"></p><div class="av-choices"></div><div class="av-mem-x"></div></div>' +
+    '<div class="av-glass" aria-hidden="true"></div>';
   document.body.appendChild(root);
 
   var btn = root.querySelector(".av");
@@ -327,6 +360,7 @@
   var choices = root.querySelector(".av-choices");
   var memHead = root.querySelector(".av-mem-h");
   var memExtra = root.querySelector(".av-mem-x");
+  var glass = root.querySelector(".av-glass");
   measure();
 
   // ---- stav ----
@@ -345,6 +379,7 @@
     free: false,           // smí z okna ven (odchod a příchod přes kraj)
     look: { x: 0, y: 0 },  // kam se dívá (−1…1)
     reactUntil: 0,         // do kdy reaguje na dotyk (nechodí)
+    aim: false,            // míří koulí na návštěvníka: kouká z obrazovky ven
   };
   // návštěvník: none → fall (přiletí shora) → stand; hold = za ruku, trail = jde za Klementem
   var you = { state: "none", x: 0, y: 0, vy: 0, ground: null, landables: [], hist: [], spawnId: 0 };
@@ -540,7 +575,7 @@
     abortMotor();
     // čekání z předchozího příkazu (třeba dlouhé „stůj a poslouchej“) neplatí
     if (st.mode === "idle" || st.mode === "walk") st.until = Math.min(st.until, now);
-    motor = { id: m.id, type: m.cmd };
+    motor = { id: m.id, type: m.cmd, arg: m };
     gotMotor = true;
     readySent = false;
     if (reduce && m.cmd !== "idle") return still(m);
@@ -562,6 +597,7 @@
     else if (m.cmd === "enter") startEnter(m);
     else if (m.cmd === "build") choreo(build);
     else if (m.cmd === "snowfight") choreo(snowfight);
+    else if (m.cmd === "screenball") choreo(screenball);
   }
   // bez pohybu (prefers-reduced-motion): jen výsledek, na místo se odscrolluje
   function still(m) {
@@ -571,7 +607,7 @@
       return finish({ ok: !!el });
     }
     if (m.cmd === "enter" && you.state === "none") placeYouStill();
-    if (m.cmd === "snowfight") return finish({ ok: false });
+    if (m.cmd === "snowfight" || m.cmd === "screenball") return finish({ ok: false });
     if (m.cmd === "build") {
       // bez pohybu: sněhulák stojí hned celý
       if (!plan) return finish({ ok: false });
@@ -590,7 +626,7 @@
     var t = motor.type;
     motor = null;
     if (t === "guide" || t === "exit" || t === "enter") { st.extra = null; st.free = false; setRun(false); releaseYou(); }
-    if (t === "build" || t === "snowfight") endShow();
+    if (SHOWS[t]) endShow();
     if (st.mode === "walk") setMode("idle");
   }
   function ready() {
@@ -604,7 +640,7 @@
     if (!motor) { if (resting) ready(); return; }
     var t = motor.type;
     if (t === "guide") return guideStep();
-    if (t === "build" || t === "snowfight") return; // choreografie (níž) si pohyb řídí sama
+    if (SHOWS[t]) return; // choreografie (níž) si pohyb řídí sama
     if (!resting) return;
     if (t === "idle" || t === "jump") return finish({ ok: true });
     // walk, exit, enter: dojít (i když cestou spadl z krabice)
@@ -1052,6 +1088,7 @@
         lx = (dx / dist) * st.dir; ly = dy / dist;
       }
     }
+    if (st.aim) { lx = 0; ly = 0; } // míří na návštěvníka: kouká z obrazovky ven
     eye.x += (lx - eye.x) * 0.2; eye.y += (ly - eye.y) * 0.2;
     pupils.style.transform = "translate(" + (eye.x * 1.7).toFixed(2) + "px," + (eye.y * 1.9).toFixed(2) + "px)";
 
@@ -1059,6 +1096,7 @@
     if (you.state !== "none" && you.state !== "coming") renderYou();
     renderBalls();
     renderMen();
+    renderSplats();
   }
   function snap(v) { var d = devicePixelRatio || 1; return Math.round(v * d) / d; }
 
@@ -1098,6 +1136,7 @@
     update(dt);
     runJobs();
     stepBalls(dt);
+    stepSplats();
     snowKick();
     if (you.state === "trail") {
       you.hist.push({ t: now, x: st.x, y: st.y, dir: st.dir, mode: st.mode });
@@ -1474,7 +1513,7 @@
 
   // ---- choreografie (koulování, stavba): čekání na čas snímků a podmínky ----
   // každý krok si ověří alive(m): když pohyb přebil jiný příkaz (klik, chycení), choreografie skončí
-  var jobs = [], STOP = {};
+  var jobs = [], STOP = {}, SHOWS = { build: 1, snowfight: 1, screenball: 1 };
   function until(cond) { return new Promise(function (res) { jobs.push({ cond: cond, res: res }); }); }
   function wait(ms) { var t = now + ms; return until(function () { return now >= t; }); }
   function runJobs() {
@@ -1491,10 +1530,11 @@
       if (motor === m) { endShow(); finish({ ok: false }); }
     });
   }
-  // úklid po přerušení: koule pryč, rozestavěný sněhulák pryč
+  // úklid po přerušení: koule pryč, rozestavěný sněhulák pryč (rozpláclá koule na skle zůstane)
   function endShow() {
     balls.slice().forEach(dropBall);
-    btn.classList.remove("carry", "pat");
+    btn.classList.remove("carry", "pat", "aim");
+    st.aim = false;
     youEl.classList.remove("carry", "pat");
     you.hop = null;
     st.extra = null;
@@ -1538,9 +1578,26 @@
     b.pos = null;
     return until(function () { return f.t >= f.T; });
   }
+  // let k návštěvníkovi: koule míří ze stránky ven na místo (tx, ty) na skle, kde má poloměr r1.
+  // Perspektiva: stálou rychlostí se blíží, takže dlouho visí u Klementa a roste, pak se přiřítí.
+  function zoomBall(b, tx, ty, r1, T) {
+    var z = { x0: b.x, y0: b.y, x1: tx, y1: ty, r0: b.r, s1: r1 / b.r, t: 0, T: T };
+    b.zoom = z;
+    b.pos = null;
+    return until(function () { return z.t >= z.T; });
+  }
   function stepBalls(dt) {
     balls.forEach(function (b) {
-      if (b.fly) {
+      if (b.zoom) {
+        var z = b.zoom;
+        z.t = Math.min(z.T, z.t + dt);
+        var u = z.t / z.T, s = 1 / (1 - u * (1 - 1 / z.s1)), q = (s - 1) / (z.s1 - 1);
+        b.x = z.x0 + (z.x1 - z.x0) * q;
+        b.y = z.y0 + (z.y1 - z.y0) * q - Math.sin(Math.PI * u) * 70 * (1 - q); // nejdřív obloukem nahoru
+        sizeBall(b, z.r0 * s);
+        b.rot += 420 * dt;
+        if (z.t >= z.T) b.zoom = null;
+      } else if (b.fly) {
         var f = b.fly;
         f.t = Math.min(f.T, f.t + dt);
         b.x = f.x0 + f.vx * f.t;
@@ -1564,6 +1621,7 @@
   function scoopAt(x, y) { var S = snowApi(); if (S) S.take(x - 12, x + 12, y, 0.35); crunch(); }
 
   // ---- koulování: střídavě po sobě hodí pár koulí, občas vedle ----
+  // arg.rounds = počet hodů, arg.you = první hází návštěvník, arg.sure = nikdo se netrefí vedle
   function snowfight(m) {
     if (you.state !== "stand") return Promise.resolve({ ok: false });
     var yc = you.x + YW / 2, d = cx() - yc, start = Promise.resolve();
@@ -1576,11 +1634,11 @@
       walkTo(tx);
       start = until(function () { return st.mode !== "walk"; }).then(function () { return wait(250); });
     }
-    var rounds = m.rounds || 4, i = 0;
+    var rounds = m.arg.rounds || 4, i = 0, off = m.arg.you ? 1 : 0;
     function round() {
       alive(m);
       if (i >= rounds) return { ok: true };
-      var fromK = i % 2 === 0;
+      var fromK = (i + off) % 2 === 0;
       i++;
       return throwOne(m, fromK).then(function () { return wait(rand(350, 750)); }).then(round);
     }
@@ -1601,7 +1659,7 @@
       return wait(250);
     }).then(function () {
       alive(m);
-      var h = fromK ? handK() : handY(), miss = Math.random() < 0.22;
+      var h = fromK ? handK() : handY(), miss = !m.arg.sure && Math.random() < 0.22;
       var t = fromK ? { x: you.x + YW / 2, y: you.y + YH * 0.45 } : { x: cx(), y: st.y + H * 0.45 };
       if (miss) { t.x += (t.x > h.x ? 1 : -1) * rand(35, 70); t.y = fromK ? you.y + YH * FOOT : feet(); }
       b = makeBall(4.5 * W / 56);
@@ -1616,6 +1674,333 @@
       });
     });
   }
+
+  // ---- koule do monitoru: nabere, uplácá, zvedne nad hlavu, zamíří na návštěvníka a hodí ----
+  // koule letí ze stránky ven (roste), rozplácne se o sklo „do obličeje“ a postavička návštěvníka sebou trhne
+  function screenball(m) {
+    var b, k = W / 56, R = clamp(Math.min(vw(), innerHeight) * 0.16, 60, 105);
+    var tx = vw() * rand(0.36, 0.64), ty = innerHeight * rand(0.28, 0.42);
+    var start = st.mode === "idle" ? Promise.resolve() : until(function () { return st.mode === "idle"; });
+    return start.then(function () {
+      alive(m);
+      st.dir = tx >= cx() ? 1 : -1;
+      pulse("scoop", 400);
+      scoopAt(cx(), feet());
+      return wait(420);
+    }).then(function () {
+      alive(m);
+      b = makeBall(3 * k);
+      b.pos = function () { return [cx() + st.dir * W * 0.06, st.y + H * 0.6]; };
+      btn.classList.add("pat");
+      var i = 0;
+      return (function pack() {
+        alive(m);
+        if (i >= 3) return;
+        i++;
+        sizeBall(b, (3 + i * 0.6) * k);
+        patSnd();
+        return wait(260).then(pack);
+      })();
+    }).then(function () {
+      alive(m);
+      btn.classList.remove("pat");
+      btn.classList.add("carry", "aim");
+      st.aim = true;
+      b.pos = function () { var h = headK(); return [h.x, h.y - b.r + 2]; };
+      if (audio()) giggle(ac.currentTime + 0.25);
+      return wait(850);
+    }).then(function () {
+      alive(m);
+      btn.classList.remove("carry");
+      pulse("throw", 420);
+      return wait(170);
+    }).then(function () {
+      alive(m);
+      b.el.classList.add("near");
+      incoming(0.7);
+      return zoomBall(b, tx, ty, R * 0.55, 0.7);
+    }).then(function () {
+      alive(m);
+      dropBall(b);
+      makeSplat(tx, ty, R);
+      glassHit(tx, ty);
+      youPulse("hit", 520);
+      hopYou();
+      btn.classList.remove("aim");
+      st.aim = false;
+      return wait(220);
+    }).then(function () {
+      alive(m);
+      pulse("happy", 1500);
+      pulse("r-squish", 720);
+      if (audio()) giggle(ac.currentTime + 0.02);
+      return wait(450);
+    }).then(function () { return { ok: true }; });
+  }
+
+  // ---- sklo monitoru: rozpláclé koule ----
+  // Placka sněhu (SVG, viewBox kolem nuly, 100 jednotek = poloměr R v px): nepravidelný kruh, rozstřik
+  // do stran (jazyky s kapkou na konci), kapky kolem, odlesk, zrníčka a pramínky, které stékají dolů.
+  // Drží se na skle a pomalu sjíždí; po chvíli sklouzne dolů z okna. Kurzor nebo prst ji setře
+  // (maska: čáry tahu), rukavice návštěvníka ji smaže celou (wipeGlass).
+  var splats = [], splatN = 0, smear = null, lastSqueak = 0;
+  function f1(v) { return v.toFixed(1); }
+  // uzavřená hladká křivka přes body (Catmull-Rom převedený na Bézierovy křivky)
+  function smooth(pts) {
+    var n = pts.length, d = "M" + f1(pts[0][0]) + " " + f1(pts[0][1]);
+    for (var i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += "C" + f1(p1[0] + (p2[0] - p0[0]) / 6) + " " + f1(p1[1] + (p2[1] - p0[1]) / 6) + " " +
+        f1(p2[0] - (p3[0] - p1[0]) / 6) + " " + f1(p2[1] - (p3[1] - p1[1]) / 6) + " " + f1(p2[0]) + " " + f1(p2[1]);
+    }
+    return d + "Z";
+  }
+  function makeSplat(x, y, R) {
+    var id = "av-sp" + (++splatN), i, j, a, r, c, s, pts = [], arms = "", lumps = "", drops = "", specks = "", drips = "", dl = [], dirs = [];
+    // hrbolatá placka
+    for (i = 0; i < 16; i++) {
+      a = i / 16 * 6.283 + rand(-0.12, 0.12);
+      r = rand(76, 98);
+      pts.push([Math.cos(a) * r, Math.sin(a) * r * 0.94]);
+    }
+    // hrudky po okraji
+    var nl = 6 + Math.floor(Math.random() * 4);
+    for (i = 0; i < nl; i++) {
+      a = rand(0, 6.283); r = rand(70, 94);
+      lumps += '<circle cx="' + f1(Math.cos(a) * r) + '" cy="' + f1(Math.sin(a) * r) + '" r="' + f1(rand(13, 27)) + '"/>';
+    }
+    // pár cákanců: jazyk se prohnutě zúží a končí kapkou
+    var nf = 3 + Math.floor(Math.random() * 3), a0 = rand(0, 6.283);
+    for (i = 0; i < nf; i++) {
+      a = a0 + i / nf * 6.283 + rand(-0.45, 0.45);
+      dirs.push(a);
+      c = Math.cos(a); s = Math.sin(a);
+      var len = rand(108, 142), bw = rand(13, 19), tw = rand(3.5, 5.5), b0 = 72, mid = b0 + (len - b0) * 0.45;
+      arms += '<path d="M' + f1(c * b0 - s * bw) + " " + f1(s * b0 + c * bw) +
+        "Q" + f1(c * mid - s * tw * 1.2) + " " + f1(s * mid + c * tw * 1.2) + " " + f1(c * len - s * tw) + " " + f1(s * len + c * tw) +
+        "L" + f1(c * len + s * tw) + " " + f1(s * len - c * tw) +
+        "Q" + f1(c * mid + s * tw * 1.2) + " " + f1(s * mid - c * tw * 1.2) + " " + f1(c * b0 + s * bw) + " " + f1(s * b0 - c * bw) + 'Z"/>' +
+        '<circle cx="' + f1(c * len) + '" cy="' + f1(s * len) + '" r="' + f1(tw * 1.7) + '"/>';
+    }
+    // kapky: víc ve směru cákanců, zbytek všude kolem
+    var nd = 14 + Math.floor(Math.random() * 7);
+    for (i = 0; i < nd; i++) {
+      j = i % (nf + 2);
+      a = j < nf ? dirs[j] + rand(-0.3, 0.3) : rand(0, 6.283);
+      r = j < nf ? rand(140, 190) : rand(108, 160);
+      drops += '<circle class="sp-drop" cx="' + f1(Math.cos(a) * r) + '" cy="' + f1(Math.sin(a) * r) + '" r="' + f1(rand(2.5, j < nf ? 6 : 9)) + '"/>';
+    }
+    for (i = 0; i < 9; i++) {
+      a = rand(0, 6.283); r = rand(10, 70);
+      specks += '<circle cx="' + f1(Math.cos(a) * r) + '" cy="' + f1(Math.sin(a) * r) + '" r="' + f1(rand(1.5, 4)) + '"/>';
+    }
+    // pramínky ze spodního okraje (rozestavené, ať se nepřekrývají)
+    var nr = 3 + Math.floor(Math.random() * 2);
+    for (i = 0; i < nr; i++) {
+      var dx = -60 + 120 * (i + rand(0.2, 0.8)) / nr, w = rand(6, 11), y0 = Math.sqrt(85 * 85 - dx * dx) * 0.94 - 8;
+      dl.push({ x: dx, y0: y0, L: rand(40, 115), d: rand(500, 2500), w: w, y: y0 });
+      drips += '<line class="sp-drip" x1="' + f1(dx) + '" y1="' + f1(y0) + '" x2="' + f1(dx) + '" y2="' + f1(y0) + '" stroke-width="' + f1(w) + '"/>' +
+        '<circle class="sp-bead" cx="' + f1(dx) + '" cy="' + f1(y0) + '" r="' + f1(w * 0.68) + '"/>';
+    }
+    var hi = pts.map(function (p) { return [p[0] * 0.5 - 22, p[1] * 0.46 - 26]; });
+    var halo = pts.map(function (p) { return [p[0] * 1.1, p[1] * 1.1 + 3]; });
+    var el = document.createElement("div");
+    el.className = "av-splat";
+    var S = 3.6 * R;
+    el.style.width = el.style.height = S.toFixed(1) + "px";
+    el.innerHTML = '<svg viewBox="-180 -180 360 360" aria-hidden="true"><defs>' +
+      '<radialGradient id="' + id + 'g" gradientUnits="userSpaceOnUse" cx="-20" cy="-25" r="190"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f5f7fd"/><stop class="sp-edge" offset="1"/></radialGradient>' +
+      '<mask id="' + id + 'm" maskUnits="userSpaceOnUse" x="-260" y="-260" width="520" height="640"><rect x="-260" y="-260" width="520" height="640" fill="#fff"/>' +
+      '<g class="sp-wipe" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"></g></mask></defs>' +
+      '<g mask="url(#' + id + 'm)"><g class="sp-in"><path class="sp-halo" d="' + smooth(halo) + '"/>' +
+      '<g fill="url(#' + id + 'g)">' + arms + lumps + '<path d="' + smooth(pts) + '"/>' + drops + "</g>" +
+      '<path class="sp-hi" d="' + smooth(hi) + '"/><g class="sp-speck">' + specks + "</g></g>" +
+      "<g>" + drips + "</g></g></svg>";
+    glass.appendChild(el);
+    var lines = el.querySelectorAll(".sp-drip"), beads = el.querySelectorAll(".sp-bead");
+    dl.forEach(function (d, j) { d.line = lines[j]; d.bead = beads[j]; });
+    var sp = { el: el, wipeG: el.querySelector(".sp-wipe"), x: x, y: y, R: R, S: S, born: now, phase: "stuck", dy: 0, op: 1, drips: dl, smeared: 0, marks: 0 };
+    splats.push(sp);
+    // na skle nejvýš tři: nejstarší sjede
+    var stuck = splats.filter(function (p) { return p.phase === "stuck"; });
+    if (stuck.length > 3) slideSplat(stuck[0]);
+    return sp;
+  }
+  function slideSplat(sp) {
+    if (sp.phase !== "stuck") return;
+    sp.phase = "slide";
+    sp.t0 = now;
+    sp.dy0 = sp.dy;
+  }
+  function fadeSplat(sp) {
+    sp.phase = "fade";
+    sp.t0 = now;
+    sp.op0 = sp.op;
+  }
+  function stepSplats() {
+    for (var i = splats.length - 1; i >= 0; i--) {
+      var sp = splats[i], age = now - sp.born, t = (now - sp.t0) / 1000, run = 0;
+      if (sp.phase === "stuck") {
+        sp.dy = 14 * (1 - Math.exp(-age / 6000)); // pomalu se sesouvá
+        // po chvíli sklouzne dolů (ne dokud návštěvník vybírá, jak zareaguje)
+        if (age > 11000 && (youSay.hidden || age > 30000)) slideSplat(sp);
+      } else if (sp.phase === "slide") {
+        sp.dy = sp.dy0 + 0.5 * 1500 * t * t;
+        sp.op = clamp(1 - t / 0.9, 0, 1);
+        run = t * 60;
+      } else if (sp.phase === "fade") {
+        sp.op = clamp(sp.op0 * (1 - t / 0.45), 0, 1);
+      } else if (sp.phase === "wipe") stepWipe(sp);
+      if ((sp.phase === "slide" || sp.phase === "fade") && sp.op <= 0) {
+        sp.el.remove();
+        splats.splice(i, 1);
+        continue;
+      }
+      if (sp.phase === "wipe") continue;
+      // pramínky stékají, na konci kapka
+      sp.drips.forEach(function (d) {
+        var y = d.y0 + d.L * (1 - Math.exp(-Math.max(0, age - d.d) / 2600)) + run;
+        if (Math.abs(y - d.y) < 0.3) return;
+        d.y = y;
+        d.line.setAttribute("y2", f1(y));
+        d.bead.setAttribute("cy", f1(y));
+      });
+    }
+  }
+  function renderSplats() {
+    splats.forEach(function (sp) {
+      sp.el.style.transform = "translate(" + snap(sp.x - sp.S / 2) + "px," + snap(sp.y + sp.dy - sp.S / 2) + "px)";
+      sp.el.style.opacity = sp.op < 1 ? sp.op.toFixed(3) : "";
+    });
+  }
+  // dopad: tupé žuch o sklo, plesk sněhu a tiché cinknutí; sklo se na okamžik rozsvítí
+  function glassHit(x, y) {
+    var f = document.createElement("div");
+    f.className = "av-flash";
+    f.style.background = "radial-gradient(circle at " + Math.round(x) + "px " + Math.round(y) + "px, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) " +
+      Math.round(Math.max(vw(), innerHeight) * 0.45) + "px)";
+    glass.appendChild(f);
+    setTimeout(function () { f.remove(); }, 450);
+    if (!audio()) return;
+    var t = ac.currentTime + 0.01, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "sine";
+    o.frequency.setValueAtTime(150, t);
+    o.frequency.exponentialRampToValueAtTime(46, t + 0.2);
+    env(g, t, 1, 0.004, 0.24);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + 0.26);
+    noise(t, 0.18, "lowpass", 700, 0.7);
+    noise(t + 0.01, 0.09, "bandpass", 2400, 0.2);
+    var o2 = ac.createOscillator(), g2 = ac.createGain();
+    o2.type = "sine";
+    o2.frequency.value = 2650;
+    env(g2, t + 0.005, 0.06, 0.002, 0.4);
+    o2.connect(g2); g2.connect(master);
+    o2.start(t); o2.stop(t + 0.42);
+  }
+  // koule se blíží: šum stoupá a sílí
+  function incoming(T) {
+    if (!audio()) return;
+    var t = ac.currentTime + 0.01, n = Math.ceil(ac.sampleRate * T), buf = ac.createBuffer(1, n, ac.sampleRate), ch = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+    var s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+    s.buffer = buf;
+    f.type = "bandpass"; f.Q.value = 1.2;
+    f.frequency.setValueAtTime(500, t);
+    f.frequency.exponentialRampToValueAtTime(2600, t + T);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.04, t + T * 0.6);
+    g.gain.exponentialRampToValueAtTime(0.35, t + T);
+    s.connect(f); f.connect(g); g.connect(master);
+    s.start(t); s.stop(t + T);
+  }
+  // vrznutí rukavice nebo prstu po skle
+  function squeakGlass() {
+    if (!audio()) return;
+    var t = ac.currentTime + 0.01, o = ac.createOscillator(), g = ac.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(rand(1500, 1900), t);
+    o.frequency.exponentialRampToValueAtTime(rand(2300, 2800), t + 0.09);
+    env(g, t, 0.16, 0.01, 0.12);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + 0.14);
+    noise(t, 0.12, "bandpass", 3600, 0.08);
+  }
+
+  // rukavice návštěvníka setře sklo: cik cak přes placku (maska se maže za ní)
+  var MITT = '<svg viewBox="0 0 64 80" aria-hidden="true"><path class="mt-thumb" d="M18 47c-8 1-13-4-12-10 1-6 8-7 12-2Z"/>' +
+    '<path class="mt-hand" d="M16 56V30C16 16 23 7 33 7s18 9 18 23v26Z"/><path class="mt-band" d="M20 44h28"/>' +
+    '<rect class="mt-cuff" x="12" y="54" width="42" height="15" rx="7.5"/></svg>';
+  var WIPE = [[-150, -150], [150, -120], [-150, -55], [150, -15], [-150, 55], [150, 95], [-130, 165], [110, 215]];
+  function wipeSplat(sp) {
+    var segs = [], total = 0;
+    for (var i = 1; i < WIPE.length; i++) { var l = Math.hypot(WIPE[i][0] - WIPE[i - 1][0], WIPE[i][1] - WIPE[i - 1][1]); segs.push(l); total += l; }
+    var line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    line.setAttribute("points", WIPE.join(" "));
+    line.setAttribute("stroke-width", "110");
+    line.setAttribute("stroke-dasharray", f1(total) + " " + f1(total));
+    line.setAttribute("stroke-dashoffset", f1(total));
+    sp.wipeG.appendChild(line);
+    var mitt = document.createElement("div");
+    mitt.className = "av-mitt";
+    mitt.innerHTML = MITT;
+    var mw = sp.R * 0.95;
+    mitt.style.width = mw.toFixed(1) + "px";
+    mitt.style.height = (mw * 1.25).toFixed(1) + "px";
+    glass.appendChild(mitt);
+    sp.phase = "wipe";
+    sp.wipe = { line: line, segs: segs, total: total, mitt: mitt, mw: mw, t0: now, dur: 1800, leg: -1 };
+    stepWipe(sp);
+    renderSplats();
+    return until(function () { return sp.phase !== "wipe"; });
+  }
+  function stepWipe(sp) {
+    var w = sp.wipe, p = clamp((now - w.t0) / w.dur, 0, 1), d = w.total * p, i = 0;
+    w.line.setAttribute("stroke-dashoffset", f1(w.total - d));
+    while (i < w.segs.length - 1 && d > w.segs[i]) { d -= w.segs[i]; i++; }
+    var a = WIPE[i], b = WIPE[i + 1], q = Math.min(1, d / w.segs[i]), k = sp.R / 100;
+    var px = sp.x + (a[0] + (b[0] - a[0]) * q) * k, py = sp.y + sp.dy + (a[1] + (b[1] - a[1]) * q) * k;
+    w.mitt.style.transform = "translate(" + snap(px - w.mw * 33 / 64) + "px," + snap(py - w.mw * 1.25 * 30 / 80) + "px) rotate(" + (Math.sin(p * 18) * 9).toFixed(1) + "deg)";
+    if (i !== w.leg) { w.leg = i; squeakGlass(); }
+    if (p < 1) return;
+    var m = w.mitt;
+    m.classList.add("off");
+    setTimeout(function () { m.remove(); }, 320);
+    sp.wipe = null;
+    fadeSplat(sp);
+  }
+  // všechny placky na skle jedna po druhé; false = nebylo co stírat (už sklouzly)
+  function wipeGlass() {
+    var list = splats.filter(function (p) { return p.phase === "stuck"; });
+    return list.reduce(function (pr, sp) {
+      return pr.then(function () { return sp.phase === "stuck" ? wipeSplat(sp) : null; });
+    }, Promise.resolve()).then(function () { return list.length > 0; });
+  }
+  // kurzor nebo prst přes placku: setře pruh; setřená skoro celá zmizí (Klement se zaraduje)
+  addEventListener("pointermove", function (e) {
+    if (!splats.length) { smear = null; return; }
+    var prev = smear;
+    smear = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    if (!prev || e.timeStamp - prev.t > 120) return;
+    splats.forEach(function (sp) {
+      if (sp.phase !== "stuck" || now - sp.born < 450) return;
+      var k = sp.R / 100, ox = sp.x, oy = sp.y + sp.dy;
+      var ax = (prev.x - ox) / k, ay = (prev.y - oy) / k, bx = (smear.x - ox) / k, by = (smear.y - oy) / k;
+      var len = Math.hypot(bx - ax, by - ay);
+      if (len < 3 || Math.min(Math.hypot(ax, ay), Math.hypot(bx, by)) > 230) return;
+      var l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      l.setAttribute("x1", f1(ax)); l.setAttribute("y1", f1(ay));
+      l.setAttribute("x2", f1(bx)); l.setAttribute("y2", f1(by));
+      l.setAttribute("stroke-width", "52");
+      sp.wipeG.appendChild(l);
+      if (Math.min(Math.hypot(ax, ay), Math.hypot(bx, by)) < 120) sp.smeared += len * 52;
+      if (len > 12 && now - lastSqueak > 170) { lastSqueak = now; squeakGlass(); }
+      if (++sp.marks > 400 || sp.smeared > 52000) {
+        fadeSplat(sp);
+        tell({ ev: "act", kind: "wiped" });
+      }
+    });
+  }, { passive: true });
 
   // ---- sněhulák ----
   var SM_SVG = '<svg viewBox="0 0 60 70" aria-hidden="true">' +
@@ -1826,8 +2211,12 @@
   brain.onmessage = function (e) {
     var m = e.data;
     switch (m.cmd) {
-      case "walk": case "jump": case "idle": case "guide": case "exit": case "enter": case "build": case "snowfight":
+      case "walk": case "jump": case "idle": case "guide": case "exit": case "enter": case "build": case "snowfight": case "screenball":
         return startMotor(m);
+      case "glass":
+        if (m.act === "wipe") return wipeGlass().then(function (ok) { reply(m.id, { ok: ok }); });
+        if (m.act === "slide") splats.forEach(slideSplat);
+        return reply(m.id);
       case "snowspot": return reply(m.id, snowSpot());
       case "snowmen":
         m.list.forEach(function (x) { var a = fromPath(x.key); if (a) makeMan(a, x.fx, W / 56, true); });

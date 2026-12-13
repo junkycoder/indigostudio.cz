@@ -232,9 +232,16 @@ Jedna stránka, žádný build step, žádné frameworky.
   jsou na stránce vidět. Do 6. 1. 2027 sníh (API `window.__snih` ze snih.js: `piles`, `kick`, `take`, `burst`): oba
   mají sněhule, chůzí a doskokem rozkopávají závěje, v prostoji se občas koulují a Klement nabízí (střídavě s rádiem)
   postavit sněhuláka. Místo pro něj hledá `snowSpot` (široká hrana, nad ní žádný text ani ovládací prvek), hotový
-  sněhulák se pamatuje po stránkách v `sessionStorage["klement"].snowmen` (kotva = cesta v DOM). Choreografie
-  (`build`, `snowfight`) jsou pohybové příkazy jako chůze; přeruší je klik nebo chycení a po sobě uklidí.
-  Ladění: `window.__avatar` (tick, poke, spot) a `__avatar.brain.postMessage({ ev: "krav", id | ref })`.
+  sněhulák se pamatuje po stránkách v `sessionStorage["klement"].snowmen` (kotva = cesta v DOM). Když v prostoji
+  stojí oba, Klement občas (nejvýš jednou za 2,5 min i přes stránky, `mem.glassAt`) hodí kouli do monitoru: zamíří
+  přimhouřenýma očima ven z obrazovky, koule letí k návštěvníkovi a roste (perspektiva) a rozplácne se o „sklo“
+  (vrstva `.av-glass` nad postavičkami a pod bublinami: placka v SVG s cákanci, kapkami a pramínky, po chvíli
+  sklouzne dolů). Postavička návštěvníka sebou trhne a v její bublině vybere reakci: hodit ji zpátky (koulování
+  s jedním hodem), setřít (zelená rukavice), ještě jednu (nejvýš tři za sebou), nebo „Nech toho“ (`mem.glass = "ne"`,
+  do konce návštěvy už ne). Kurzor nebo prst placku přímo stírá (maska) a Klement se zaraduje. Choreografie
+  (`build`, `snowfight`, `screenball`) jsou pohybové příkazy jako chůze; přeruší je klik nebo chycení a po sobě uklidí.
+  Ladění: `window.__avatar` (tick, poke, spot) a `__avatar.brain.postMessage({ ev: "krav", id | ref })`
+  (`id: "koule"` koulování, `id: "sklo"` koule do monitoru).
 - `public/og.png` (zdroj `scripts/og.svg`), `favicon.svg`, `apple-touch-icon.png`
 - Logo (od Veroniky, předloha `scripts/logo-zdroj.png`): `public/logo.svg` (celé se sloganem),
   `logo-horizontal.svg` (lišta), `logo-mark.svg` (srdce s korunou), ke každému `-dark.svg`
