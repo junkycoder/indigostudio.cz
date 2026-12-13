@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neon: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 20 z 20 série „Nic se neopakuje“ (vlastní neonová cedule studia podle neonových reklam a pražských neonů zlaté éry), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e1212">
+<!-- favicon: srdce z trubice na zdi; kulaté konce a ohyby trubice jsou rys neonu -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231e1212' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%234ebafc' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M16 11c2-4 9-4 9 2c0 5-5 9-9 14c-4-5-9-9-9-14c0-6 7-6 9-2z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Neon: vlastní neonová cedule studia na tmavé zdi, pod ní krátký text.
+    Barvy, každá s jednou rolí:
+      #1e1212 zeď (pozadí stránky),
+      #ff480f neon hlavního nápisu „Indigo Studio“ (barva čistého neonu),
+      #4ebafc neon znaku (srdce s korunou ze značky studia, jedna trubice),
+      #7efc36 neon cedulky „otevřeno“,
+      #fce4d2 všechen text stránky.
+    Písma: Bradley Hand jen pro neonové nápisy (tahy SVG textu), Seravek pro text stránky.
+    Převzaté ze stylu neonových reklam (zdroj odkazuje stránka v odstavci „Odkud jsou oblé tvary a záře“):
+      kulaté konce a ohyby trubic, záře plynu (feGaussianBlur + feMerge), světlo rozlité po zdi (<radialGradient>).
+      Nic jiného na stránce zaoblené ani rozmazané není.
+    Interakce: vypínač (button role="switch") ceduli zhasne a rozsvítí, rozsvícení poblikává.
+    Zaměření z klávesnice: prvek se rozzáří SVG filtrem (filter: url(#zar-odkaz)).
+  */
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: #1e1212;
+    color: #fce4d2;
+    fill: none; /* HTML prvky by jinak zdědily černou výplň, která se na stránce nepoužívá */
+    font-family: Seravek, Calibri, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  body { margin: 0; padding: 3vh 20px 7vh; }
+  h1, h2, p, ul { margin-top: 0; }
+
+  /* Cedule: SVG přes celou šířku sloupce, výšku dopočítá prohlížeč z viewBox */
+  .sign { display: block; width: 100%; max-width: 860px; height: auto; margin: 0 auto; overflow: hidden; }
+  /* nápisy na ceduli: písmo jen pro neon */
+  .neon-type { font-family: "Bradley Hand", "Bradley Hand ITC", cursive; font-weight: 700; }
+  .tubes {
+    fill: none;
+    /* Neon: ohnutá skleněná trubice nemá ostré rohy ani hranaté konce */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* zhasnuté sklo: trubice je vidět i bez proudu, jen bledě */
+  .glass { opacity: .2; }
+
+  /* Rozsvícení s poblikáváním: každá trubice naskočí jinak a v jiném čase.
+     Změny jasu jsou skokové, ale nejvýš tři záblesky za sekundu. */
+  .sign[data-on="false"] .light { opacity: 0; }
+  .sign[data-on="true"] .light-heart { animation: flick-heart 1.4s linear .3s both; }
+  .sign[data-on="true"] .light-main { animation: flick-main 1.9s linear .9s both; }
+  .sign[data-on="true"] .light-open { animation: flick-open 1.2s linear 2.3s both; }
+  @keyframes flick-heart {
+    0%, 10% { opacity: 0; }
+    10.5%, 22% { opacity: .9; }
+    22.5%, 45% { opacity: .15; }
+    45.5%, 100% { opacity: 1; }
+  }
+  @keyframes flick-main {
+    0%, 6% { opacity: 0; }
+    6.5%, 13% { opacity: .7; }
+    13.5%, 30% { opacity: 0; }
+    30.5%, 48% { opacity: 1; }
+    48.5%, 58% { opacity: .35; }
+    58.5%, 100% { opacity: 1; }
+  }
+  @keyframes flick-open {
+    0%, 15% { opacity: 0; }
+    15.5%, 25% { opacity: 1; }
+    25.5%, 50% { opacity: .2; }
+    50.5%, 100% { opacity: 1; }
+  }
+  /* Omezený pohyb: cedule se rozsvítí a zhasne naráz, bez blikání (platí i po změně za běhu) */
+  @media (prefers-reduced-motion: reduce) {
+    .sign .light { animation: none; }
+  }
+
+  .switch-row { margin: .4em 0 2.6em; font-size: 1.15em; text-align: center; }
+  button {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    border-radius: 0;
+    margin: 0;
+    padding: .45em .7em;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .state { font-weight: 700; }
+
+  .text { max-width: 35em; margin: 0 auto; }
+  h1 { margin-bottom: .45em; font-size: clamp(31px, 6.4vw, 48px); font-weight: 700; line-height: 1.12; }
+  .lead { font-size: 1.15em; }
+  h2 { margin-bottom: .4em; margin-top: 2.2em; font-size: 1.1em; font-weight: 700; }
+  .services { padding: 0; list-style: none; }
+  .services li { margin-bottom: .35em; }
+  .services b { font-weight: 700; }
+  .contact { font-size: 1.2em; line-height: 1.5; }
+  .company { font-size: .9em; }
+  .origin { font-size: .9em; }
+  footer { margin-top: 3em; font-size: .85em; }
+
+  a { color: inherit; text-decoration: none; font-weight: 700; }
+  /* Zaměření a najetí: prvek se rozzáří jako trubice pod proudem.
+     Neon: záře plynu, SVG filtr #zar-odkaz (feGaussianBlur + feMerge) z cedule */
+  a:focus-visible, button:focus-visible { outline: none; }
+  a:hover, a:focus-visible, button:hover, button:focus-visible {
+    filter: url(#zar-odkaz);
+  }
+
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    body { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- Cedule: vlastní návrh, žádná kopie existující reklamy. Vlevo znak studia (srdce s korunou)
+       ohnutý z jedné trubice, vpravo nápis Indigo Studio a pod ním cedulka otevřeno v rámečku z trubice.
+       Každá trubice je dvakrát: bledé sklo (vidět vždy) a světlo (zhasíná a rozsvěcuje se). -->
+  <svg id="cedule" class="sign" data-on="true" viewBox="-20 -20 680 460" role="img" aria-labelledby="cedule-popis">
+    <title id="cedule-popis">Neonová cedule na tmavé zdi: modré srdce s korunou z jedné trubice, oranžový nápis Indigo Studio a zelená cedulka otevřeno.</title>
+    <defs>
+      <!-- Neon: záře plynu kolem trubice, dvě vrstvy rozmazání pod ostrou trubicí -->
+      <filter id="zar" filterUnits="userSpaceOnUse" x="-20" y="-20" width="680" height="460">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="near"/>
+        <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="far"/>
+        <feMerge>
+          <feMergeNode in="far"/>
+          <feMergeNode in="near"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <!-- Neon: záře pro zaměřený odkaz nebo tlačítko, menší, aby text zůstal čitelný -->
+      <filter id="zar-odkaz" x="-.2" y="-.8" width="1.4" height="2.6">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="near"/>
+        <feMerge>
+          <feMergeNode in="near"/>
+          <feMergeNode in="near"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <!-- Neon: světlo rozlité po zdi, od trubice slábne do ztracena (barva vždy té trubice, která svítí) -->
+      <radialGradient id="spill-heart">
+        <stop offset="0" stop-color="#4ebafc" stop-opacity=".26"/>
+        <stop offset="1" stop-color="#4ebafc" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="spill-main">
+        <stop offset="0" stop-color="#ff480f" stop-opacity=".24"/>
+        <stop offset="1" stop-color="#ff480f" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="spill-open">
+        <stop offset="0" stop-color="#7efc36" stop-opacity=".2"/>
+        <stop offset="1" stop-color="#7efc36" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Znak: srdce s korunou z jedné trubice. Začíná v prohlubni srdce, oběhne pravý lalok, špičku
+           a levý lalok, vrátí se do prohlubně a odtud vyběhne pět hrotů koruny s očky na koncích. -->
+      <path id="shape-heart" d="M145 178
+        C165 136 214 124 236 160 C256 200 222 266 145 372
+        C68 266 34 200 54 160 C76 124 125 136 145 178
+        L55 74 c-10 0 -10 -16 0 -16 c10 0 10 16 0 16
+        L90 106 L96 56 c-9 0 -9 -14 0 -14 c9 0 9 14 0 14
+        L122 100 L145 42 c-11 0 -11 -18 0 -18 c11 0 11 18 0 18
+        L168 100 L194 56 c-9 0 -9 -14 0 -14 c9 0 9 14 0 14
+        L200 106 L235 74 c-10 0 -10 -16 0 -16 c10 0 10 16 0 16
+        L145 178"/>
+      <g id="shape-main" class="neon-type" font-size="112">
+        <text x="276" y="160">Indigo</text>
+        <text x="300" y="290">Studio</text>
+      </g>
+      <g id="shape-open">
+        <path d="M402 336 H612 V412 H402 Z"/>
+        <text class="neon-type" x="507" y="388" font-size="46" text-anchor="middle">otevřeno</text>
+      </g>
+    </defs>
+
+    <!-- Neon: světlo rozlité po zdi (vzadu, <radialGradient> výše), bliká spolu se svou trubicí -->
+    <g class="light light-heart"><circle cx="145" cy="205" r="160" fill="url(#spill-heart)"/></g>
+    <g class="light light-main"><circle cx="440" cy="215" r="205" fill="url(#spill-main)"/></g>
+    <g class="light light-open"><circle cx="507" cy="374" r="66" fill="url(#spill-open)"/></g>
+
+    <g class="tubes">
+      <g class="glass">
+        <use href="#shape-heart" stroke="#4ebafc" stroke-width="7"/>
+        <use href="#shape-main" stroke="#ff480f" stroke-width="3.4"/>
+        <use href="#shape-open" stroke="#7efc36" stroke-width="3.4"/>
+      </g>
+      <!-- Neon: rozsvícené trubice září (filtr #zar), kulaté konce a ohyby dědí ze skupiny .tubes -->
+      <g class="light light-heart" filter="url(#zar)"><use href="#shape-heart" stroke="#4ebafc" stroke-width="6"/></g>
+      <g class="light light-main" filter="url(#zar)"><use href="#shape-main" stroke="#ff480f" stroke-width="3"/></g>
+      <g class="light light-open" filter="url(#zar)"><use href="#shape-open" stroke="#7efc36" stroke-width="3"/></g>
+    </g>
+  </svg>
+
+  <p class="switch-row">
+    <button id="vypinac" type="button" role="switch" aria-checked="true">Vypínač cedule: <span class="state" aria-hidden="true">zapnuto</span></button>
+  </p>
+
+  <div class="text">
+    <h1>Software ohnutý podle&nbsp;vás</h1>
+    <p class="lead">Neonovou ceduli ohýbá sklář z&nbsp;rovné trubice podle výkresu, písmeno po&nbsp;písmenu. Stejně stavíme software: podle toho, jak vaše firma opravdu pracuje, ne podle hotové šablony. Indigo Studio dělá software pro Česko i&nbsp;svět.</p>
+
+    <h2>Co pro vás uděláme</h2>
+    <ul class="services">
+      <li><b>Software na&nbsp;míru:</b> aplikace a&nbsp;systémy přesně pro vaši práci.</li>
+      <li><b>Integrace:</b> propojíme systémy, které spolu dnes nemluví.</li>
+      <li><b>Převzetí vývoje:</b> dokončíme a&nbsp;udržíme rozpracovaný projekt.</li>
+      <li><b>Hosting a&nbsp;provoz:</b> postaráme se, aby web i&nbsp;aplikace běžely.</li>
+      <li><b>Weby pro podniky:</b> web pro kavárnu, dílnu nebo obchod.</li>
+      <li><b>Školení:</b> naučíme váš tým s&nbsp;novými nástroji pracovat.</li>
+    </ul>
+
+    <h2>Kontakt</h2>
+    <p class="contact">Napište na&nbsp;<a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a> nebo zavolejte na&nbsp;<a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>.</p>
+    <p class="company">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00&nbsp;Praha<br>IČO 14389096, DIČ CZ14389096</p>
+
+    <h2>Odkud jsou oblé tvary a&nbsp;záře</h2>
+    <p class="origin">Neonová cedule je skleněná trubice ohnutá do&nbsp;písma nebo kresby, vyčerpaná, naplněná plynem a&nbsp;na&nbsp;obou koncích zakončená elektrodou. Čistý neon svítí červenooranžově, jiné barvy dávají jiné plyny a&nbsp;luminofory. Moderní podobu ukázal Georges Claude v&nbsp;prosinci 1910 na&nbsp;pařížském autosalonu (<a href="https://en.wikipedia.org/wiki/Neon_sign">Neon sign na&nbsp;Wikipedii</a>). Odtud jediné zaoblení na&nbsp;stránce: kulaté konce a&nbsp;ohyby trubic, záře kolem nich a&nbsp;světlo rozlité po&nbsp;zdi. Všechno ostatní zůstává hranaté.</p>
+    <p class="origin">Do&nbsp;pražských ulic přinesly neony atmosféru moderní metropole za&nbsp;první republiky. Z&nbsp;původních nápisů si v&nbsp;okolí Václavského náměstí zachoval podobu jen ten na&nbsp;paláci Lucerna (<a href="https://ct24.ceskatelevize.cz/kultura/2676254-svetlo-laka-lid-publikace-opet-rozsvecuje-prazske-neony">ČT24 o&nbsp;knize Neony a&nbsp;světla reklam</a> Evy Bendové a&nbsp;Václava Hájka). Cedule nahoře je vlastní a&nbsp;žádnou existující reklamu nenapodobuje.</p>
+  </div>
+</main>
+
+<footer class="text">
+  <p>Návrh 20 z&nbsp;20 série <a href="/katalog">Nic se neopakuje</a>.</p>
+</footer>
+
+<script>
+  // Vypínač cedule: přepne aria-checked a stav cedule. Rozsvícení s poblikáváním obstará CSS
+  // (animace se spustí znovu, když selektor [data-on="true"] začne platit), omezený pohyb řeší @media.
+  (() => {
+    const button = document.getElementById("vypinac");
+    const sign = document.getElementById("cedule");
+    const state = button.querySelector(".state");
+    button.addEventListener("click", () => {
+      const on = button.getAttribute("aria-checked") !== "true";
+      button.setAttribute("aria-checked", String(on));
+      sign.dataset.on = String(on);
+      state.textContent = on ? "zapnuto" : "vypnuto";
+    });
+  })();
+</script>
+</body>
+</html>

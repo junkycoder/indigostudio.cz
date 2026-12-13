@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Světelný prostor: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 19 z 20 série „Nic se neopakuje“ (světelný prostor podle řady Ganzfeld Jamese Turrella), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1e0c36">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231e0c36' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23fc5a9c' d='M6 8h20v15H6z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Světelný prostor: tmavá předsíň a v ní otvor do barevného světla, které pomalu mění odstín.
+    Princip podle Ganzfeldů Jamese Turrella (zdroje na stránce dole: Google Arts & Culture, LACMA,
+    článek Dunn-Edwards o Breathing Light, Wikipedie),
+    žádné konkrétní dílo nenapodobuje.
+    Barvy, každá s jednou rolí:
+      #1e0c36 předsíň (pozadí stránky, do ní světlo k okrajům otvoru slábne),
+      #fce4fc všechno písmo,
+      #fc5a9c, #6630f6, #ff9f2d tři fáze světla v otvoru (každá jedna fáze světelného programu).
+    Písmo: jen Athelas.
+    Rozvržení: normální tok, otvor uprostřed přes margin: auto, výšky v lvh.
+    Zaoblení a přechod jsou převzaté z Ganzfeldů (každé místo má komentář):
+      zaoblené rohy místnosti = eliptické border-radius otvoru,
+      barevné světlo bez hrany = radial-gradient, fáze se střídají přes @property a @keyframes.
+    Zaměření a najetí: písmena odkazu se stanou okny do světla (background-clip: text).
+    Žádná jiná interakce, žádný skript.
+  */
+
+  /* Registrovaná barva světla: jen díky ní prohlížeč plynule přechází mezi fázemi.
+     Výchozí hodnota je zároveň fáze, ve které světlo stojí při omezeném pohybu. */
+  @property --light {
+    syntax: "<color>";
+    inherits: false;
+    initial-value: #fc5a9c;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: #1e0c36;
+    color: #fce4fc;
+    font-family: Athelas, serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  body { margin: 0; }
+  h1, h2, p { margin: 0; font-weight: 400; }
+
+  /* Otvor do světla: uprostřed předsíně, na šířku na počítači, na výšku na telefonu */
+  .aperture {
+    width: min(86vw, 108lvh);
+    height: 56lvh;
+    margin: 15lvh auto 0;
+    /* Turrell, Ganzfeld: zakřivené rohy místnosti, oko nenajde hranu; eliptický zápis = jiný oblouk na šířku a na výšku */
+    border-radius: 16% / 21%;
+    /* Turrell, Ganzfeld: barevné světlo bez hrany, k okrajům otvoru slábne do tmy předsíně */
+    background: radial-gradient(62% 66% at 50% 48%, var(--light) 0%, var(--light) 14%, 54%, #1e0c36 100%);
+    /* Turrell, Breathing Light: barvy světla se pomalu mění; jeden cyklus programu trvá 81 s */
+    animation: program 81s ease-in-out infinite;
+  }
+  /* Světelný program: tři fáze, každá chvíli stojí a pak se pomalu přelije do další */
+  @keyframes program {
+    0%, 9% { --light: #fc5a9c; }
+    33%, 42% { --light: #6630f6; }
+    66%, 75% { --light: #ff9f2d; }
+    100% { --light: #fc5a9c; }
+  }
+
+  /* Tichá popiska pod otvorem, jako štítek u díla v galerii */
+  .label {
+    max-width: 26em;
+    margin: 5lvh auto 0;
+    padding: 0 1.25rem;
+    text-align: center;
+    font-size: .8em;
+    line-height: 1.55;
+  }
+  .label h1 { font-size: 1.5em; line-height: 1.3; }
+
+  /* Kontakt a původ stylu: úzký sloupec pod první obrazovkou */
+  .rest {
+    max-width: 30em;
+    margin: 22lvh auto 0;
+    padding: 0 1.25rem 12lvh;
+  }
+  .contact { font-size: 1.35em; line-height: 1.45; }
+  .company { margin-top: 1.1em; font-size: .8em; }
+  .origin { margin-top: 16lvh; font-size: .8em; line-height: 1.65; }
+  .origin h2 { font-size: 1.25em; line-height: 1.4; }
+  .origin p + p { margin-top: .9em; }
+
+  /* Odkazy poznáte podle tučného řezu (barva písma je jen jedna, podtržení se nepoužívá) */
+  a { color: inherit; text-decoration: none; font-weight: 700; }
+  a:focus { outline: none; } /* zaměření ukazuje světlo v písmenech */
+  /* Zaměření a najetí: písmena odkazu se stanou okny do světla.
+     Turrell, Ganzfeld: světlo bez hrany jako radial-gradient. V okně jsou teplé fáze programu,
+     fialová by na tmě předsíně neměla kontrast AA. */
+  a:hover, a:focus-visible {
+    background: radial-gradient(ellipse at 50% 55%, #ff9f2d 0%, 35%, #fc5a9c 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Omezený pohyb: světlo stojí v první fázi (výchozí hodnota --light); reaguje i na změnu za běhu */
+  @media (prefers-reduced-motion: reduce) {
+    .aperture { animation: none; }
+  }
+  @media (max-width: 560px) {
+    html { font-size: 17px; }
+    .aperture { margin-top: 12lvh; height: 58lvh; }
+    .rest { margin-top: 16lvh; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <div class="aperture" role="img"
+       aria-label="Otvor do světla se zaoblenými rohy. Světlo nemá hranu, k okrajům slábne do tmy a pomalu mění barvu z růžové přes fialovou do oranžové."></div>
+
+  <div class="label">
+    <h1>Indigo Studio</h1>
+    <p>Software na&nbsp;míru, integrace, převzetí vývoje, hosting a&nbsp;provoz, weby pro podniky a&nbsp;školení. Pro Česko i&nbsp;svět.</p>
+  </div>
+
+  <div class="rest">
+    <p class="contact">Napište nám na&nbsp;<a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a> nebo zavolejte na&nbsp;<a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>.</p>
+    <p class="company">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+
+    <footer class="origin">
+      <h2>Odkud je zaoblení a&nbsp;přechod</h2>
+      <p>Z&nbsp;prostorů, které James Turrell nazývá Ganzfeldy: zakřivené rohy a&nbsp;stěny v&nbsp;nich spolu s&nbsp;barevným světlem utvářejí, jak člověk vnímá prostor a&nbsp;hloubku (<a href="https://artsandculture.google.com/asset/perfectly-clear-ganzfeld/cwGtFCiQSWC5oA">Perfectly Clear, 1993</a>). Jeden z&nbsp;nich, <a href="https://www.lacma.org/art/exhibition/james-turrell-breathing-light">Breathing Light z&nbsp;roku 2013</a> v&nbsp;losangeleském muzeu LACMA, má podle muzea vnímání hloubky zrušit úplně a&nbsp;jeho barvy se <a href="https://www.dunnedwards.com/?p=4177">pomalu mění</a>. Odtud jsou zaoblené rohy otvoru i&nbsp;světlo, které k&nbsp;okrajům slábne do&nbsp;tmy a&nbsp;mění odstín. Je to jen princip, žádné dílo <a href="https://en.wikipedia.org/wiki/James_Turrell">Jamese Turrella</a> stránka nenapodobuje.</p>
+      <p>Návrh 19 z&nbsp;20 série Nic se neopakuje. <a href="/katalog">Zpět na&nbsp;přehled návrhů</a></p>
+    </footer>
+  </div>
+</main>
+
+</body>
+</html>

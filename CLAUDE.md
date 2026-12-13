@@ -87,13 +87,16 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Katalog návrhů stylu: `public/katalog/` = `/katalog` (i `indg.cz/katalog` přes zkracovač), veřejný,
   ale neodkazovaný: `noindex`, mimo `PAGES` a `sitemap.xml`, jen česky, bez vanoce.js a Klementa. Přehled
   `index.html` + jeden soubor na návrh (Ostré hrany, Plakát, Terminál, Noviny, Výkres, Teletext, Domovská
-  stránka, Sutnar, Op-art, Proměnné písmo, Fenakistiskop, Metro, Titulky, Mocniny deseti, Pocta čtverci; od šestého
-  inspirace z internetu, zdroj v přehledu i na stránce; 11 až 15 animace SVG (SMIL), každý jinou technikou,
-  zastavené při `prefers-reduced-motion` přes `pauseAnimations()`).
+  stránka, Sutnar, Op-art, Proměnné písmo, Fenakistiskop, Metro, Titulky, Mocniny deseti, Pocta čtverci, Proudnice,
+  City pop, Gel, Světelný prostor, Neon; od šestého inspirace z internetu, zdroj v přehledu i na stránce; 11 až 15
+  animace SVG (SMIL), každý jinou technikou, zastavené při `prefers-reduced-motion` přes `pauseAnimations()`).
   Pravidla série: žádný přechod barev, žádný zaoblený roh a „nic se neopakuje“: barva, písmo ani metoda
   (rozvržení, výzdoba, interakce, zaměření) se neobjeví ve dvou návrzích ani v přehledu, uvnitř návrhu má
   každá barva i písmo jednu roli; podobné odstíny se hlídají vzdáleností barev (ΔE aspoň 10, u téměř černých
-  a bílých 6). Nový návrh = soubor + položka v přehledu; barvy, písma a metody předem porovnat s ostatními.
+  a bílých 6). Od návrhu 16 smí návrh zaoblit roh a použít přechod nebo záři (přání zadavatele 13. 12. 2026), ale
+  jen převzaté z doloženého stylu („kraď jako umělec, nekopíruj“): odkaz na styl na stránce, komentář v kódu
+  u každého použití, každý návrh jinou technikou zaoblení a přechodu. Nový návrh = soubor + položka v přehledu;
+  barvy, písma a metody předem porovnat s ostatními.
 - Vánoční dárek pro klienta mBlue (iOS aplikace mBlue, repo `~/mblue-ios`): `public/mblue.html` = `/mblue`
   (zkratka `indg.cz/mblue` jde sama přes zkracovač), média v `public/mblue/` (dodané podklady, video bez
   osobních údajů). Jen česky, `noindex`, mimo `PAGES` a `sitemap.xml`, bez vanoce.js. Odkaz ke stažení

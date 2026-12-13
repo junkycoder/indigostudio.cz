@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proudnice: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 16 z 20 série „Nic se neopakuje“ (Streamline Moderne, proudnicová moderna 30. let: zaoblená nároží, rychlostní pruhy, lodní okénka, skleněné cihly), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fcf0e4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fcf0e4' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23f0668a' stroke-width='3' d='M0 6h14a12 12 0 0 1 12 12v14M0 12h14a6 6 0 0 1 6 6v14'/%3E%3Cpath fill='%2396d2f6' d='M4 23a4 4 0 1 0 8 0a4 4 0 1 0-8 0'/%3E%3C/svg%3E">
+<style>
+  /*
+    Proudnice: fasáda proudnicové moderny jako paluby lodi nad sebou, každá paluba složená jinak.
+    Barvy, každá s jednou rolí:
+      #fcf0e4 fasáda (pozadí stránky, i spáry mezi skleněnými cihlami),
+      #3c2448 text (i nápis na fasádě),
+      #f0668a rychlostní pruhy (pruhy kolem nároží a rychlostní čárky při zaměření),
+      #96d2f6 okénka a skleněné cihly,
+      #a8aeb4 chromové lišty a zábradlí (zábradlí paluby, rám okénka, lišta u kýlu).
+    Písma: Hiragino Maru Gothic ProN jen na nadpisy a nápis na fasádě, Georgia na text.
+    Rozvržení jen normálním tokem: max-width, margin (i záporný), text-align, display: flow-root.
+    Paluby: dorazy při posouvání (scroll-snap). Zaměření: před odkazem tři rychlostní čárky (::before s obrázkem).
+    Nic se samo nehýbe; při omezeném pohybu se vypnou i dorazy posouvání.
+
+    Zaoblení a přechod jsou převzaté ze Streamline Moderne (odkaz v patičce stránky), každé místo má komentář:
+      oblouky rychlostních pruhů kolem nároží, kruhová lodní okénka, jeden zaoblený roh stěny
+      ze skleněných cihel a vzor tvárnic z repeating-conic-gradient. Nic jiného zaoblené ani přechodem není.
+  */
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    scroll-snap-type: y proximity; /* paluby: posouvání se rádo zastaví na začátku paluby */
+    background-color: #fcf0e4;
+    color: #3c2448;
+    fill: none; /* HTML prvky by jinak zdědily černou výplň */
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+  body { margin: 0; overflow-x: hidden; }
+  h1, h2, p { margin-top: 0; }
+
+  /* nadpisy a nápis na fasádě: kulaté písmo jako nápisy na proudnicových stavbách */
+  h1, h2, .sign {
+    font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", sans-serif;
+    font-weight: 400;
+  }
+  h1 { margin-bottom: .5em; font-size: clamp(30px, 6vw, 56px); line-height: 1.15; }
+  h2 { margin-bottom: .7em; font-size: clamp(23px, 3.4vw, 32px); line-height: 1.25; }
+
+  /* Paluba: jedna obrazovka obsahu, nad sebou jako paluby lodi */
+  .deck {
+    display: flow-root;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 9vh 22px;
+    scroll-snap-align: start;
+  }
+
+  a { color: inherit; text-decoration: none; font-weight: 700; }
+  a:focus-visible { outline: none; }
+  /* Zaměření a najetí: před odkazem naskočí tři rychlostní čárky */
+  a:hover::before, a:focus-visible::before {
+    content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='17' viewBox='0 0 30 17'%3E%3Cpath fill='none' stroke='%23f0668a' stroke-width='3.5' d='M11 2h19M5 8.5h25M0 15h30'/%3E%3C/svg%3E");
+    margin-right: .3em;
+    vertical-align: -.05em;
+  }
+
+  /* 1. Horní paluba: nároží fasády s nápisem, pod ním hlavní sdělení vlevo */
+  /* fasáda sahá od levého okraje okna k pravému okraji sloupce, výška pevná, aby nároží mělo stálý poloměr */
+  .facade { display: block; height: 250px; width: calc(50% + 50vw); margin-left: calc(50% - 50vw); }
+  .speed { fill: none; stroke: #f0668a; stroke-width: 10; } /* konce pruhů výchozí, tedy rovné (butt) */
+  .wall { fill: #fcf0e4; }
+  /* nápis na fasádě uvnitř nároží: pod pruhy, vlevo od svislých pruhů */
+  .sign {
+    max-width: calc(100% - 150px);
+    min-height: 170px;
+    margin: -170px 0 5vh;
+    font-size: clamp(40px, 7.6vw, 88px);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .lead { max-width: 34em; font-size: 1.1em; }
+
+  /* 2. Promenádní paluba: zábradlí přes celou šířku, pod ním výčet služeb na střed jednou větou */
+  .rail { display: block; fill: #a8aeb4; margin-bottom: 6vh; }
+  .promenade { text-align: center; }
+  .services { max-width: 30em; margin: 0 auto; font-size: clamp(21px, 2.9vw, 28px); line-height: 1.45; }
+
+  /* 3. Paluba s okénkem: okénko vpravo, text vedle něj vytažený záporným okrajem nahoru */
+  .port {
+    width: 230px;
+    height: 230px;
+    padding: 13px;
+    box-sizing: border-box;
+    margin: 0 0 0 auto;
+    background-color: #a8aeb4; /* chromový rám okénka */
+    border-radius: 50%; /* Streamline Moderne: lodní okénko (porthole window), kruh */
+  }
+  .port span {
+    display: block;
+    height: 100%;
+    background-color: #96d2f6;
+    border-radius: 50%; /* Streamline Moderne: sklo lodního okénka, kruh */
+  }
+  .approach { max-width: calc(100% - 290px); min-height: 230px; margin-top: -230px; }
+
+  /* 4. Paluba se skleněnými cihlami: kontakt zarovnaný vpravo, pod ním stěna z tvárnic se zaobleným nárožím */
+  .contact { text-align: right; }
+  .reach { font-size: clamp(18px, 2.8vw, 27px); line-height: 1.5; }
+  .glass {
+    height: 168px;
+    margin-top: 6vh;
+    /* Streamline Moderne: zaoblené nároží, tady jen levý horní roh stěny ze skleněných cihel */
+    border-top-left-radius: 104px;
+    /* Streamline Moderne: stěna ze skleněných cihel (glass brick walls).
+       Horní vrstva = spáry v barvě fasády: z každé tvárnice nechá průhledný jen čtvrt kruhu vpravo dole
+       (perioda celé otočky, takže se kruh neopakuje). Spodní vrstva = sklo tvárnice: čtyři plochy lomu
+       kolem středu, na každé světlejší pruh od středu k hraně. */
+    background:
+      repeating-conic-gradient(from 90deg at 6px 6px, transparent 0 25%, #fcf0e4 0 100%) 0 0 / 58px 58px,
+      repeating-conic-gradient(from 45deg at calc(50% + 3px) calc(50% + 3px), #96d2f6 0 7%, #fcf0e4 12.5%, #96d2f6 18% 25%) 0 0 / 58px 58px;
+  }
+
+  /* 5. Kýl: úzký sloupec odsazený doprava, chromová lišta jako čára ponoru až úplně dole */
+  .keel { padding-bottom: 0; }
+  .keel-text { max-width: 31rem; margin-left: 34%; font-size: .9em; }
+  .trim { height: 9px; margin-top: 7vh; background-color: #a8aeb4; }
+
+  /* Omezený pohyb: nic se samo nehýbe, jen se vypnou dorazy, aby stránka po posunutí sama nedojížděla */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-snap-type: none; }
+  }
+
+  @media (max-width: 680px) {
+    html { font-size: 17px; }
+    .deck { padding-top: 7vh; padding-bottom: 7vh; }
+    .facade { height: 210px; }
+    .sign { min-height: 140px; margin-top: -140px; }
+    .port { width: 150px; height: 150px; padding: 9px; margin: 0 auto 1.6em; }
+    .approach { max-width: none; min-height: 0; margin-top: 0; }
+    .contact { text-align: left; }
+    .glass { height: 116px; border-top-left-radius: 64px; } /* Streamline Moderne: zaoblené nároží stěny z tvárnic, jen jeden roh */
+    .keel-text { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="deck">
+  <!-- Fasáda: zaoblené nároží stavby. Pruhy přicházejí od levého okraje okna vodorovně (čáry do 100 %),
+       nároží je vnořené SVG přilepené k pravému kraji (x="100%", kreslí do záporných souřadnic), takže
+       oblouk má na telefonu i na počítači stejný poloměr. Plocha v barvě fasády zakryje konce vodorovných čar. -->
+  <svg class="facade" height="250" aria-hidden="true" focusable="false">
+    <line class="speed" x1="0" y1="20" x2="100%" y2="20"/>
+    <line class="speed" x1="0" y1="38" x2="100%" y2="38"/>
+    <line class="speed" x1="0" y1="56" x2="100%" y2="56"/>
+    <svg x="100%" overflow="visible">
+      <rect class="wall" x="-140" width="140" height="100%"/>
+      <!-- Streamline Moderne: tři rychlostní pruhy obtékají zaoblené nároží obloukem (příkaz A), konce rovné (butt) -->
+      <path class="speed" d="M-141 20H-140A120 120 0 0 1 -20 140V250M-141 38H-140A102 102 0 0 1 -38 140V250M-141 56H-140A84 84 0 0 1 -56 140V250"/>
+    </svg>
+  </svg>
+  <p class="sign">Indigo Studio</p>
+  <h1>Software bez zbytečného odporu</h1>
+  <p class="lead">Proudnicový tvar ubírá odpor vzduchu. My ubíráme odpor z&nbsp;vaší práce: navrhneme, propojíme a&nbsp;provozujeme software tak, aby šel hladce. Pro firmy v&nbsp;Česku i&nbsp;ve&nbsp;světě.</p>
+</header>
+
+<main>
+  <section class="deck promenade" aria-labelledby="h-services">
+    <!-- Zábradlí paluby: horní madlo, dvě lanka a sloupky ze vzorku (pattern) -->
+    <svg class="rail" width="100%" height="46" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="posts" width="64" height="46" patternUnits="userSpaceOnUse">
+          <rect x="29" width="6" height="46"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="7"/>
+      <rect y="20" width="100%" height="3"/>
+      <rect y="33" width="100%" height="3"/>
+      <rect width="100%" height="46" fill="url(#posts)"/>
+    </svg>
+    <h2 id="h-services">Co pro vás uděláme</h2>
+    <p class="services">Software na&nbsp;míru, integrace mezi vašimi systémy, převzetí rozpracovaného vývoje, hosting a&nbsp;provoz, weby pro podniky a&nbsp;školení.</p>
+  </section>
+
+  <section class="deck" aria-labelledby="h-approach">
+    <div class="port" aria-hidden="true"><span></span></div>
+    <div class="approach">
+      <h2 id="h-approach">Jak pracujeme</h2>
+      <p>Nejdřív zjistíme, kde vaše práce drhne. Pak navrhneme nejkratší cestu: někdy nový software, jindy jen propojení toho, co už máte.</p>
+      <p>Na&nbsp;hotovém se staráme dál, o&nbsp;hosting i&nbsp;provoz, aby všechno jelo bez zastávek.</p>
+    </div>
+  </section>
+
+  <section class="deck contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Kontakt</h2>
+    <p class="reach">Napište na&nbsp;<a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br>nebo zavolejte na&nbsp;<a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+    <p>Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+    <div class="glass" aria-hidden="true"></div>
+  </section>
+</main>
+
+<footer class="deck keel" aria-labelledby="h-source">
+  <div class="keel-text">
+    <h2 id="h-source">Odkud je zaoblení a&nbsp;přechod</h2>
+    <p>Inspirací je <a href="https://en.wikipedia.org/wiki/Streamline_Moderne">Streamline Moderne</a>, pozdní podoba art deca z&nbsp;30. a&nbsp;40. let, inspirovaná aerodynamikou. Podle Wikipedie mají stavby zaoblená nároží, dlouhé vodorovné linky, stěny ze skleněných cihel nebo lodní okénka, chromované kování a&nbsp;bývají bílé nebo v&nbsp;tlumených pastelových barvách. Auta téže doby nosila vodorovné rychlostní čáry.</p>
+    <p>Proto je tady zaoblené jen to, co bylo zaoblené i&nbsp;tam: rychlostní pruhy obtékají nároží obloukem, okénko je kruh a&nbsp;stěna ze skleněných cihel má jeden zaoblený roh. Jediný přechod barev je vzor tvárnic. Kresba je vlastní a&nbsp;žádnou stavbu nenapodobuje.</p>
+    <p>Návrh 16 z&nbsp;20 série <a href="/katalog">Nic se neopakuje</a>.</p>
+  </div>
+  <div class="trim" aria-hidden="true"></div>
+</footer>
+
+</body>
+</html>

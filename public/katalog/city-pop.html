@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>City pop: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 17 z 20 série „Nic se neopakuje“ (obal desky v duchu obalů city popu od Hiroshiho Nagaie), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffe7b1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231236c0' d='M0 0h32v12H0z'/%3E%3Cpath fill='%23ff9fc0' d='M0 12h32v8H0z'/%3E%3Cpath fill='%23ead8fc' d='M17 6h15v16H17z'/%3E%3Cpath fill='%2312c6d2' d='M0 22h32v10H0z'/%3E%3Cpath fill='%230c5a42' d='M8 30l2-20h1.6L10 30zM11 10C7 8 3 9 1 12c3-2 6-2 10-1.4zM11 10c3-3 8-3 11 0-3-1.6-7-1.4-10.4.6z'/%3E%3C/svg%3E">
+<style>
+  /*
+    City pop: čtvercový obal desky. Přední strana je vlastní obraz v duchu obalů Hiroshiho Nagaie
+    (bazén, palma, budova, obloha, ostré stíny), tlačítko desku otočí ve 3D na zadní stranu
+    se „skladbami“ (služby studia) a tiráží (kontakt).
+    Barvy, každá s jednou rolí:
+      #1236c0 obloha nahoře, #ff9fc0 obloha u obzoru (obě jen v přechodu oblohy),
+      #12c6d2 bazén, #0c5a42 palma a stíny, #ead8fc budova (i její terasa u bazénu),
+      #ffe7b1 papír (pozadí stránky), #c0eae4 zadní strana obalu, #2a185a všechno písmo.
+    Písma: SignPainter jen titul desky, Galvji všechen ostatní text.
+    Jediný přechod je obloha v kresbě (SVG <linearGradient>), převzatý z Nagaiových obrazů;
+    zaoblení nikde.
+    Rozvržení: normální tok, obě strany obalu se překrývají záporným okrajem.
+    Zaměření a najetí: odkaz nebo tlačítko se nakloní dozadu ve 3D (rotateX).
+  */
+  :root {
+    --paper: #ffe7b1;
+    --sleeve-back: #c0eae4;
+    --ink: #2a185a;
+    /* strana obalu: na telefonu skoro celá šířka, na počítači nejvýš 480 px a tak, aby se vešla pod titulek */
+    --side: min(calc(100vw - 48px), 480px, 64vh);
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--paper);
+    color: var(--ink);
+    fill: none; /* HTML prvky by jinak zdědily černou výplň, která se v návrhu nepoužívá */
+    font-family: Galvji, "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  body { margin: 0; padding: 7vh 24px 6vh; overflow-x: clip; }
+  main, header, footer { max-width: 32rem; margin-left: auto; margin-right: auto; }
+  p, h1, h2, ol { margin-top: 0; }
+
+  .brand { margin-bottom: 2.2em; font-size: .85em; text-align: center; }
+  h1 { margin-bottom: .7em; font-size: clamp(30px, 7vw, 46px); font-weight: 700; line-height: 1.12; text-align: center; }
+  .lead { margin-bottom: 2.4em; text-align: center; }
+
+  /* Obal desky: rodič dává perspektivu, obal se otáčí kolem svislé osy */
+  .stage { width: var(--side); margin: 0 auto; perspective: 1600px; }
+  .sleeve { transform-style: preserve-3d; }
+  .face { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .front svg { display: block; width: var(--side); height: var(--side); }
+
+  /* Zadní strana leží přes přední: záporný okraj o celou stranu obalu (žádné absolutní umístění) */
+  .back {
+    box-sizing: border-box;
+    height: var(--side);
+    margin-top: calc(-1 * var(--side));
+    padding: calc(var(--side) * .075) calc(var(--side) * .085);
+    background-color: var(--sleeve-back);
+    transform: rotateY(180deg);
+    font-size: calc(var(--side) * .037);
+    line-height: 1.45;
+  }
+  .back h2 { margin-bottom: .15em; font-size: 1em; font-weight: 700; }
+  .back ol { margin-bottom: 1.1em; padding: 0; list-style: none; }
+  .back .imprint { margin-bottom: 0; }
+
+  /* Otočení: jiný název animace pro každou stranu, aby se spustila znovu při každém kliknutí */
+  .sleeve[data-side="back"] { transform: rotateY(180deg); animation: to-back .9s cubic-bezier(.3, .1, .2, 1); }
+  .sleeve[data-side="front"] { animation: to-front .9s cubic-bezier(.3, .1, .2, 1); }
+  @keyframes to-back { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+  /* zpátky dál stejným směrem: -180° vypadá stejně jako 180° */
+  @keyframes to-front { from { transform: rotateY(-180deg); } to { transform: rotateY(0deg); } }
+
+  /* Odkazy a tlačítko jako samostatné řádky, aby šly ve 3D naklonit (na řádkový prvek transformace nepůsobí) */
+  a, button { display: block; width: fit-content; color: inherit; text-decoration: none; transform-origin: 50% 100%; }
+  button {
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0;
+    border-radius: 0;
+    margin: 1.3em auto 2.2em;
+    padding: .4em .2em;
+    background-color: transparent;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  a:focus, button:focus { outline: none; }
+  /* Zaměření a najetí: prvek se nakloní dozadu jako cedulka na hraně bazénu */
+  a:hover, a:focus-visible, button:hover, button:focus-visible { transform: perspective(9em) rotateX(32deg); }
+
+  h2.about { margin-bottom: .4em; font-size: 1em; font-weight: 700; }
+  .sources { margin-bottom: 2.4em; }
+  footer { font-size: .85em; }
+
+  /* Omezený pohyb: deska se otočí hned, bez animace (platí i při změně za běhu) */
+  @media (prefers-reduced-motion: reduce) {
+    .sleeve[data-side] { animation: none; }
+  }
+  @media (max-width: 560px) {
+    html { font-size: 16px; }
+    body { padding-top: 5vh; padding-left: 20px; padding-right: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Indigo Studio, software pro Česko i&nbsp;svět</p>
+</header>
+
+<main>
+  <h1>Klidné léto pro váš software</h1>
+
+  <div class="stage">
+    <div class="sleeve" id="sleeve">
+      <div class="face front" id="front">
+        <!-- Přední strana: vlastní obraz, žádný Nagaiův obraz ani obal nenapodobuje.
+             Obloha, vpravo budova s ostrými stíny balkonů, terasa, bazén a vlevo palma;
+             slunce svítí zprava, stíny padají doleva. Titul desky je napsaný na čelní stěně budovy. -->
+        <svg viewBox="0 0 100 100" role="img"
+             aria-label="Přední strana obalu desky: sytě modrá obloha, která k obzoru přechází do růžové, vpravo světlá budova s ostrými tmavě zelenými stíny balkonů a nápisem Indigo Studio, před ní terasa a tyrkysový bazén, vlevo palma.">
+          <defs>
+            <!-- City pop, obrazy Hiroshiho Nagaie: velká modrá obloha s růžovým nádechem západu slunce u obzoru.
+                 Jediný přechod návrhu, zastávky jen v barvách oblohy. -->
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1236c0"/>
+              <stop offset=".35" stop-color="#1236c0"/>
+              <stop offset="1" stop-color="#ff9fc0"/>
+            </linearGradient>
+          </defs>
+          <!-- obloha až po terasu -->
+          <rect width="100" height="76" fill="url(#sky)"/>
+
+          <!-- budova: nižší křídlo vlevo, vysoký hranol vpravo, čisté hrany -->
+          <path fill="#ead8fc" d="M40 50h14v24H40zM54 22h46v52H54z"/>
+          <!-- stíny (slunce vpravo nahoře): levé boční stěny obou hmot a pruhy pod balkony, všechno ostře ohraničené -->
+          <path fill="#0c5a42" d="M54 22h3.4v52H54zM40 50h2.4v24H40zM57.4 40h42.6v2.6H60zM57.4 52h42.6v2.6H60zM57.4 64h42.6v2.6H60z"/>
+          <!-- okna hranolu jako hluboké stíny -->
+          <path fill="#0c5a42" d="M64 45h7v5h-7zM77 45h7v5h-7zM90 45h7v5h-7zM64 57h7v5h-7zM77 57h7v5h-7zM90 57h7v5h-7z"/>
+          <!-- titul desky na čelní stěně -->
+          <text x="78.5" y="34" text-anchor="middle" fill="#2a185a"
+                font-family="SignPainter-HouseScript, SignPainter, 'Brush Script MT', cursive" font-size="9.4">Indigo Studio</text>
+
+          <!-- terasa kolem bazénu, mírně v perspektivě -->
+          <path fill="#ead8fc" d="M0 76L100 72.4V80L0 83z"/>
+          <!-- bazén -->
+          <path fill="#12c6d2" d="M0 83L100 80V100H0z"/>
+          <!-- stíny na terase padají doleva: od budovy a od palmy -->
+          <path fill="#0c5a42" d="M40 74.6V77L26 78.2L30 75.3zM15.6 78.6L0 79.8V81.2L18 79.2z"/>
+          <!-- vlnky na hladině jako úzké stíny -->
+          <path fill="#0c5a42" d="M8 90h14l-1 .8H9zM38 94h18l-1 .8H39zM70 88h16l-1 .8H71z"/>
+
+          <!-- palma: kmen z terasy, listy jako ostré srpky -->
+          <path fill="#0c5a42" d="M15.4 79Q17.5 54 27.6 28.6L29.4 29.2Q20.4 54 18.2 79z"/>
+          <path fill="#0c5a42" d="M28.4 28.8Q16 20 3 25Q16 23.6 28.2 30.2zM28.4 28.8Q22 16 10 13.4Q21.4 18 27.8 30zM28.4 28.8Q32 15.4 44 11.6Q34.4 18.6 29.4 30zM28.4 28.8Q42 22.6 53 30Q41.4 25.8 29.2 30.6zM28.4 28.8Q36 33 39.6 45Q33.6 35.4 28 30.4zM28.4 28.8Q18.6 31 13.6 42Q20.4 33.2 28.6 30.4z"/>
+        </svg>
+      </div>
+
+      <section class="face back" id="back" aria-label="Zadní strana obalu desky" inert>
+        <h2>Strana A</h2>
+        <ol>
+          <li>A1 Software na&nbsp;míru</li>
+          <li>A2 Integrace</li>
+          <li>A3 Převzetí vývoje</li>
+        </ol>
+        <h2>Strana B</h2>
+        <ol>
+          <li>B1 Hosting a&nbsp;provoz</li>
+          <li>B2 Weby pro podniky</li>
+          <li>B3 Školení</li>
+        </ol>
+        <h2>Tiráž</h2>
+        <p class="imprint">Indigo Studio s.r.o., Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+        <a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a>
+        <a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>
+      </section>
+    </div>
+  </div>
+
+  <button type="button" id="flip" aria-pressed="false" aria-controls="sleeve">Otočit desku &#x21bb;</button>
+
+  <p class="lead">Navrhneme software na&nbsp;míru, propojíme vaše systémy, převezmeme rozpracovaný vývoj a&nbsp;postaráme se o&nbsp;hosting i&nbsp;provoz. Celý seznam skladeb a&nbsp;kontakt najdete na&nbsp;zadní straně desky.</p>
+
+  <h2 class="about">Odkud je přechod</h2>
+  <p>Hiroshi Nagai, ilustrátor narozený v&nbsp;roce 1947, maloval v&nbsp;80. letech obaly desek city popu, mimo jiné obal alba A&nbsp;Long Vacation, které Eiichi Ohtaki vydal v&nbsp;roce 1981. Jeho obrazy mají čisté linie, bazény, palmy, velkou modrou oblohu a&nbsp;města v&nbsp;růžovém světle západu slunce. Odtud je jediný přechod na&nbsp;stránce: obloha na&nbsp;přední straně obalu jde od&nbsp;sytě modré nahoře k&nbsp;růžové u&nbsp;obzoru. Zaoblení tu není nikde. Obraz je vlastní a&nbsp;žádný Nagaiův obraz ani obal nenapodobuje.</p>
+  <div class="sources">
+    <a href="https://en.wikipedia.org/wiki/Hiroshi_Nagai">Hiroshi Nagai na&nbsp;Wikipedii</a>
+    <a href="https://sydney.jpf.go.jp/media-releases/hiroshi-nagai-paintings-for-music/">Výstava Paintings for Music, Japan Foundation Sydney</a>
+    <a href="https://www.timeout.com/sydney/art/hiroshi-nagai-paintings-for-music">Recenze výstavy v&nbsp;Time Out Sydney</a>
+    <a href="https://en.wikipedia.org/wiki/A_Long_Vacation">Album A&nbsp;Long Vacation na&nbsp;Wikipedii</a>
+  </div>
+</main>
+
+<footer>
+  <p>Návrh 17 z&nbsp;20 série „Nic se neopakuje“.</p>
+  <a href="/katalog">Zpět na&nbsp;přehled návrhů</a>
+</footer>
+
+<script>
+  // Otočení desky: tlačítko s aria-pressed (stisknuté = vidíte zadní stranu).
+  // Skrytá strana je inert, aby se do ní nedalo dostat klávesou Tab ani čtečkou.
+  // Animaci řídí CSS; při omezeném pohybu ji vypne media query, i když se nastavení změní za běhu.
+  (() => {
+    const button = document.getElementById("flip");
+    const sleeve = document.getElementById("sleeve");
+    const front = document.getElementById("front");
+    const back = document.getElementById("back");
+
+    button.addEventListener("click", () => {
+      const showBack = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(showBack));
+      sleeve.dataset.side = showBack ? "back" : "front";
+      back.inert = !showBack;
+      front.inert = showBack;
+    });
+  })();
+</script>
+</body>
+</html>

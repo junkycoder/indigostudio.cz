@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gel: návrh stylu | Indigo Studio</title>
+<!-- unlisted: návrh 18 z 20 série „Nic se neopakuje“ (lesklý gel a proužky podle rozhraní Aqua z roku 2000), neodkazovaný a neindexovaný, veřejně jen z přehledu /katalog -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#eaeaea">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23eaeaea' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23d8d8de' d='M0 2h32v2H0zM0 6h32v2H0zM0 10h32v2H0zM0 26h32v2H0zM0 30h32v2H0z'/%3E%3Cpath fill='%234284ea' d='M3 13h26v12H3z'/%3E%3Cpath fill='%23def6fc' d='M5 14h22v4H5z'/%3E%3C/svg%3E">
+<style>
+  /*
+    Gel: jedno okno aplikace studia v duchu rozhraní Aqua (2000).
+    Barvy, každá s jednou rolí:
+      #eaeaea a #d8d8de proužky (jeden vzor: pozadí stránky, okna i listu),
+      #4284ea gel výchozího tlačítka „Poptávka“ (registr k němu přidává i modrou záři zaměření),
+      #7e8a9c gel ostatních prvků (grafitová varianta: tlačítko okna, přepínač karet, tlačítko e-mailu),
+      #def6fc lesk na gelu (jen poloprůhledně v přechodech gelu),
+      #1e242a všechno písmo.
+    Písmo: jen Lucida Grande.
+    Rozvržení jen normálním tokem, okraji (i zápornými), max-width a text-align.
+    Karty přepínají přepínače <input type="radio"> přes :checked ~ bez skriptu,
+    list „Poptávka“ je HTML popover, skript ho jen přisune pod titulek okna.
+    Zaměření: měkká modrá záře kolem prvku (filter: drop-shadow).
+  */
+  :root {
+    --text: #1e242a;
+    --graphite: #7e8a9c;
+    --aqua: #4284ea;
+    /* Aqua: proužkované pozadí oken (pinstripes), dva řádky po 2 px */
+    --stripes: repeating-linear-gradient(to bottom, #eaeaea 0 2px, #d8d8de 2px 4px);
+    /* Aqua: lesk gelu, světlá horní polovina s ostrým koncem uprostřed */
+    --gloss: linear-gradient(to bottom, rgba(222, 246, 252, .9), rgba(222, 246, 252, .3) 50%, rgba(222, 246, 252, 0) 50%);
+    /* Aqua: gel prosvítá zespodu, spodek je světlejší a sytý střed tmavší */
+    --glow: linear-gradient(to top, rgba(222, 246, 252, .6), rgba(222, 246, 252, 0));
+  }
+  html {
+    -webkit-tap-highlight-color: transparent; /* iOS jinak při klepnutí ukáže zaoblený podklad */
+    -webkit-text-size-adjust: 100%;
+    background: var(--stripes); /* Aqua: proužky, stránka je pracovní plocha ze stejné látky jako okno */
+    color: var(--text);
+    fill: none; /* stránka nemá SVG; výchozí černá výplň by se jinak dědila do všech prvků */
+    font-family: "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  /* barvy přechodů a filtrů SVG se tu nepoužívají, výchozí černá nepatří do palety */
+  * { stop-color: transparent; flood-color: transparent; }
+  /* horní okraj je násobek 4 px, aby proužky okna (posunuté o 2 px) ležely přesně mezi proužky stránky */
+  body { margin: 0; padding: 48px 16px 40px; }
+  h1, h2, p, ul { margin-top: 0; }
+  a { color: inherit; text-decoration: none; font-weight: 700; }
+  button, input { appearance: none; -webkit-appearance: none; margin: 0; border: 0; border-radius: 0; font: inherit; color: inherit; }
+
+  /* Okno: proužky posunuté o půl vzoru a vržený stín, takže hrana okna je vidět */
+  .window {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--stripes) 0 2px; /* Aqua: proužkované pozadí okna */
+    border-radius: 12px 12px 0 0; /* Aqua: okno se zaoblenými horními rohy, spodní rohy ostré */
+    /* Aqua: okno nemá rám, od pozadí ho odděluje měkký vržený stín (barva písma, poloprůhledně) */
+    filter: drop-shadow(0 10px 22px rgb(30 36 42 / .38));
+  }
+
+  /* Titulek okna: vlevo tlačítko okna, uprostřed název, vpravo výchozí tlačítko.
+     Na jeden řádek je skládají záporné okraje, bez flexu a pozicování. */
+  .titlebar { display: flow-root; padding: 12px 14px 6px; text-align: center; }
+  .titlebar h1 { margin: 0; font-size: 15px; font-weight: 400; line-height: 40px; }
+  .orb {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin: 11px 0 -29px;
+    border-radius: 999px; /* Aqua: kulaté gelové tlačítko okna */
+    /* Aqua Graphite: gel tlačítka okna šedomodrý místo semaforu, lesk nahoře a světlo zespodu */
+    background: var(--gloss), var(--glow), var(--graphite);
+  }
+  .orb-label { display: none; }
+
+  /* Výchozí tlačítko: modrý gel, pulzuje */
+  .default {
+    display: block;
+    width: fit-content;
+    margin: -40px 0 0 auto;
+    padding: 0 22px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 40px;
+    cursor: pointer;
+    border-radius: 999px; /* Aqua: tlačítko ve tvaru pilulky */
+    /* Aqua: modré výchozí tlačítko z gelu, lesk nahoře a sytější spodek */
+    background: var(--gloss) no-repeat, var(--glow) no-repeat 0 100% / 100% 30%, var(--aqua);
+    animation: pulse 1.7s ease-in-out infinite alternate;
+  }
+  /* Aqua: výchozí tlačítko pomalu pulzuje (rozsvěcuje se světlo zespodu) */
+  @keyframes pulse { to { background-size: 100% 100%, 100% 100%; } }
+
+  /* Přepínač karet: tři přepínače radio, viditelné jsou jen popisky v gelové pilulce */
+  .tabs { padding: 6px 18px 30px; }
+  .tabs input { width: 0; height: 0; }
+  .seg {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 28px;
+    overflow: hidden;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 999px; /* Aqua: segmentový přepínač je jedna pilulka */
+    /* Aqua Graphite: šedomodrý gel, lesk nahoře a světlo zespodu */
+    background: var(--gloss), var(--glow), var(--graphite);
+  }
+  .seg label { padding: 12px 16px; cursor: pointer; }
+  .short { display: none; }
+  /* vybraný díl je zamáčknutý: lesk se překlopí dolů */
+  #t-sluzby:checked ~ .seg [for="t-sluzby"],
+  #t-postup:checked ~ .seg [for="t-postup"],
+  #t-kontakt:checked ~ .seg [for="t-kontakt"] {
+    /* Aqua: stisknutý gel, lesk se obrátí dolů */
+    background: linear-gradient(to top, rgba(222, 246, 252, .8), rgba(222, 246, 252, .25) 50%, rgba(222, 246, 252, 0) 50%), var(--graphite);
+  }
+  .panel { display: none; max-width: 36em; margin: 0 auto; }
+  #t-sluzby:checked ~ .p-sluzby,
+  #t-postup:checked ~ .p-postup,
+  #t-kontakt:checked ~ .p-kontakt { display: block; }
+  .panel h2 { margin-bottom: .5em; font-size: 26px; line-height: 1.25; }
+  .services { padding: 0; list-style: none; }
+  .services li { margin-bottom: .55em; }
+  .company { margin-bottom: 0; font-size: 15px; }
+
+  /* Stavový řádek okna: kde návrh v sérii stojí */
+  .statusbar { margin: 0; padding: 0 18px 16px; font-size: 14px; text-align: center; }
+
+  /* Popisek pod oknem: odkud je zaoblení a přechod */
+  .credits { max-width: 760px; margin: 32px auto 0; font-size: 14px; }
+  .credits h2 { margin-bottom: .3em; font-size: 15px; }
+
+  /* List „Poptávka“: vyjede pod titulkem okna jako papír ze zásobníku */
+  #poptavka {
+    width: min(680px, calc(100% - 24px)); /* širší než sloupec textu, aby okraje listu nepřekrýval text okna */
+    max-height: calc(100% - 24px);
+    margin: 0 auto auto; /* nahoru doprostřed; přesnou výšku pod titulkem doplní skript */
+    padding: 22px 34px 30px;
+    border: 0;
+    background: var(--stripes); /* Aqua: list má proužkovanou látku okna */
+    color: var(--text);
+    font-size: 17px;
+  }
+  #poptavka:popover-open { animation: sheet .4s ease-out; }
+  @keyframes sheet { from { max-height: 0; padding-top: 0; padding-bottom: 0; } }
+  #poptavka h2 { margin-bottom: .4em; font-size: 22px; }
+  .mail {
+    display: block;
+    width: fit-content;
+    margin: 18px 0 14px;
+    padding: 0 22px;
+    font-size: 19px;
+    line-height: 40px;
+    border-radius: 999px; /* Aqua: tlačítko ve tvaru pilulky */
+    /* Aqua Graphite: ostatní tlačítka šedomodrým gelem, lesk nahoře a světlo zespodu */
+    background: var(--gloss), var(--glow), var(--graphite);
+  }
+  .hint { margin-bottom: 0; font-size: 14px; }
+
+  /* Zaměření z klávesnice: měkká modrá záře kolem prvku */
+  :focus-visible { outline: none; }
+  a:focus-visible, button:focus-visible,
+  .tabs input:focus-visible ~ .seg {
+    filter: drop-shadow(0 0 3px #4284ea) drop-shadow(0 0 3px #4284ea); /* Aqua: modrý fokusový prstenec */
+  }
+
+  /* Omezený pohyb: tlačítko nepulzuje, list se objeví bez vyjetí */
+  @media (prefers-reduced-motion: reduce) {
+    .default { animation: none; background-size: 100% 100%, 100% 60%; }
+    #poptavka:popover-open { animation: none; }
+  }
+
+  @media (max-width: 560px) {
+    html { font-size: 16px; }
+    body { padding: 20px 8px 28px; }
+    .titlebar { padding: 8px 10px 4px; text-align: left; }
+    .titlebar h1 { padding-left: 30px; }
+    .default { padding: 0 18px; }
+    .tabs { padding: 4px 12px 24px; }
+    .seg label { padding: 12px 11px; }
+    .long { display: none; }
+    .short { display: inline; }
+    .panel h2 { font-size: 23px; }
+    .statusbar { padding: 0 12px 14px; }
+    .credits { margin-top: 24px; padding: 0 4px; }
+    #poptavka { padding: 18px 18px 20px; }
+  }
+  /* nejužší telefony: pilulka přepínače se musí vejít i s písmem 19 px */
+  @media (max-width: 350px) {
+    body { padding-left: 4px; padding-right: 4px; }
+    .tabs { padding-left: 6px; padding-right: 6px; }
+    .seg label { padding: 12px 6px; }
+    .titlebar h1 { padding-left: 26px; }
+    .default { padding: 0 14px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="window" aria-labelledby="okno">
+  <header class="titlebar">
+    <a class="orb" href="/katalog" aria-label="Zavřít okno a&nbsp;vrátit se na&nbsp;přehled katalogu"><span class="orb-label">Zavřít</span></a>
+    <h1 id="okno">Indigo Studio</h1>
+    <button class="default" type="button" popovertarget="poptavka">Poptávka</button>
+  </header>
+
+  <div class="tabs">
+    <input type="radio" name="karta" id="t-sluzby" checked aria-label="Služby">
+    <input type="radio" name="karta" id="t-postup" aria-label="Jak pracujeme">
+    <input type="radio" name="karta" id="t-kontakt" aria-label="Kontakt">
+    <p class="seg" aria-hidden="true"><label for="t-sluzby">Služby</label><label for="t-postup"><span class="long">Jak pracujeme</span><span class="short">Postup</span></label><label for="t-kontakt">Kontakt</label></p>
+
+    <section class="panel p-sluzby" aria-labelledby="h-sluzby">
+      <h2 id="h-sluzby">Software pro Česko i&nbsp;svět</h2>
+      <p>Navrhujeme a&nbsp;stavíme software, který sedí na&nbsp;vaši práci. S&nbsp;čím vám pomůžeme:</p>
+      <ul class="services">
+        <li>Software na&nbsp;míru: webové a&nbsp;mobilní aplikace místo tabulek a&nbsp;krabicových řešení.</li>
+        <li>Integrace: propojíme nástroje, které spolu nemluví, a&nbsp;ušetříme vám ruční práci.</li>
+        <li>Převzetí vývoje: když dodavatel skončil nebo vývojář odešel, postaráme se, aby software fungoval dál.</li>
+        <li>Hosting a&nbsp;provoz: web, doména a&nbsp;e-mail na&nbsp;jednom místě, běžící software hlídáme.</li>
+        <li>Weby pro podniky: jednoduchý web pro restauraci, obchod nebo řemeslo.</li>
+        <li>Školení: naučíme váš tým pracovat s&nbsp;nástroji, které používáte.</li>
+      </ul>
+    </section>
+
+    <section class="panel p-postup" aria-labelledby="h-postup">
+      <h2 id="h-postup">Jak pracujeme</h2>
+      <p>Napíšete, co řešíte. Stačí pár vět e-mailem, přes WhatsApp nebo po&nbsp;telefonu.</p>
+      <p>Rozsah, termín a&nbsp;cenu dostanete e-mailem v&nbsp;nezávazné nabídce. U&nbsp;převzetí vývoje začínáme revizí zdarma.</p>
+      <p>Hotové části ukazujeme průběžně, takže na&nbsp;konci nečekají žádná překvapení.</p>
+    </section>
+
+    <section class="panel p-kontakt" aria-labelledby="h-kontakt">
+      <h2 id="h-kontakt">Kontakt</h2>
+      <p>E-mail <a href="mailto:info@indigostudio.cz">info@indigostudio.cz</a><br>Telefon i&nbsp;WhatsApp <a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a></p>
+      <p class="company">Indigo Studio s.r.o.<br>Chudenická 1059/30, 102&nbsp;00 Praha<br>IČO 14389096, DIČ CZ14389096</p>
+    </section>
+  </div>
+
+  <p class="statusbar">Návrh 18 z&nbsp;20 série <a href="/katalog">Nic se neopakuje</a></p>
+</main>
+
+<section class="credits" aria-labelledby="h-odkud">
+  <h2 id="h-odkud">Odkud je zaoblení a&nbsp;přechod</h2>
+  <p>Inspirací je Aqua, vzhled systému, který Apple představil v&nbsp;lednu 2000 na&nbsp;konferenci Macworld v&nbsp;San Francisku. Ovládací prvky vypadaly jako lesklý gel, tlačítka měla tvar pilulky, výchozí tlačítko bylo modré a&nbsp;pulzovalo, pozadí oken bylo proužkované, okna neměla rám, od&nbsp;pozadí je odděloval vržený stín a&nbsp;dialog vyjížděl jako list přímo z&nbsp;titulku okna. Varianta Graphite obarvila ovládací prvky do&nbsp;šedomodré, i&nbsp;tlačítka okna. Zaměření z&nbsp;klávesnice ukazoval prstenec v&nbsp;barvě vzhledu a&nbsp;systémovým písmem byla Lucida Grande.</p>
+  <p>Odtud a&nbsp;jen odtud jsou pilulky tlačítek a&nbsp;přepínače, přechod gelu (lesk nahoře, světlo zespodu), proužky, zaoblené horní rohy okna, měkký stín, který okno bez rámu odděluje od&nbsp;pozadí, a&nbsp;modrá záře kolem zaměřeného prvku. Okno je vlastní, nekopíruje žádnou aplikaci. Zdroje: <a href="https://en.wikipedia.org/wiki/Aqua_(user_interface)">Aqua (user interface) na&nbsp;Wikipedii</a> a&nbsp;<a href="https://daringfireball.net/misc/2026/07/2002%20Aqua%20Human%20Interface%20Guidelines.pdf">Aqua Human Interface Guidelines z&nbsp;června 2002</a> (PDF).</p>
+</section>
+
+<div id="poptavka" popover aria-labelledby="h-poptavka">
+  <h2 id="h-poptavka">Poptávka</h2>
+  <p>Napište, co potřebujete vyřešit. Stačí pár vět, ozveme se vám. Raději telefonujete? Volejte na&nbsp;<a href="tel:+420777407690">+420&nbsp;777&nbsp;407&nbsp;690</a>.</p>
+  <a class="mail" href="mailto:info@indigostudio.cz?subject=Popt%C3%A1vka">Napsat e-mail</a>
+  <p class="hint">List zavřete klávesou Esc nebo klepnutím mimo něj.</p>
+</div>
+
+<script>
+  // List vyjede těsně pod titulkem okna; když je titulek mimo obrazovku, vyjede od horního okraje.
+  (() => {
+    const sheet = document.getElementById("poptavka");
+    const bar = document.querySelector(".titlebar");
+    sheet.addEventListener("beforetoggle", (event) => {
+      if (event.newState !== "open") return;
+      sheet.style.marginTop = Math.max(0, Math.round(bar.getBoundingClientRect().bottom)) + "px";
+    });
+  })();
+</script>
+</body>
+</html>
