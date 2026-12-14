@@ -61,6 +61,8 @@ const PAGES = {
   "/starlink": "/starlink",
   // článek: MCP server (co to je, oprávnění, bezpečnost, provoz)
   "/mcp-server": "/mcp-server",
+  // článek: komu patří záznam práce (zákoník práce, GDPR, autorský zákon, GitHub)
+  "/zaznam-prace": "/work-record",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026

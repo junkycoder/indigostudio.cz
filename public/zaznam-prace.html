@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Komu patří záznam vaší práce? Kód, commity, posudek a GDPR | Indigo Studio</title>
+<meta name="description" content="Kód patří firmě, záznam o tom, kdo ho kdy psal, je ale i osobní údaj programátora. Na co má odcházející nárok podle zákoníku práce a GDPR, co firmu chrání, proč se vyplatí říct ano a jak záznam z GitHubu předat bezpečně. Stav k prosinci 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/zaznam-prace">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/zaznam-prace">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/work-record">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/work-record">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/zaznam-prace">
+<link rel="alternate" type="application/atom+xml" title="Články | Indigo Studio" href="https://indigostudio.cz/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Komu patří záznam vaší práce?">
+<meta property="og:description" content="Kód zůstává firmě, záznam práce i programátorovi. Co říká zákoník práce, GDPR a autorský zákon a proč se vyplatí říct ano.">
+<meta property="og:url" content="https://indigostudio.cz/zaznam-prace">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Komu patří záznam vaší práce?">
+<meta name="twitter:description" content="Kód zůstává firmě, záznam práce i programátorovi. Co říká zákoník práce, GDPR a autorský zákon a proč se vyplatí říct ano.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Úvod", "item": "https://indigostudio.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Komu patří záznam práce?", "item": "https://indigostudio.cz/zaznam-prace" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Komu patří záznam vaší práce?",
+      "description": "Kód patří firmě, záznam o tom, kdo ho kdy psal, je ale i osobní údaj programátora. Na co má odcházející nárok podle zákoníku práce a GDPR, co firmu chrání, proč se vyplatí říct ano a jak záznam z GitHubu předat bezpečně. Stav k prosinci 2026.",
+      "inLanguage": "cs",
+      "url": "https://indigostudio.cz/zaznam-prace",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Záznam práce", "GitHub", "Commit", "GDPR", "Právo na přístup", "Zákoník práce", "Pracovní posudek", "Autorský zákon", "Obchodní tajemství", "Offboarding"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Indigo Studio s. r. o. — úvod">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Naše služby</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Vývoj</p>
+              <a class="mega-link" href="/sluzby#na-miru">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Software na&nbsp;míru</span>
+                <span class="d">Webové a&nbsp;mobilní aplikace, interní systémy</span>
+              </a>
+              <a class="mega-link" href="/sluzby#integrace">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrace a&nbsp;automatizace</span>
+                <span class="d">Propojení systémů, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/prevzeti-vyvoje">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Převzetí vývoje</span>
+                <span class="d">Po&nbsp;předchozím dodavateli, s&nbsp;revizí zdarma</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Provoz a&nbsp;rozvoj</p>
+              <a class="mega-link" href="/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting a&nbsp;provoz</span>
+                <span class="d">Web, doména, firemní e-mail, správa</span>
+              </a>
+              <a class="mega-link" href="/sluzby#podniky">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Weby pro podniky</span>
+                <span class="d">Web s&nbsp;péčí, změny stačí poslat e-mailem</span>
+              </a>
+              <a class="mega-link" href="/skoleni">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Školení a&nbsp;konzultace</span>
+                <span class="d">Claude Code a&nbsp;Codex, workshopy pro firmy</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Odpovídáme nejpozději do&nbsp;několika hodin.</span>
+            <a href="/sluzby">Všechny služby na&nbsp;jedné stránce →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Články</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/pruvodce">Průvodce internetem</a>
+          <a class="nav-menu-link" href="/mrtvy-internet">Mrtvý internet</a>
+          <a class="nav-menu-link" href="/platby">Jak přijímat platby</a>
+          <a class="nav-menu-link" href="/prd">Co je to PRD?</a>
+          <a class="nav-menu-link" href="/doprava">Jak posílat zboží</a>
+          <a class="nav-menu-link" href="/vyber-ai">Kterou AI do firmy</a>
+          <a class="nav-menu-link" href="/eshop">Jak na e-shop</a>
+          <a class="nav-menu-link" href="/navstevnost">Návštěvnost bez cookies</a>
+          <a class="nav-menu-link" href="/starlink">Používáme Starlink</a>
+          <a class="nav-menu-link" href="/mcp-server">Znáte MCP server?</a>
+          <a class="nav-menu-link" href="/zaznam-prace" aria-current="page">Komu patří záznam práce?</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/projekty">
+        Projekty<span class="nav-more"> a&nbsp;reference</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Jazyk: </span>Čeština
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/zaznam-prace" hreflang="cs" lang="cs" aria-current="true">Čeština</a>
+        <a class="nav-menu-link" href="/en/work-record" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/work-record" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <a href="/">Úvod</a><span class="sep">/</span><span aria-current="page">Komu patří záznam práce?</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Článek · <time class="dt-published" datetime="2026-12-14">14. prosince 2026</time></p>
+      <h1 class="p-name">Komu patří záznam vaší práce?</h1>
+      <p class="lead p-summary">Programátor, který odchází z&nbsp;firmy, nechává za sebou roky práce v&nbsp;repozitářích, kam má po&nbsp;odchodu zavřeno. Do&nbsp;životopisu pak píše zpaměti. Kód patří firmě. Záznam o&nbsp;tom, kdo ho kdy psal, je ale i&nbsp;osobní údaj toho, kdo ho psal. Vysvětlíme, na&nbsp;co má odcházející nárok, co mu firma musí a&nbsp;smí dát, co ji chrání a&nbsp;proč se&nbsp;vyplatí říct ano.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · čtení na&nbsp;třináct minut</p>
+      <data class="u-url" value="https://indigostudio.cz/zaznam-prace"></data>
+    </header>
+
+    <nav class="toc" aria-label="Obsah">
+      <ol>
+        <li><a href="#kde-lezi"><span class="n">1</span>Kde vaše práce leží a&nbsp;proč zmizí</a></li>
+        <li><a href="#komu-patri"><span class="n">2</span>Komu patří kód a&nbsp;komu záznam o&nbsp;něm</a></li>
+        <li><a href="#zakonik-prace"><span class="n">3</span>Co dává zákoník práce</a></li>
+        <li><a href="#gdpr"><span class="n">4</span>Kopie vlastních commitů podle GDPR</a></li>
+        <li><a href="#ochrana"><span class="n">5</span>Co firmu chrání</a></li>
+        <li><a href="#proc-ano"><span class="n">6</span>Proč se&nbsp;vyplatí říct ano</a></li>
+        <li><a href="#bezpecne"><span class="n">7</span>Jak záznam předat bezpečně</a></li>
+        <li><a href="#pred-odchodem"><span class="n">8</span>Co si odnést, dokud máte přístup</a></li>
+        <li><a href="#slovnicek"><span class="n">9</span>Slovníček</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="kde-lezi" aria-labelledby="h-kde-lezi">
+        <p class="num">01</p>
+        <h2 id="h-kde-lezi">Kde vaše práce leží a&nbsp;proč zmizí</h2>
+        <p>Práce programátora má dvě podoby. Jednou je kód, druhou jeho historie. Každá změna se&nbsp;ukládá jako commit: záznam s&nbsp;autorem, časem a&nbsp;krátkým popisem, co se&nbsp;změnilo. Z&nbsp;commitů se&nbsp;dá i&nbsp;po&nbsp;letech zjistit, kdo na&nbsp;čem pracoval a&nbsp;kdy.</p>
+        <p>Většina této práce je schovaná. Podle GitHubu vzniklo v&nbsp;roce 2025 81,5 % příspěvků v&nbsp;soukromých repozitářích, tedy tam, kam vidí jen lidé z&nbsp;firmy.</p>
+        <div class="facts">
+          <div class="fact"><strong>81,5 %</strong><span>příspěvků na&nbsp;GitHubu vzniklo v&nbsp;roce 2025 v&nbsp;soukromých repozitářích.</span></div>
+          <div class="fact"><strong>3 měsíce</strong><span>drží GitHub údaje o&nbsp;bývalém členovi organizace. Pak ho už nejde vrátit i&nbsp;s&nbsp;oprávněními.</span></div>
+          <div class="fact"><strong>105 tisíc</strong><span>analytiků a&nbsp;vývojářů softwaru pracuje v&nbsp;Česku (ČSÚ, tříletý průměr k&nbsp;roku 2024).</span></div>
+        </div>
+        <p>Když člověka z&nbsp;organizace na&nbsp;GitHubu odeberete, přijde o&nbsp;přístup k&nbsp;jejím soukromým repozitářům i&nbsp;o&nbsp;své soukromé kopie (forky) těchto repozitářů. Tři měsíce ho lze vrátit i&nbsp;s&nbsp;oprávněními, pak je pryč. Na&nbsp;profilu mu zůstane nanejvýš anonymní počet příspěvků za den, a&nbsp;to jen když si ho zapnul. Jestli zůstane i&nbsp;po&nbsp;odchodu, GitHub výslovně neříká. Jeho pravidla ale commity započítají jen tomu, kdo k&nbsp;repozitáři má vztah: je v&nbsp;organizaci členem nebo spolupracovníkem, repozitář forknul, nebo v&nbsp;něm otevřel issue či pull request. Z&nbsp;počtu navíc není vidět co, kde ani pro koho.</p>
+        <p>Na&nbsp;trhu práce na&nbsp;tom záleží víc než dřív. Podle dat analytického projektu Alister o&nbsp;technologických profesích bylo v&nbsp;roce 2025 přechodů mezi firmami asi o&nbsp;pětinu méně než v&nbsp;roce 2022 a&nbsp;šance najít novou práci do&nbsp;tří měsíců byla nejnižší od&nbsp;roku 2018. Kdo v&nbsp;takové době píše do&nbsp;životopisu „2016–2023, vývojář, různé projekty“, dokládá málo.</p>
+        <p class="src">Zdroje: <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/" rel="noopener">GitHub Octoverse</a> (2025), <a href="https://docs.github.com/en/organizations/managing-membership-in-your-organization/removing-a-member-from-your-organization" rel="noopener">GitHub Docs: odebrání člena</a> (2026), <a href="https://docs.github.com/en/organizations/managing-membership-in-your-organization/reinstating-a-former-member-of-your-organization" rel="noopener">GitHub Docs: obnovení člena</a> (2026), <a href="https://docs.github.com/en/account-and-profile/concepts/contributions-on-your-profile" rel="noopener">GitHub Docs: příspěvky na&nbsp;profilu</a> (2026), <a href="https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference" rel="noopener">GitHub Docs: pravidla započtení</a> (2026), <a href="https://csu.gov.cz/ict-odbornici-a-jejich-mzdy" rel="noopener">ČSÚ: ICT odborníci</a> (2026), <a href="https://www.lupa.cz/clanky/firmy-v-cesku-uz-kvuli-ai-nenabiraji-nebo-rovnou-propousteji-prestoze-chapou-ze-juniori-dojdou/" rel="noopener">Lupa.cz: data Alister</a> (listopad 2026)</p>
+      </section>
+
+      <section class="chapter" id="komu-patri" aria-labelledby="h-komu-patri">
+        <p class="num">02</p>
+        <h2 id="h-komu-patri">Komu patří kód a&nbsp;komu záznam o&nbsp;něm</h2>
+        <p>Program, který zaměstnanec napíše v&nbsp;rámci své práce, je podle autorského zákona zaměstnanecké dílo. Majetková práva k&nbsp;němu vykonává zaměstnavatel, a&nbsp;to i&nbsp;po&nbsp;skončení pracovního poměru. Autorovi zůstává právo osobovat si autorství: smí říct, že to napsal. Firma přitom smí dílo vydávat pod svým jménem, pokud se&nbsp;nedohodli jinak.</p>
+        <p>Pozor na&nbsp;dodavatele na&nbsp;IČO. U&nbsp;běžných děl na&nbsp;objednávku platí jiná pravidla, počítačový program vytvořený na&nbsp;objednávku se&nbsp;ale podle zákona považuje za zaměstnanecké dílo a&nbsp;objednatel za zaměstnavatele. Pokud smlouva neříká něco jiného, majetková práva k&nbsp;softwaru vykonává klient, ne programátor.</p>
+        <p>Záznam o&nbsp;práci je ale ještě něco jiného. Jméno, e-mail a&nbsp;čas u&nbsp;commitu říkají, kdo co kdy udělal. Soudní dvůr EU v&nbsp;roce 2023 konstatoval, že záznamy (logy), které určují, který zaměstnanec operaci provedl, obsahují osobní údaje tohoto zaměstnance. Ke&nbsp;Gitu se&nbsp;soud přímo nevyjádřil. Přenést to na&nbsp;commity je náš výklad, u&nbsp;jmen a&nbsp;časů ale velmi blízký.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Kód <span>(zdrojové soubory)</span></h3>
+            <p>Majetková práva vykonává firma. Ukázat ho jinde smí programátor jen s&nbsp;jejím svolením.</p>
+            <p class="ex">soubory, změny řádků, celé repozitáře</p>
+          </div>
+          <div class="cmp">
+            <h3>Záznam práce <span>(historie commitů)</span></h3>
+            <p>Kdo, kdy a&nbsp;na&nbsp;čem. Jméno, e-mail a&nbsp;čas jsou osobní údaje programátora, u&nbsp;popisů změn je to sporné.</p>
+            <p class="ex">čas, autor, popis změny, název projektu</p>
+          </div>
+        </div>
+        <p>Pro životopis z&nbsp;toho podle našeho čtení plyne jednoduchá hranice. Napsat „na&nbsp;projektu X jsem měl na&nbsp;starosti platby“ autorský zákon nezakazuje. Zkopírovat si kód je užití díla a&nbsp;bez svolení firmy to nejde. Ukazovat ho cizím lidem naráží i&nbsp;na&nbsp;obchodní tajemství. České soudní rozhodnutí přímo k&nbsp;portfoliu programátora jsme nenašli.</p>
+        <p class="src">Zdroje: <a href="https://www.zakonyprolidi.cz/cs/2000-121#p58" rel="noopener">autorský zákon, § 58</a> (znění 2026), <a href="https://www.zakonyprolidi.cz/cs/2000-121#p11" rel="noopener">autorský zákon, § 11</a> (znění 2026), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62021CJ0579" rel="noopener">Soudní dvůr EU, C-579/21</a> (červen 2023)</p>
+      </section>
+
+      <section class="chapter" id="zakonik-prace" aria-labelledby="h-zakonik-prace">
+        <p class="num">03</p>
+        <h2 id="h-zakonik-prace">Co dává zákoník práce</h2>
+        <p>Odcházející zaměstnanec má v&nbsp;Česku nárok hlavně na&nbsp;tyto doklady.</p>
+        <ol class="parts">
+          <li><h3>Potvrzení o&nbsp;zaměstnání</h3><p>Lidově zápočťák. Firma ho vydá vždy, i&nbsp;bez žádosti, když skončí pracovní poměr nebo dohoda o&nbsp;pracovní činnosti. U&nbsp;dohody o&nbsp;provedení práce jen někdy. Obsahuje druh a&nbsp;trvání vztahu, druh práce, kvalifikaci a&nbsp;odpracovanou dobu. Hodnocení v&nbsp;něm není. Na&nbsp;žádost firma vydá i&nbsp;oddělené potvrzení o&nbsp;průměrném výdělku a&nbsp;důvodu skončení, třeba kvůli podpoře v&nbsp;nezaměstnanosti.</p></li>
+          <li><h3>Pracovní posudek</h3><p>Jen na&nbsp;žádost. Firma ho musí vydat do&nbsp;15 dnů od&nbsp;žádosti. Dřív než dva měsíce před koncem zaměstnání ho vydávat nemusí. Hodnotí práci, kvalifikaci a&nbsp;schopnosti.</p></li>
+          <li><h3>Osobní spis</h3><p>Zaměstnanec do&nbsp;něj smí nahlížet a&nbsp;pořizovat si z&nbsp;něj stejnopisy na&nbsp;náklady zaměstnavatele.</p></li>
+        </ol>
+        <p>Seznam projektů ani commitů si ale nevymůžete. Nejvyšší soud v&nbsp;roce 2013 řekl, že posudek se&nbsp;má omezit na&nbsp;konkrétní hodnocení práce. Firma do&nbsp;něj smí doplnit, co si přejete, povinnost to ale nemá. S&nbsp;nesprávným posudkem nebo potvrzením se&nbsp;můžete do&nbsp;tří měsíců obrátit na&nbsp;soud.</p>
+        <p>Totéž platí pro reference po&nbsp;telefonu. Jiné informace, než které patří do&nbsp;posudku, smí firma o&nbsp;zaměstnanci sdělit jen s&nbsp;jeho souhlasem.</p>
+        <p>Na&nbsp;dodavatele na&nbsp;IČO se&nbsp;zákoník práce nevztahuje, potvrzení ani posudek mu nepatří. Ostatní určuje smlouva. Právo na&nbsp;kopii osobních údajů podle GDPR, o&nbsp;kterém je další kapitola, má ale i&nbsp;on.</p>
+        <p class="src">Zdroje: <a href="https://www.zakonyprolidi.cz/cs/2006-262#p312" rel="noopener">zákoník práce, § 312</a>, <a href="https://www.zakonyprolidi.cz/cs/2006-262#p313" rel="noopener">§ 313</a>, <a href="https://www.zakonyprolidi.cz/cs/2006-262#p314" rel="noopener">§ 314</a>, <a href="https://www.zakonyprolidi.cz/cs/2006-262#p315" rel="noopener">§ 315</a> (znění 2026), <a href="https://ppropo.mpsv.cz/VI72Posudekopracovnicinnosti" rel="noopener">MPSV: posudek o&nbsp;pracovní činnosti</a>, <a href="https://ppropo.mpsv.cz/JudikatNS21Cdo13622012" rel="noopener">MPSV: rozsudek Nejvyššího soudu 21 Cdo 1362/2012</a> (2013)</p>
+      </section>
+
+      <section class="chapter" id="gdpr" aria-labelledby="h-gdpr">
+        <p class="num">04</p>
+        <h2 id="h-gdpr">Kopie vlastních commitů podle GDPR</h2>
+        <p>Silnější cestou je obecné nařízení o&nbsp;ochraně osobních údajů (GDPR). Článek 15 dává každému právo na&nbsp;kopii osobních údajů, které o&nbsp;něm firma zpracovává. Platí i&nbsp;pro bývalé zaměstnance a&nbsp;i&nbsp;pro údaje z&nbsp;doby, kdy ve&nbsp;firmě ještě byli.</p>
+        <ul class="list">
+          <li><strong>Zdarma.</strong> První kopie nic nestojí.</li>
+          <li><strong>Bez udání důvodu.</strong> Firma nesmí chtít vysvětlení, a&nbsp;žádost nesmí odmítnout ani proto, že se&nbsp;hodí k&nbsp;soudnímu sporu.</li>
+          <li><strong>Do&nbsp;měsíce.</strong> U&nbsp;složitých žádostí lze lhůtu prodloužit o&nbsp;další dva měsíce, třeba když je potřeba něco začernit.</li>
+          <li><strong>Věrná kopie.</strong> Nestačí napsat „zpracováváme jména a&nbsp;časy commitů“. Když je to pro srozumitelnost nutné, patří ke&nbsp;kopii i&nbsp;výňatky, třeba název projektu u&nbsp;commitu.</li>
+        </ul>
+        <p>Kód v&nbsp;kopii nečekejte. GDPR dává právo na&nbsp;osobní údaje, ne na&nbsp;dokumenty samotné. Výňatky z&nbsp;nich patří ke&nbsp;kopii jen tam, kde jsou nutné pro srozumitelnost. U&nbsp;popisů commitů je to sporné. Nejbližší obdobou jsou pracovní e-maily. Francouzský kasační soud v&nbsp;roce 2025 přiznal zaměstnanci přístup k&nbsp;metadatům i&nbsp;obsahu pracovních e-mailů. Odvolací soud v&nbsp;Paříži pak upřesnil, že pracovní e-maily nejsou automaticky a&nbsp;celé osobními údaji zaměstnance.</p>
+        <p>Žádejte nejdřív u&nbsp;firmy. Úřad pro ochranu osobních údajů (ÚOOÚ) stížnost podanou bez toho označí za předčasnou.</p>
+        <div class="tip">
+          <strong>Jak může žádost znít</strong>
+          <p>„Podle čl. 15 GDPR žádám o&nbsp;kopii osobních údajů, které o&nbsp;mně zpracováváte v&nbsp;organizaci X na&nbsp;GitHubu: jméno, e-mail a&nbsp;čas u&nbsp;mých commitů a&nbsp;pull requestů, popisy commitů a&nbsp;názvy repozitářů, za období od&nbsp;… do&nbsp;…. Kód nežádám. Kopii prosím v&nbsp;elektronické podobě, nejlépe jako tabulku.“</p>
+        </div>
+        <p class="src">Zdroje: <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32016R0679" rel="noopener">GDPR, čl. 15</a>, <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62022CJ0307" rel="noopener">Soudní dvůr EU, C-307/22</a> (říjen 2023), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62021CJ0487" rel="noopener">Soudní dvůr EU, C-487/21</a> (květen 2023), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62021CJ0579" rel="noopener">Soudní dvůr EU, C-579/21</a> (červen 2023), <a href="https://www.edpb.europa.eu/system/files/2024-04/edpb_guidelines_202201_data_subject_rights_access_v2_cs.pdf" rel="noopener">EDPB: pokyny k&nbsp;právu na&nbsp;přístup</a> (2023), <a href="https://www.dalloz-actualite.fr/document/soc-18-juin-2025-fs-b-n-23-19022" rel="noopener">Dalloz: Cour de cassation</a> (červen 2025), <a href="https://www.morganlewis.com/pubs/2026/07/employee-dsars-courts-reinforce-limits-on-litigation-disclosure" rel="noopener">Morgan Lewis: odvolací soud v&nbsp;Paříži</a> (červenec 2026), <a href="https://uoou.gov.cz/media/vyrocni-zpravy/dokumenty/vz2024-elektronicka-verze-1.pdf" rel="noopener">ÚOOÚ: výroční zpráva</a> (2024)</p>
+      </section>
+
+      <section class="chapter" id="ochrana" aria-labelledby="h-ochrana">
+        <p class="num">05</p>
+        <h2 id="h-ochrana">Co firmu chrání</h2>
+        <p>Majitel firmy se&nbsp;obvykle bojí tří věcí: že odejde kód, že odejdou tajemství klientů a&nbsp;že záznam pomůže konkurenci. Zákon na&nbsp;to pamatuje.</p>
+        <ul class="list">
+          <li><strong>Obchodní tajemství.</strong> Občanský zákoník chrání konkurenčně významné informace, které firma aktivně utajuje. Jejich prozrazení je nekalou soutěží i&nbsp;u&nbsp;člověka, který se&nbsp;k&nbsp;nim dostal v&nbsp;zaměstnání, a&nbsp;ochrana trvá, dokud informace tajemstvím zůstává.</li>
+          <li><strong>Začernění.</strong> GDPR výslovně počítá s&nbsp;ochranou obchodního tajemství a&nbsp;autorského práva k&nbsp;softwaru. Firma smí začernit, co by je prozradilo, a&nbsp;skrýt kolegy, pokud jejich jména nejsou pro žadatele nezbytná. Celou žádost ale odmítnout nesmí.</li>
+          <li><strong>Zneužití.</strong> Soudní dvůr EU v&nbsp;březnu 2026 upřesnil, že firma smí odmítnout i&nbsp;první žádost, když prokáže, že žadatel chce právo zneužít, například aby si uměle vyrobil nárok na&nbsp;odškodnění. Prokázat to musí firma.</li>
+          <li><strong>Konkurenční doložka.</strong> Kdo chce bránit přechodu ke&nbsp;konkurenci, potřebuje konkurenční doložku: nejvýš na&nbsp;rok a&nbsp;za vyrovnání aspoň poloviny průměrného měsíčního výdělku za každý měsíc. Smluvní pokutu za porušení mlčenlivosti se&nbsp;zaměstnancem sjednat nelze, jen v&nbsp;doložce.</li>
+        </ul>
+        <p>Jedno firma udělat nemůže: prohlásit, že je všechno tajné. Obecný ekonomický zájem na&nbsp;výjimku nestačí, dopad musí doložit v&nbsp;konkrétním případě. Informace o&nbsp;jiných lidech a&nbsp;tajemství má začernit, ne odmítnout celou kopii.</p>
+        <p class="src">Zdroje: <a href="https://www.zakonyprolidi.cz/cs/2012-89#p504" rel="noopener">občanský zákoník, § 504</a>, <a href="https://www.zakonyprolidi.cz/cs/2012-89#p2985" rel="noopener">§ 2985</a> (znění 2026), <a href="https://www.zakonyprolidi.cz/cs/2006-262#p310" rel="noopener">zákoník práce, § 310</a>, <a href="https://www.zakonyprolidi.cz/cs/2006-262#p346d" rel="noopener">§ 346d</a> (znění 2026), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62021CJ0487" rel="noopener">Soudní dvůr EU, C-487/21</a> (květen 2023), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62021CJ0579" rel="noopener">C-579/21</a> (červen 2023), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:62024CJ0526" rel="noopener">C-526/24</a> (březen 2026), <a href="https://www.edpb.europa.eu/system/files/2024-04/edpb_guidelines_202201_data_subject_rights_access_v2_cs.pdf" rel="noopener">EDPB: pokyny k&nbsp;právu na&nbsp;přístup</a> (2023)</p>
+      </section>
+
+      <section class="chapter" id="proc-ano" aria-labelledby="h-proc-ano">
+        <p class="num">06</p>
+        <h2 id="h-proc-ano">Proč se&nbsp;vyplatí říct ano</h2>
+        <p>Nejjednodušší je dát odcházejícím jen to, co firma musí. Právně je to nejbezpečnější. Někdy firmy nedají ani to, na&nbsp;co je nárok. Kontrola evropských úřadů pro ochranu osobních údajů z&nbsp;roku 2024 prošla 1 185 firem a&nbsp;institucí. Jeden z&nbsp;úřadů v&nbsp;ní upozornil, že někteří správci zřejmě systematicky odmítají zaměstnancům přístup k&nbsp;jejich pracovním e-mailům a&nbsp;nahrávkám hovorů.</p>
+        <p>Data z&nbsp;USA přitom říkají, že slušný odchod se&nbsp;firmě vrací. Gallup se&nbsp;na&nbsp;konci roku 2023 zeptal 716 lidí, kteří odešli sami. Z&nbsp;těch, kdo byli s&nbsp;průběhem odchodu nadmíru spokojení, by 24 % velmi pravděpodobně přijalo nabídku bývalé firmy. Z&nbsp;ostatních jen 4 %. Na&nbsp;otázku, jak nadřízený na&nbsp;jejich odchod reagoval, popsala téměř čtvrtina z&nbsp;2 732 lidí, kteří někdy odešli (24 %), hrubost, nepřátelství nebo jinou negativní reakci.</p>
+        <div class="facts">
+          <div class="fact"><strong>24 % proti 4 %</strong><span>ochota vrátit se&nbsp;k&nbsp;bývalé firmě po&nbsp;dobrém a&nbsp;po&nbsp;horším odchodu (Gallup, USA).</span></div>
+          <div class="fact"><strong>4,5 %</strong><span>nových náborů tvořili v&nbsp;roce 2021 podle dat LinkedInu lidé, kteří se&nbsp;vrátili k&nbsp;bývalému zaměstnavateli.</span></div>
+          <div class="fact"><strong>11 %</strong><span>zakázek klienta ztrácela americká patentová kancelář s&nbsp;každým bývalým člověkem konkurence, kterého klient najal.</span></div>
+        </div>
+        <p>Lidem, kteří se&nbsp;vracejí, se&nbsp;říká bumerangy. Podle LinkedInu tvořili v&nbsp;roce 2021 4,5 % náborů, v&nbsp;roce 2019 3,9 %. Studie v&nbsp;Academy of Management Journal zjistila, že bumerangy mají na&nbsp;začátku lepší hodnocení než nováčci zvenku, hlavně v&nbsp;rolích, kde se&nbsp;hodně spolupracuje uvnitř firmy. Jiná studie z&nbsp;maloobchodu ale ukázala, že bumerangy častěji odejdou znovu.</p>
+        <p>Pro malou firmu je často důležitější, kde bývalí lidé skončí. Třeba u&nbsp;klientů. Výzkum amerických patentových kanceláří ukázal, že kancelář ztrácela asi 11 % zakázek klienta s&nbsp;každým bývalým člověkem konkurence, kterého klient zaměstnal. Kanceláře, které už u&nbsp;klienta měly vlastní bývalé lidi, ztrácely jen velmi málo.</p>
+        <p>Jde o&nbsp;korelace a&nbsp;americká data. Pro Česko čísla nejsou a&nbsp;nikdo neměřil, co firmě přinese právě předaný záznam práce. Jedno ale platí i&nbsp;bez průzkumů: žádost podle GDPR může přijít tak jako tak. Dát záznam dobrovolně a&nbsp;hned je podle nás levnější než ho do&nbsp;měsíce skládat a&nbsp;začerňovat.</p>
+        <p class="src">Zdroje: <a href="https://www.edpb.europa.eu/system/files/2025-01/edpb_cef-report-2024_20250116_rightofaccess_en.pdf" rel="noopener">EDPB: koordinovaná kontrola práva na&nbsp;přístup</a> (leden 2025), <a href="https://www.gallup.com/workplace/646937/enhancing-employee-exit-experience-worth.aspx" rel="noopener">Gallup</a> (červenec 2024), <a href="https://www.shrm.org/in/topics-tools/news/managing-smart/welcome-back-boomerang-employees" rel="noopener">SHRM: data LinkedIn</a> (únor 2022), <a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2021/12/In-with-the-old.pdf" rel="noopener">Keller a&nbsp;kol., Academy of Management Journal</a> (2021), <a href="https://www.purdue.edu/research/features/stories/heres-what-employers-need-to-know-about-boomerang-employees-vs-new-hires/" rel="noopener">Purdue: Arnold a&nbsp;kol.</a> (2020), <a href="https://sloanreview.mit.edu/article/the-other-talent-war-competing-through-alumni" rel="noopener">MIT Sloan Management Review: Carnahan a&nbsp;Somaya</a> (2015)</p>
+      </section>
+
+      <section class="chapter" id="bezpecne" aria-labelledby="h-bezpecne">
+        <p class="num">07</p>
+        <h2 id="h-bezpecne">Jak záznam předat bezpečně</h2>
+        <p>Když se&nbsp;rozhodnete záznam dát, stačí čtyři kroky.</p>
+        <div class="flow" aria-label="Předání záznamu práce při odchodu">
+          <div class="flow-step"><span>Posudek včas</span><small>do&nbsp;15 dnů od&nbsp;žádosti</small></div>
+          <div class="flow-step"><span>Záznam bez kódu</span><small>časy, popisy změn a&nbsp;projekty</small></div>
+          <div class="flow-step"><span>Kontrola</span><small>skrýt kolegy, klienty a&nbsp;tajemství</small></div>
+          <div class="flow-step"><span>Odebrání přístupu</span><small>z&nbsp;organizace i&nbsp;z&nbsp;aplikací</small></div>
+        </div>
+        <p>Na&nbsp;vytažení záznamu jsme si udělali vlastní nástroj Záznam práce na <a href="https://log.indg.cz">log.indg.cz</a>. Rovnou říkáme, že je náš. Správce organizace do&nbsp;ní nainstaluje aplikaci, klidně jen na&nbsp;vybrané repozitáře, přihlásí se&nbsp;přes GitHub, zadá člověka a&nbsp;stáhne souhrn po&nbsp;měsících a&nbsp;seznam commitů jako Markdown, CSV a&nbsp;JSON. Volba skrytí ostatních lidí skryje jména kolegů, do&nbsp;dalších slov ke&nbsp;skrytí patří jména klientů. Commity jdou z&nbsp;GitHubu rovnou do&nbsp;prohlížeče a&nbsp;nic z&nbsp;nich neukládáme. Přihlášení vyprší nejpozději za osm hodin, tlačítko Odhlásit ho zneplatní hned.</p>
+        <p>Jednu věc byste ale měli vědět. GitHub nemá oprávnění jen pro historii commitů. Výpis commitů spadá pod čtení obsahu repozitáře (Contents: read) a&nbsp;to technicky dovoluje číst i&nbsp;kód. Náš nástroj soubory ani změny řádků nestahuje. Je to ale náš slib, ne hranice, kterou hlídá GitHub. Stejně je to u&nbsp;každé aplikace, která commity čte.</p>
+        <ul class="list">
+          <li><strong>Aplikaci po&nbsp;použití odinstalujte.</strong> V&nbsp;nastavení organizace v&nbsp;části GitHub Apps.</li>
+          <li><strong>Záznam nepoužívejte k&nbsp;hodnocení lidí.</strong> Statistiky po&nbsp;hodinách a&nbsp;dnech v&nbsp;týdnu patří tomu, kdo odchází, ne do&nbsp;porady o&nbsp;výkonu.</li>
+          <li><strong>Napište to do&nbsp;smluv.</strong> Co smí člověk uvést v&nbsp;portfoliu, můžete sjednat rovnou se&nbsp;zaměstnanci i&nbsp;dodavateli. Ušetříte si pozdější dohady.</li>
+        </ul>
+        <p class="more-line">Odchází vám jediný člověk, který systému rozuměl? <a class="more" href="/prevzeti-vyvoje">Převzetí vývoje</a></p>
+        <p class="src">Zdroje: <a href="https://docs.github.com/en/rest/authentication/permissions-required-for-github-apps" rel="noopener">GitHub Docs: oprávnění aplikací</a> (2026), <a href="https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app" rel="noopener">GitHub Docs: přihlašovací tokeny</a> (2026), <a href="https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party" rel="noopener">GitHub Docs: instalace aplikace</a> (2026), <a href="https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps" rel="noopener">GitHub Docs: správa nainstalovaných aplikací</a> (2026), <a href="https://log.indg.cz" rel="noopener">Záznam práce</a> (prosinec 2026)</p>
+      </section>
+
+      <section class="chapter" id="pred-odchodem" aria-labelledby="h-pred-odchodem">
+        <p class="num">08</p>
+        <h2 id="h-pred-odchodem">Co si odnést, dokud máte přístup</h2>
+        <p>Kdo odchází, má nejvíc možností, dokud je ještě v&nbsp;organizaci. Pak už jen žádá.</p>
+        <ul class="list">
+          <li><strong>O&nbsp;posudek požádejte včas.</strong> Firma má na&nbsp;posudek 15 dnů a&nbsp;dřív než dva měsíce před koncem zaměstnání ho vydávat nemusí.</li>
+          <li><strong>O&nbsp;záznam práce požádejte ještě jako člen.</strong> Po&nbsp;odebrání z&nbsp;organizace ho vytáhne jen správce. Záznam práce vám pro správce připraví hotovou žádost s&nbsp;odkazem, ve&nbsp;kterém je všechno vyplněné.</li>
+          <li><strong>Firemní e-mail nechte u&nbsp;účtu na&nbsp;GitHubu.</strong> Kdo ho z&nbsp;účtu odebere, tomu z&nbsp;grafu zmizí staré příspěvky. Podle dokumentace z&nbsp;června 2026 stačí adresu přidat zpět, i&nbsp;bez přístupu ke&nbsp;schránce.</li>
+          <li><strong>Popište svou roli vlastními slovy.</strong> Co jste dělali, za co jste odpovídali, co se&nbsp;povedlo. Bez kódu a&nbsp;bez tajemství klientů.</li>
+          <li><strong>Kód si neberte.</strong> Kopírovat si repozitáře bez svolení firmy je užití cizího díla a&nbsp;ukazovat kód na&nbsp;pohovoru může prozradit obchodní tajemství. GitHub sám radí pracovní kopie před odchodem smazat.</li>
+          <li><strong>Seberte doporučení.</strong> Od&nbsp;kolegů a&nbsp;vedoucích, dokud si vaši práci pamatují.</li>
+        </ul>
+        <p>Proč to stojí za práci: podle průzkumu Stack Overflow z&nbsp;roku 2024 přispívá do&nbsp;otevřených projektů mimo práci jen 25,2 % vývojářů. A&nbsp;podle GitHubu vzniká 81,5 % příspěvků v&nbsp;soukromých repozitářích.</p>
+        <p class="src">Zdroje: <a href="https://www.zakonyprolidi.cz/cs/2006-262#p314" rel="noopener">zákoník práce, § 314</a> (znění 2026), <a href="https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/troubleshooting-missing-contributions" rel="noopener">GitHub Docs: chybějící příspěvky</a> (červen 2026), <a href="https://docs.github.com/en/account-and-profile/how-tos/account-settings/prepare-for-job-change" rel="noopener">GitHub Docs: příprava na&nbsp;změnu práce</a> (2026), <a href="https://survey.stackoverflow.co/2024/work" rel="noopener">Stack Overflow Developer Survey</a> (2024), <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/" rel="noopener">GitHub Octoverse</a> (2025)</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">09</p>
+        <h2 id="h-slovnicek">Slovníček</h2>
+        <dl class="glossary">
+          <div><dt>Commit</dt><dd>Uložená změna kódu s&nbsp;autorem, časem a&nbsp;krátkým popisem.</dd></div>
+          <div><dt>Repozitář</dt><dd>Úložiště kódu jednoho projektu i&nbsp;s&nbsp;celou jeho historií. Soukromý vidí jen pozvaní lidé.</dd></div>
+          <div><dt>Organizace na&nbsp;GitHubu</dt><dd>Společný prostor firmy pro repozitáře a&nbsp;lidi. Spravuje ji vlastník organizace.</dd></div>
+          <div><dt>Fork</dt><dd>Kopie repozitáře pod vlastním účtem.</dd></div>
+          <div><dt>Graf příspěvků</dt><dd>Kalendář na&nbsp;profilu GitHubu, který ukazuje, kolik toho člověk který den udělal.</dd></div>
+          <div><dt>GitHub App</dt><dd>Aplikace, kterou správce pustí do&nbsp;organizace s&nbsp;předem danými oprávněními.</dd></div>
+          <div><dt>Potvrzení o&nbsp;zaměstnání</dt><dd>Zápočťák. Doklad o&nbsp;trvání a&nbsp;druhu práce. Po&nbsp;skončení pracovního poměru ho firma vydává vždy, i&nbsp;bez žádosti.</dd></div>
+          <div><dt>Pracovní posudek</dt><dd>Písemné hodnocení práce. Firma ho vydá na&nbsp;žádost do&nbsp;15 dnů.</dd></div>
+          <div><dt>Zaměstnanecké dílo</dt><dd>Dílo vytvořené v&nbsp;rámci práce. Majetková práva k&nbsp;němu vykonává zaměstnavatel.</dd></div>
+          <div><dt>Obchodní tajemství</dt><dd>Konkurenčně významné informace, které firma aktivně utajuje.</dd></div>
+          <div><dt>Osobní údaj</dt><dd>Jakákoli informace o&nbsp;konkrétním člověku, třeba jméno a&nbsp;čas u&nbsp;commitu.</dd></div>
+          <div><dt>Právo na&nbsp;přístup</dt><dd>Právo podle čl. 15 GDPR zjistit, co o&nbsp;vás firma zpracovává, a&nbsp;dostat kopii.</dd></div>
+          <div><dt>ÚOOÚ</dt><dd>Úřad pro ochranu osobních údajů, český dozor nad GDPR.</dd></div>
+          <div><dt>Bumerang</dt><dd>Člověk, který se&nbsp;vrátil k&nbsp;bývalému zaměstnavateli.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="zaznam-prace"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="zaznam-prace"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Odchází vám vývojář?</h2>
+        <p>Pomůžeme vytáhnout záznam práce z&nbsp;GitHubu, nastavit přístupy tak, aby šly po&nbsp;odchodu čistě odebrat, a&nbsp;převzít vývoj po&nbsp;člověku, který odchází.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/prevzeti-vyvoje">Převzetí vývoje</a>
+        <a class="button" data-mail="Záznam práce" href="mailto:info@indigostudio.cz?subject=Z%C3%A1znam%20pr%C3%A1ce">Napsat na&nbsp;info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>IČO&nbsp;14389096<span class="sep">·</span><wbr>DIČ&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha</p>
+    <p><a href="/kniha-navstev">Kniha návštěv</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/">Rádio Indigo</a><span class="sep">·</span><a href="/pruvodce">Průvodce internetem</a><span class="sep">·</span><a href="/mrtvy-internet">Mrtvej Internet</a><span class="sep">·</span><a href="/platby">Jak přijímat platby</a><span class="sep">·</span><a href="/prd">Co je to PRD?</a><span class="sep">·</span><a href="/doprava">Jak posílat zboží</a><span class="sep">·</span><a href="/vyber-ai">Kterou AI do firmy</a><span class="sep">·</span><a href="/eshop">Jak na e-shop</a><span class="sep">·</span><a href="/navstevnost">Návštěvnost bez cookies</a><span class="sep">·</span><a href="/starlink">Používáme Starlink</a><span class="sep">·</span><a href="/mcp-server">Znáte MCP server?</a><span class="sep">·</span><a href="/zaznam-prace" aria-current="page">Komu patří záznam práce?</a><span class="sep">·</span><a href="/kariera">Kariéra</a><span class="sep">·</span><a href="/media">Pro média</a><span class="sep">·</span><a href="/">Zpět na&nbsp;úvod</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Dobrý den, mám poptávku." + k);
+    });
+  })();
+</script>
+</body>
+</html>
