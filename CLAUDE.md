@@ -153,8 +153,11 @@ Jedna stránka, žádný build step, žádné frameworky.
   ve Workeru (`ATPROTO_DID`) + nastavení na fed.brid.gy/settings; přihlášení webu přes IndieAuth (indielogin.com,
   kód e-mailem na info@ díky `<link rel="me" href="mailto:info@…">` na úvodech). Tlačítko „Update profile“ na stránce
   mostu zkouší nastavit handle `indigostudio.cz`; dokud ta doména nemá záznam atproto, nic nezmění, takže
-  pro indigostudio.cz atproto-did nezavádět. Nové články bere most z `/feed.xml` (jen do dvou týdnů stáří),
-  na fed.brid.gy neposílat Webmention (most by přestal číst kanál); reakce odtud chodí jako ohlasy ke schválení.
+  pro indigostudio.cz atproto-did nezavádět. Od 15. 12. 2026 most `/feed.xml` nečte: smazání staženého článku
+  /zaznam-prace šlo jen přes Webmention a po první Webmention most bere už jen oznámení. Nový článek proto mostu
+  oznámit Webmentionem (`source` = česká adresa článku, `target` = `https://fed.brid.gy/`, endpoint
+  `https://fed.brid.gy/webmention`, krok 8a skillu `/clanek`), smazaný článek (404/410) stejně; reakce odtud chodí
+  jako ohlasy ke schválení.
   Profil = h-card úvodu (`u-photo` `podklady/indigo-studio-mark-square.png`, `p-note` = meta description); po změně
   profilu na stránce mostu „Update profile“. `/.well-known/webfinger` a `host-meta` vede Worker 302 na fed.brid.gy,
   ohlasy se zdrojem na brid.gy nemají denní strop na odesílatele. Ohlášení nového článku (sítě, firemní LinkedIn

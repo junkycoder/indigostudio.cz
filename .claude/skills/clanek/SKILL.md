@@ -272,16 +272,17 @@ Pak:
 
 ## 8a. Ohlášení na sítích
 
-Web má vlastní účty, které článek nesou dál. Fediverse a Bluesky jdou samy, LinkedIn jen po schválení.
+Web má vlastní účty, které článek nesou dál. Fediverse a Bluesky jdou po oznámení mostu, LinkedIn jen po schválení.
 
 - **Fediverse `@indg@indigostudio.cz` a Bluesky `@indg.cz`** (Bridgy Fed, stránka mostu
-  `https://fed.brid.gy/web/indigostudio.cz`): most si nový článek vezme sám z `/feed.xml` (česká verze,
-  karta s titulkem, perexem a OG obrázkem), obvykle do pár hodin. Nic neposílej ručně a hlavně
-  **neposílej Webmention na fed.brid.gy**: most by tím natrvalo přestal číst kanál a čekal by na oznámení
-  u každého článku. Na konci práce jednou ověř, jestli už příspěvek je venku:
+  `https://fed.brid.gy/web/indigostudio.cz`): od 15. 12. 2026 most `/feed.xml` nečte (po Webmention, kterou se mazal
+  stažený článek, čeká na oznámení u každého článku). Až článek na ostrém webu běží, oznam ho mostu, jen česká verze:
+  `curl -s -X POST https://fed.brid.gy/webmention --data-urlencode "source=https://indigostudio.cz/{slug}" --data-urlencode "target=https://fed.brid.gy/"`
+  (odpověď 202). Most z mikroformátů článku (`h-entry`) udělá příspěvek s odkazem. Za pár minut ověř, že je venku:
   `curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did:plc:xbjiqeblo2n7quudqtzcpma2&limit=5"`
-  (hledej `https://indigostudio.cz/{slug}` v `embed.external.uri`). Když tam ještě není, napiš do předání,
-  že ho most převezme sám; článek starší dvou týdnů už most nevezme.
+  (hledej `https://indigostudio.cz/{slug}`). Když tam není, podívej se do logu na stránce mostu a napiš do předání proč
+  (Bridgy Fed doporučuje mít v článku skrytý odkaz `<a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"></a>`).
+  Stažený článek se z fediversu a Bluesky maže stejně: nejdřív ať vrací 404 nebo 410, pak stejná Webmention.
 - **Firemní LinkedIn** (`https://www.linkedin.com/company/indigostudiocz`, ID 145518073): připrav příspěvek
   za studio („my“, vykání, česky), 3–5 krátkých vět: co článek čtenáři vyřeší, jedno konkrétní číslo
   nebo zjištění z rešerše, odkaz `https://indigostudio.cz/{slug}` na konci (náhled s OG obrázkem si LinkedIn
