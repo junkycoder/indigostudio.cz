@@ -156,9 +156,19 @@ def wire(s, prev, new, label, prefix=""):
 MF2 = {"h-entry", "p-name", "p-summary", "e-content", "p-author", "h-card", "dt-published", "u-url"}
 
 
+# skrytý odkaz na most Bridgy Fed: bez něj most Webmention o novém článku zahodí (kontroluje zpětný odkaz)
+BRIDGY = '<a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"></a>'
+
+
+def bridgy_link(main):
+    if "u-bridgy-fed" in main:
+        return main
+    return re.sub(r'(<data class="u-url" value="[^"]*"></data>)', lambda m: m.group(1) + "\n      " + BRIDGY, main, count=1)
+
+
 def microformats(main, url, date):
     if main.startswith('<main class="h-entry">'):
-        return main
+        return bridgy_link(main)
     main = main.replace("<main>", '<main class="h-entry">', 1)
     main = re.sub(r'<h1(?: class="([^"]*)")?>', lambda m: f'<h1 class="{m.group(1) + " " if m.group(1) else ""}p-name">', main, count=1)
     main = main.replace('<p class="lead">', '<p class="lead p-summary">', 1)
@@ -174,6 +184,7 @@ def microformats(main, url, date):
     if not n:
         hidden.append(f'<time class="dt-published" datetime="{date}" hidden></time>')
     hidden.append(f'<data class="u-url" value="{url}"></data>')
+    hidden.append(BRIDGY)
     main = main.replace("\n    </header>", "\n      " + "\n      ".join(hidden) + "\n    </header>", 1)
     return main
 

@@ -280,8 +280,9 @@ Web má vlastní účty, které článek nesou dál. Fediverse a Bluesky jdou po
   `curl -s -X POST https://fed.brid.gy/webmention --data-urlencode "source=https://indigostudio.cz/{slug}" --data-urlencode "target=https://fed.brid.gy/"`
   (odpověď 202). Most z mikroformátů článku (`h-entry`) udělá příspěvek s odkazem. Za pár minut ověř, že je venku:
   `curl -s "https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=did:plc:xbjiqeblo2n7quudqtzcpma2&limit=5"`
-  (hledej `https://indigostudio.cz/{slug}`). Když tam není, podívej se do logu na stránce mostu a napiš do předání proč
-  (Bridgy Fed doporučuje mít v článku skrytý odkaz `<a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"></a>`).
+  (hledej `https://indigostudio.cz/{slug}`). Most vezme jen stránku se zpětným odkazem na `https://fed.brid.gy`: skrytý
+  `<a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"></a>` v hlavičce článku vkládá `clanek.py` sám.
+  Když příspěvek venku není, napiš do předání proč.
   Stažený článek se z fediversu a Bluesky maže stejně: nejdřív ať vrací 404 nebo 410, pak stejná Webmention.
 - **Firemní LinkedIn** (`https://www.linkedin.com/company/indigostudiocz`, ID 145518073): připrav příspěvek
   za studio („my“, vykání, česky), 3–5 krátkých vět: co článek čtenáři vyřeší, jedno konkrétní číslo
