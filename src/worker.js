@@ -61,8 +61,6 @@ const PAGES = {
   "/starlink": "/starlink",
   // článek: MCP server (co to je, oprávnění, bezpečnost, provoz)
   "/mcp-server": "/mcp-server",
-  // článek: komu patří záznam práce (zákoník práce, GDPR, autorský zákon, GitHub)
-  "/zaznam-prace": "/work-record",
   // článek: jak fakturovat (náležitosti, programy, EET 2.0, e-faktura, platby, podvody)
   "/fakturace": "/invoicing",
   // kariéra: obchodní partner na provizi

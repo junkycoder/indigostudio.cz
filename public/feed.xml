@@ -5,7 +5,7 @@
   <link rel="self" type="application/atom+xml" href="https://indigostudio.cz/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://indigostudio.cz/"/>
   <id>https://indigostudio.cz/feed.xml</id>
-  <updated>2026-12-15T12:11:00+01:00</updated>
+  <updated>2026-12-15T12:10:00+01:00</updated>
   <author><name>Daniel Hromada</name><uri>https://indigostudio.cz/</uri></author>
   <icon>https://indigostudio.cz/apple-touch-icon.png</icon>
   <logo>https://indigostudio.cz/logo.png</logo>
@@ -14,19 +14,10 @@
     <title>Jak fakturovat v roce 2027</title>
     <link rel="alternate" type="text/html" href="https://indigostudio.cz/fakturace"/>
     <id>https://indigostudio.cz/fakturace</id>
-    <published>2026-12-15T12:11:00+01:00</published>
-    <updated>2026-12-15T12:11:00+01:00</updated>
+    <published>2026-12-15T12:10:00+01:00</published>
+    <updated>2026-12-15T12:10:00+01:00</updated>
     <summary>Co musí být na faktuře, jak ji poslat a schovat, čím fakturovat a kolik to stojí, co přináší EET 2.0 a povinná e-faktura u sousedů a v EU a jak dostat zaplaceno. Pro živnostníky a malé firmy, stav k prosinci 2026.</summary>
     <content type="html">&lt;p&gt;Co musí být na faktuře, jak ji poslat a schovat, čím fakturovat a kolik to stojí, co přináší EET 2.0 a povinná e-faktura u sousedů a v EU a jak dostat zaplaceno. Pro živnostníky a malé firmy, stav k prosinci 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/fakturace"&gt;Číst článek&lt;/a&gt;&lt;/p&gt;</content>
-  </entry>
-  <entry>
-    <title>Komu patří záznam vaší práce?</title>
-    <link rel="alternate" type="text/html" href="https://indigostudio.cz/zaznam-prace"/>
-    <id>https://indigostudio.cz/zaznam-prace</id>
-    <published>2026-12-14T12:10:00+01:00</published>
-    <updated>2026-12-14T12:10:00+01:00</updated>
-    <summary>Kód patří firmě, záznam o tom, kdo ho kdy psal, je ale i osobní údaj programátora. Na co má odcházející nárok podle zákoníku práce a GDPR, co firmu chrání, proč se vyplatí říct ano a jak záznam z GitHubu předat bezpečně. Stav k prosinci 2026.</summary>
-    <content type="html">&lt;p&gt;Kód patří firmě, záznam o tom, kdo ho kdy psal, je ale i osobní údaj programátora. Na co má odcházející nárok podle zákoníku práce a GDPR, co firmu chrání, proč se vyplatí říct ano a jak záznam z GitHubu předat bezpečně. Stav k prosinci 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/zaznam-prace"&gt;Číst článek&lt;/a&gt;&lt;/p&gt;</content>
   </entry>
   <entry>
     <title>Znáte MCP server?</title>

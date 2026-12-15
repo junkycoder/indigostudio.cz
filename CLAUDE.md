@@ -217,7 +217,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   V patičce je mrtvý internet česky záměrně jako „Mrtvej Internet" (přání zadavatele).
 - Kopie hlavičky (menu služeb, článků, projekty, jazyk) a patičky je i na Záznamu práce (`log.indg.cz`,
   repo `~/zaznam-prace`, `public/index.html` a `public/en/index.html`, odkazy absolutní na indigostudio.cz,
-  jen cs/en). Změna menu nebo patičky = stejná úprava i tam.
+  jen cs/en). Změna menu nebo patičky = stejná úprava i tam. Na Záznam práce vede jen odkaz v patičce
+  všech stránek (za Rádiem Indigo, en/vi „Work log“ na `/en/`); článek o něm (`/zaznam-prace`) zadavatel
+  15. 12. 2026 stáhl, do menu Články ani jako článek ho nevracet.
 - `public/nav.js` — zavírá rozbalovací nabídky (služby, jazyk) kliknutím mimo a Escapem,
   bez skriptu fungují dál
 - `public/cursors.js` — kurzory jen nad kartami: klasická šipka / ruka s kulatým odznakem
