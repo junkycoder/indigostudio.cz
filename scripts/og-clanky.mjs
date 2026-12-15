@@ -8,8 +8,10 @@
 //     (souhrnné číslo, sloupce za sedm dní, tři zásady měření) a za ním přeškrtnutá sušenka
 //   starlink = /starlink: titulek vlevo, vpravo karta se skenovatelným QR kódem na doporučující odkaz
 //     (indg.cz/starlink) a odměnou za doporučení, nad ní družice se signálem
+//   fakturace = /fakturace: titulek vlevo, vpravo faktura (náležitosti, celková částka) s razítkem „Zaplaceno“
+//     a za ní obálka s PDF
 // Celovektorové (logo = cesty ze scripts/og*.svg), renderuje sharp.
-// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost|starlink] (bez argumentu všechny sady)
+// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost|starlink|fakturace] (bez argumentu všechny sady)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -460,7 +462,86 @@ function starlinkSvg(lang) {
 `;
 }
 
-const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg, starlink: starlinkSvg };
+const FAKTURACE = {
+  cs: { title: ["Jak fakturovat", "v roce 2027"], size: 72, sub: ["Náležitosti, programy, EET 2.0", "a jak dostat zaplaceno"], url: "indigostudio.cz/fakturace",
+        doc: "FAKTURA", no: "2027-0001", items: ["DIČ a DUZP", "QR platba", "Export ISDOC"], totalLabel: "Celkem k úhradě", total: "12 100 Kč", stamp: "ZAPLACENO" },
+  en: { title: ["How to invoice", "in 2027"], size: 72, sub: ["Requirements, software, EET 2.0", "and how to get paid"], url: "indigostudio.cz/en/invoicing",
+        doc: "INVOICE", no: "2027-0001", items: ["VAT ID and tax point", "QR payment", "ISDOC export"], totalLabel: "Total due", total: "CZK 12,100", stamp: "PAID" },
+  vi: { title: ["Lập hóa đơn", "trong năm 2027"], size: 64, sub: ["Nội dung bắt buộc, phần mềm, EET 2.0", "và làm sao để được thanh toán"], url: "indigostudio.cz/vi/invoicing",
+        doc: "HÓA ĐƠN", no: "2027-0001", items: ["DIČ và DUZP", "Thanh toán QR", "Xuất ISDOC"], totalLabel: "Tổng cộng", total: "12.100 Kč", stamp: "ĐÃ THANH TOÁN" },
+};
+
+function fakturaceSvg(lang) {
+  const t = FAKTURACE[lang];
+  const px = 800, py = 112, pw = 350, ph = 430; // faktura vpředu
+  const ex = 654, ey = 360, ew = 236, eh = 150;  // obálka s PDF vzadu
+  const ts = t.size;
+  const subY = 290 + ts + 4 + 64;
+  // řádky s adresou dodavatele a odběratele (jen čárky)
+  const party = (x, ws) => ws.map((w, i) =>
+    `<rect x="${x}" y="${py + 88 + i * 20}" width="${w}" height="8" rx="4" fill="${i ? LILAC_LINE : INDIGO}" fill-opacity="${i ? 1 : 0.55}"/>`).join("");
+  const rows = t.items.map((it, i) => {
+    const y = py + 190 + i * 44;
+    return `${check(px + 40, y, INDIGO)}
+    <text x="${px + 66}" y="${y + 8}" font-family="${FONT}" font-size="${it.length > 16 ? 21 : 23}" font-weight="500" fill="${INK}">${esc(it)}</text>`;
+  }).join("\n    ");
+  // razítko: šířka podle délky textu
+  const sfs = t.stamp.length > 9 ? 19 : 26, sw = Math.round(t.stamp.length * sfs * 0.72 + 44), sh = 54;
+  const scx = px + pw - 92, scy = py + ph - 4;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Share preview článku Jak fakturovat v roce 2027 (${lang}). Generuje scripts/og-clanky.mjs, ručně neupravovat. -->
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="${INDIGO}" flood-opacity="0.18"/></filter>
+    <clipPath id="win"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
+
+  <g transform="translate(66 -168) scale(0.27)">${brandName(lang)}</g>
+  <text x="96" y="214" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(lang === "cs" ? "ČLÁNEK" : lang === "en" ? "ARTICLE" : "BÀI VIẾT")}</text>
+  ${t.title.map((line, i) => `<text x="92" y="${290 + i * (ts + 4)}" font-family="${FONT}" font-size="${ts}" font-weight="700" letter-spacing="-2.2" fill="${INK}">${esc(line)}</text>`).join("\n  ")}
+  <text x="96" y="${subY}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[0])}</text>
+  <text x="96" y="${subY + 42}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[1])}</text>
+  <text x="96" y="572" font-family="${FONT}" font-size="28" font-weight="600" fill="${INDIGO}">${esc(t.url)}</text>
+
+  <!-- obálka (faktura v PDF e-mailem) -->
+  <g transform="rotate(-12 ${ex + ew / 2} ${ey + eh / 2})">
+    <rect x="${ex}" y="${ey}" width="${ew}" height="${eh}" rx="14" fill="${LILAC}" stroke="${LILAC_LINE}" stroke-width="2"/>
+    <path d="M${ex + 8} ${ey + 10}L${ex + ew / 2} ${ey + 86}L${ex + ew - 8} ${ey + 10}" fill="none" stroke="${LILAC_LINE}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="${ex + 22}" y="${ey + eh - 50}" width="62" height="32" rx="8" fill="${INDIGO}"/>
+    <text x="${ex + 53}" y="${ey + eh - 27}" text-anchor="middle" font-family="${FONT}" font-size="18" font-weight="800" fill="#ffffff">PDF</text>
+  </g>
+
+  <!-- faktura -->
+  <g transform="rotate(3 ${px + pw / 2} ${py + ph / 2})" filter="url(#sh)">
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="#ffffff"/>
+    <g clip-path="url(#win)"><rect x="${px}" y="${py}" width="${pw}" height="62" fill="${INDIGO}"/></g>
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="none" stroke="${INDIGO}" stroke-width="3"/>
+    <text x="${px + 26}" y="${py + 41}" font-family="${FONT}" font-size="25" font-weight="800" letter-spacing="2" fill="#ffffff">${esc(t.doc)}</text>
+    <text x="${px + pw - 26}" y="${py + 40}" text-anchor="end" font-family="${FONT}" font-size="18" font-weight="600" fill="#ffffff" fill-opacity="0.75">${esc(t.no)}</text>
+    ${party(px + 26, [110, 130, 92])}
+    ${party(px + 190, [96, 120, 108])}
+    <rect x="${px + 26}" y="${py + 152}" width="${pw - 52}" height="2" fill="${LILAC_LINE}"/>
+    ${rows}
+    <rect x="${px + 26}" y="${py + 302}" width="${pw - 52}" height="2" fill="${LILAC_LINE}"/>
+    <text x="${px + 26}" y="${py + 338}" font-family="${FONT}" font-size="19" font-weight="500" fill="${MUTED}">${esc(t.totalLabel)}</text>
+    <text x="${px + 26}" y="${py + 380}" font-family="${FONT}" font-size="34" font-weight="800" fill="${INDIGO}">${esc(t.total)}</text>
+  </g>
+
+  <!-- razítko zaplaceno -->
+  <g transform="rotate(-14 ${scx} ${scy})">
+    <rect x="${scx - sw / 2}" y="${scy - sh / 2}" width="${sw}" height="${sh}" rx="10" fill="#ffffff" fill-opacity="0.9" stroke="${PINK}" stroke-width="5"/>
+    <rect x="${scx - sw / 2 + 7}" y="${scy - sh / 2 + 7}" width="${sw - 14}" height="${sh - 14}" rx="6" fill="none" stroke="${PINK}" stroke-width="2"/>
+    <text x="${scx}" y="${scy + sfs * 0.36}" text-anchor="middle" font-family="${FONT}" font-size="${sfs}" font-weight="800" letter-spacing="2" fill="${PINK}">${esc(t.stamp)}</text>
+  </g>
+  ${spark(1160, 74, 28, SUN)}
+  ${spark(1108, 42, 13, PINK)}
+  ${spark(690, 560, 13, INDIGO)}
+</svg>
+`;
+}
+
+const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg, starlink: starlinkSvg, fakturace: fakturaceSvg };
 const only = process.argv[2];
 if (only && !SETS[only]) throw new Error(`neznámá sada ${only}, povolené: ${Object.keys(SETS).join(", ")}`);
 for (const [set, render] of Object.entries(SETS)) {
