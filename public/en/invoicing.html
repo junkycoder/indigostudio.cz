@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>How to invoice in 2027: invoice requirements, software, EET 2.0 and e-invoicing | Indigo Studio</title>
+<meta name="description" content="What an invoice in the Czech Republic must contain, how to send and store it, which invoicing software to use and what it costs, what EET 2.0 and mandatory e-invoicing in neighboring countries and the EU mean, and how to get paid. For sole traders and small businesses, as of December 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/en/invoicing">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/fakturace">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/invoicing">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/invoicing">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/fakturace">
+<link rel="alternate" type="application/atom+xml" title="Articles | Indigo Studio" href="https://indigostudio.cz/en/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="How to invoice in 2027">
+<meta property="og:description" content="What an invoice must contain, what to issue it with, what EET 2.0 and e-invoicing change, and how to get paid.">
+<meta property="og:url" content="https://indigostudio.cz/en/invoicing">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to invoice in 2027">
+<meta name="twitter:description" content="What an invoice must contain, what to issue it with, what EET 2.0 and e-invoicing change, and how to get paid.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indigostudio.cz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "How to invoice", "item": "https://indigostudio.cz/en/invoicing" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to invoice in 2027",
+      "description": "What an invoice in the Czech Republic must contain, how to send and store it, which invoicing software to use and what it costs, what EET 2.0 and mandatory e-invoicing in neighboring countries and the EU mean, and how to get paid. For sole traders and small businesses, as of December 2026.",
+      "inLanguage": "en",
+      "url": "https://indigostudio.cz/en/invoicing",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Invoicing", "Tax document", "VAT", "Invoicing software", "EET 2.0", "Electronic invoice", "ISDOC", "Peppol", "ViDA", "VAT control statement", "Late payments"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/en/" aria-label="Indigo Studio s. r. o. — home">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Our services</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Development</p>
+              <a class="mega-link" href="/en/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Custom software</span>
+                <span class="d">Web and mobile apps, internal systems</span>
+              </a>
+              <a class="mega-link" href="/en/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrations and automation</span>
+                <span class="d">Connected systems, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/en/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Development takeover</span>
+                <span class="d">From your previous supplier, with a free review</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Operations and growth</p>
+              <a class="mega-link" href="/en/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting and operations</span>
+                <span class="d">Website, domain, business email, maintenance</span>
+              </a>
+              <a class="mega-link" href="/en/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Websites for local businesses</span>
+                <span class="d">We look after it, you email us the changes</span>
+              </a>
+              <a class="mega-link" href="/en/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Training and consulting</span>
+                <span class="d">Claude Code and Codex, workshops for companies</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>We reply within a few hours.</span>
+            <a href="/en/services">All services on one page →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Articles</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/en/guide">Internet guide</a>
+          <a class="nav-menu-link" href="/en/dead-internet">Dead internet</a>
+          <a class="nav-menu-link" href="/en/payments">Accepting payments</a>
+          <a class="nav-menu-link" href="/en/prd">What is a PRD?</a>
+          <a class="nav-menu-link" href="/en/shipping">Shipping to customers</a>
+          <a class="nav-menu-link" href="/en/choosing-ai">Which AI for your business</a>
+          <a class="nav-menu-link" href="/en/ecommerce">Starting an online store</a>
+          <a class="nav-menu-link" href="/en/analytics">Analytics without cookies</a>
+          <a class="nav-menu-link" href="/en/starlink">We use Starlink</a>
+          <a class="nav-menu-link" href="/en/mcp-server">What is an MCP server?</a>
+          <a class="nav-menu-link" href="/en/work-record">Who owns your work record?</a>
+          <a class="nav-menu-link" href="/en/invoicing" aria-current="page">How to invoice</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/en/projects">
+        Projects<span class="nav-more"> and references</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Language: </span>English
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/fakturace" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/invoicing" hreflang="en" lang="en" aria-current="true">English</a>
+        <a class="nav-menu-link" href="/vi/invoicing" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">How to invoice</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Article · <time class="dt-published" datetime="2026-12-15">December 15, 2026</time></p>
+      <h1 class="p-name">How to invoice in 2027</h1>
+      <p class="lead p-summary">An invoice looks like the simplest piece of paper in a business. This year, though, it has raised more questions: sales reporting (EET) is coming back, Slovakia is switching to electronic invoices in January, and the European Union is preparing them for trade between member states. On the other side, meanwhile, is a customer who has to pay the invoice and an accountant who has to book it. We cover what an invoice must contain, what to issue it with, what changes in January, and how to get paid. The article describes the situation in the Czech Republic.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · 15-minute read</p>
+      <data class="u-url" value="https://indigostudio.cz/en/invoicing"></data>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#prehled"><span class="n">1</span>What changes and what does not</a></li>
+        <li><a href="#nalezitosti"><span class="n">2</span>What an invoice must contain</a></li>
+        <li><a href="#posilani"><span class="n">3</span>PDF, QR code and ISDOC</a></li>
+        <li><a href="#program"><span class="n">4</span>What to invoice with</a></li>
+        <li><a href="#eet"><span class="n">5</span>EET 2.0 and invoices</a></li>
+        <li><a href="#e-faktura"><span class="n">6</span>Mandatory e-invoicing</a></li>
+        <li><a href="#zaplaceni"><span class="n">7</span>How to get paid</a></li>
+        <li><a href="#podvody"><span class="n">8</span>Fraudulent invoices</a></li>
+        <li><a href="#prijemce"><span class="n">9</span>The customer's and accountant's side</a></li>
+        <li><a href="#slovnicek"><span class="n">10</span>Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="prehled" aria-labelledby="h-prehled">
+        <p class="num">01</p>
+        <h2 id="h-prehled">What changes in 2027 and what does not</h2>
+        <p>First, the main point: you can keep emailing invoices to customers as PDFs. There is no mandatory electronic invoicing between businesses in the Czech Republic, and no one has set a date for it. What an invoice must contain, the deadline for issuing it and the rules for keeping it do not change in January.</p>
+        <p>Two things around it do change. Payments you accept from a customer in person will fall under the new sales reporting system. And when an invoice goes unpaid, from January both sides will have to deal with it sooner because of VAT.</p>
+        <div class="facts">
+          <div class="fact"><strong>15 days</strong><span>is how long a VAT payer has to issue a tax document. This still applies in 2027.</span></div>
+          <div class="fact"><strong>January 1, 2027</strong><span>is when EET 2.0 starts. It does not cover invoices paid by transfer from home.</span></div>
+          <div class="fact"><strong>4 in 5</strong><span>Czech businesses report late payments from their customers.</span></div>
+          <div class="fact"><strong>11.75%</strong><span>a year is the statutory late payment interest in the second half of 2026. Plus CZK 1,200 for each unpaid claim.</span></div>
+          <div class="fact"><strong>July 1, 2030</strong><span>is when e-invoicing becomes mandatory for trade with businesses in other EU countries.</span></div>
+          <div class="fact"><strong>5 customers</strong><span>is the limit on the free plans of the main online invoicing services.</span></div>
+        </div>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2004-235#p28" rel="noopener">Czech VAT Act, Section 28</a> (text as of 2026), <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" rel="noopener">Czech Financial Administration, EET 2.0</a> (2026), <a href="https://atradius.de/newsroom/reports/b2b-payment-practices-trends-in-czech-republic-2026" rel="noopener">Atradius</a> (June 2026), <a href="https://www.zakonyprolidi.cz/cs/2013-351" rel="noopener">Government Regulation No. 351/2013 Coll.</a>, <a href="https://www.cnb.cz/cs/casto-kladene-dotazy/Jak-se-vyvijela-dvoutydenni-repo-sazba-CNB/" rel="noopener">Czech National Bank</a> (2026), <a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" rel="noopener">European Commission, ViDA</a> (2025), <a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing+in+Czech+Republic" rel="noopener">European Commission, e-invoicing in the Czech Republic</a> (October 2026), price lists of <a href="https://www.fakturoid.cz/cenik" rel="noopener">Fakturoid</a>, <a href="https://www.idoklad.cz/cenik" rel="noopener">iDoklad</a>, <a href="https://www.vyfakturuj.cz/cenik/" rel="noopener">Vyfakturuj</a> and <a href="https://www.superfaktura.cz/cenik/" rel="noopener">SuperFaktura</a> (December 2026).</p>
+      </section>
+
+      <section class="chapter" id="nalezitosti" aria-labelledby="h-nalezitosti">
+        <p class="num">02</p>
+        <h2 id="h-nalezitosti">What an invoice must contain</h2>
+        <p>What an invoice must contain depends mainly on whether you are a VAT payer. The law requires neither a signature nor a stamp on the invoice you send.</p>
+        <ul class="list">
+          <li><strong>Every business</strong> states its name, registered address, company ID (IČO) and registry entry. For a sole trader (živnostník), “zapsán v živnostenském rejstříku” (registered in the Trade Register) is enough; for a limited liability company (s.r.o.), the Commercial Register with section and file number. This is required by the Czech Civil Code.</li>
+          <li><strong>A VAT payer</strong> issues a tax document (daňový doklad) with twelve mandatory details. These include the VAT ID (DIČ) of both parties, the document number, the date of issue, the date of the taxable supply (DUZP), the tax base, and the VAT rate and amount in CZK. The deadline is 15 days from the DUZP or from receiving an advance payment.</li>
+          <li><strong>An s.r.o.</strong> is an accounting entity, so its invoices must also meet the requirements for an accounting document under the Czech Accounting Act. That act also requires the signature of the person responsible for the document. It does not have to be on the customer’s invoice; your own accounting records are enough.</li>
+          <li><strong>Up to CZK 10,000</strong> including VAT, a VAT payer may issue a simplified tax document without the customer's details. Among other exceptions, this does not apply to supplies to another EU country.</li>
+        </ul>
+        <p>Advance payments are a common trap. A request to pay an advance, known as a zálohová faktura (proforma invoice), is not a tax document. When the customer pays the advance, the VAT payer must issue a tax document for the payment received within 15 days. According to accountants, a forgotten document for an advance payment is one of the most common mistakes.</p>
+        <p>Every digit matters because of the kontrolní hlášení (VAT control statement). In it, VAT payers list documents over CZK 10,000 individually, and the supplier and the customer both report them under the same document number. The tax office matches them. A typo in the invoice number, VAT ID or DUZP therefore leads to a request from the tax office. Penalties for filing late or not responding to a request range from CZK 1,000 to 50,000.</p>
+        <p>You become a VAT payer on January 1 after the year in which your turnover exceeded CZK 2,000,000. If it exceeds CZK 2,536,500 within a single year, you become a payer from the very next day. These thresholds have applied since 2025 and do not change in 2027.</p>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2004-235#p29" rel="noopener">Czech VAT Act, Sections 6, 28–30a, 101e and 101h</a> (text as of 2026), <a href="https://www.zakonyprolidi.cz/cs/2012-89#p435" rel="noopener">Czech Civil Code, Section 435</a>, <a href="https://www.zakonyprolidi.cz/cs/1991-563#p11" rel="noopener">Czech Accounting Act, Section 11</a>, <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/caste-dotazy-a-odpovedi" rel="noopener">Czech Financial Administration, VAT control statement</a>, <a href="https://financnisprava.gov.cz/cs/financni-sprava/novinky/novinky-2025/informace-ke-zmenam-v-platcovstvi-dph-2025" rel="noopener">Czech Financial Administration, VAT registration</a> (2025), <a href="https://www.fakturoid.cz/almanach/dane/chyby-platcu-dph" rel="noopener">Fakturoid</a> and <a href="https://portal.pohoda.cz/dane-ucetnictvi-mzdy/dph/nejcastejsi-chyby-v-dph-v-praxi/" rel="noopener">Pohoda</a> (mistakes from practice).</p>
+      </section>
+
+      <section class="chapter" id="posilani" aria-labelledby="h-posilani">
+        <p class="num">03</p>
+        <h2 id="h-posilani">PDF, QR code and ISDOC: how to send and keep an invoice</h2>
+        <p>Under the Czech VAT Act, a PDF invoice sent by email is an electronic document. The recipient must agree to it, but tacit consent is enough: by booking the invoice, they agree. A signature is not required. Finanční správa (the Czech Financial Administration) only wants you to be able to show that the invoice really belongs to a transaction. For example with an order or contract, a matched payment, or by having invoices come from one address agreed in advance. This is called an audit trail.</p>
+        <p>The word “e-invoice” means two different things, and that is where most of the confusion comes from.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>PDF by email <span>electronic document</span></h3>
+            <p>Read by a person. A full-fledged invoice under Czech law.</p>
+          </div>
+          <div class="cmp">
+            <h3>Structured e-invoice <span>data to a standard</span></h3>
+            <p>A data file that accounting software loads without retyping. In the Czech Republic the ISDOC format, in Europe the EN 16931 standard.</p>
+          </div>
+        </div>
+        <p>The Czech ISDOC format is now managed by the Ministry of the Interior. All common online invoicing services export it, and some embed it directly in the PDF: you read the invoice with your own eyes, and accounting software loads it on its own at the same time.</p>
+        <p>A QR code on an invoice is not mandatory. QR Platba (QR payment) is a voluntary standard of the Czech Banking Association. The customer scans the code in their banking app, and the account, amount and variabilní symbol (payment reference) fill in automatically. QR Faktura from Komora daňových poradců (the Chamber of Tax Advisors) also adds accounting details to the code. Watch out with Slovak customers: their banking apps do not read Czech codes; they use their own standard, PAY by square.</p>
+        <h3 class="sub">How long to keep invoices</h3>
+        <ul class="list">
+          <li><strong>A VAT payer</strong> keeps tax documents for 10 years from the end of the tax period in which the supply took place.</li>
+          <li><strong>Accounting documents</strong> are kept for 5 years, longer for unpaid receivables and complaints.</li>
+          <li><strong>The cloud is fine</strong> as long as the tax office can get access to the invoices without delay on request.</li>
+          <li><strong>You may scan paper invoices.</strong> Be careful the other way around: if you only print an electronic invoice, keep the electronic original too. A printout alone is enough only when its authenticity is reliably proven by its link to the transaction, or after an official conversion.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2004-235#p26" rel="noopener">Czech VAT Act, Sections 26, 34, 35 and 35a</a> (text as of 2026), <a href="https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/2013_Informace_GFR_k_fakturaci.PDF" rel="noopener">General Financial Directorate guidance on invoicing</a> (2013, we found no newer interpretation), <a href="https://www.zakonyprolidi.cz/cs/1991-563#p31" rel="noopener">Czech Accounting Act, Sections 31–32</a>, <a href="https://mf.gov.cz/cs/dane-a-ucetnictvi/elektronicka-fakturace/zakladni-informace" rel="noopener">Ministry of Finance, electronic invoicing</a>, <a href="https://mv.gov.cz/isdoc/" rel="noopener">Ministry of the Interior, ISDOC</a>, <a href="https://qr-platba.cz/wp-content/uploads/1645-standard-qr-v1-2-cerven-2021.pdf" rel="noopener">Czech Banking Association QR Platba standard</a> (version 1.2, 2021), <a href="https://www.kdpcr.cz/informace/qr-faktura" rel="noopener">Chamber of Tax Advisors, QR Faktura</a> (2016), <a href="https://www.fakturoid.cz/podpora/faktury/qr-kod-na-fakture" rel="noopener">Fakturoid, QR code</a>.</p>
+      </section>
+
+      <section class="chapter" id="program" aria-labelledby="h-program">
+        <p class="num">04</p>
+        <h2 id="h-program">What to invoice with</h2>
+        <p>There are dozens of invoicing programs in the Czech Republic, and their prices are close. What matters is what you need and what your accountant needs.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Who you are</th><th scope="col">What you need</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Self-employed on the flat-rate tax (paušální daň), no accountant, a few invoices a month</th><td>A numbering sequence, QR code and advance payments. A free plan, invoicing from your bank, or the cheapest paid plan is enough.</td></tr>
+              <tr><th scope="row">VAT payer with an accountant</th><td>A correct tax document, an export for your accountant or access to the program for them, and payment matching with your bank.</td></tr>
+              <tr><th scope="row">Small online store</th><td>An invoice created automatically from the order. The e-commerce platform handles that; add a separate program only for your accountant or for payment matching.</td></tr>
+              <tr><th scope="row">Invoicing abroad</th><td>Foreign currencies and languages, reverse charge, and export in a structured format, eventually also the Peppol network.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fakturoid, iDoklad, Vyfakturuj and SuperFaktura have a free plan with unlimited invoices, but only for five customers. The cheapest paid plans of online invoicing services cost roughly CZK 130 to 240 a month excluding VAT, the top plans CZK 390 to 750. The features that save the most time, that is, payment matching with your bank, automatic reminders and recurring invoices, may not be in the cheapest plan. Compare by features, not by plan name.</p>
+        <p>Desktop accounting programs are bought as a license, for example Pohoda Mini for CZK 2,980 with an annual update for CZK 980, or Money S3 Basic for CZK 2,990, all excluding VAT. They pay off mainly when your accountant works in them or you do your own bookkeeping.</p>
+        <p>An online store on Shoptet issues an invoice straight from the order with a free add-on, Upgates includes invoicing in the plan price, and WooCommerce handles it with a plugin for one of the invoicing programs. Among banks, Air Bank offers its own simple invoicing free with a business account. Komerční banka and MONETA offer a connection to Fakturoid. More on choosing a platform in our article <a href="/en/ecommerce">Starting an online store</a>.</p>
+        <p>We invoice in iDoklad ourselves, but the prices and features above come from the published price lists of all the services. The user numbers the programs boast about are stated by the vendors themselves, and we found no independent market data. Before choosing, check how you would leave the program: all of them can export invoices, but not every one can import from another program.</p>
+        <div class="tip">
+          <strong>Ask your accountant first</strong>
+          <p>Find out which program they work in and which export suits them. According to Fakturoid's statistics, its users this year most often send their accountants an export for Pohoda (55%); the ISDOC format accounts for 18%. A program your accountant can load the data from on their own saves more than the difference in plan price.</p>
+        </div>
+        <p class="src">Sources: price lists of <a href="https://www.fakturoid.cz/cenik" rel="noopener">Fakturoid</a>, <a href="https://www.idoklad.cz/cenik" rel="noopener">iDoklad</a>, <a href="https://www.vyfakturuj.cz/cenik/" rel="noopener">Vyfakturuj</a>, <a href="https://www.superfaktura.cz/cenik/" rel="noopener">SuperFaktura</a>, <a href="https://www.iucto.cz/cenik/" rel="noopener">iÚčto</a>, <a href="https://www.stormware.cz/dnload/Cenik.pdf" rel="noopener">Stormware</a>, <a href="https://money.cz/cenik-s3/" rel="noopener">Money S3</a>, <a href="https://www.shoptet.cz/cenik/" rel="noopener">Shoptet</a> and <a href="https://www.upgates.cz/cenik" rel="noopener">Upgates</a> (December 14, 2026), <a href="https://doplnky.shoptet.cz/fakturace" rel="noopener">Shoptet, invoicing</a>, <a href="https://www.airbank.cz/produkty/fakturace/" rel="noopener">Air Bank</a>, <a href="https://www.kb.cz/cs/podnikatele-a-firmy/ostatni-sluzby/fakturoid" rel="noopener">Komerční banka</a>, <a href="https://www.fakturoid.cz/podpora/nastaveni/propojeni-moneta" rel="noopener">Fakturoid and MONETA</a>, <a href="https://www.fakturoid.cz/podpora/nastaveni/prechod-k-fakturoidu" rel="noopener">Fakturoid, switching</a>, <a href="https://www.idoklad.cz/podpora/import-faktur-do-idokladu" rel="noopener">iDoklad, import</a>, <a href="https://www.fakturoid.cz/blog/2026/10/30/ucetni-programy" rel="noopener">Fakturoid, exports for accountants</a> (October 2026). Prices change, so check them before ordering.</p>
+      </section>
+
+      <section class="chapter" id="eet" aria-labelledby="h-eet">
+        <p class="num">05</p>
+        <h2 id="h-eet">EET 2.0: what matters is where the customer pays</h2>
+        <p>From January 1, 2027, a new sales reporting act applies. What matters under it is not whether the customer pays in cash, but whether they pay at your place: at your premises, in your vehicle or when you meet in person. In that case cash, card, QR code and transfer are all reported. Cash is reported almost always. An invoice paid by transfer from home or the office is not reported, and neither is a payment through a payment gateway or a QR code on an online store's website.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Situation</th><th scope="col">Reported?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Invoice paid by transfer from home or the office</th><td>No</td></tr>
+              <tr><th scope="row">QR code from a PDF invoice paid later from home</th><td>No</td></tr>
+              <tr><th scope="row">QR code from an invoice scanned at the counter or at a meeting</th><td>Yes</td></tr>
+              <tr><th scope="row">Card on a terminal at your premises or at the customer's home</th><td>Yes</td></tr>
+              <tr><th scope="row">The invoice says “by transfer,” but the customer pays you in cash in person</th><td>Yes, the actual payment is what counts</td></tr>
+              <tr><th scope="row">Advance in cash on the spot, balance by transfer</th><td>The advance yes, the balance no</td></tr>
+              <tr><th scope="row">Payment gateway or QR code on an online store's website</th><td>No</td></tr>
+              <tr><th scope="row">Cash on delivery collected by a postal service and sent to your account</th><td>No</td></tr>
+              <tr><th scope="row">Cash on delivery collected by your own driver or your own pickup point</th><td>Yes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A postal service here means a carrier with an authorization supervised by Český telekomunikační úřad (the Czech Telecommunication Office). Its register includes PPL, DPD and Zásilkovna, among others. For a courier that is not in it, the exemption is not certain. More on cash on delivery in our article <a href="/en/shipping">Shipping to customers</a>.</p>
+        <p>The law does not require a receipt, and you do not need a special cash register. Before your first reported sale, you must register a reporting unit in the MOJE daně tax portal and obtain a certificate. Since December 1, 2026, the Financial Administration has offered a free web app, MOJE eet. It reports a sale and creates a receipt and a payment QR code, but it does not issue invoices. The Financial Administration does not recommend it to VAT payers as their main cash register.</p>
+        <p>Invoicing programs are announcing EET 2.0 support. But a program cannot tell on its own whether the customer paid at your place or from home. In Fakturoid, for example, you turn on “Evidovat v EET” (report in EET) for an invoice paid in person, and the sale is sent when you save it.</p>
+        <ul class="list">
+          <li><strong>EET OFF.</strong> Self-employed people in the first band of the flat-rate tax, with income up to CZK 1 million, can avoid reporting for a surcharge of CZK 1,400 a month. They must sign up by January 11, 2027 at the latest. If you only take transfers on invoices, you have nothing to report and do not need to pay.</li>
+          <li><strong>Penalties.</strong> An unreported sale can cost up to CZK 500,000. The Financial Administration promises that January will run “in pilot mode,” but the law contains no grace period. It is safer to report from January 1.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_180_PZZ.pdf" rel="noopener">Act No. 180/2026 Coll. on sales reporting</a> (October 2026), <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" rel="noopener">Czech Financial Administration, who must report</a>, <a href="https://ctu.gov.cz/vyhledavaci-databaze/evidence-provozovatelu-poskytujicich-nebo-zajistujicich-postovni-sluzby-od-2024" rel="noopener">ČTÚ, register of postal service providers</a>, <a href="https://eet.gov.cz/cs/zacinam-s-eet/webova-aplikace-moje-eet" rel="noopener">MOJE eet</a>, <a href="https://eet.gov.cz/cs/o-eet/jaky-je-harmonogram-eet-2-0" rel="noopener">EET 2.0 timeline</a>, <a href="https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2026/pausalni-dan-2027-nove-zalohy-a-moznost-eet-off" rel="noopener">Czech Financial Administration, EET OFF</a> (December 2026), <a href="https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/snemovna-prehlasovala-senat-a-stvrdila-zavedeni-ee-65151" rel="noopener">Ministry of Finance</a> (September 2026), <a href="https://www.taxorio.cz/blog/eet-2-0-faktura-platba-prevodem-qr-kod" rel="noopener">Taxorio, model situations</a> (October 2026), <a href="https://www.fakturoid.cz/blog/2026/12/08/eet-2-ve-fakturoidu" rel="noopener">Fakturoid, EET 2.0</a> (December 2026).</p>
+      </section>
+
+      <section class="chapter" id="e-faktura" aria-labelledby="h-e-faktura">
+        <p class="num">06</p>
+        <h2 id="h-e-faktura">Mandatory e-invoicing: the Czech Republic waits, its neighbors begin</h2>
+        <p>The Czech Republic has no mandatory structured e-invoicing between businesses. As of October 2026, the European Commission lists no mandate and no announced next steps for the Czech Republic. According to tax advisors at BDO, the Ministry of Finance is holding “expert discussions,” and one option mentioned is for e-invoices to replace the control statement. Dates that appear in software vendors' texts are their own estimates.</p>
+        <p>Not even the state requires e-invoices. A public contracting authority may not reject an electronic invoice for a public contract if it complies with the European standard EN 16931. But the supplier does not have to send one.</p>
+        <p>In March 2025, the European Union adopted the ViDA rules package. From July 1, 2030, structured e-invoices under the EN 16931 standard will be mandatory for trade with businesses in other EU countries, and their data will be reported digitally to the authorities. Invoices to consumers are not affected. In addition, member states may already introduce mandatory e-invoicing at home, without authorization from the European Commission. Some neighbors have done so.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Country</th><th scope="col">What applies</th><th scope="col">Does it affect a Czech business?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Slovakia</th><td>From January 1, 2027, e-invoices from Slovak VAT payers to every business established in Slovakia, delivered through a certified provider over the Peppol network.</td><td>Only with a Slovak branch or subsidiary that is a VAT payer there.</td></tr>
+              <tr><th scope="row">Poland</th><td>The state KSeF system, mandatory since 2026, for the smallest businesses from January 1, 2027.</td><td>Only with a fixed establishment in Poland.</td></tr>
+              <tr><th scope="row">Germany</th><td>Receiving since 2025, issuing from 2027 with turnover over €800,000, everyone from 2028.</td><td>Only businesses established in Germany.</td></tr>
+              <tr><th scope="row">Austria</th><td>No obligation between businesses; only the central government administration requires e-invoices.</td><td>Only for contracts with the Austrian state.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A business that invoices from the Czech Republic and has no establishment abroad therefore does not have to change anything until 2030. It will keep receiving PDF invoices from Slovak and German suppliers.</p>
+        <div class="tip">
+          <strong>What to do now</strong>
+          <p>Choose a program that can export in a structured format (ISDOC or the European UBL) and ideally connect to the Peppol network. It is cheap insurance for 2030 and for the day the Czech Republic sets a date. And get invoice numbers, VAT IDs and DUZP exactly right. The control statement already matches invoices over CZK 10,000 number by number.</p>
+        </div>
+        <p class="src">Sources: <a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing+in+Czech+Republic" rel="noopener">European Commission, e-invoicing in the Czech Republic</a> (October 2026), <a href="https://pravniprostor.cz/clanky/financni-pravo/slovensko-od-ledna-konci-s-fakturami-v-pdf-cesko-o-e-fakturaci-teprve-zacina-jednat" rel="noopener">Právní prostor, BDO</a> (November 2026), <a href="https://www.zakonyprolidi.cz/cs/2016-134#p221" rel="noopener">Czech Public Procurement Act, Section 221</a>, <a href="https://mf.gov.cz/cs/dane-a-ucetnictvi/elektronicka-fakturace/zakladni-informace" rel="noopener">Ministry of Finance</a>, <a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" rel="noopener">European Commission, ViDA</a> (2025), <a href="https://static.slov-lex.sk/pdf/SK/ZZ/2025/385/ZZ_2025_385.pdf" rel="noopener">Slovak Act No. 385/2025 Coll.</a>, <a href="https://www.fakturoid.cz/blog/2026/11/30/peppol-na-slovensku" rel="noopener">Fakturoid, Slovakia</a> (November 2026), <a href="https://www.podatki.gov.pl/aktualnosci/ostatni-etap-wdrozenia-ksef-zmiany-od-1-stycznia-2027-r" rel="noopener">Polish Ministry of Finance, KSeF</a> (November 2026), <a href="https://www.prawo.pl/podatki/stale-miejsce-prowadzenia-dzialalnosci-gospodarczej-dla-ksef-objasnienia,1539435.html" rel="noopener">Prawo.pl</a> (February 2026), <a href="https://www.ihk.de/chemnitz/e-rechnung" rel="noopener">IHK Chemnitz</a>, <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/pages/467108876/eInvoicing+in+Austria" rel="noopener">European Commission, Austria</a> (October 2026).</p>
+      </section>
+
+      <section class="chapter" id="zaplaceni" aria-labelledby="h-zaplaceni">
+        <p class="num">07</p>
+        <h2 id="h-zaplaceni">How to get paid</h2>
+        <p>Small businesses lose more money to waiting than to software. In a spring 2026 survey by the credit insurer Atradius, four in five Czech businesses reported late payments from customers. Nearly a third of invoices were paid late. According to the businesses, the most common reason was that customers lacked the money (57%). Atradius makes money from credit insurance, and the survey covered 210 businesses, so the figure is only indicative.</p>
+        <p>The law is on the supplier's side. Late payment interest is the repo rate of the Czech National Bank (ČNB) valid on the first day of the half-year in which the delay began, plus 8 percentage points. For delays from the second half of 2026, that means 11.75% a year. For the first half of 2027 it comes to 12%, unless the ČNB changes the rate on December 17. Between businesses, you are also entitled to a flat CZK 1,200 for collection costs for each unpaid claim. For small invoices, this is a stronger argument than interest: an invoice for CZK 10,000 accrues just under CZK 100 in interest after a month of delay.</p>
+        <p>Businesses may agree on payment terms longer than 60 days only if this is expressly agreed and not particularly disadvantageous to the supplier.</p>
+        <h3 class="sub">From January, not paying costs more because of VAT too</h3>
+        <ul class="list">
+          <li><strong>A supplier</strong> who is a VAT payer may correct the VAT on an unpaid claim of up to CZK 20,000 as early as three months after the due date. Until now it was six months and CZK 10,000. Two written payment demands to the debtor remain a condition.</li>
+          <li><strong>A customer</strong> who is a VAT payer and does not pay the invoice must return the VAT deduction three months after the due date, not six.</li>
+        </ul>
+        <p>A QR code saves the customer from retyping the account number and payment reference. An instant payment arrives in a few seconds, and in March 2026 it made up 45.5% of transfers between banks. Software connected to your bank then marks the invoice as paid on its own and sends a reminder after the due date. That this speeds up payments is claimed by the software vendors; independent measurement is lacking. What is certain is that it saves you work. More on QR payments in our article <a href="/en/payments">How your customers pay you</a>.</p>
+        <p class="src">Sources: <a href="https://atradius.de/dam/jcr:da85bfb5-0935-4f24-ba47-ddf401f6756f/payment-practices-barometer-central-and-eastern-europe-2026-the-czech-republic-en_fin.pdf" rel="noopener">Atradius Payment Practices Barometer</a> (June 2026), <a href="https://www.zakonyprolidi.cz/cs/2013-351" rel="noopener">Government Regulation No. 351/2013 Coll.</a>, <a href="https://www.cnb.cz/cs/casto-kladene-dotazy/Jak-se-vyvijela-dvoutydenni-repo-sazba-CNB/" rel="noopener">Czech National Bank, repo rate</a> (November 2026), <a href="https://www.zakonyprolidi.cz/cs/2012-89#p1963" rel="noopener">Czech Civil Code, Section 1963</a>, <a href="https://www.zakonyprolidi.cz/cs/2026-180" rel="noopener">Act No. 180/2026 Coll.</a>, <a href="https://www.zakonyprolidi.cz/cs/2004-235#p46" rel="noopener">Czech VAT Act, Sections 46 and 74b</a>, <a href="https://www.bdo.global/en-gb/insights/tax/indirect-tax/czech-republic-key-vat-changes-coming-in-2027" rel="noopener">BDO</a> (October 2026), <a href="https://www.cnb.cz/en/cnb-news/press-releases/CNB-instant-payments-save-businesses-time-and-money-yet-only-one-in-five-currently-use-QR-codes-at-the-point-of-sale" rel="noopener">Czech National Bank and Ipsos</a> (April 2026), <a href="https://www.seznamzpravy.cz/clanek/chcete-aby-vam-lide-zaplatili-rychleji-dejte-si-na-fakturu-ten-nesmysl-171740" rel="noopener">Seznam Zprávy</a>.</p>
+      </section>
+
+      <section class="chapter" id="podvody" aria-labelledby="h-podvody">
+        <p class="num">08</p>
+        <h2 id="h-podvody">Fraudulent invoices and changed bank accounts</h2>
+        <p>According to the police, attackers target accounts departments. In 2025, the police recorded over 1,700 cyberattacks on businesses and institutions, with damages of over half a billion crowns. Not all of them involve invoices. But a typical lure is an email with a supplier's “new account number,” a fake reminder, or an invoice for a service nobody ordered. In 2026, for example, fake invoices for IT services bearing the logo of a real company were circulating. New sole traders, meanwhile, receive offers to be listed in private “registers” that look like official letters and even arrive in their datová schránka (the official electronic mailbox).</p>
+        <p>Checking the sender's address is not enough. A fraudster can take over your supplier's real mailbox. Simple rules help:</p>
+        <ul class="list">
+          <li><strong>Verify an account change by phone</strong> using a number from the contract or earlier correspondence, never a contact from the email announcing the change.</li>
+          <li><strong>Pay only to an account published in the registr plátců DPH (VAT payer register).</strong> If you are a VAT payer and pay to an account the supplier does not have listed there, since 2025 it is presumed, for any amount, that you knew the tax would not be paid, and you can be held liable for the supplier's VAT. The former CZK 540,000 limit no longer applies.</li>
+          <li><strong>Do not pay an unfamiliar invoice</strong> until you have verified that someone really ordered the goods or service.</li>
+          <li><strong>If you have already paid,</strong> call your bank and the police right away.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.seznamzpravy.cz/clanek/ekonomika-finance-zlodeji-se-presouvaji-za-pocitac-kdyz-utoci-na-firmu-miri-na-uctarnu-305356" rel="noopener">Seznam Zprávy, police data</a> (May 2026), <a href="https://www.echo24.cz/a/HgKqt/zpravy-domov-podvod-faktury-it" rel="noopener">Echo24</a> (August 2026), <a href="https://zpravy.kurzy.cz/780696-pozor-na-nabidky-k-zapisu-do-rejstriku-ci-katalogu-ktere-pripominaji-oficialni-dokumenty-statu/" rel="noopener">Ministry of Industry and Trade</a> (2024), <a href="https://www.kb.cz/cs/podpora/bezpecnost/typy-utoku/podvrzene-faktury" rel="noopener">Komerční banka</a>, <a href="https://help.revolut.com/cs-CZ/help/security-logging-in/how-do-i-protect-myself-from-fraudsters/fraud-education-invoice/" rel="noopener">Revolut</a>, <a href="https://www.zakonyprolidi.cz/cs/2004-235#p109" rel="noopener">Czech VAT Act, Section 109</a> (text as of 2026), <a href="https://www.zakonyprolidi.cz/cs/2024-461" rel="noopener">Act No. 461/2024 Coll.</a>, <a href="https://financnisprava.gov.cz/cs/dane/dane-elektronicky/danovy-portal/registr-dph" rel="noopener">VAT payer register</a>.</p>
+      </section>
+
+      <section class="chapter" id="prijemce" aria-labelledby="h-prijemce">
+        <p class="num">09</p>
+        <h2 id="h-prijemce">The invoice from the customer's and accountant's side</h2>
+        <p>On the other side of the invoice is the customer who has to pay it, and their accountant, who has to book it. The accountant retypes a PDF invoice or has software extract the data (vytěžování, data capture). A structured ISDOC file loads without any effort.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Topic</th><th scope="col">Who issues the invoice</th><th scope="col">Who receives it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Details</th><td>VAT ID, DUZP and document number without typos.</td><td>A mistake means a mismatch in the control statement and a request from the tax office.</td></tr>
+              <tr><th scope="row">Timing</th><td>A VAT payer issues the document within 15 days.</td><td>Hand documents to the accountant as they come, not just before the VAT deadline.</td></tr>
+              <tr><th scope="row">Format</th><td>PDF from one agreed address, ideally with ISDOC and a QR code.</td><td>Keep the electronic original, not just a printout.</td></tr>
+              <tr><th scope="row">Payment</th><td>State an account published in the VAT payer register.</td><td>Pay only to a published account and verify any change.</td></tr>
+              <tr><th scope="row">Unpaid</th><td>Interest, a flat CZK 1,200 and, from 2027, an earlier VAT correction.</td><td>From 2027, returning the VAT deduction after just three months.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>In practice, what bothers accountants most is timing: documents arrive in bulk right before the VAT deadline or get lost in email. Among mistakes, confusing the DUZP with the date of issue keeps coming up. We did not find an independent survey of accountants, though.</p>
+        <p>Before the first job, it pays to look up a new customer or supplier in public registers. In <a href="https://ares.gov.cz/" rel="noopener">ARES</a>, the state database of businesses, you can verify that the company exists and check its details; in the <a href="https://isir.justice.cz/" rel="noopener">insolvency register</a>, whether it is insolvent; and in the VAT payer register, whether it is an unreliable VAT payer.</p>
+        <p class="src">Sources: <a href="https://www.fakturoid.cz/almanach/zacatky-podnikani/vytezovani-faktur" rel="noopener">Fakturoid, data capture</a> (September 2026), <a href="https://portal.pohoda.cz/pro-podnikatele/uz-podnikam/komunikace-s-klienty/" rel="noopener">Pohoda, communicating with clients</a>, <a href="https://www.fakturoid.cz/almanach/zacatky-podnikani/duzp" rel="noopener">Fakturoid, DUZP</a>, <a href="https://www.podnikatel.cz/clanky/nejcastejsi-chyby-ve-fakturaci/" rel="noopener">Podnikatel.cz</a>, <a href="https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/2013_Informace_GFR_k_fakturaci.PDF" rel="noopener">General Financial Directorate guidance on invoicing</a> (2013), <a href="https://financnisprava.gov.cz/cs/dane/dane-elektronicky/danovy-portal/registr-dph" rel="noopener">VAT payer register</a>.</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">10</p>
+        <h2 id="h-slovnicek">Glossary</h2>
+        <dl class="glossary">
+          <div><dt>Tax document (daňový doklad)</dt><dd>An invoice from a VAT payer with all the details required by the Czech VAT Act. The customer uses it to deduct VAT.</dd></div>
+          <div><dt>DUZP</dt><dd>Datum uskutečnění zdanitelného plnění, the date of the taxable supply: the day you delivered the goods or provided the service. It may differ from the date of issue.</dd></div>
+          <div><dt>Document number (evidenční číslo)</dt><dd>The invoice number from your numbering sequence. Both you and the customer report it in the control statement.</dd></div>
+          <div><dt>Proforma invoice (zálohová faktura)</dt><dd>A request to pay an advance. It is not a tax document; the VAT payer issues that only after payment.</dd></div>
+          <div><dt>VAT control statement (kontrolní hlášení)</dt><dd>A monthly or quarterly list of invoices that VAT payers send to the tax office. The office matches suppliers' and customers' invoices in it.</dd></div>
+          <div><dt>VAT payer register (registr plátců DPH)</dt><dd>A public list of VAT payers on the Financial Administration website. It shows their published bank accounts and whether they are unreliable payers.</dd></div>
+          <div><dt>Structured e-invoice</dt><dd>An invoice as a data file that accounting software loads without retyping. Unlike a PDF, it does not need to be read by a person.</dd></div>
+          <div><dt>ISDOC</dt><dd>The Czech structured invoice format. It is managed by the Ministry of the Interior and supported by common invoicing programs.</dd></div>
+          <div><dt>Peppol</dt><dd>An international network for delivering e-invoices. A business connects to it through a certified provider, similar to email.</dd></div>
+          <div><dt>ViDA</dt><dd>A package of EU VAT rules for the digital age. Among other things, it introduces mandatory e-invoicing for trade between EU countries from 2030.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="fakturace"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="fakturace"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Want to invoice without retyping?</h2>
+        <p>We invoice in iDoklad ourselves, and our partner TaxBox handles our accounting and taxes. If you are looking for an accountant, we will gladly put you in touch. We will also connect your invoicing program to your online store, booking system or bank, so invoices are created from orders automatically and payments are matched without retyping.</p>
+        <!-- Až bude affiliate účet iDokladu (partner.idoklad.cz, AffilBox): v odstavci odkaz na iDoklad s provizním odkazem (v .closing p zatím odkazy nemají styl, doplnit barvu jako .chapter p a),
+             doplnit rel="sponsored noopener", nad odstavec štítek „Reklama · náš doporučující odkaz“
+             a pod odstavec větu jako u /starlink: „V článku je náš doporučující odkaz na iDoklad. Je to reklama:
+             když si přes něj iDoklad předplatíte, dostaneme provizi. Na srovnání programů to nic nemění.“ -->
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="https://taxbox.cz/" rel="noopener">Accounting and taxes: TaxBox</a>
+        <a class="button ghost" href="/en/services#integrations">Integrations and automation</a>
+        <a class="button" data-mail="Invoicing and accounting" href="mailto:info@indigostudio.cz?subject=Invoicing%20and%20accounting">Email info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Company ID&nbsp;14389096<span class="sep">·</span><wbr>VAT ID&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Prague, Czech Republic</p>
+    <p><a href="/en/guestbook">Guestbook</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/?lang=en">Radio Indigo</a><span class="sep">·</span><a href="/en/guide">Internet guide</a><span class="sep">·</span><a href="/en/dead-internet">Dead internet</a><span class="sep">·</span><a href="/en/payments">Accepting payments</a><span class="sep">·</span><a href="/en/prd">What is a PRD?</a><span class="sep">·</span><a href="/en/shipping">Shipping to customers</a><span class="sep">·</span><a href="/en/choosing-ai">Which AI for your business</a><span class="sep">·</span><a href="/en/ecommerce">Starting an online store</a><span class="sep">·</span><a href="/en/analytics">Analytics without cookies</a><span class="sep">·</span><a href="/en/starlink">We use Starlink</a><span class="sep">·</span><a href="/en/mcp-server">What is an MCP server?</a><span class="sep">·</span><a href="/en/work-record">Who owns your work record?</a><span class="sep">·</span><a href="/en/invoicing" aria-current="page">How to invoice</a><span class="sep">·</span><a href="/en/careers">Careers</a><span class="sep">·</span><a href="/en/media">Media kit</a><span class="sep">·</span><a href="/en/">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Hello, I have an inquiry." + k);
+    });
+  })();
+</script>
+</body>
+</html>

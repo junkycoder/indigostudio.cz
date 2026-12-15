@@ -5,11 +5,20 @@
   <link rel="self" type="application/atom+xml" href="https://indigostudio.cz/en/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/"/>
   <id>https://indigostudio.cz/en/feed.xml</id>
-  <updated>2026-12-14T12:10:00+01:00</updated>
+  <updated>2026-12-15T12:11:00+01:00</updated>
   <author><name>Daniel Hromada</name><uri>https://indigostudio.cz/en/</uri></author>
   <icon>https://indigostudio.cz/apple-touch-icon.png</icon>
   <logo>https://indigostudio.cz/logo.png</logo>
   <rights>© 2026 Indigo Studio s.r.o.</rights>
+  <entry>
+    <title>How to invoice in 2027</title>
+    <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/invoicing"/>
+    <id>https://indigostudio.cz/en/invoicing</id>
+    <published>2026-12-15T12:11:00+01:00</published>
+    <updated>2026-12-15T12:11:00+01:00</updated>
+    <summary>What an invoice in the Czech Republic must contain, how to send and store it, which invoicing software to use and what it costs, what EET 2.0 and mandatory e-invoicing in neighboring countries and the EU mean, and how to get paid. For sole traders and small businesses, as of December 2026.</summary>
+    <content type="html">&lt;p&gt;What an invoice in the Czech Republic must contain, how to send and store it, which invoicing software to use and what it costs, what EET 2.0 and mandatory e-invoicing in neighboring countries and the EU mean, and how to get paid. For sole traders and small businesses, as of December 2026.&lt;/p&gt;&lt;p&gt;&lt;a href="https://indigostudio.cz/en/invoicing"&gt;Read the article&lt;/a&gt;&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Who owns the record of your work?</title>
     <link rel="alternate" type="text/html" href="https://indigostudio.cz/en/work-record"/>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Lập hóa đơn trong năm 2027: nội dung bắt buộc, phần mềm, EET 2.0 và hóa đơn điện tử | Indigo Studio</title>
+<meta name="description" content="Hóa đơn tại Séc cần có những gì, gửi và lưu trữ ra sao, dùng phần mềm nào và chi phí bao nhiêu, EET 2.0 và hóa đơn điện tử bắt buộc ở các nước láng giềng và EU có ý nghĩa gì, và làm sao để được thanh toán. Dành cho hộ kinh doanh và doanh nghiệp nhỏ, cập nhật tháng 12 năm 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/vi/invoicing">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/fakturace">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/invoicing">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/invoicing">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/fakturace">
+<link rel="alternate" type="application/atom+xml" title="Bài viết | Indigo Studio" href="https://indigostudio.cz/vi/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Lập hóa đơn trong năm 2027">
+<meta property="og:description" content="Hóa đơn cần có gì, lập bằng công cụ nào, EET 2.0 và hóa đơn điện tử thay đổi gì và làm sao để được thanh toán.">
+<meta property="og:url" content="https://indigostudio.cz/vi/invoicing">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lập hóa đơn trong năm 2027">
+<meta name="twitter:description" content="Hóa đơn cần có gì, lập bằng công cụ nào, EET 2.0 và hóa đơn điện tử thay đổi gì và làm sao để được thanh toán.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Trang chủ", "item": "https://indigostudio.cz/vi/" },
+        { "@type": "ListItem", "position": 2, "name": "Lập hóa đơn", "item": "https://indigostudio.cz/vi/invoicing" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Lập hóa đơn như thế nào trong năm 2027",
+      "description": "Hóa đơn tại Séc cần có những gì, gửi và lưu trữ ra sao, dùng phần mềm nào và chi phí bao nhiêu, EET 2.0 và hóa đơn điện tử bắt buộc ở các nước láng giềng và EU có ý nghĩa gì, và làm sao để được thanh toán. Dành cho hộ kinh doanh và doanh nghiệp nhỏ, cập nhật tháng 12 năm 2026.",
+      "inLanguage": "vi",
+      "url": "https://indigostudio.cz/vi/invoicing",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["Lập hóa đơn", "Chứng từ thuế", "VAT", "Phần mềm hóa đơn", "EET 2.0", "Hóa đơn điện tử", "ISDOC", "Peppol", "ViDA", "Bảng kê kiểm soát VAT", "Thanh toán chậm"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/vi/" aria-label="Indigo Studio s. r. o. — trang chủ">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Dịch vụ</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Phát triển</p>
+              <a class="mega-link" href="/vi/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Phần mềm theo yêu cầu</span>
+                <span class="d">Ứng dụng web và di động, hệ thống nội bộ</span>
+              </a>
+              <a class="mega-link" href="/vi/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Tích hợp và tự động hóa</span>
+                <span class="d">Kết nối hệ thống, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/vi/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Tiếp quản phát triển</span>
+                <span class="d">Từ nhà cung cấp trước, đánh giá miễn phí</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Vận hành và hỗ trợ</p>
+              <a class="mega-link" href="/vi/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting và vận hành</span>
+                <span class="d">Website, tên miền, email doanh nghiệp, bảo trì</span>
+              </a>
+              <a class="mega-link" href="/vi/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Website cho doanh nghiệp địa phương</span>
+                <span class="d">Chúng tôi chăm sóc, Quý khách gửi thay đổi qua email</span>
+              </a>
+              <a class="mega-link" href="/vi/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Đào tạo và tư vấn</span>
+                <span class="d">Claude Code và Codex, workshop cho doanh nghiệp</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Chúng tôi phản hồi trong vòng vài giờ.</span>
+            <a href="/vi/services">Tất cả dịch vụ trên một trang →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Bài viết</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/vi/guide">Hướng dẫn về internet</a>
+          <a class="nav-menu-link" href="/vi/dead-internet">Internet đã chết</a>
+          <a class="nav-menu-link" href="/vi/payments">Nhận thanh toán</a>
+          <a class="nav-menu-link" href="/vi/prd">PRD là gì?</a>
+          <a class="nav-menu-link" href="/vi/shipping">Gửi hàng cho khách</a>
+          <a class="nav-menu-link" href="/vi/choosing-ai">Chọn AI cho doanh nghiệp</a>
+          <a class="nav-menu-link" href="/vi/ecommerce">Mở cửa hàng trực tuyến</a>
+          <a class="nav-menu-link" href="/vi/analytics">Đo lượng truy cập không cookie</a>
+          <a class="nav-menu-link" href="/vi/starlink">Chúng tôi dùng Starlink</a>
+          <a class="nav-menu-link" href="/vi/mcp-server">Máy chủ MCP là gì?</a>
+          <a class="nav-menu-link" href="/vi/work-record">Hồ sơ công việc thuộc về ai?</a>
+          <a class="nav-menu-link" href="/vi/invoicing" aria-current="page">Lập hóa đơn</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/vi/projects">
+        Dự án<span class="nav-more"> và khách hàng</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Ngôn ngữ: </span>Tiếng Việt
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/fakturace" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/invoicing" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/invoicing" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/vi/">Trang chủ</a><span class="sep">/</span><span aria-current="page">Lập hóa đơn</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Bài viết · <time class="dt-published" datetime="2026-12-15">15 tháng 12, 2026</time></p>
+      <h1 class="p-name">Lập hóa đơn như thế nào trong năm 2027</h1>
+      <p class="lead p-summary">Hóa đơn có vẻ là loại giấy tờ đơn giản nhất trong doanh nghiệp. Nhưng năm nay có thêm nhiều câu hỏi xoay quanh nó: việc khai báo doanh thu quay trở lại, Slovakia chuyển sang hóa đơn điện tử từ tháng 1, còn Liên minh châu Âu đang chuẩn bị hóa đơn điện tử cho giao dịch giữa các nước. Ở phía bên kia là khách hàng cần thanh toán hóa đơn và kế toán cần ghi sổ hóa đơn đó. Bài viết đề cập những gì phải có trên hóa đơn, lập hóa đơn bằng công cụ nào, những gì thay đổi từ tháng 1 và cách để được thanh toán. Nội dung mô tả tình hình tại Cộng hòa Séc.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · đọc trong mười lăm phút</p>
+      <data class="u-url" value="https://indigostudio.cz/vi/invoicing"></data>
+    </header>
+
+    <nav class="toc" aria-label="Mục lục">
+      <ol>
+        <li><a href="#prehled"><span class="n">1</span>Điều gì thay đổi, điều gì không</a></li>
+        <li><a href="#nalezitosti"><span class="n">2</span>Nội dung bắt buộc trên hóa đơn</a></li>
+        <li><a href="#posilani"><span class="n">3</span>PDF, mã QR và ISDOC</a></li>
+        <li><a href="#program"><span class="n">4</span>Lập hóa đơn bằng công cụ nào</a></li>
+        <li><a href="#eet"><span class="n">5</span>EET 2.0 và hóa đơn</a></li>
+        <li><a href="#e-faktura"><span class="n">6</span>Hóa đơn điện tử bắt buộc</a></li>
+        <li><a href="#zaplaceni"><span class="n">7</span>Cách để được thanh toán</a></li>
+        <li><a href="#podvody"><span class="n">8</span>Hóa đơn lừa đảo</a></li>
+        <li><a href="#prijemce"><span class="n">9</span>Góc nhìn của khách hàng và kế toán</a></li>
+        <li><a href="#slovnicek"><span class="n">10</span>Thuật ngữ</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="prehled" aria-labelledby="h-prehled">
+        <p class="num">01</p>
+        <h2 id="h-prehled">Điều gì thay đổi trong năm 2027 và điều gì không</h2>
+        <p>Trước hết là điều quan trọng nhất: Quý khách vẫn có thể gửi hóa đơn PDF cho khách hàng qua e-mail. Tại Cộng hòa Séc chưa có quy định bắt buộc hóa đơn điện tử giữa các doanh nghiệp và chưa ai đặt ra thời hạn cho việc này. Nội dung bắt buộc của hóa đơn, thời hạn lập hóa đơn và quy định lưu trữ đều không thay đổi từ tháng 1.</p>
+        <p>Có hai điều thay đổi xung quanh hóa đơn. Các khoản tiền Quý khách nhận trực tiếp từ khách hàng tại chỗ sẽ thuộc diện khai báo doanh thu mới. Và khi hóa đơn không được thanh toán, từ tháng 1 cả hai bên sẽ phải xử lý sớm hơn vì VAT (DPH).</p>
+        <div class="facts">
+          <div class="fact"><strong>15 ngày</strong><span>là thời hạn để người nộp VAT lập chứng từ thuế. Quy định này vẫn áp dụng trong năm 2027.</span></div>
+          <div class="fact"><strong>1/1/2027</strong><span>EET 2.0 bắt đầu. Không áp dụng cho hóa đơn được thanh toán bằng chuyển khoản từ nhà.</span></div>
+          <div class="fact"><strong>4 trên 5</strong><span>doanh nghiệp Séc cho biết khách hàng thanh toán chậm.</span></div>
+          <div class="fact"><strong>11,75 %</strong><span>mỗi năm là lãi chậm trả theo luật định trong nửa cuối năm 2026. Cộng thêm 1 200 Kč cho mỗi khoản nợ.</span></div>
+          <div class="fact"><strong>1/7/2030</strong><span>hóa đơn điện tử sẽ bắt buộc khi giao dịch với doanh nghiệp ở các nước EU khác.</span></div>
+          <div class="fact"><strong>5 khách hàng</strong><span>là giới hạn của gói miễn phí ở các phần mềm hóa đơn trực tuyến chính.</span></div>
+        </div>
+        <p class="src">Nguồn: <a href="https://www.zakonyprolidi.cz/cs/2004-235#p28" rel="noopener">Luật số 235/2004 Sb. về VAT, § 28</a> (văn bản năm 2026), <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" rel="noopener">Cơ quan Thuế Séc, EET 2.0</a> (2026), <a href="https://atradius.de/newsroom/reports/b2b-payment-practices-trends-in-czech-republic-2026" rel="noopener">Atradius</a> (tháng 6 năm 2026), <a href="https://www.zakonyprolidi.cz/cs/2013-351" rel="noopener">Nghị định Chính phủ số 351/2013 Sb.</a>, <a href="https://www.cnb.cz/cs/casto-kladene-dotazy/Jak-se-vyvijela-dvoutydenni-repo-sazba-CNB/" rel="noopener">Ngân hàng Quốc gia Séc</a> (2026), <a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" rel="noopener">Ủy ban châu Âu, ViDA</a> (2025), <a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing+in+Czech+Republic" rel="noopener">Ủy ban châu Âu, hóa đơn điện tử tại Séc</a> (tháng 10 năm 2026), bảng giá <a href="https://www.fakturoid.cz/cenik" rel="noopener">Fakturoid</a>, <a href="https://www.idoklad.cz/cenik" rel="noopener">iDoklad</a>, <a href="https://www.vyfakturuj.cz/cenik/" rel="noopener">Vyfakturuj</a> và <a href="https://www.superfaktura.cz/cenik/" rel="noopener">SuperFaktura</a> (tháng 12 năm 2026).</p>
+      </section>
+
+      <section class="chapter" id="nalezitosti" aria-labelledby="h-nalezitosti">
+        <p class="num">02</p>
+        <h2 id="h-nalezitosti">Nội dung bắt buộc trên hóa đơn</h2>
+        <p>Hóa đơn phải có những gì phụ thuộc chủ yếu vào việc Quý khách có phải là người nộp VAT hay không. Luật không yêu cầu chữ ký hay con dấu trên hóa đơn gửi khách hàng.</p>
+        <ul class="list">
+          <li><strong>Mọi doanh nghiệp</strong> ghi họ tên hoặc tên công ty, địa chỉ trụ sở, mã số doanh nghiệp (IČO) và thông tin đăng ký trong sổ đăng ký. Với người kinh doanh cá thể (živnostník), chỉ cần ghi „zapsán v živnostenském rejstříku“ (đã đăng ký trong sổ đăng ký kinh doanh cá thể), với công ty trách nhiệm hữu hạn (s.r.o.) ghi sổ đăng ký thương mại (obchodní rejstřík) kèm phần (oddíl) và số hồ sơ (vložka). Bộ luật Dân sự (Luật số 89/2012 Sb.) quy định điều này.</li>
+          <li><strong>Người nộp VAT (plátce DPH)</strong> lập chứng từ thuế (daňový doklad) với mười hai thông tin bắt buộc. Trong đó có mã số thuế (DIČ) của cả hai bên, số hóa đơn (evidenční číslo), ngày lập, ngày thực hiện giao dịch chịu thuế (DUZP), giá tính thuế, thuế suất và số tiền thuế tính bằng koruna. Thời hạn là 15 ngày kể từ DUZP hoặc từ khi nhận tiền trả trước.</li>
+          <li><strong>Công ty s.r.o.</strong> là đơn vị kế toán, vì vậy hóa đơn còn phải đáp ứng yêu cầu của chứng từ kế toán theo Luật số 563/1991 Sb. về kế toán. Luật này còn yêu cầu chữ ký của người chịu trách nhiệm về chứng từ. Chữ ký không cần có trên hóa đơn gửi khách hàng, chỉ cần có trong sổ sách kế toán của Quý khách.</li>
+          <li><strong>Đến 10 000 Kč</strong> đã gồm thuế, người nộp VAT được lập chứng từ đơn giản không cần thông tin bên mua. Ngoại lệ này không áp dụng trong một số trường hợp, ví dụ khi giao hàng sang nước EU khác.</li>
+        </ul>
+        <p>Một cái bẫy thường gặp là tiền trả trước (záloha). Yêu cầu thanh toán tiền trả trước, thường được gọi là zálohová faktura (hóa đơn trả trước), không phải là chứng từ thuế. Khi khách hàng đã trả tiền trước, người nộp VAT phải lập chứng từ thuế cho khoản thanh toán đã nhận trong vòng 15 ngày. Theo các kế toán, quên lập chứng từ cho khoản trả trước là một trong những lỗi thường gặp nhất.</p>
+        <p>Mỗi con số đều quan trọng vì kontrolní hlášení (bảng kê kiểm soát VAT). Trong bảng kê này, người nộp VAT liệt kê riêng từng chứng từ trên 10 000 Kč, và cả bên bán lẫn bên mua đều ghi cùng một số hóa đơn. Cơ quan thuế đối chiếu chúng với nhau. Vì vậy, một lỗi đánh máy trong số hóa đơn, trong DIČ hoặc trong DUZP sẽ dẫn đến yêu cầu giải trình của cơ quan thuế (finanční úřad). Tiền phạt cho việc nộp bảng kê muộn hoặc không phản hồi yêu cầu là từ 1 000 đến 50 000 Kč.</p>
+        <p>Quý khách trở thành người nộp VAT từ ngày 1/1 của năm sau năm có doanh thu vượt 2 000 000 Kč. Nếu doanh thu trong một năm vượt 2 536 500 Kč, Quý khách là người nộp VAT ngay từ ngày hôm sau. Các ngưỡng này áp dụng từ năm 2025 và không thay đổi trong năm 2027.</p>
+        <p class="src">Nguồn: <a href="https://www.zakonyprolidi.cz/cs/2004-235#p29" rel="noopener">Luật số 235/2004 Sb. về VAT, § 6, 28–30a, 101e và 101h</a> (văn bản năm 2026), <a href="https://www.zakonyprolidi.cz/cs/2012-89#p435" rel="noopener">Bộ luật Dân sự, § 435</a>, <a href="https://www.zakonyprolidi.cz/cs/1991-563#p11" rel="noopener">Luật số 563/1991 Sb. về kế toán, § 11</a>, <a href="https://financnisprava.gov.cz/cs/dane/dane/dan-z-pridane-hodnoty/kontrolni-hlaseni-dph/caste-dotazy-a-odpovedi" rel="noopener">Cơ quan Thuế Séc, kontrolní hlášení</a>, <a href="https://financnisprava.gov.cz/cs/financni-sprava/novinky/novinky-2025/informace-ke-zmenam-v-platcovstvi-dph-2025" rel="noopener">Cơ quan Thuế Séc, đăng ký VAT</a> (2025), <a href="https://www.fakturoid.cz/almanach/dane/chyby-platcu-dph" rel="noopener">Fakturoid</a> và <a href="https://portal.pohoda.cz/dane-ucetnictvi-mzdy/dph/nejcastejsi-chyby-v-dph-v-praxi/" rel="noopener">Pohoda</a> (lỗi thường gặp trong thực tế).</p>
+      </section>
+
+      <section class="chapter" id="posilani" aria-labelledby="h-posilani">
+        <p class="num">03</p>
+        <h2 id="h-posilani">PDF, mã QR và ISDOC: gửi và lưu trữ hóa đơn như thế nào</h2>
+        <p>Theo Luật số 235/2004 Sb. về VAT, hóa đơn PDF gửi qua e-mail là chứng từ điện tử. Người nhận phải đồng ý với hình thức này, nhưng đồng ý ngầm cũng đủ: khi ghi sổ hóa đơn, họ đã đồng ý. Chữ ký không bắt buộc. Finanční správa (Cơ quan Thuế Séc) chỉ yêu cầu chứng minh được rằng hóa đơn thực sự gắn với một giao dịch. Ví dụ bằng đơn đặt hàng hoặc hợp đồng, bằng khoản thanh toán đã đối chiếu, hoặc bằng việc hóa đơn luôn được gửi từ một địa chỉ đã thỏa thuận trước. Điều này gọi là dấu vết kiểm toán (auditní stopa).</p>
+        <p>Cụm từ „hóa đơn điện tử“ (e-faktura) lại có hai nghĩa khác nhau, và phần lớn sự nhầm lẫn bắt nguồn từ đó.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>PDF qua e-mail <span>chứng từ điện tử</span></h3>
+            <p>Dành cho người đọc. Theo luật Séc, đây là hóa đơn có đầy đủ giá trị.</p>
+          </div>
+          <div class="cmp">
+            <h3>Hóa đơn điện tử có cấu trúc <span>dữ liệu theo tiêu chuẩn</span></h3>
+            <p>Tệp dữ liệu mà phần mềm kế toán đọc được mà không cần nhập lại. Tại Séc là định dạng ISDOC, tại châu Âu là tiêu chuẩn EN 16931.</p>
+          </div>
+        </div>
+        <p>Định dạng ISDOC của Séc hiện do Bộ Nội vụ Séc quản lý. Mọi phần mềm hóa đơn trực tuyến phổ biến đều xuất được định dạng này, và một số còn nhúng trực tiếp vào PDF: Quý khách đọc hóa đơn bằng mắt, đồng thời phần mềm kế toán tự đọc được dữ liệu.</p>
+        <p>Mã QR trên hóa đơn không bắt buộc. QR Platba là tiêu chuẩn tự nguyện của Hiệp hội Ngân hàng Séc (Česká bankovní asociace). Khách hàng quét mã trong ứng dụng ngân hàng, số tài khoản, số tiền và mã thanh toán (variabilní symbol) tự điền. QR Faktura của Hiệp hội Tư vấn Thuế (Komora daňových poradců) còn thêm vào mã cả thông tin cho kế toán. Lưu ý với khách hàng Slovakia: ứng dụng ngân hàng của họ không đọc được mã của Séc mà dùng tiêu chuẩn riêng PAY by square.</p>
+        <h3 class="sub">Lưu trữ hóa đơn trong bao lâu</h3>
+        <ul class="list">
+          <li><strong>Người nộp VAT</strong> lưu chứng từ thuế 10 năm kể từ cuối kỳ tính thuế mà giao dịch được thực hiện.</li>
+          <li><strong>Chứng từ kế toán</strong> lưu 5 năm, lâu hơn với khoản nợ chưa thu được và khiếu nại.</li>
+          <li><strong>Lưu trên đám mây không có vấn đề gì,</strong> nếu cơ quan thuế có thể truy cập hóa đơn ngay khi yêu cầu.</li>
+          <li><strong>Hóa đơn giấy được phép quét thành tệp.</strong> Chiều ngược lại cần cẩn thận: ai chỉ in hóa đơn điện tử ra giấy thì nên giữ cả bản gốc điện tử. Chỉ riêng bản in là đủ khi tính xác thực của nó được chứng minh chắc chắn qua mối liên hệ với giao dịch, hoặc sau khi chuyển đổi có chứng thực (úřední převod).</li>
+        </ul>
+        <p class="src">Nguồn: <a href="https://www.zakonyprolidi.cz/cs/2004-235#p26" rel="noopener">Luật số 235/2004 Sb. về VAT, § 26, 34, 35 và 35a</a> (văn bản năm 2026), <a href="https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/2013_Informace_GFR_k_fakturaci.PDF" rel="noopener">hướng dẫn của Tổng cục Thuế Séc (GFŘ) về hóa đơn</a> (2013, chúng tôi chưa tìm thấy hướng dẫn mới hơn), <a href="https://www.zakonyprolidi.cz/cs/1991-563#p31" rel="noopener">Luật số 563/1991 Sb. về kế toán, § 31–32</a>, <a href="https://mf.gov.cz/cs/dane-a-ucetnictvi/elektronicka-fakturace/zakladni-informace" rel="noopener">Bộ Tài chính Séc, hóa đơn điện tử</a>, <a href="https://mv.gov.cz/isdoc/" rel="noopener">Bộ Nội vụ Séc, ISDOC</a>, <a href="https://qr-platba.cz/wp-content/uploads/1645-standard-qr-v1-2-cerven-2021.pdf" rel="noopener">tiêu chuẩn QR Platba của ČBA</a> (phiên bản 1.2, 2021), <a href="https://www.kdpcr.cz/informace/qr-faktura" rel="noopener">Hiệp hội Tư vấn Thuế, QR Faktura</a> (2016), <a href="https://www.fakturoid.cz/podpora/faktury/qr-kod-na-fakture" rel="noopener">Fakturoid, mã QR</a>.</p>
+      </section>
+
+      <section class="chapter" id="program" aria-labelledby="h-program">
+        <p class="num">04</p>
+        <h2 id="h-program">Lập hóa đơn bằng công cụ nào</h2>
+        <p>Tại Séc có hàng chục phần mềm hóa đơn với mức giá gần nhau. Điều quyết định là Quý khách cần gì và kế toán của Quý khách cần gì.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Quý khách là ai</th><th scope="col">Quý khách cần gì</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Người nộp thuế khoán (paušalista) không thuê kế toán, vài hóa đơn mỗi tháng</th><td>Dãy số hóa đơn, mã QR và tiền trả trước. Gói miễn phí, chức năng lập hóa đơn trong ngân hàng hoặc gói trả phí rẻ nhất là đủ.</td></tr>
+              <tr><th scope="row">Người nộp VAT có kế toán</th><td>Chứng từ thuế đúng quy định, tệp xuất cho kế toán hoặc quyền truy cập phần mềm cho kế toán, và đối chiếu thanh toán với ngân hàng.</td></tr>
+              <tr><th scope="row">Cửa hàng trực tuyến nhỏ</th><td>Hóa đơn tự tạo từ đơn hàng. Nền tảng cửa hàng trực tuyến làm được việc này, chỉ thêm phần mềm riêng khi cần cho kế toán hoặc cho việc đối chiếu thanh toán.</td></tr>
+              <tr><th scope="row">Lập hóa đơn cho khách nước ngoài</th><td>Ngoại tệ và ngôn ngữ khác, cơ chế chuyển nghĩa vụ nộp thuế (reverse charge) và xuất dữ liệu theo định dạng có cấu trúc, về lâu dài cả mạng Peppol.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Fakturoid, iDoklad, Vyfakturuj và SuperFaktura có gói miễn phí với số hóa đơn không giới hạn, nhưng chỉ cho năm khách hàng. Gói trả phí rẻ nhất của các phần mềm hóa đơn trực tuyến có giá khoảng 130 đến 240 Kč mỗi tháng chưa gồm VAT, gói cao nhất 390 đến 750 Kč. Những chức năng tiết kiệm thời gian nhất, tức đối chiếu thanh toán với ngân hàng, tự động gửi thư nhắc nợ và hóa đơn định kỳ, có thể không có trong gói rẻ nhất. Hãy so sánh theo chức năng, không theo tên gói.</p>
+        <p>Phần mềm kế toán cài trên máy tính được mua theo giấy phép, ví dụ Pohoda Mini giá 2 980 Kč với cập nhật hằng năm 980 Kč, hoặc Money S3 Basic giá 2 990 Kč, tất cả chưa gồm VAT. Chúng chủ yếu đáng mua khi kế toán của Quý khách làm việc trên phần mềm đó hoặc Quý khách tự làm kế toán.</p>
+        <p>Cửa hàng trực tuyến trên Shoptet lập hóa đơn trực tiếp từ đơn hàng bằng một tiện ích bổ sung miễn phí, Upgates có chức năng hóa đơn trong giá gói, còn WooCommerce dùng tiện ích bổ sung cho một phần mềm hóa đơn. Trong các ngân hàng, Air Bank có chức năng lập hóa đơn đơn giản miễn phí kèm tài khoản doanh nghiệp. Komerční banka và MONETA cung cấp kết nối với Fakturoid. Về cách chọn nền tảng, xem thêm trong bài <a href="/vi/ecommerce">Mở cửa hàng trực tuyến</a>.</p>
+        <p>Bản thân chúng tôi lập hóa đơn trong iDoklad, nhưng giá và chức năng nêu trên dựa trên bảng giá công bố của tất cả các dịch vụ. Số lượng người dùng mà các phần mềm quảng bá là do chính nhà cung cấp đưa ra, chúng tôi chưa tìm thấy dữ liệu độc lập về thị trường. Trước khi chọn, hãy kiểm tra cách rời khỏi phần mềm: tất cả đều xuất được hóa đơn, nhưng không phải phần mềm nào cũng nhập được dữ liệu từ phần mềm khác.</p>
+        <div class="tip">
+          <strong>Trước hết hãy hỏi kế toán</strong>
+          <p>Hãy tìm hiểu kế toán làm việc trên phần mềm nào và định dạng xuất nào phù hợp với họ. Theo thống kê của Fakturoid, năm nay người dùng gửi cho kế toán nhiều nhất là tệp xuất cho Pohoda (55 %), định dạng ISDOC chiếm 18 %. Phần mềm mà kế toán tự đọc được dữ liệu sẽ tiết kiệm nhiều hơn khoản chênh lệch giá giữa các gói.</p>
+        </div>
+        <p class="src">Nguồn: bảng giá <a href="https://www.fakturoid.cz/cenik" rel="noopener">Fakturoid</a>, <a href="https://www.idoklad.cz/cenik" rel="noopener">iDoklad</a>, <a href="https://www.vyfakturuj.cz/cenik/" rel="noopener">Vyfakturuj</a>, <a href="https://www.superfaktura.cz/cenik/" rel="noopener">SuperFaktura</a>, <a href="https://www.iucto.cz/cenik/" rel="noopener">iÚčto</a>, <a href="https://www.stormware.cz/dnload/Cenik.pdf" rel="noopener">Stormware</a>, <a href="https://money.cz/cenik-s3/" rel="noopener">Money S3</a>, <a href="https://www.shoptet.cz/cenik/" rel="noopener">Shoptet</a> và <a href="https://www.upgates.cz/cenik" rel="noopener">Upgates</a> (14/12/2026), <a href="https://doplnky.shoptet.cz/fakturace" rel="noopener">Shoptet, hóa đơn</a>, <a href="https://www.airbank.cz/produkty/fakturace/" rel="noopener">Air Bank</a>, <a href="https://www.kb.cz/cs/podnikatele-a-firmy/ostatni-sluzby/fakturoid" rel="noopener">Komerční banka</a>, <a href="https://www.fakturoid.cz/podpora/nastaveni/propojeni-moneta" rel="noopener">Fakturoid và MONETA</a>, <a href="https://www.fakturoid.cz/podpora/nastaveni/prechod-k-fakturoidu" rel="noopener">Fakturoid, chuyển sang Fakturoid</a>, <a href="https://www.idoklad.cz/podpora/import-faktur-do-idokladu" rel="noopener">iDoklad, nhập hóa đơn</a>, <a href="https://www.fakturoid.cz/blog/2026/10/30/ucetni-programy" rel="noopener">Fakturoid, tệp xuất cho kế toán</a> (tháng 10 năm 2026). Giá có thể thay đổi, Quý khách hãy kiểm tra trước khi đặt mua.</p>
+      </section>
+
+      <section class="chapter" id="eet" aria-labelledby="h-eet">
+        <p class="num">05</p>
+        <h2 id="h-eet">EET 2.0: điều quyết định là khách hàng thanh toán ở đâu</h2>
+        <p>Từ ngày 1/1/2027, Luật số 180/2026 Sb. về khai báo doanh thu có hiệu lực. Theo luật này, điều quyết định không phải là khách hàng trả bằng tiền mặt hay không, mà là họ có thanh toán tại chỗ Quý khách hay không: tại cơ sở kinh doanh, trong xe của Quý khách hoặc khi gặp trực tiếp. Khi đó phải khai báo cả tiền mặt, thẻ, mã QR và chuyển khoản. Tiền mặt hầu như luôn phải khai báo. Hóa đơn được thanh toán bằng chuyển khoản từ nhà hoặc từ văn phòng thì không phải khai báo, tương tự như thanh toán qua cổng thanh toán hoặc mã QR trên website của cửa hàng trực tuyến.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Tình huống</th><th scope="col">Có phải khai báo?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Hóa đơn thanh toán bằng chuyển khoản từ nhà hoặc từ văn phòng</th><td>Không</td></tr>
+              <tr><th scope="row">Mã QR trên hóa đơn PDF, khách thanh toán sau từ nhà</th><td>Không</td></tr>
+              <tr><th scope="row">Mã QR trên hóa đơn được quét tại quầy hoặc trong buổi gặp</th><td>Có</td></tr>
+              <tr><th scope="row">Thẻ qua máy POS tại cơ sở kinh doanh hoặc tại nhà khách hàng</th><td>Có</td></tr>
+              <tr><th scope="row">Hóa đơn ghi „chuyển khoản“, nhưng khách hàng trả tiền mặt tại chỗ Quý khách</th><td>Có, điều quyết định là khoản thanh toán thực tế</td></tr>
+              <tr><th scope="row">Tiền trả trước bằng tiền mặt tại chỗ, phần còn lại chuyển khoản</th><td>Tiền trả trước có, phần còn lại không</td></tr>
+              <tr><th scope="row">Cổng thanh toán hoặc mã QR trên website cửa hàng trực tuyến</th><td>Không</td></tr>
+              <tr><th scope="row">Tiền thu khi giao hàng do dịch vụ bưu chính thu rồi chuyển vào tài khoản của Quý khách</th><td>Không</td></tr>
+              <tr><th scope="row">Tiền thu khi giao hàng do tài xế hoặc điểm nhận hàng của chính Quý khách thu</th><td>Có</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Dịch vụ bưu chính ở đây là hãng vận chuyển có giấy phép, chịu sự giám sát của Cục Viễn thông Séc (ČTÚ). Danh sách của cơ quan này có PPL, DPD và Zásilkovna cùng các hãng khác. Với hãng chuyển phát không có trong danh sách, ngoại lệ này không chắc chắn được áp dụng. Về thu tiền khi giao hàng, xem thêm trong bài <a href="/vi/shipping">Gửi hàng cho khách hàng như thế nào</a>.</p>
+        <p>Luật không yêu cầu biên lai và không cần máy tính tiền đặc biệt. Trước khoản doanh thu đầu tiên phải khai báo, Quý khách cần thông báo đơn vị khai báo (evidenční jednotka) trên cổng thuế điện tử MOJE daně và nhận chứng chỉ. Từ ngày 1/12/2026, Cơ quan Thuế Séc cung cấp miễn phí ứng dụng web MOJE eet. Ứng dụng này khai báo doanh thu, tạo biên lai và mã QR để thanh toán, nhưng không lập hóa đơn. Cơ quan thuế không khuyên người nộp VAT dùng ứng dụng này làm máy tính tiền chính.</p>
+        <p>Các phần mềm hóa đơn đã thông báo hỗ trợ EET 2.0. Tuy nhiên, phần mềm không tự biết khách hàng đã thanh toán tại chỗ Quý khách hay từ nhà. Ví dụ trong Fakturoid, với hóa đơn được thanh toán trực tiếp, Quý khách bật „Evidovat v EET“ (khai báo trong EET) và doanh thu được gửi đi sau khi lưu.</p>
+        <ul class="list">
+          <li><strong>EET OFF.</strong> Người nộp thuế khoán ở mức thứ nhất (první pásmo), có thu nhập đến 1 triệu koruna, có thể không phải khai báo nếu trả thêm 1 400 Kč mỗi tháng. Phải đăng ký chậm nhất ngày 11/1/2027. Ai chỉ nhận chuyển khoản theo hóa đơn thì không có gì để khai báo và không cần trả khoản này.</li>
+          <li><strong>Tiền phạt.</strong> Doanh thu không khai báo có thể bị phạt đến 500 000 Kč. Cơ quan Thuế Séc hứa tháng 1 sẽ chạy „ở chế độ thử nghiệm“, nhưng luật không có điều khoản khoan nhượng nào. An toàn hơn là khai báo từ ngày 1/1.</li>
+        </ul>
+        <p class="src">Nguồn: <a href="https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_180_PZZ.pdf" rel="noopener">Luật số 180/2026 Sb. về khai báo doanh thu</a> (tháng 10 năm 2026), <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" rel="noopener">Cơ quan Thuế Séc, ai phải khai báo</a>, <a href="https://ctu.gov.cz/vyhledavaci-databaze/evidence-provozovatelu-poskytujicich-nebo-zajistujicich-postovni-sluzby-od-2024" rel="noopener">ČTÚ, danh sách dịch vụ bưu chính</a>, <a href="https://eet.gov.cz/cs/zacinam-s-eet/webova-aplikace-moje-eet" rel="noopener">MOJE eet</a>, <a href="https://eet.gov.cz/cs/o-eet/jaky-je-harmonogram-eet-2-0" rel="noopener">lộ trình EET 2.0</a>, <a href="https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2026/pausalni-dan-2027-nove-zalohy-a-moznost-eet-off" rel="noopener">Cơ quan Thuế Séc, EET OFF</a> (tháng 12 năm 2026), <a href="https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026/snemovna-prehlasovala-senat-a-stvrdila-zavedeni-ee-65151" rel="noopener">Bộ Tài chính Séc</a> (tháng 9 năm 2026), <a href="https://www.taxorio.cz/blog/eet-2-0-faktura-platba-prevodem-qr-kod" rel="noopener">Taxorio, các tình huống mẫu</a> (tháng 10 năm 2026), <a href="https://www.fakturoid.cz/blog/2026/12/08/eet-2-ve-fakturoidu" rel="noopener">Fakturoid, EET 2.0</a> (tháng 12 năm 2026).</p>
+      </section>
+
+      <section class="chapter" id="e-faktura" aria-labelledby="h-e-faktura">
+        <p class="num">06</p>
+        <h2 id="h-e-faktura">Hóa đơn điện tử bắt buộc: Séc chờ đợi, các nước láng giềng bắt đầu</h2>
+        <p>Séc chưa có quy định bắt buộc hóa đơn điện tử có cấu trúc giữa các doanh nghiệp. Tính đến tháng 10 năm 2026, Ủy ban châu Âu không ghi nhận nghĩa vụ nào cũng như bước tiếp theo nào được công bố đối với Séc. Theo các chuyên gia tư vấn thuế của BDO, Bộ Tài chính Séc đang tiến hành „thảo luận chuyên môn“, và một trong các khả năng được nhắc đến là hóa đơn điện tử sẽ thay thế kontrolní hlášení. Các thời hạn xuất hiện trong bài viết của nhà cung cấp phần mềm là ước đoán của họ.</p>
+        <p>Ngay cả nhà nước cũng không yêu cầu hóa đơn điện tử. Cơ quan mua sắm công không được từ chối hóa đơn điện tử cho hợp đồng mua sắm công nếu hóa đơn đáp ứng tiêu chuẩn châu Âu EN 16931. Nhưng nhà cung cấp không bắt buộc phải gửi hóa đơn dạng này.</p>
+        <p>Tháng 3 năm 2025, Liên minh châu Âu thông qua gói quy định ViDA. Từ ngày 1/7/2030, khi giao dịch với doanh nghiệp ở các nước EU khác, hóa đơn điện tử có cấu trúc theo tiêu chuẩn EN 16931 sẽ là bắt buộc, và dữ liệu từ hóa đơn sẽ được báo cáo điện tử cho cơ quan nhà nước. Quy định này không áp dụng cho hóa đơn gửi người tiêu dùng. Ngoài ra, ngay từ bây giờ các nước đã được phép bắt buộc hóa đơn điện tử cả trong nước mà không cần Ủy ban châu Âu cho phép. Một số nước láng giềng đã tận dụng điều này.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Quốc gia</th><th scope="col">Quy định</th><th scope="col">Có ảnh hưởng đến doanh nghiệp Séc?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Slovakia</th><td>Từ 1/1/2027, hóa đơn điện tử từ người nộp VAT tại Slovakia cho mọi doanh nghiệp đặt trụ sở tại Slovakia, gửi qua nhà cung cấp được chứng nhận trên mạng Peppol.</td><td>Chỉ khi có chi nhánh hoặc công ty con tại Slovakia là người nộp VAT ở đó.</td></tr>
+              <tr><th scope="row">Ba Lan</th><td>Hệ thống nhà nước KSeF, bắt buộc từ năm 2026, với các doanh nghiệp nhỏ nhất từ 1/1/2027.</td><td>Chỉ khi có cơ sở kinh doanh cố định tại Ba Lan.</td></tr>
+              <tr><th scope="row">Đức</th><td>Nhận hóa đơn điện tử từ năm 2025, lập từ năm 2027 nếu doanh thu trên 800 000 euro, từ năm 2028 với tất cả doanh nghiệp.</td><td>Chỉ doanh nghiệp có trụ sở tại Đức.</td></tr>
+              <tr><th scope="row">Áo</th><td>Không có nghĩa vụ giữa các doanh nghiệp, chỉ cơ quan hành chính trung ương yêu cầu hóa đơn điện tử.</td><td>Chỉ khi thực hiện hợp đồng cho nhà nước Áo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Vì vậy, doanh nghiệp lập hóa đơn từ Séc và không có cơ sở kinh doanh ở nước ngoài không cần thay đổi gì cho đến năm 2030. Doanh nghiệp vẫn sẽ nhận hóa đơn PDF từ nhà cung cấp Slovakia và Đức.</p>
+        <div class="tip">
+          <strong>Việc nên làm ngay bây giờ</strong>
+          <p>Hãy chọn phần mềm xuất được định dạng có cấu trúc (ISDOC hoặc UBL của châu Âu), tốt nhất là hỗ trợ cả mạng Peppol. Đây là cách phòng ngừa ít tốn kém cho năm 2030 và cho ngày Séc đặt ra thời hạn. Và hãy ghi chính xác số hóa đơn, DIČ và DUZP. Ngay hiện nay, kontrolní hlášení đã đối chiếu từng số hóa đơn trên 10 000 Kč.</p>
+        </div>
+        <p class="src">Nguồn: <a href="https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing+in+Czech+Republic" rel="noopener">Ủy ban châu Âu, hóa đơn điện tử tại Séc</a> (tháng 10 năm 2026), <a href="https://pravniprostor.cz/clanky/financni-pravo/slovensko-od-ledna-konci-s-fakturami-v-pdf-cesko-o-e-fakturaci-teprve-zacina-jednat" rel="noopener">Právní prostor, BDO</a> (tháng 11 năm 2026), <a href="https://www.zakonyprolidi.cz/cs/2016-134#p221" rel="noopener">Luật số 134/2016 Sb. về mua sắm công, § 221</a>, <a href="https://mf.gov.cz/cs/dane-a-ucetnictvi/elektronicka-fakturace/zakladni-informace" rel="noopener">Bộ Tài chính Séc</a>, <a href="https://taxation-customs.ec.europa.eu/taxation/vat/vat-digital-age-vida_en" rel="noopener">Ủy ban châu Âu, ViDA</a> (2025), <a href="https://static.slov-lex.sk/pdf/SK/ZZ/2025/385/ZZ_2025_385.pdf" rel="noopener">Luật số 385/2025 Z. z. của Slovakia</a>, <a href="https://www.fakturoid.cz/blog/2026/11/30/peppol-na-slovensku" rel="noopener">Fakturoid, Slovakia</a> (tháng 11 năm 2026), <a href="https://www.podatki.gov.pl/aktualnosci/ostatni-etap-wdrozenia-ksef-zmiany-od-1-stycznia-2027-r" rel="noopener">Bộ Tài chính Ba Lan, KSeF</a> (tháng 11 năm 2026), <a href="https://www.prawo.pl/podatki/stale-miejsce-prowadzenia-dzialalnosci-gospodarczej-dla-ksef-objasnienia,1539435.html" rel="noopener">Prawo.pl</a> (tháng 2 năm 2026), <a href="https://www.ihk.de/chemnitz/e-rechnung" rel="noopener">IHK Chemnitz</a>, <a href="https://ec.europa.eu/digital-building-blocks/sites/spaces/DIGITAL/pages/467108876/eInvoicing+in+Austria" rel="noopener">Ủy ban châu Âu, Áo</a> (tháng 10 năm 2026).</p>
+      </section>
+
+      <section class="chapter" id="zaplaceni" aria-labelledby="h-zaplaceni">
+        <p class="num">07</p>
+        <h2 id="h-zaplaceni">Cách để được thanh toán</h2>
+        <p>Doanh nghiệp nhỏ mất tiền vì chờ thanh toán nhiều hơn là vì phần mềm. Trong khảo sát mùa xuân 2026 của công ty bảo hiểm khoản phải thu Atradius, bốn trên năm doanh nghiệp Séc cho biết khách hàng thanh toán chậm. Gần một phần ba số hóa đơn bị chậm. Theo các doanh nghiệp, lý do thường gặp nhất là khách hàng thiếu tiền (57 %). Atradius kiếm tiền từ bảo hiểm khoản phải thu và khảo sát có 210 doanh nghiệp tham gia, vì vậy đây là con số tham khảo.</p>
+        <p>Luật đứng về phía bên bán. Lãi chậm trả bằng lãi suất repo của Ngân hàng Quốc gia Séc (ČNB) áp dụng vào ngày đầu tiên của nửa năm phát sinh việc chậm trả, cộng 8 điểm phần trăm. Vì vậy, với khoản chậm trả phát sinh trong nửa cuối năm 2026, mức lãi là 11,75 % mỗi năm. Với nửa đầu năm 2027, mức này là 12 %, nếu ČNB không thay đổi lãi suất vào ngày 17/12. Ngoài ra, giữa các doanh nghiệp, mỗi khoản nợ chưa thanh toán còn được tính thêm khoản cố định 1 200 Kč cho chi phí đòi nợ. Với hóa đơn nhỏ, đây là lý lẽ mạnh hơn tiền lãi: hóa đơn 10 000 Kč chậm trả một tháng sinh lãi chưa đến một trăm koruna.</p>
+        <p>Doanh nghiệp chỉ được thỏa thuận với doanh nghiệp khác thời hạn thanh toán dài hơn 60 ngày khi điều này được ghi rõ trong thỏa thuận và không đặc biệt bất lợi cho bên bán.</p>
+        <h3 class="sub">Từ tháng 1, không thanh toán sẽ tốn kém hơn, cả vì VAT</h3>
+        <ul class="list">
+          <li><strong>Bên bán</strong> là người nộp VAT được điều chỉnh VAT của khoản nợ chưa thu đến 20 000 Kč ngay sau ba tháng kể từ hạn thanh toán. Trước đây là sáu tháng và 10 000 Kč. Điều kiện vẫn là đã gửi bên nợ hai yêu cầu thanh toán bằng văn bản.</li>
+          <li><strong>Bên mua</strong> là người nộp VAT mà không thanh toán hóa đơn phải hoàn lại số VAT đã khấu trừ chỉ sau ba tháng kể từ hạn thanh toán, không phải sau sáu tháng.</li>
+        </ul>
+        <p>Mã QR giúp khách hàng không phải gõ lại số tài khoản và mã thanh toán. Thanh toán tức thì đến nơi trong vài giây và vào tháng 3 năm 2026 chiếm 45,5 % các giao dịch chuyển khoản giữa các ngân hàng. Phần mềm kết nối với ngân hàng sau đó tự đánh dấu hóa đơn đã thanh toán và gửi thư nhắc nợ khi quá hạn. Việc điều này giúp thu tiền nhanh hơn là do nhà cung cấp phần mềm khẳng định, chưa có đo lường độc lập. Điều chắc chắn là Quý khách tiết kiệm được công sức. Về thanh toán bằng mã QR, xem thêm trong bài <a href="/vi/payments">Khách hàng thanh toán cho Quý khách như thế nào</a>.</p>
+        <p class="src">Nguồn: <a href="https://atradius.de/dam/jcr:da85bfb5-0935-4f24-ba47-ddf401f6756f/payment-practices-barometer-central-and-eastern-europe-2026-the-czech-republic-en_fin.pdf" rel="noopener">Atradius Payment Practices Barometer</a> (tháng 6 năm 2026), <a href="https://www.zakonyprolidi.cz/cs/2013-351" rel="noopener">Nghị định Chính phủ số 351/2013 Sb.</a>, <a href="https://www.cnb.cz/cs/casto-kladene-dotazy/Jak-se-vyvijela-dvoutydenni-repo-sazba-CNB/" rel="noopener">Ngân hàng Quốc gia Séc, lãi suất repo</a> (tháng 11 năm 2026), <a href="https://www.zakonyprolidi.cz/cs/2012-89#p1963" rel="noopener">Bộ luật Dân sự, § 1963</a>, <a href="https://www.zakonyprolidi.cz/cs/2026-180" rel="noopener">Luật số 180/2026 Sb.</a>, <a href="https://www.zakonyprolidi.cz/cs/2004-235#p46" rel="noopener">Luật số 235/2004 Sb. về VAT, § 46 và 74b</a>, <a href="https://www.bdo.global/en-gb/insights/tax/indirect-tax/czech-republic-key-vat-changes-coming-in-2027" rel="noopener">BDO</a> (tháng 10 năm 2026), <a href="https://www.cnb.cz/en/cnb-news/press-releases/CNB-instant-payments-save-businesses-time-and-money-yet-only-one-in-five-currently-use-QR-codes-at-the-point-of-sale" rel="noopener">Ngân hàng Quốc gia Séc và Ipsos</a> (tháng 4 năm 2026), <a href="https://www.seznamzpravy.cz/clanek/chcete-aby-vam-lide-zaplatili-rychleji-dejte-si-na-fakturu-ten-nesmysl-171740" rel="noopener">Seznam Zprávy</a>.</p>
+      </section>
+
+      <section class="chapter" id="podvody" aria-labelledby="h-podvody">
+        <p class="num">08</p>
+        <h2 id="h-podvody">Hóa đơn lừa đảo và tài khoản bị thay đổi</h2>
+        <p>Theo cảnh sát, kẻ tấn công nhắm vào bộ phận kế toán. Trong năm 2025, cảnh sát ghi nhận hơn 1 700 vụ tấn công mạng vào doanh nghiệp và tổ chức, với thiệt hại hơn nửa tỷ koruna. Các vụ này không chỉ liên quan đến hóa đơn. Nhưng mồi nhử điển hình là e-mail báo „số tài khoản mới“ của nhà cung cấp, thư nhắc nợ giả hoặc hóa đơn cho dịch vụ không ai đặt. Ví dụ, năm 2026 đã lưu hành hóa đơn giả cho dịch vụ IT mang logo của một công ty có thật. Người mới đăng ký kinh doanh cá thể thì bị làm phiền bởi lời mời đăng ký vào các „sổ đăng ký“ tư nhân, trông giống thư của cơ quan nhà nước và được gửi cả vào hộp thư dữ liệu chính thức (datová schránka).</p>
+        <p>Kiểm tra địa chỉ người gửi là chưa đủ. Kẻ lừa đảo có thể chiếm quyền cả hộp thư thật của nhà cung cấp. Những quy tắc đơn giản sau sẽ giúp ích:</p>
+        <ul class="list">
+          <li><strong>Xác minh việc đổi tài khoản qua điện thoại</strong> theo số trong hợp đồng hoặc từ các lần liên lạc trước, không bao giờ theo thông tin liên hệ trong e-mail thông báo thay đổi.</li>
+          <li><strong>Chỉ thanh toán vào tài khoản được công bố trong sổ đăng ký người nộp VAT (registr plátců DPH).</strong> Nếu Quý khách là người nộp VAT và thanh toán vào tài khoản mà nhà cung cấp không công bố ở đó, từ năm 2025, với bất kỳ số tiền nào, Quý khách bị coi là đã biết việc thuế không được nộp, và có thể phải chịu trách nhiệm liên đới đối với khoản VAT của nhà cung cấp. Ngưỡng 540 000 Kč trước đây không còn áp dụng.</li>
+          <li><strong>Không thanh toán hóa đơn lạ</strong> cho đến khi xác minh được rằng có người thực sự đã đặt hàng hóa hoặc dịch vụ đó.</li>
+          <li><strong>Nếu đã thanh toán,</strong> hãy gọi ngay cho ngân hàng và cảnh sát.</li>
+        </ul>
+        <p class="src">Nguồn: <a href="https://www.seznamzpravy.cz/clanek/ekonomika-finance-zlodeji-se-presouvaji-za-pocitac-kdyz-utoci-na-firmu-miri-na-uctarnu-305356" rel="noopener">Seznam Zprávy, số liệu của cảnh sát</a> (tháng 5 năm 2026), <a href="https://www.echo24.cz/a/HgKqt/zpravy-domov-podvod-faktury-it" rel="noopener">Echo24</a> (tháng 8 năm 2026), <a href="https://zpravy.kurzy.cz/780696-pozor-na-nabidky-k-zapisu-do-rejstriku-ci-katalogu-ktere-pripominaji-oficialni-dokumenty-statu/" rel="noopener">Bộ Công Thương Séc</a> (2024), <a href="https://www.kb.cz/cs/podpora/bezpecnost/typy-utoku/podvrzene-faktury" rel="noopener">Komerční banka</a>, <a href="https://help.revolut.com/cs-CZ/help/security-logging-in/how-do-i-protect-myself-from-fraudsters/fraud-education-invoice/" rel="noopener">Revolut</a>, <a href="https://www.zakonyprolidi.cz/cs/2004-235#p109" rel="noopener">Luật số 235/2004 Sb. về VAT, § 109</a> (văn bản năm 2026), <a href="https://www.zakonyprolidi.cz/cs/2024-461" rel="noopener">Luật số 461/2024 Sb.</a>, <a href="https://financnisprava.gov.cz/cs/dane/dane-elektronicky/danovy-portal/registr-dph" rel="noopener">sổ đăng ký người nộp VAT</a>.</p>
+      </section>
+
+      <section class="chapter" id="prijemce" aria-labelledby="h-prijemce">
+        <p class="num">09</p>
+        <h2 id="h-prijemce">Hóa đơn từ góc nhìn của khách hàng và kế toán</h2>
+        <p>Ở phía bên kia của hóa đơn là khách hàng cần thanh toán và kế toán của họ, người phải ghi sổ hóa đơn. Hóa đơn PDF thì kế toán nhập lại bằng tay, hoặc để phần mềm đọc tự động (vytěžování). ISDOC có cấu trúc thì phần mềm đọc được mà không tốn công.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Chủ đề</th><th scope="col">Bên lập hóa đơn</th><th scope="col">Bên nhận hóa đơn</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Thông tin</th><td>DIČ, DUZP và số chứng từ không có lỗi đánh máy.</td><td>Sai sót dẫn đến chênh lệch trong kontrolní hlášení và yêu cầu giải trình của cơ quan thuế.</td></tr>
+              <tr><th scope="row">Thời điểm</th><td>Người nộp VAT lập chứng từ trong vòng 15 ngày.</td><td>Chuyển chứng từ cho kế toán thường xuyên, không đợi đến sát hạn nộp VAT.</td></tr>
+              <tr><th scope="row">Hình thức</th><td>PDF từ một địa chỉ đã thỏa thuận, tốt nhất kèm ISDOC và mã QR.</td><td>Lưu bản gốc điện tử, không chỉ bản in.</td></tr>
+              <tr><th scope="row">Thanh toán</th><td>Ghi tài khoản đã công bố trong sổ đăng ký người nộp VAT.</td><td>Chỉ thanh toán vào tài khoản đã công bố, xác minh khi có thay đổi.</td></tr>
+              <tr><th scope="row">Chưa thanh toán</th><td>Lãi chậm trả, khoản cố định 1 200 Kč và từ năm 2027 điều chỉnh VAT sớm hơn.</td><td>Từ năm 2027 phải hoàn lại VAT đã khấu trừ chỉ sau ba tháng.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Theo kinh nghiệm thực tế, điều kế toán khó chịu nhất là thời điểm: chứng từ đến dồn dập ngay trước hạn nộp VAT hoặc bị thất lạc trong e-mail. Trong các lỗi, nhầm lẫn DUZP với ngày lập hóa đơn lặp lại thường xuyên. Tuy nhiên, chúng tôi chưa tìm thấy khảo sát độc lập nào trong giới kế toán.</p>
+        <p>Trước giao dịch đầu tiên, nên tra cứu khách hàng hoặc nhà cung cấp mới trong các sổ đăng ký công khai. Trong <a href="https://ares.gov.cz/" rel="noopener">ARES</a> (hệ thống thông tin doanh nghiệp của Séc), Quý khách kiểm tra doanh nghiệp có tồn tại không và thông tin đăng ký ra sao, trong <a href="https://isir.justice.cz/" rel="noopener">sổ đăng ký phá sản (insolvenční rejstřík)</a> xem doanh nghiệp có đang mất khả năng thanh toán không, và trong sổ đăng ký người nộp VAT xem họ có phải là người nộp thuế không đáng tin cậy (nespolehlivý plátce) hay không.</p>
+        <p class="src">Nguồn: <a href="https://www.fakturoid.cz/almanach/zacatky-podnikani/vytezovani-faktur" rel="noopener">Fakturoid, đọc hóa đơn tự động</a> (tháng 9 năm 2026), <a href="https://portal.pohoda.cz/pro-podnikatele/uz-podnikam/komunikace-s-klienty/" rel="noopener">Pohoda, giao tiếp với khách hàng</a>, <a href="https://www.fakturoid.cz/almanach/zacatky-podnikani/duzp" rel="noopener">Fakturoid, DUZP</a>, <a href="https://www.podnikatel.cz/clanky/nejcastejsi-chyby-ve-fakturaci/" rel="noopener">Podnikatel.cz</a>, <a href="https://financnisprava.gov.cz/assets/cs/prilohy/d-seznam-dani/2013_Informace_GFR_k_fakturaci.PDF" rel="noopener">hướng dẫn của Tổng cục Thuế Séc về hóa đơn</a> (2013), <a href="https://financnisprava.gov.cz/cs/dane/dane-elektronicky/danovy-portal/registr-dph" rel="noopener">sổ đăng ký người nộp VAT</a>.</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">10</p>
+        <h2 id="h-slovnicek">Thuật ngữ</h2>
+        <dl class="glossary">
+          <div><dt>Chứng từ thuế (daňový doklad)</dt><dd>Hóa đơn của người nộp VAT có đầy đủ thông tin theo yêu cầu của Luật VAT. Dựa vào chứng từ này, bên mua được khấu trừ thuế.</dd></div>
+          <div><dt>DUZP</dt><dd>Datum uskutečnění zdanitelného plnění, ngày thực hiện giao dịch chịu thuế: ngày Quý khách giao hàng hoặc cung cấp dịch vụ. Không nhất thiết trùng với ngày lập hóa đơn.</dd></div>
+          <div><dt>Số hóa đơn (evidenční číslo)</dt><dd>Số hóa đơn theo dãy số của Quý khách. Cả Quý khách và bên mua đều ghi số này trong kontrolní hlášení.</dd></div>
+          <div><dt>Hóa đơn trả trước (zálohová faktura)</dt><dd>Yêu cầu thanh toán tiền trả trước. Đây không phải là chứng từ thuế, người nộp VAT chỉ lập chứng từ thuế sau khi được thanh toán.</dd></div>
+          <div><dt>Kontrolní hlášení</dt><dd>Bảng kê kiểm soát VAT: bảng kê hóa đơn hằng tháng hoặc hằng quý mà người nộp VAT gửi cho cơ quan thuế. Cơ quan thuế dùng bảng kê này để đối chiếu hóa đơn của bên bán và bên mua.</dd></div>
+          <div><dt>Sổ đăng ký người nộp VAT (registr plátců DPH)</dt><dd>Danh sách công khai người nộp VAT trên website của Cơ quan Thuế Séc. Danh sách cho biết các tài khoản họ đã công bố và họ có phải là người nộp thuế không đáng tin cậy hay không.</dd></div>
+          <div><dt>Hóa đơn điện tử có cấu trúc</dt><dd>Hóa đơn dưới dạng tệp dữ liệu mà phần mềm kế toán đọc được mà không cần nhập lại. Khác với PDF, không cần người đọc.</dd></div>
+          <div><dt>ISDOC</dt><dd>Định dạng hóa đơn có cấu trúc của Séc. Do Bộ Nội vụ Séc quản lý, các phần mềm hóa đơn phổ biến đều hỗ trợ.</dd></div>
+          <div><dt>Peppol</dt><dd>Mạng quốc tế để gửi hóa đơn điện tử. Doanh nghiệp kết nối qua nhà cung cấp được chứng nhận, tương tự như với e-mail.</dd></div>
+          <div><dt>ViDA</dt><dd>Gói quy định của châu Âu về VAT trong thời đại số. Trong đó có quy định bắt buộc hóa đơn điện tử cho giao dịch giữa các nước EU từ năm 2030.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="fakturace"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="fakturace"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Quý khách muốn lập hóa đơn mà không phải nhập lại dữ liệu?</h2>
+        <p>Chúng tôi lập hóa đơn trong iDoklad, còn kế toán và thuế do đối tác của chúng tôi là TaxBox đảm nhận. Nếu Quý khách đang tìm kế toán, chúng tôi sẵn lòng giới thiệu Quý khách với họ. Chúng tôi cũng kết nối phần mềm hóa đơn với cửa hàng trực tuyến, hệ thống đặt lịch hoặc ngân hàng của Quý khách, để hóa đơn tự tạo từ đơn hàng và khoản thanh toán được đối chiếu mà không phải nhập lại.</p>
+        <!-- Až bude affiliate účet iDokladu (partner.idoklad.cz, AffilBox): v odstavci odkaz na iDoklad s provizním odkazem (v .closing p zatím odkazy nemají styl, doplnit barvu jako .chapter p a),
+             doplnit rel="sponsored noopener", nad odstavec štítek „Reklama · náš doporučující odkaz“
+             a pod odstavec větu jako u /starlink: „V článku je náš doporučující odkaz na iDoklad. Je to reklama:
+             když si přes něj iDoklad předplatíte, dostaneme provizi. Na srovnání programů to nic nemění.“ -->
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="https://taxbox.cz/" rel="noopener">Kế toán và thuế: TaxBox</a>
+        <a class="button ghost" href="/vi/services#integrations">Tích hợp và tự động hóa</a>
+        <a class="button" data-mail="Hóa đơn và kế toán" href="mailto:info@indigostudio.cz?subject=H%C3%B3a%20%C4%91%C6%A1n%20v%C3%A0%20k%E1%BA%BF%20to%C3%A1n">Viết thư đến info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha, Cộng hòa Séc</p>
+    <p><a href="/vi/guestbook">Sổ lưu bút</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/?lang=vi">Radio Indigo</a><span class="sep">·</span><a href="/vi/guide">Hướng dẫn về internet</a><span class="sep">·</span><a href="/vi/dead-internet">Internet đã chết</a><span class="sep">·</span><a href="/vi/payments">Nhận thanh toán</a><span class="sep">·</span><a href="/vi/prd">PRD là gì?</a><span class="sep">·</span><a href="/vi/shipping">Gửi hàng cho khách</a><span class="sep">·</span><a href="/vi/choosing-ai">Chọn AI cho doanh nghiệp</a><span class="sep">·</span><a href="/vi/ecommerce">Mở cửa hàng trực tuyến</a><span class="sep">·</span><a href="/vi/analytics">Đo lượng truy cập không cookie</a><span class="sep">·</span><a href="/vi/starlink">Chúng tôi dùng Starlink</a><span class="sep">·</span><a href="/vi/mcp-server">Máy chủ MCP là gì?</a><span class="sep">·</span><a href="/vi/work-record">Hồ sơ công việc thuộc về ai?</a><span class="sep">·</span><a href="/vi/invoicing" aria-current="page">Lập hóa đơn</a><span class="sep">·</span><a href="/vi/careers">Tuyển dụng</a><span class="sep">·</span><a href="/vi/media">Dành cho báo chí</a><span class="sep">·</span><a href="/vi/">Về trang chủ</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Xin chào, tôi muốn gửi yêu cầu báo giá." + k);
+    });
+  })();
+</script>
+</body>
+</html>

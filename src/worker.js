@@ -63,6 +63,8 @@ const PAGES = {
   "/mcp-server": "/mcp-server",
   // článek: komu patří záznam práce (zákoník práce, GDPR, autorský zákon, GitHub)
   "/zaznam-prace": "/work-record",
+  // článek: jak fakturovat (náležitosti, programy, EET 2.0, e-faktura, platby, podvody)
+  "/fakturace": "/invoicing",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
