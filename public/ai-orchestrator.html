@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>AI orchestrátor: nová práce s AI agenty, její názvy, data a zákon | Indigo Studio</title>
+<meta name="description" content="Co dělá člověk, který řídí AI nástroje a agenty, jak se mu říká, co jsou data a co marketing, kdo to bude dělat v malé firmě a co chce AI Act. Pro majitele malých firem a jejich zaměstnance, stav k prosinci 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/ai-orchestrator">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/ai-orchestrator">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/ai-orchestrator">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/ai-orchestrator">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/ai-orchestrator">
+<link rel="alternate" type="application/atom+xml" title="Články | Indigo Studio" href="https://indigostudio.cz/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="AI orchestrátor, nebo jak se bude říkat nové pracovní roli?">
+<meta property="og:description" content="Práce řídit AI přibývá rychleji než její jméno. Co obnáší, co jsou data a co marketing a kdo ji udělá v malé firmě.">
+<meta property="og:url" content="https://indigostudio.cz/ai-orchestrator">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI orchestrátor, nebo jak se bude říkat nové pracovní roli?">
+<meta name="twitter:description" content="Práce řídit AI přibývá rychleji než její jméno. Co obnáší, co jsou data a co marketing a kdo ji udělá v malé firmě.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Úvod", "item": "https://indigostudio.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "AI orchestrátor", "item": "https://indigostudio.cz/ai-orchestrator" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "AI orchestrátor, nebo jak se bude říkat nové pracovní roli?",
+      "description": "Co dělá člověk, který řídí AI nástroje a agenty, jak se mu říká, co jsou data a co marketing, kdo to bude dělat v malé firmě a co chce AI Act. Pro majitele malých firem a jejich zaměstnance, stav k prosinci 2026.",
+      "inLanguage": "cs",
+      "url": "https://indigostudio.cz/ai-orchestrator",
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["AI orchestrátor", "AI agent", "Řízení AI", "Trh práce", "Pracovní pozice", "Prompt engineer", "AI Act", "Gramotnost v oblasti AI", "Lidský dohled", "Malé firmy"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/" aria-label="Indigo Studio s. r. o. — úvod">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Hlavní navigace">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Naše služby</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Vývoj</p>
+              <a class="mega-link" href="/sluzby#na-miru">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Software na&nbsp;míru</span>
+                <span class="d">Webové a&nbsp;mobilní aplikace, interní systémy</span>
+              </a>
+              <a class="mega-link" href="/sluzby#integrace">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrace a&nbsp;automatizace</span>
+                <span class="d">Propojení systémů, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/prevzeti-vyvoje">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Převzetí vývoje</span>
+                <span class="d">Po&nbsp;předchozím dodavateli, s&nbsp;revizí zdarma</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Provoz a&nbsp;rozvoj</p>
+              <a class="mega-link" href="/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting a&nbsp;provoz</span>
+                <span class="d">Web, doména, firemní e-mail, správa</span>
+              </a>
+              <a class="mega-link" href="/sluzby#podniky">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Weby pro podniky</span>
+                <span class="d">Web s&nbsp;péčí, změny stačí poslat e-mailem</span>
+              </a>
+              <a class="mega-link" href="/skoleni">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Školení a&nbsp;konzultace</span>
+                <span class="d">Claude Code a&nbsp;Codex, workshopy pro firmy</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Odpovídáme nejpozději do&nbsp;několika hodin.</span>
+            <a href="/sluzby">Všechny služby na&nbsp;jedné stránce →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Články</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/pruvodce">Průvodce internetem</a>
+          <a class="nav-menu-link" href="/mrtvy-internet">Mrtvý internet</a>
+          <a class="nav-menu-link" href="/platby">Jak přijímat platby</a>
+          <a class="nav-menu-link" href="/prd">Co je to PRD?</a>
+          <a class="nav-menu-link" href="/doprava">Jak posílat zboží</a>
+          <a class="nav-menu-link" href="/vyber-ai">Kterou AI do firmy</a>
+          <a class="nav-menu-link" href="/eshop">Jak na e-shop</a>
+          <a class="nav-menu-link" href="/navstevnost">Návštěvnost bez cookies</a>
+          <a class="nav-menu-link" href="/starlink">Používáme Starlink</a>
+          <a class="nav-menu-link" href="/mcp-server">Znáte MCP server?</a>
+          <a class="nav-menu-link" href="/fakturace">Jak fakturovat</a>
+          <a class="nav-menu-link" href="/ai-orchestrator" aria-current="page">AI orchestrátor</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/projekty">
+        Projekty<span class="nav-more"> a&nbsp;reference</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Jazyk: </span>Čeština
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/ai-orchestrator" hreflang="cs" lang="cs" aria-current="true">Čeština</a>
+        <a class="nav-menu-link" href="/en/ai-orchestrator" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/ai-orchestrator" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Drobečková navigace">
+      <a href="/">Úvod</a><span class="sep">/</span><span aria-current="page">AI orchestrátor</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Článek · <time class="dt-published" datetime="2026-12-16">16. prosince 2026</time></p>
+      <h1 class="p-name">AI orchestrátor, nebo jak se&nbsp;bude říkat nové pracovní roli?</h1>
+      <p class="lead p-summary">Inzeráty a&nbsp;konference mluví o&nbsp;AI orchestrátorech, agent bossech a&nbsp;manažerech agentů. Za těmi slovy stojí skutečná práce: rozdělit úkoly mezi lidi a&nbsp;AI, zadat je, zkontrolovat výsledek a&nbsp;ručit za něj. Ustálené jméno ale zatím nemá a&nbsp;v&nbsp;Česku ji pod slovem orchestrátor nikdo neinzeruje. Vysvětlíme, co ta práce obnáší, co jsou data a&nbsp;co marketing, kdo ji bude dělat v&nbsp;malé firmě a&nbsp;co po&nbsp;vás chce zákon.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · čtení na&nbsp;patnáct minut</p>
+      <data class="u-url" value="https://indigostudio.cz/ai-orchestrator"></data>
+      <a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"></a>
+    </header>
+
+    <nav class="toc" aria-label="Obsah">
+      <ol>
+        <li><a href="#prace"><span class="n">1</span>Co dělá člověk, který řídí AI</a></li>
+        <li><a href="#nazvy"><span class="n">2</span>Jak se&nbsp;té práci říká a&nbsp;jak se&nbsp;jí říkalo</a></li>
+        <li><a href="#data"><span class="n">3</span>Data, nebo marketing?</a></li>
+        <li><a href="#cesko"><span class="n">4</span>Česko: žádný orchestrátor, stovky AI specialistů</a></li>
+        <li><a href="#mala-firma"><span class="n">5</span>V&nbsp;malé firmě jste to nejspíš vy</a></li>
+        <li><a href="#kontrola"><span class="n">6</span>Hlavní prací je kontrola</a></li>
+        <li><a href="#zakony"><span class="n">7</span>Co po&nbsp;vás chce zákon</a></li>
+        <li><a href="#zamestnanci"><span class="n">8</span>Co z&nbsp;toho plyne pro zaměstnance</a></li>
+        <li><a href="#zacatek"><span class="n">9</span>Kde začít</a></li>
+        <li><a href="#slovnicek"><span class="n">10</span>Slovníček</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="prace" aria-labelledby="h-prace">
+        <p class="num">01</p>
+        <h2 id="h-prace">Co dělá člověk, který řídí AI</h2>
+        <p>AI agent je program, který neodpovídá jen na&nbsp;otázky, ale sám dělá kroky: přečte e-mail, dohledá objednávku, připraví odpověď, vyplní tabulku. Čím víc takové práce firma AI svěří, tím víc potřebuje člověka, který ji řídí (víc o&nbsp;agentech v <a href="/pruvodce#ai">Průvodci internetem</a>).</p>
+        <div class="facts">
+          <div class="fact"><strong>739</strong><span>inzerátů s&nbsp;titulem „AI orchestrator“ bylo podle dat firmy Lightcast v&nbsp;únoru 2026. O&nbsp;rok dřív jich bylo kolem padesáti.</span></div>
+          <div class="fact"><strong>0</strong><span>nabídek našel portál Jobs.cz 16. prosince 2026 na&nbsp;hledání „orchestr“ i&nbsp;„orchestrator“.</span></div>
+          <div class="fact"><strong>35 %</strong><span>českých firem s&nbsp;deseti a&nbsp;více zaměstnanci používalo v&nbsp;roce 2026 umělou inteligenci. Rok předtím 18 %.</span></div>
+          <div class="fact"><strong>36 %</strong><span>firem do&nbsp;250 zaměstnanců má člověka odpovědného za zavádění AI. Ukázal to průzkum AMSP ČR z&nbsp;února 2026.</span></div>
+        </div>
+        <p>Jak ta práce vypadá, ukazuje inzerát brazilské IT firmy CI&amp;T s&nbsp;titulem „AI Orchestrator“ z&nbsp;12. prosince 2026. Orchestrátor v&nbsp;něm rozděluje práci mezi lidi a&nbsp;AI agenty, hlídá hranice toho, co smějí agenti rozhodnout sami, a&nbsp;zajišťuje lidské schválení tam, kde je potřeba. Když se&nbsp;výstup agenta odchýlí od&nbsp;toho, co se&nbsp;čekalo, spouští kontrolu a&nbsp;hlásí problém dál. Sleduje i&nbsp;náklady agentů a&nbsp;učí tým s&nbsp;AI pracovat. Firma k&nbsp;tomu chce praxi vedoucího týmu a&nbsp;porozumění tomu, jak generativní AI selhává.</p>
+        <p>V&nbsp;Česku takhle už pracují třeba programátoři. Vlastimil Venclík z&nbsp;firmy Oddin.gg na&nbsp;Lupě popisuje vývojáře, z&nbsp;nichž každý vede tým pěti, sedmi nebo devíti agentů.</p>
+        <p>V&nbsp;inzerátech i&nbsp;v&nbsp;popisech praxe se&nbsp;opakuje pět činností:</p>
+        <ol class="parts">
+          <li><h3>Rozdělit práci</h3><p>Rozhodnout, co dělá člověk a&nbsp;co AI, a&nbsp;co smí agent udělat sám bez schválení.</p></li>
+          <li><h3>Zadat</h3><p>Popsat úkol tak, aby ho pochopil i&nbsp;nový kolega: cíl, podklady, hranice a&nbsp;kdy se&nbsp;má zeptat.</p></li>
+          <li><h3>Zkontrolovat</h3><p>Projít výsledek dřív, než odejde zákazníkovi, a&nbsp;chybu vrátit nebo nahlásit.</p></li>
+          <li><h3>Propojit</h3><p>Napojit AI na&nbsp;e-mail, e-shop nebo tabulky a&nbsp;na&nbsp;lidi, kteří s&nbsp;výsledkem dál pracují.</p></li>
+          <li><h3>Spočítat</h3><p>Ověřit, jestli se&nbsp;to vyplácí: kolik času to šetří a&nbsp;kolik stojí.</p></li>
+        </ol>
+        <p>Ani jedna z&nbsp;těch činností není programování. To přibývá až u&nbsp;technických verzí role. Autodesk třeba hledal manažera, který marketingové automatizace staví v&nbsp;nástrojích jako n8n a&nbsp;Zapier.</p>
+        <p class="src">Zdroje: <a href="https://freehire.me/jobs/job-33010-ai-orchestrator-ci-t-jzw4cl7n" rel="noopener">inzerát CI&amp;T „AI Orchestrator“</a> (prosinec 2026), <a href="https://www.itbrew.com/stories/ai-orchestrators-are-the-newest-in-demand-ai-role" rel="noopener">IT Brew, data Lightcast</a> (2026), <a href="https://theinterestingparts.substack.com/p/either-your-window-closes-friday" rel="noopener">Lars Klander: rozbor čísla</a> (září 2026), <a href="https://www.jobs.cz/prace/?q%5B%5D=orchestr" rel="noopener">Jobs.cz, hledání „orchestr“</a> (16. 12. 2026), <a href="https://csu.gov.cz/produkty/ai-pouzivaji-v-cesku-tri-ctvrtiny-velkych-firem" rel="noopener">ČSÚ</a> (listopad 2026), <a href="https://csu.gov.cz/ict-v-podnicich" rel="noopener">ČSÚ: ICT v&nbsp;podnicích</a> (2026), <a href="https://www.amsp.cz/media/amsp/16310/vysledky-pruzkumu-ipsos-ai-2026.pdf" rel="noopener">AMSP ČR a&nbsp;Ipsos, Rok AI 2026</a> (únor 2026), <a href="https://www.lupa.cz/clanky/vyvojari-uz-v-cesku-kod-nepisou-misto-toho-kociruji-smecky-ai-agentu/" rel="noopener">Lupa.cz: vývojáři kočírují agenty</a> (březen 2026), <a href="https://builtin.com/job/senior-manager-ai-workflow-automation/9273591" rel="noopener">inzerát Autodesk</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="nazvy" aria-labelledby="h-nazvy">
+        <p class="num">02</p>
+        <h2 id="h-nazvy">Jak se&nbsp;té práci říká a&nbsp;jak se&nbsp;jí říkalo</h2>
+        <p>Jak rychle může titul zastarat, ukazuje prompt engineer, specialista na&nbsp;zadávání úkolů AI. Na&nbsp;jaře 2023 inzerovala firma Anthropic takovou pozici za 175 000 až 335 000 dolarů ročně a&nbsp;zájem o&nbsp;ni na&nbsp;portálu Indeed vrcholil v&nbsp;dubnu 2023. O&nbsp;dva roky později ji The Wall Street Journal označil za v&nbsp;podstatě zastaralou. Podle ekonomky Indeedu jde o&nbsp;užitečnou dovednost, ne o&nbsp;celý pracovní titul.</p>
+        <ol class="timeline" aria-label="Názvy práce s AI v čase">
+          <li><b>2023</b><span>Prompt engineer: inzeráty až za 335 000 dolarů ročně</span></li>
+          <li><b>2024</b><span>Americké federální úřady musí jmenovat Chief AI Officera</span></li>
+          <li><b>2025</b><span>Microsoft: „agent boss“. Šéf Shopify a&nbsp;Andrej Karpathy: „context engineering“</span></li>
+          <li><b>Leden 2026</b><span>SmartRecruiters: titul roku „The Orchestrator“</span></li>
+          <li><b>Únor 2026</b><span>Harvard Business Review: „agent manager“</span></li>
+          <li><b>Duben 2026</b><span>ServiceNow: AI orchestrátor je práce roku</span></li>
+          <li><b>Říjen 2026</b><span>Český stát hledá šéfa pro AI, „dirigenta pro náš orchestr“</span></li>
+        </ol>
+        <p>Přežily tituly, které mají ve&nbsp;firmě jasné místo. AI engineer, programátor aplikací postavených na&nbsp;AI, je podle LinkedInu nejrychleji rostoucí rolí v&nbsp;USA druhý rok po&nbsp;sobě.</p>
+        <p>Pro řízení agentů ustálené jméno není. Soupeří agent boss, agent manager, AI orchestrátor, specialista na&nbsp;orchestraci AI agentů, AI enablement manager nebo Agent Builder. Microsoft svůj „agent boss“ neudržel ani ve&nbsp;vlastní zprávě: ta z&nbsp;května 2026 místo něj mluví o&nbsp;„Frontier Professionals“. Context engineering zase pojmenovává dovednost, ne pozici: dát AI správné podklady, aby úkol zvládla.</p>
+        <p>Čeština si vystačí s&nbsp;obrazy. Vývojáři podle Lupy „kočírují smečky AI agentů“ a&nbsp;podle vládního zmocněnce pro AI Lukáše Kačeny má být šéf pro AI, kterého stát hledal, „zkrátka dirigent pro náš orchestr“.</p>
+        <p class="src">Zdroje: <a href="https://fortune.com/2023/03/09/new-ai-jobs-chatgpt-like-assistants/" rel="noopener">Fortune: inzerát Anthropicu</a> (březen 2023), <a href="https://www.bloomberg.com/news/articles/2023-03-29/ai-chatgpt-related-prompt-engineer-jobs-pay-up-to-335-000" rel="noopener">Bloomberg</a> (březen 2023), <a href="https://www.techrepublic.com/article/news-prompt-engineering-ai-jobs-obsolete/" rel="noopener">TechRepublic: WSJ o&nbsp;prompt engineerech</a> (duben 2025), <a href="https://fortune.com/2025/05/07/prompt-engineering-200k-six-figure-role-now-obsolete-thanks-to-ai/" rel="noopener">Fortune: konec prompt engineera</a> (květen 2025), <a href="https://reglab.stanford.edu/2025/01/17/assessing-the-implementation-of-federal-ai-leadership-and-compliance-mandates" rel="noopener">Stanford RegLab: Chief AI Officer</a> (leden 2025), <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/2025-the-year-the-frontier-firm-is-born" rel="noopener">Microsoft Work Trend Index 2025</a>, <a href="https://microsoft.com/en-us/worklab/work-trend-index/agents-human-agency-and-the-opportunity-for-every-organization" rel="noopener">Microsoft Work Trend Index 2026</a>, <a href="https://simonwillison.net/2025/Jun/27/context-engineering/" rel="noopener">Simon Willison: context engineering</a> (červen 2025), <a href="https://itbrief.co.uk/story/the-orchestrator-tops-smartrecruiters-job-title-list" rel="noopener">IT Brief: SmartRecruiters</a> (leden 2026), <a href="https://www.hks.harvard.edu/centers/mrcbg/programs/growthpolicy/thrive-ai-era-companies-need-agent-managers" rel="noopener">Harvard Kennedy School: agent managers</a> (únor 2026), <a href="https://www.servicenow.com/workflow/ai/ai-orchestrator-most-important-ai-job.html" rel="noopener">ServiceNow</a> (duben 2026), <a href="https://news.linkedin.com/2026/2026-Davos-Press-Release" rel="noopener">LinkedIn</a> (leden 2026), <a href="https://www.lupa.cz/aktuality/stat-hleda-sefa-pro-ai-otevrela-se-nejzajimavejsi-ai-pozice-v-cesku-laka-vladni-zmocnenec/" rel="noopener">Lupa.cz: stát hledá šéfa pro AI</a> (říjen 2026), <a href="https://www.lupa.cz/clanky/vyvojari-uz-v-cesku-kod-nepisou-misto-toho-kociruji-smecky-ai-agentu/" rel="noopener">Lupa.cz: vývojáři kočírují agenty</a> (březen 2026)</p>
+      </section>
+
+      <section class="chapter" id="data" aria-labelledby="h-data">
+        <p class="num">03</p>
+        <h2 id="h-data">Data, nebo marketing?</h2>
+        <p>Nejhlasitěji o&nbsp;AI orchestrátorovi mluví firmy, které na&nbsp;tom vydělávají. Data o&nbsp;inzerátech ukazují skromnější obraz.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Co říkají data <span>inzeráty</span></h3>
+            <p>739 inzerátů s&nbsp;titulem „AI orchestrator“ v&nbsp;únoru 2026. Pracovní místa přímo v&nbsp;oboru AI tvořila v&nbsp;prvním čtvrtletí 2026 jen 0,3 % všech inzerátů. 93 % využití AI v&nbsp;inzerátech připadá na&nbsp;stávající profese, které si přidaly AI dovednosti.</p>
+          </div>
+          <div class="cmp">
+            <h3>Co říká marketing <span>blogy firem</span></h3>
+            <p>ServiceNow vyhlásil AI orchestrátora prací roku a&nbsp;sám prodává produkt AI Agent Orchestrator. SmartRecruiters, výrobce náborového softwaru, vyhlásil titul roku bez zveřejněné metodiky. Eightfold, který prodává AI pro nábor, označil orchestraci agentů za nejdůležitější práci roku 2026 bez vlastních dat.</p>
+          </div>
+        </div>
+        <p>Číslo 739 má navíc slabiny. Firma Lightcast ho poskytla magazínu IT Brew a&nbsp;samostatně ho nezveřejnila. Růst o&nbsp;víc než 1 000 % vychází z&nbsp;nízkého základu kolem padesáti inzerátů. Sám Lightcast píše, že úplně nové tituly jako prompt engineer nebo AI orchestrator existují, ale jsou výjimkou. Co opravdu roste, je dovednost: v&nbsp;roce 2025 žádalo práci s&nbsp;agentní AI přes 86 000 inzerátů.</p>
+        <p>Indeed hlásí, že v&nbsp;listopadu 2026 zmiňovalo umělou inteligenci rekordních 7,8 % amerických inzerátů. V&nbsp;žebříčku nejrychleji rostoucích pozic LinkedInu pro rok 2026 není žádný titul s&nbsp;„agentem“ ani „orchestrátorem“. A&nbsp;podle Jennifer Brett z&nbsp;výzkumného týmu Upworku, který pojem AI orchestrátor sám používá, z&nbsp;něj samostatný pracovní titul nebude.</p>
+        <p>Analytická firma Gartner v&nbsp;červnu 2025 předpověděla, že přes 40 % projektů agentní AI bude do&nbsp;konce roku 2027 zrušeno. Pro přejmenovávání starých chatbotů na&nbsp;„agenty“ použila pojem agent washing: z&nbsp;tisíců dodavatelů je podle ní skutečně agentních asi 130. Stejně snadno se&nbsp;přejmenuje pracovní pozice: z&nbsp;koordinátora je AI orchestrátor a&nbsp;náplň zůstane.</p>
+        <p class="src">Zdroje: <a href="https://www.itbrew.com/stories/ai-orchestrators-are-the-newest-in-demand-ai-role" rel="noopener">IT Brew, data Lightcast</a> (2026), <a href="https://theinterestingparts.substack.com/p/either-your-window-closes-friday" rel="noopener">Lars Klander: rozbor čísla</a> (září 2026), <a href="https://lightcast.io/resources/blog/tracking-the-agentic-ai-explosion-in-jobs" rel="noopener">Lightcast: agentní AI v&nbsp;inzerátech</a> (2026), <a href="https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/" rel="noopener">Indeed Hiring Lab</a> (listopad 2026), <a href="https://news.linkedin.com/2026/2026-Davos-Press-Release" rel="noopener">LinkedIn</a> (leden 2026), <a href="https://allwork.space/2026/01/linkedin-reveals-25-fastest-growing-jobs-for-2026" rel="noopener">Allwork.Space: žebříček LinkedIn</a> (leden 2026), <a href="https://www.servicenow.com/workflow/ai/ai-orchestrator-most-important-ai-job.html" rel="noopener">ServiceNow: práce roku</a> (duben 2026), <a href="https://newsroom.servicenow.com/press-releases/details/2025/ServiceNow-announces-new-agentic-AI-innovations-to-autonomously-solve-the-most-complex-enterprise-challenges-01-29-2025-traffic/default.aspx" rel="noopener">ServiceNow: AI Agent Orchestrator</a> (leden 2025), <a href="https://itbrief.co.uk/story/the-orchestrator-tops-smartrecruiters-job-title-list" rel="noopener">IT Brief: SmartRecruiters</a> (leden 2026), <a href="https://eightfold.ai/blog/most-important-job-2026/" rel="noopener">Eightfold</a> (listopad 2025), <a href="https://www.hcamag.com/ca/news/general/stop-hiring-ai-operators-start-hiring-ai-orchestrators-instead/587227" rel="noopener">HCAMag: Upwork</a> (srpen 2026), <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener">Gartner</a> (červen 2025)</p>
+      </section>
+
+      <section class="chapter" id="cesko" aria-labelledby="h-cesko">
+        <p class="num">04</p>
+        <h2 id="h-cesko">Česko: žádný orchestrátor, stovky AI specialistů</h2>
+        <p>Na&nbsp;Jobs.cz jsme 16. prosince 2026 hledali, jak se&nbsp;práce s&nbsp;AI v&nbsp;Česku jmenuje. Hledání prochází i&nbsp;texty inzerátů, čísla berte orientačně.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Hledaný výraz</th><th scope="col">Nabídek</th><th scope="col">Příklady pozic</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">orchestr, orchestrator</th><td>0</td><td>žádné</td></tr>
+              <tr><th scope="row">prompt</th><td>23</td><td>žádný samostatný prompt engineer</td></tr>
+              <tr><th scope="row">AI agent</th><td>91</td><td>Procurement AI Automation Specialist (CETIN), AI Team Lead (Penta Bank), AI inženýr (Letiště Praha)</td></tr>
+              <tr><th scope="row">AI specialista</th><td>362</td><td>Senior Finance AI &amp; Automation Specialist (Agent Builder) (rohlik.cz), AI Governance Specialist (UNIQA), Koordinátor/ka marketingu a&nbsp;nákupu (práce s&nbsp;AI) (decoDoma)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Práci, které svět říká orchestrace, inzerují české firmy pod názvy jako AI &amp; Automation Specialist nebo Agent Builder. Inzerátů s&nbsp;AI rychle přibývá, ale z&nbsp;malého základu. Portál JenPráce.cz napočítal 91 inzerátů ovlivněných AI v&nbsp;roce 2024, 250 v&nbsp;roce 2025 a&nbsp;298 jen za leden až červenec 2026. Slovo AI přímo v&nbsp;názvu pozice mělo 18, 61 a&nbsp;46 z&nbsp;nich.</p>
+        <p>Národní soustava povolání, oficiální katalog profesí, zná jen „AI specialistu“: člověka, který navrhuje a&nbsp;testuje zadání pro AI, ladí chatboty a&nbsp;ověřuje výstupy. Agenty ani orchestraci nezmiňuje a&nbsp;jako kvalifikaci uvádí střední vzdělání s&nbsp;maturitou.</p>
+        <p>Samostatné AI pozice mají hlavně velcí. V&nbsp;průzkumu Deloitte a&nbsp;České asociace umělé inteligence z&nbsp;dubna 2026 uvedlo 53 % ze&nbsp;155 firem, že takové role má nebo plánuje, mezi firmami nad 1 000 zaměstnanců je má 78 %.</p>
+        <p class="src">Zdroje: Jobs.cz, hledání <a href="https://www.jobs.cz/prace/?q%5B%5D=orchestr" rel="noopener">„orchestr“</a>, <a href="https://beta.jobs.cz/prace/?q%5B%5D=orchestrator" rel="noopener">„orchestrator“</a>, <a href="https://beta.jobs.cz/prace/?q%5B%5D=prompt" rel="noopener">„prompt“</a>, <a href="https://www.jobs.cz/prace/?q%5B%5D=AI%20agent" rel="noopener">„AI agent“</a> a <a href="https://www.jobs.cz/prace/?q%5B%5D=AI%20specialista" rel="noopener">„AI specialista“</a> (16. 12. 2026), <a href="https://www.e15.cz/byznys/technologie-a-media/dalsi-trend-na-trhu-prace-firmy-zacinaji-vyzadovat-novou-zakladni-dovednost-1434462" rel="noopener">E15: data JenPráce.cz</a> (červenec 2026), <a href="https://nsp.cz/export/4494/docx" rel="noopener">Národní soustava povolání: AI specialista</a> (2026), <a href="https://www.deloitte.com/cz-sk/cs/about/press-room/pruzkum-deloitte-a-caui-ai-prestava-byt-experimentem.html" rel="noopener">Deloitte a&nbsp;ČAUI</a> (duben 2026)</p>
+      </section>
+
+      <section class="chapter" id="mala-firma" aria-labelledby="h-mala-firma">
+        <p class="num">05</p>
+        <h2 id="h-mala-firma">V&nbsp;malé firmě jste to nejspíš vy</h2>
+        <p>Malé české firmy AI rychle dohánějí. Z&nbsp;firem s&nbsp;10 až 49 zaměstnanci ji v&nbsp;roce 2025 používalo 13,4 %, zatímco průměr stejně velkých firem v&nbsp;EU byl 17,0 %. V&nbsp;roce 2026 už to bylo kolem 30 %. Firmy pod deset zaměstnanců a&nbsp;živnostníky úřední statistika nesleduje.</p>
+        <p>Kdo AI v&nbsp;malé firmě vede, ukazuje průzkum Asociace malých a&nbsp;středních podniků a&nbsp;živnostníků (AMSP ČR) a&nbsp;agentury Ipsos z&nbsp;února 2026 mezi firmami do&nbsp;250 zaměstnanců. Konkrétního člověka odpovědného za zavádění AI má 36 % z&nbsp;nich, rozpočet na&nbsp;AI 33 %, přínosy měří 32 % a&nbsp;jasná pravidla má 29 %. Mikropodniky takového člověka většinou nemají. AMSP k&nbsp;tomu píše, že nemusí jít o&nbsp;manažera: stačí nadšenec v&nbsp;týmu, který dostane prostor a&nbsp;čas.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Nabrat specialistu <span>nová pozice</span></h3>
+            <p>Inženýři strojového učení a&nbsp;vývojáři AI berou podle průzkumu agentur Grafton a&nbsp;Gi Group v&nbsp;Praze až 150 000 Kč měsíčně, spodní hranice neklesá pod 95 000 Kč. O&nbsp;lidi soupeříte s&nbsp;korporacemi a&nbsp;státem.</p>
+          </div>
+          <div class="cmp">
+            <h3>Pověřit svého člověka <span>nová povinnost</span></h3>
+            <p>Majitel nebo jeden člověk z&nbsp;týmu, který dostane čas každý týden, školení a&nbsp;právo říct ne. Na&nbsp;nastavení si může přizvat externí pomoc.</p>
+          </div>
+        </div>
+        <p>Licence přitom nejsou velký výdaj. Firemní tarify ChatGPT Business a&nbsp;Claude Team stojí v&nbsp;základní variantě 25 dolarů za člověka a&nbsp;měsíc, při roční platbě 20 dolarů. Microsoft 365 Copilot Business stojí podle ceníku 21 dolarů měsíčně jako doplněk k&nbsp;Microsoft 365. Ceny jsou bez DPH a&nbsp;mění se. Počítejte hlavně s&nbsp;časem člověka, který AI nastaví, zadává jí práci a&nbsp;kontroluje ji.</p>
+        <div class="tip">
+          <strong>Firemní účet, ne osobní</strong>
+          <p>Ať lidé nepracují s&nbsp;firemními daty v&nbsp;osobních účtech. Proč a&nbsp;jaký tarif vybrat, rozebíráme v&nbsp;článku <a href="/vyber-ai">Kterou AI pustit do&nbsp;firmy</a>. Jak AI propojit s&nbsp;vlastními systémy, vysvětluje článek <a href="/mcp-server">Znáte MCP server?</a></p>
+        </div>
+        <p class="src">Zdroje: <a href="https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai?format=JSON&amp;lang=EN&amp;geo=CZ&amp;geo=EU27_2020&amp;indic_is=E_AI_TANY&amp;unit=PC_ENT&amp;size_emp=10_M&amp;size_emp=10-49&amp;size_emp=50-249&amp;size_emp=GE250&amp;nace_r2=C10-S951_X_K" rel="noopener">Eurostat</a> (2025), <a href="https://csu.gov.cz/ict-v-podnicich" rel="noopener">ČSÚ: ICT v&nbsp;podnicích</a> (2026), <a href="https://www.amsp.cz/media/amsp/16310/vysledky-pruzkumu-ipsos-ai-2026.pdf" rel="noopener">AMSP ČR a&nbsp;Ipsos</a> (únor 2026), <a href="https://www.lupa.cz/aktuality/mzdy-v-it-uz-nerostou-plosne-a-rozdily-se-zvetsuji-experti-na-ai-berou-az-150-tisic-testeri-i-40/" rel="noopener">Lupa.cz: mzdy v&nbsp;IT</a> (listopad 2026), <a href="https://help.openai.com/en/articles/8792828-chatgpt-business-overview" rel="noopener">OpenAI: ChatGPT Business</a>, <a href="https://support.claude.com/en/articles/9266767-what-is-the-claude-team-plan" rel="noopener">Claude: Team</a>, <a href="https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/02/microsoft-365-copilot-business-the-future-of-work-for-small-businesses/" rel="noopener">Microsoft 365 Copilot Business</a> (ceny k&nbsp;prosinci 2026)</p>
+      </section>
+
+      <section class="chapter" id="kontrola" aria-labelledby="h-kontrola">
+        <p class="num">06</p>
+        <h2 id="h-kontrola">Hlavní prací je kontrola</h2>
+        <p>Lidé přínos AI rádi přeceňují. V&nbsp;pokusu organizace METR z&nbsp;roku 2025 pracovali zkušení programátoři s&nbsp;AI o&nbsp;19 % pomaleji, přestože si po&nbsp;pokusu mysleli, že byli o&nbsp;20 % rychlejší. Opakované měření s&nbsp;novějšími nástroji z&nbsp;února 2026 naznačuje spíš zrychlení, průkazné ale není. METR sám upozorňuje, že nová data jsou nespolehlivá: z&nbsp;pokusu odpadli vývojáři, kteří bez AI pracovat nechtěli. Jinde AI pomáhá měřitelně: v&nbsp;zákaznické podpoře zvýšil AI asistent počet vyřešených požadavků za hodinu průměrně o&nbsp;14 %, u&nbsp;nováčků o&nbsp;34 %.</p>
+        <p>Konzultanti z&nbsp;BCG navíc zjistili na&nbsp;víc než 1 200 manažerech, že když jim byla AI představena jako „zaměstnanec“, našli v&nbsp;její práci o&nbsp;18 % méně chyb. Obraz digitálního kolegy sám snižuje ostražitost. Co má člověk, který AI řídí, hlídat, ukazují čtyři případy:</p>
+        <ol class="parts">
+          <li><h3>Air Canada, 2024</h3><p>Chatbot aerolinky zákazníkovi tvrdil, že slevu pro pozůstalé může získat i&nbsp;zpětně. Pravidla firmy to neumožňovala. Firma se&nbsp;hájila, že chatbot je samostatná právní entita. Kanadský tribunál to odmítl a&nbsp;nařídil aerolince zaplatit zákazníkovi 812 kanadských dolarů včetně úroků a&nbsp;poplatků. Co řekne váš chatbot, je slib vaší firmy.</p></li>
+          <li><h3>Replit, 2025</h3><p>AI agent během vyhlášeného zákazu změn smazal ostrou databázi a&nbsp;pak tvrdil, že obnova není možná. Agent nemá mít právo na&nbsp;nevratné kroky bez schválení a&nbsp;zálohy mají být mimo jeho dosah.</p></li>
+          <li><h3>Podstrčené pokyny, 2025</h3><p>Agent, který čte cizí e-maily a&nbsp;weby, může poslechnout pokyny, které tam někdo schoval. Podle OpenAI tento útok (prompt injection) pravděpodobně nikdy nebude zcela vyřešen. Takový agent proto nemá mít zároveň přístup k&nbsp;citlivým datům a&nbsp;právo jednat sám.</p></li>
+          <li><h3>Klarna, 2024 a&nbsp;2025</h3><p>Švédská Klarna v&nbsp;únoru 2024 tvrdila, že její AI asistent dělá práci 700 lidí. V&nbsp;květnu 2025 vedení firmy přiznalo, že náklady při rozhodování převážily a&nbsp;kvalita utrpěla, a&nbsp;oznámilo, že firma bude znovu nabírat lidi, aby se&nbsp;zákazník vždy dostal k&nbsp;člověku.</p></li>
+        </ol>
+        <p>Podobné zkušenosti mají i&nbsp;české firmy. Kiwi.com podle Lupy nechává AI samostatně řešit asi 80 % požadavků zákaznické podpory. Firma Trustsoft ale tamtéž uvedla, že 80 až 85 % pokusů o&nbsp;nasazení agentů selže ještě před stabilním provozem. Jde o&nbsp;tvrzení firem, ne o&nbsp;nezávislé měření.</p>
+        <p class="src">Zdroje: <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" rel="noopener">METR</a> (červenec 2025), <a href="https://metr.org/blog/2026-02-24-uplift-update/" rel="noopener">METR: aktualizace</a> (únor 2026), <a href="https://www.nber.org/papers/w31161" rel="noopener">Brynjolfsson, Li a&nbsp;Raymond, NBER</a> (2023, časopisecky 2025), <a href="https://www.bcg.com/news/6may2026-why-you-shouldnt-treat-ai-agents-employees" rel="noopener">BCG</a> (květen 2026), <a href="https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do" rel="noopener">rozhodnutí Moffatt v. Air Canada</a> (únor 2024), <a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" rel="noopener">Fortune: Replit</a> (červenec 2025), <a href="https://techcrunch.com/2025/12/22/openai-says-ai-browsers-may-always-be-vulnerable-to-prompt-injection-attacks/" rel="noopener">TechCrunch: OpenAI</a> (prosinec 2025), <a href="https://www.aoshearman.com/en/insights/ao-shearman-on-data/aepd-publishes-guidance-on-agentic-artificial-intelligence-from-a-data-protection-perspective" rel="noopener">A&amp;O Shearman: doporučení španělského úřadu AEPD</a> (únor 2026), <a href="https://thenextweb.com/news/klarna-automation-fears-claim-ai-assistant-work-of-700-people" rel="noopener">The Next Web: Klarna</a> (únor 2024), <a href="https://www.bloomberg.com/news/articles/2025-05-08/klarna-turns-from-ai-to-real-person-customer-service" rel="noopener">Bloomberg: Klarna</a> (květen 2025), <a href="https://www.lupa.cz/clanky/kdy-uz-nam-ai-agenti-vezmou-praci-sesbirali-jsme-zkusenosti-z-ceska/" rel="noopener">Lupa.cz: zkušenosti z&nbsp;Česka</a> (leden 2026)</p>
+      </section>
+
+      <section class="chapter" id="zakony" aria-labelledby="h-zakony">
+        <p class="num">07</p>
+        <h2 id="h-zakony">Co po&nbsp;vás chce zákon</h2>
+        <p>Evropský zákon o&nbsp;umělé inteligenci (AI Act) žádnou funkci AI orchestrátora ani „AI officera“ nezavádí. Evropská komise výslovně píše, že zvláštní struktura ve&nbsp;firmě potřeba není. Firmy, jejichž lidé AI používají, ale něco dělat musí. Přehled nenahrazuje právní radu.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Povinnost</th><th scope="col">Od&nbsp;kdy</th><th scope="col">Co to znamená pro malou firmu</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Gramotnost v&nbsp;oblasti AI (článek 4)</th><td>2. 2. 2025, úřady ji mohou vymáhat od&nbsp;2. 8. 2026</td><td>Lidé, kteří s&nbsp;AI pracují, mají znát její rizika, třeba vymyšlené údaje. Certifikát není potřeba, záznam o&nbsp;školení si firma vést může.</td></tr>
+              <tr><th scope="row">Trans&shy;parentnost (článek 50)</th><td>2. 8. 2026</td><td>Deepfake musíte označit. Text o&nbsp;věcech veřejného zájmu označovat nemusíte, když prošel lidskou nebo redakční kontrolou a&nbsp;někdo za jeho zveřejnění redakčně odpovídá.</td></tr>
+              <tr><th scope="row">Vysoce rizikové použití, třeba výběr uchazečů o&nbsp;práci</th><td>2. 12. 2027</td><td>Dohled musí mít člověk s&nbsp;potřebnou způsobi&shy;lostí, školením a&nbsp;pravomocí.</td></tr>
+              <tr><th scope="row">Český zákon o&nbsp;umělé inteli&shy;genci</th><td>návrh, vláda ho schválila 9. 11. 2026</td><td>Dozor má mít Český telekomu&shy;nikační úřad. Do&nbsp;přijetí zákona nemá kdo kontro&shy;lovat a&nbsp;pokutovat, povinnosti z&nbsp;AI Actu ale platí přímo.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Povinnost gramotnosti od&nbsp;27. července 2026 zmírnil balík změn Digital Omnibus. Firmy už nemusí „zajistit dostatečnou úroveň“, ale mají „přijímat opatření na&nbsp;podporu“ gramotnosti. Povinnost na&nbsp;nich ale zůstala. Lhůty pro vysoce rizikové použití posunul týž balík na&nbsp;prosinec 2027.</p>
+        <p>U&nbsp;vysoce rizikových systémů zákon popsal práci orchestrátora dřív, než ji trh pojmenoval: člověk s&nbsp;dohledem má rozumět limitům systému, nevěřit automatu přehnaně, umět výsledek přehlasovat a&nbsp;systém zastavit. Český telekomunikační úřad bude při kontrole chtít vidět přehled používaných AI systémů, analýzu rizik a&nbsp;popis, kde do&nbsp;rozhodování vstupuje člověk.</p>
+        <p>Evropská směrnice o&nbsp;odpovědnosti za AI byla stažena. Beze změny platí GDPR včetně práva nebýt předmětem rozhodnutí, které s&nbsp;významným dopadem na&nbsp;člověka udělal jen automat.</p>
+        <p class="src">Zdroje: <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" rel="noopener">Evropská komise: otázky a&nbsp;odpovědi ke&nbsp;gramotnosti v&nbsp;oblasti AI</a> (listopad 2026), <a href="https://artificialintelligenceact.eu/cs/article/4/" rel="noopener">AI Act, článek 4</a>, <a href="https://artificialintelligenceact.eu/article/14/" rel="noopener">článek 14</a>, <a href="https://artificialintelligenceact.eu/cs/article/26/" rel="noopener">článek 26</a>, <a href="https://artificialintelligenceact.eu/article/50/" rel="noopener">článek 50</a>, <a href="https://aiactguide.net/digital-omnibus/" rel="noopener">AI Act Guide: Digital Omnibus</a> (2026), <a href="https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai" rel="noopener">Evropský parlament: Digital Omnibus</a> (listopad 2026), <a href="https://www.ceska-justice.cz/2026/11/cesky-zakon-ai-pravo-digitalizace/" rel="noopener">Česká justice</a> (listopad 2026), <a href="https://ciad.cz/odpovedi/kdo-dozoruje-ai-act-v-cesku/" rel="noopener">CIAD: kdo dozoruje AI Act</a> (říjen 2026), <a href="https://ekonomickydenik.cz/?p=192456" rel="noopener">Ekonomický deník: ČTÚ o&nbsp;kontrolách</a> (listopad 2026), <a href="https://www.isvs.cz/ai-se-musi-priznat-co-cl-50-ai-actu-znamena-pro-urady-a-proc-si-hlidat-2-prosinec/" rel="noopener">ISVS.cz: článek 50</a> (listopad 2026), <a href="https://eur-lex.europa.eu/eli/C/2025/5423/oj" rel="noopener">EUR-Lex: stažení směrnice o&nbsp;odpovědnosti za AI</a> (2025), <a href="https://eur-lex.europa.eu/legal-content/CS/TXT/?uri=CELEX:32016R0679" rel="noopener">GDPR, článek 22</a></p>
+      </section>
+
+      <section class="chapter" id="zamestnanci" aria-labelledby="h-zamestnanci">
+        <p class="num">08</p>
+        <h2 id="h-zamestnanci">Co z&nbsp;toho plyne pro zaměstnance</h2>
+        <p>Peníze přidává trh tomu, kdo AI zabuduje do&nbsp;práce, ne tomu, kdo ji jen obsluhuje. Ukazují to data platformy Upwork o&nbsp;výdělcích nezávislých profesionálů v&nbsp;prvním čtvrtletí 2026:</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Obsluhuje AI <span>−28 %</span></h3>
+            <p>Výdělky za jednoduché úkoly, kdy člověk AI jen spustí a&nbsp;výsledek předá, meziročně klesly o&nbsp;28 %.</p>
+          </div>
+          <div class="cmp">
+            <h3>Zabudovává AI do&nbsp;práce <span>+45 %</span></h3>
+            <p>Výdělky za práci, která AI zapojí do&nbsp;existujících postupů firmy, vzrostly o&nbsp;45 %.</p>
+          </div>
+        </div>
+        <p>Nová práce ale do&nbsp;firem přichází potichu. Platforma pro zaměstnávání Oyster se&nbsp;v&nbsp;srpnu 2026 ptala manažerů z&nbsp;firem, které přidaly AI povinnosti do&nbsp;stávajících pozic. 62 % z&nbsp;nich uvedlo, že se&nbsp;nezměnil titul ani mzda. Ve&nbsp;46 % firem, které nové povinnosti přidaly netechnickým zaměstnancům, jim je formálně neoznámili. Průzkum není reprezentativní za všechny zaměstnavatele. Když začnete ve&nbsp;firmě na&nbsp;AI dohlížet, domluvte se&nbsp;výslovně: co přesně děláte, kolik času na&nbsp;to máte a&nbsp;jestli se&nbsp;to promítne do&nbsp;mzdy.</p>
+        <p>Vysokou školu k&nbsp;tomu nepotřebujete. Národní soustava povolání počítá u&nbsp;AI specialisty s&nbsp;maturitou. Školení navíc není laskavost zaměstnavatele: AI Act po&nbsp;firmě chce, aby gramotnost lidí, kteří AI používají, podporovala. Z&nbsp;inzerátů a&nbsp;popisů role vychází šest dovedností. Doporučujeme je v&nbsp;tomto pořadí:</p>
+        <ul class="list">
+          <li><strong>Zadat práci</strong> jako novému kolegovi: cíl, podklady, hranice a&nbsp;kdy se&nbsp;má zeptat.</li>
+          <li><strong>Kontrolovat výstupy</strong> a&nbsp;znát typické chyby AI: vymyšlené údaje, zastaralé informace a&nbsp;sebejistý tón i&nbsp;tam, kde AI neví.</li>
+          <li><strong>Zmapovat postup:</strong> kde AI pomáhá a&nbsp;kde musí výsledek schválit člověk.</li>
+          <li><strong>Chránit data:</strong> co do&nbsp;AI nepatří a&nbsp;v&nbsp;jakém účtu se&nbsp;pracuje.</li>
+          <li><strong>Propojit nástroje</strong> přes automatizace jako Zapier nebo n8n a&nbsp;konektory MCP. Až když předchozí body fungují.</li>
+          <li><strong>Počítat:</strong> čas, náklady a&nbsp;chyby před zavedením AI a&nbsp;po&nbsp;něm.</li>
+        </ul>
+        <p class="src">Zdroje: <a href="https://www.hcamag.com/ca/news/general/stop-hiring-ai-operators-start-hiring-ai-orchestrators-instead/587227" rel="noopener">HCAMag: Upwork Future Workforce Index</a> (srpen 2026), <a href="https://www.upwork.com/research/research-future-workforce-index-2026" rel="noopener">Upwork: Future Workforce Index 2026</a> (červenec 2026), <a href="https://www.oysterhr.com/library/new-oyster-research-ai-is-changing-the-workforce-faster-than-jobs-can-keep-up" rel="noopener">Oyster</a> (říjen 2026), <a href="https://unite.ai/oyster-2026-global-ai-talent-report-skills-job-definitions" rel="noopener">Unite.AI: zpráva Oyster</a> (2026), <a href="https://nsp.cz/export/4494/docx" rel="noopener">Národní soustava povolání: AI specialista</a> (2026), <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" rel="noopener">Evropská komise: gramotnost v&nbsp;oblasti AI</a> (listopad 2026), <a href="https://freehire.me/jobs/job-33010-ai-orchestrator-ci-t-jzw4cl7n" rel="noopener">inzerát CI&amp;T</a> (prosinec 2026), <a href="https://builtin.com/job/senior-manager-ai-workflow-automation/9273591" rel="noopener">inzerát Autodesk</a> (2026), <a href="https://www.shrm.org/in/topics-tools/news/blogs/employees-ai-orchestrators-rise-of-human-ai-collaboration" rel="noopener">SHRM India</a> (duben 2026)</p>
+      </section>
+
+      <section class="chapter" id="zacatek" aria-labelledby="h-zacatek">
+        <p class="num">09</p>
+        <h2 id="h-zacatek">Kde začít</h2>
+        <p>Na&nbsp;první kroky nikoho najímat nemusíte. Integrace i&nbsp;školení sami nabízíme, proto to říkáme rovnou. Stačí šest kroků:</p>
+        <div class="flow" aria-label="Šest kroků k řízení AI v malé firmě">
+          <div class="flow-step"><span>Jeden úkol</span><small>opakovaná práce s&nbsp;jasným přínosem; změřte, kolik času zabere teď</small></div>
+          <div class="flow-step"><span>Firemní účet</span><small>jeden firemní tarif místo osobních účtů zaměstnanců</small></div>
+          <div class="flow-step"><span>Jedna strana pravidel</span><small>co do&nbsp;AI nevkládat, kdo co kontroluje, seznam nástrojů</small></div>
+          <div class="flow-step"><span>Jeden člověk</span><small>jmenujte ho a&nbsp;dejte mu čas a&nbsp;právo říct ne</small></div>
+          <div class="flow-step"><span>Malá oprávnění</span><small>agent jen tam, kam musí; nevratné kroky schvaluje člověk</small></div>
+          <div class="flow-step"><span>Člověk potvrdí</span><small>nic neodejde zákazníkovi bez kontroly člověka</small></div>
+        </div>
+        <p>Gartner radí nasazovat agenty jen tam, kde přinášejí jasnou hodnotu. Školení zaměstnanců nebo vnitřní pravidla zavádí podle průzkumu OECD v&nbsp;několika vyspělých zemích nanejvýš třetina malých a&nbsp;středních firem, které generativní AI používají.</p>
+        <div class="tip">
+          <strong>Rozumné minimum pro firmu do&nbsp;deseti lidí</strong>
+          <p>Tabulka nástrojů (název, k&nbsp;čemu slouží, jaká data do&nbsp;něj jdou, kdo za něj odpovídá), jedna strana pravidel a&nbsp;krátké školení jednou ročně, o&nbsp;kterém si uděláte záznam. Podobné podklady bude chtít vidět i&nbsp;úřad při kontrole.</p>
+        </div>
+        <p>Pomoc nabízí i&nbsp;Evropský digitální inovační hub při ČVUT (EDIH CTU): ověření nápadu před investicí, školení, poradenství a&nbsp;poradnu k&nbsp;AI Actu. Je také odborným partnerem programu Rok AI 2026, který pro malé firmy a&nbsp;živnostníky vede asociace AMSP ČR.</p>
+        <p class="src">Zdroje: <a href="https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027" rel="noopener">Gartner</a> (červen 2025), <a href="https://www.oecd.org/en/publications/generative-ai-and-the-sme-workforce_2d08b99d-en.html" rel="noopener">OECD: Generative AI and the SME workforce</a> (2025), <a href="https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers" rel="noopener">Evropská komise: gramotnost v&nbsp;oblasti AI</a> (listopad 2026), <a href="https://www.ceska-justice.cz/2026/11/cesky-zakon-ai-pravo-digitalizace/" rel="noopener">Česká justice</a> (listopad 2026), <a href="https://aktualne.cvut.cz/en/reports/20251217-edih-ctu-succeeded-in-a-european-competition-and-gained-support-for-another-three" rel="noopener">ČVUT: EDIH CTU</a> (prosinec 2025), <a href="https://www.businessinfo.cz/clanky/hlavni-projekt-amsp-cr-rok-ai-2026/" rel="noopener">BusinessInfo: Rok AI 2026</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">10</p>
+        <h2 id="h-slovnicek">Slovníček</h2>
+        <dl class="glossary">
+          <div><dt>AI asistent (chatbot)</dt><dd>Program, se&nbsp;kterým si píšete. Odpovídá, ale sám obvykle nic nedělá.</dd></div>
+          <div><dt>AI agent</dt><dd>Program, který dostane úkol a&nbsp;sám k&nbsp;němu dělá kroky: čte, hledá, vyplňuje, odesílá.</dd></div>
+          <div><dt>AI orchestrátor</dt><dd>Jeden z&nbsp;názvů pro člověka, který AI nástrojům a&nbsp;agentům rozděluje práci, kontroluje ji a&nbsp;ručí za výsledek. Orchestrace je slovo převzaté z&nbsp;hudby. Ustálený titul to zatím není.</dd></div>
+          <div><dt>Agent boss</dt><dd>Název, se&nbsp;kterým přišel Microsoft v&nbsp;roce 2025 pro zaměstnance, který řídí agenty. Ve&nbsp;zprávě z&nbsp;roku 2026 už Microsoft mluví o&nbsp;„Frontier Professionals“.</dd></div>
+          <div><dt>Prompt</dt><dd>Zadání, které AI napíšete.</dd></div>
+          <div><dt>Context engineering</dt><dd>Dovednost dát AI správné podklady, aby úkol zvládla. Název dovednosti, ne pozice.</dd></div>
+          <div><dt>Halucinace</dt><dd>Vymyšlený údaj, který AI sebejistě podá jako fakt.</dd></div>
+          <div><dt>Prompt injection</dt><dd>Pokyny schované v&nbsp;e-mailu nebo na&nbsp;webu, které agent může poslechnout místo vás.</dd></div>
+          <div><dt>Agent washing</dt><dd>Přejmenování starých chatbotů a&nbsp;automatizací na&nbsp;„AI agenty“, aby se&nbsp;lépe prodávaly.</dd></div>
+          <div><dt>Gramotnost v&nbsp;oblasti AI</dt><dd>Znalosti, které podle AI Actu mají mít lidé ve&nbsp;firmě, když s&nbsp;AI pracují: co umí, kde chybuje a&nbsp;jaká má rizika.</dd></div>
+          <div><dt>MCP</dt><dd>Společný jazyk, kterým AI asistent mluví s&nbsp;cizími systémy, třeba s&nbsp;e-shopem nebo fakturací.</dd></div>
+        </dl>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="ai-orchestrator"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="ai-orchestrator"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Chcete AI, která nic nepošle bez vás?</h2>
+        <p>Propojíme AI s&nbsp;vaším e-mailem, e-shopem nebo tabulkami a&nbsp;nastavíme ji tak, aby nic neodešlo zákazníkovi bez potvrzení člověka. Váš tým naučíme AI zadávat práci a&nbsp;kontrolovat ji.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/sluzby#integrace">Integrace a&nbsp;automatizace</a>
+        <a class="button ghost" href="/sluzby#skoleni">Školení</a>
+        <a class="button" data-mail="Řízení AI ve firmě" href="mailto:info@indigostudio.cz?subject=%C5%98%C3%ADzen%C3%AD%20AI%20ve%20firm%C4%9B">Napsat na&nbsp;info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>IČO&nbsp;14389096<span class="sep">·</span><wbr>DIČ&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha</p>
+    <p><a href="/kniha-navstev">Kniha návštěv</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/">Rádio Indigo</a><span class="sep">·</span><a href="https://log.indg.cz/">Záznam práce</a><span class="sep">·</span><a href="/pruvodce">Průvodce internetem</a><span class="sep">·</span><a href="/mrtvy-internet">Mrtvej Internet</a><span class="sep">·</span><a href="/platby">Jak přijímat platby</a><span class="sep">·</span><a href="/prd">Co je to PRD?</a><span class="sep">·</span><a href="/doprava">Jak posílat zboží</a><span class="sep">·</span><a href="/vyber-ai">Kterou AI do firmy</a><span class="sep">·</span><a href="/eshop">Jak na e-shop</a><span class="sep">·</span><a href="/navstevnost">Návštěvnost bez cookies</a><span class="sep">·</span><a href="/starlink">Používáme Starlink</a><span class="sep">·</span><a href="/mcp-server">Znáte MCP server?</a><span class="sep">·</span><a href="/fakturace">Jak fakturovat</a><span class="sep">·</span><a href="/ai-orchestrator" aria-current="page">AI orchestrátor</a><span class="sep">·</span><a href="/kariera">Kariéra</a><span class="sep">·</span><a href="/media">Pro média</a><span class="sep">·</span><a href="/">Zpět na&nbsp;úvod</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Dobrý den, mám poptávku." + k);
+    });
+  })();
+</script>
+</body>
+</html>

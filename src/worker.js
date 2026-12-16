@@ -63,6 +63,8 @@ const PAGES = {
   "/mcp-server": "/mcp-server",
   // článek: jak fakturovat (náležitosti, programy, EET 2.0, e-faktura, platby, podvody)
   "/fakturace": "/invoicing",
+  // článek: AI orchestrátor, nová práce s AI agenty (názvy, data, Česko, zákon)
+  "/ai-orchestrator": "/ai-orchestrator",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026
