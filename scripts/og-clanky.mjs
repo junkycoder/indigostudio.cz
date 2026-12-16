@@ -10,8 +10,10 @@
 //     (indg.cz/starlink) a odměnou za doporučení, nad ní družice se signálem
 //   fakturace = /fakturace: titulek vlevo, vpravo faktura (náležitosti, celková částka) s razítkem „Zaplaceno“
 //     a za ní obálka s PDF
+//   ai-orchestrator = /ai-orchestrator: titulek vlevo, vpravo jmenovka „pracovní role“ s názvem AI orchestrátor
+//     a třemi činnostmi, kolem ní štítky s dalšími názvy téže práce (AI specialista, agent manager…)
 // Celovektorové (logo = cesty ze scripts/og*.svg), renderuje sharp.
-// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost|starlink|fakturace] (bez argumentu všechny sady)
+// Spuštění: node scripts/og-clanky.mjs [prd|vyber-ai|eshop|navstevnost|starlink|fakturace|ai-orchestrator] (bez argumentu všechny sady)
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -541,7 +543,81 @@ function fakturaceSvg(lang) {
 `;
 }
 
-const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg, starlink: starlinkSvg, fakturace: fakturaceSvg };
+const ORCHESTRATOR = {
+  cs: { title: ["AI orchestrátor"], size: 66, sub: ["Jak se bude říkat nové", "pracovní roli s AI?"], url: "indigostudio.cz/ai-orchestrator",
+        tag: "PRACOVNÍ ROLE", name: "AI orchestrátor", items: ["Rozdělí práci", "Zkontroluje výsledek", "Ručí za něj"],
+        chips: ["AI specialista", "agent manager", "AI ambasador", "agent boss"] },
+  en: { title: ["AI orchestrator"], size: 66, sub: ["What will we call the", "new job of running AI?"], url: "indigostudio.cz/en/ai-orchestrator",
+        tag: "JOB TITLE", name: "AI orchestrator", items: ["Splits the work", "Checks the result", "Answers for it"],
+        chips: ["AI specialist", "agent manager", "AI ambassador", "agent boss"] },
+  vi: { title: ["Người điều phối AI"], size: 58, sub: ["Công việc mới với AI", "sẽ được gọi là gì?"], url: "indigostudio.cz/vi/ai-orchestrator",
+        tag: "VAI TRÒ", name: "AI orchestrator", items: ["Chia việc", "Kiểm tra kết quả", "Chịu trách nhiệm"],
+        chips: ["chuyên viên AI", "agent manager", "đại sứ AI", "agent boss"] },
+};
+
+// štítek s jiným názvem role (pilulka), střed v (x, y)
+function chip(text, x, y, rot, fill, stroke, color) {
+  const w = Math.round(text.length * 12.2 + 40);
+  return `<g transform="rotate(${rot} ${x} ${y})">
+    <rect x="${x - w / 2}" y="${y - 23}" width="${w}" height="46" rx="23" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+    <text x="${x}" y="${y + 8}" text-anchor="middle" font-family="${FONT}" font-size="22" font-weight="600" fill="${color}">${esc(text)}</text>
+  </g>`;
+}
+
+function orchestratorSvg(lang) {
+  const t = ORCHESTRATOR[lang];
+  const px = 806, py = 140, pw = 340, ph = 372; // jmenovka vpředu
+  const ts = t.size;
+  const subY = 290 + 64;
+  const rows = t.items.map((it, i) => {
+    const y = py + 228 + i * 46;
+    return `${check(px + 40, y, INDIGO)}
+    <text x="${px + 66}" y="${y + 8}" font-family="${FONT}" font-size="${it.length > 18 ? 21 : 23}" font-weight="500" fill="${INK}">${esc(it)}</text>`;
+  }).join("\n    ");
+  const [c1, c2, c3, c4] = t.chips;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Share preview článku AI orchestrátor, nebo jak se bude říkat nové pracovní roli? (${lang}). Generuje scripts/og-clanky.mjs, ručně neupravovat. -->
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="${INDIGO}" flood-opacity="0.18"/></filter>
+    <clipPath id="win"><rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="618" width="1200" height="12" fill="${INDIGO}"/>
+
+  <g transform="translate(66 -168) scale(0.27)">${brandName(lang)}</g>
+  <text x="96" y="214" font-family="${FONT}" font-size="24" font-weight="700" letter-spacing="3" fill="${INDIGO}">${esc(lang === "cs" ? "ČLÁNEK" : lang === "en" ? "ARTICLE" : "BÀI VIẾT")}</text>
+  ${t.title.map((line, i) => `<text x="92" y="${290 + i * (ts + 4)}" font-family="${FONT}" font-size="${ts}" font-weight="700" letter-spacing="-2.2" fill="${INK}">${esc(line)}</text>`).join("\n  ")}
+  <text x="96" y="${subY}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[0])}</text>
+  <text x="96" y="${subY + 42}" font-family="${FONT}" font-size="30" font-weight="400" fill="${MUTED}">${esc(t.sub[1])}</text>
+  <text x="96" y="572" font-family="${FONT}" font-size="28" font-weight="600" fill="${INDIGO}">${esc(t.url)}</text>
+
+  <!-- jiné názvy téže práce -->
+  ${chip(c1, 930, 84, -5, LILAC, LILAC_LINE, INDIGO)}
+  ${chip(c2, 694, 458, -10, LILAC, LILAC_LINE, INDIGO)}
+  ${chip(c3, 1010, 562, 4, "#ffffff", SUN, INK)}
+  ${chip(c4, 700, 206, 8, LILAC, LILAC_LINE, MUTED)}
+
+  <!-- jmenovka s rolí -->
+  <g transform="rotate(3 ${px + pw / 2} ${py + ph / 2})" filter="url(#sh)">
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="#ffffff"/>
+    <g clip-path="url(#win)"><rect x="${px}" y="${py}" width="${pw}" height="62" fill="${INDIGO}"/></g>
+    <rect x="${px}" y="${py}" width="${pw}" height="${ph}" rx="18" fill="none" stroke="${INDIGO}" stroke-width="3"/>
+    <rect x="${px + pw / 2 - 30}" y="${py + 12}" width="60" height="10" rx="5" fill="#ffffff" fill-opacity="0.35"/>
+    <text x="${px + 26}" y="${py + 48}" font-family="${FONT}" font-size="21" font-weight="800" letter-spacing="2" fill="#ffffff">${esc(t.tag)}</text>
+    <rect x="${px + 26}" y="${py + 84}" width="${pw - 52}" height="86" rx="14" fill="${LILAC}"/>
+    ${spark(px + 62, py + 127, 20, INDIGO)}
+    <text x="${px + 94}" y="${py + 138}" font-family="${FONT}" font-size="${t.name.length > 15 ? 27 : 29}" font-weight="800" letter-spacing="-0.6" fill="${INDIGO}">${esc(t.name)}</text>
+    <rect x="${px + 26}" y="${py + 192}" width="${pw - 52}" height="2" fill="${LILAC_LINE}"/>
+    ${rows}
+  </g>
+  ${spark(1160, 196, 24, SUN)}
+  ${spark(1128, 160, 11, PINK)}
+  ${spark(640, 560, 13, INDIGO)}
+</svg>
+`;
+}
+
+const SETS = { prd: prdSvg, "vyber-ai": vyberAiSvg, eshop: eshopSvg, navstevnost: navstevnostSvg, starlink: starlinkSvg, fakturace: fakturaceSvg, "ai-orchestrator": orchestratorSvg };
 const only = process.argv[2];
 if (only && !SETS[only]) throw new Error(`neznámá sada ${only}, povolené: ${Object.keys(SETS).join(", ")}`);
 for (const [set, render] of Object.entries(SETS)) {
