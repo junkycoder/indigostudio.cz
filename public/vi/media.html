@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Dành cho báo chí — logo và tài liệu đồ họa | Indigo Studio</title>
-<meta name="description" content="Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.">
+<meta name="description" content="Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), video quảng cáo, màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.">
 <meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://indigostudio.cz/vi/media">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indigo Studio">
 <meta property="og:title" content="Indigo Studio dành cho báo chí: logo và tài liệu đồ họa">
-<meta property="og:description" content="Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.">
+<meta property="og:description" content="Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), video quảng cáo, màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.">
 <meta property="og:url" content="https://indigostudio.cz/vi/media">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:locale:alternate" content="cs_CZ">
@@ -27,7 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Indigo Studio dành cho báo chí: logo và tài liệu đồ họa">
-<meta name="twitter:description" content="Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.">
+<meta name="twitter:description" content="Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), video quảng cáo, màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.">
 <meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-vi.png">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -58,7 +58,7 @@
     {
       "@type": "WebPage",
       "name": "Logo và tài liệu đồ họa",
-      "description": "Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.",
+      "description": "Logo Indigo Studio ở định dạng SVG và PNG, logo động (SVG, GIF, MP4), video quảng cáo, màu thương hiệu, quy tắc sử dụng và thông tin cơ bản về công ty dành cho báo chí và đối tác.",
       "url": "https://indigostudio.cz/vi/media",
       "inLanguage": "vi",
       "primaryImageOfPage": {
@@ -79,7 +79,7 @@
         "name": "Indigo Studio s.r.o.",
         "url": "https://indigostudio.cz/"
       },
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-12-17"
     }
   ]
 }
@@ -281,6 +281,15 @@
   .asset-links a { font-size: 0.84rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 0.35rem 0.6rem; border: 1px solid var(--border-strong); border-radius: 5px; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease); }
   .asset-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
   .assets-note { margin-top: 1rem; font-size: 0.9rem; color: var(--fg-muted); max-width: 64ch; }
+  /* reklamní spoty: svislá videa 9:16, na telefonu vodorovný pás */
+  .spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .spot-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0e0c16; border-bottom: 1px solid var(--border); }
+  .spot .asset-meta { flex-direction: column; align-items: flex-start; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (max-width: 640px) {
+    .spots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
+    .spot { scroll-snap-align: start; }
+  }
 
   .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .swatch { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
@@ -439,7 +448,7 @@
     <header class="hero">
       <p class="eyebrow">Dành cho báo chí và đối tác</p>
       <h1>Logo và tài liệu đồ họa</h1>
-      <p class="lead">Logo, màu sắc và thông tin cơ bản về Indigo Studio. Quý khách có thể tự do sử dụng các tài liệu này trong bài viết, bài thuyết trình và tài liệu liên quan đến chúng tôi.</p>
+      <p class="lead">Logo, màu sắc, video quảng cáo và thông tin cơ bản về Indigo Studio. Quý khách có thể tự do sử dụng các tài liệu này trong bài viết, bài thuyết trình và tài liệu liên quan đến chúng tôi.</p>
       <p class="actions"><a class="button" href="/podklady/indigo-studio-logo.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Tải tất cả (ZIP, 1,1&nbsp;MB)</a></p>
     </header>
 
@@ -604,6 +613,45 @@
           </figure>
         </div>
         <p class="assets-note">Trái tim đập và lan tỏa những làn sóng màu. Tệp SVG phát trực tiếp trên trang web (chèn dưới dạng hình ảnh), GIF phù hợp cho email và bài thuyết trình, MP4 cho mạng xã hội. GIF và MP4 có nền cố định, trắng hoặc tối tùy theo phiên bản. Khi in ấn, Quý khách vui lòng sử dụng logo tĩnh ở trên.</p>
+      </div>
+    </section>
+
+    <section class="block no-print" aria-labelledby="spoty">
+      <h2 id="spoty">Video quảng cáo</h2>
+      <div>
+        <div class="spots">
+          <figure class="asset spot">
+            <video class="spot-video" src="/podklady/indigo-studio-spot-weby-na-miru.mp4" poster="/podklady/indigo-studio-spot-weby-na-miru.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Video quảng cáo Website theo yêu cầu" aria-describedby="spot-1-text"></video>
+            <p class="sr-only" id="spot-1-text">Chữ trong video, bằng tiếng Séc: Tôi xây người tuyết. Ngay trên trang web của Indigo Studio. Còn đồng đội của tôi? Họ xây website. Khách tự đặt bàn tại quán của Quý khách. Chúng tôi xây website cho cả Quý khách nhé? Viết cho chúng tôi: info@indigostudio.cz</p>
+            <figcaption class="asset-meta">
+              <div><h3>Website theo yêu cầu</h3><p>Tôi xây người tuyết</p></div>
+              <div class="asset-links">
+                <a href="/podklady/indigo-studio-spot-weby-na-miru.mp4" download aria-label="Tải video quảng cáo Website theo yêu cầu dưới dạng MP4">MP4, 5,9&nbsp;MB</a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="asset spot">
+            <video class="spot-video" src="/podklady/indigo-studio-spot-automatizace.mp4" poster="/podklady/indigo-studio-spot-automatizace.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Video quảng cáo Tự động hóa" aria-describedby="spot-2-text"></video>
+            <p class="sr-only" id="spot-2-text">Chữ trong video, bằng tiếng Séc: Lại chép tay đơn hàng? Tôi có ý tưởng nhàn hơn. Tại Indigo, chúng tôi kết nối cửa hàng trực tuyến với phần mềm kế toán. Đơn hàng tự chuyển sang. Quý khách đang phải chép lại những gì? Viết cho chúng tôi: info@indigostudio.cz</p>
+            <figcaption class="asset-meta">
+              <div><h3>Tự động hóa</h3><p>Tạm biệt Ctrl+C và&nbsp;Ctrl+V</p></div>
+              <div class="asset-links">
+                <a href="/podklady/indigo-studio-spot-automatizace.mp4" download aria-label="Tải video quảng cáo Tự động hóa dưới dạng MP4">MP4, 5,4&nbsp;MB</a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="asset spot">
+            <video class="spot-video" src="/podklady/indigo-studio-spot-prevzeti-vyvoje.mp4" poster="/podklady/indigo-studio-spot-prevzeti-vyvoje.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Video quảng cáo Tiếp quản phát triển" aria-describedby="spot-3-text"></video>
+            <p class="sr-only" id="spot-3-text">Chữ trong video, bằng tiếng Séc: Lập trình viên nghỉ việc giữa chừng? Giờ làm sao? Tại Indigo, chúng tôi tiếp quản việc phát triển ứng dụng. Cùng Telion, chúng tôi đã hợp nhất 4 ứng dụng cho Aseko. Một mã nguồn. Dự án của Quý khách đang dừng ở đâu? Viết cho chúng tôi: info@indigostudio.cz</p>
+            <figcaption class="asset-meta">
+              <div><h3>Tiếp quản phát triển</h3><p>Lập trình viên nghỉ việc, giờ làm sao?</p></div>
+              <div class="asset-links">
+                <a href="/podklady/indigo-studio-spot-prevzeti-vyvoje.mp4" download aria-label="Tải video quảng cáo Tiếp quản phát triển dưới dạng MP4">MP4, 6,0&nbsp;MB</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="assets-note">Các video dọc ngắn với Klement, linh vật trên trang web của chúng tôi. Mỗi video dài 16&nbsp;giây với nhạc nền không lời riêng. Định dạng 1080&nbsp;×&nbsp;1920 phù hợp cho YouTube Shorts, Instagram Reels và TikTok. Chữ trong video bằng tiếng Séc.</p>
       </div>
     </section>
 

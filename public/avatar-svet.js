@@ -117,10 +117,11 @@ var SITE = {
     label: "Pro média", say: "Pro novináže!",
     places: {
       logo: { sel: "#logo", label: "Logo ke stažení", say: "To jsem já!", fact: "Klement je srdce z loga" },
+      spoty: { name: "Reklamní spoty", sel: "#spoty", label: "Spoty s Klementem", say: "Hlaju ve filmu!", fact: "Klement hraje v reklamních spotech" },
       barvy: { sel: "#barvy", label: "Barvy značky", say: "Indigo!" },
       kontakt: { sel: "#kontakt", label: "Kontakt pro média", say: "Piš sem!" },
     },
-    offer: ["#logo", "#barvy", "#kontakt"],
+    offer: ["#logo", "#spoty", "#barvy", "#kontakt"],
   },
   "/tynecko": {
     label: "Web pro Týnecko", say: "Web jako dálek!",

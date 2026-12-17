@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
 <title>Media kit — logo and brand assets | Indigo Studio</title>
-<meta name="description" content="Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), brand colors, usage guidelines and basic company facts for journalists and partners.">
+<meta name="description" content="Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), video ads, brand colors, usage guidelines and basic company facts for journalists and partners.">
 <meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://indigostudio.cz/en/media">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Indigo Studio">
 <meta property="og:title" content="Indigo Studio media kit: logo and brand assets">
-<meta property="og:description" content="Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), brand colors, usage guidelines and basic company facts for journalists and partners.">
+<meta property="og:description" content="Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), video ads, brand colors, usage guidelines and basic company facts for journalists and partners.">
 <meta property="og:url" content="https://indigostudio.cz/en/media">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="cs_CZ">
@@ -27,7 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Indigo Studio media kit: logo and brand assets">
-<meta name="twitter:description" content="Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), brand colors, usage guidelines and basic company facts for journalists and partners.">
+<meta name="twitter:description" content="Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), video ads, brand colors, usage guidelines and basic company facts for journalists and partners.">
 <meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
 
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -58,7 +58,7 @@
     {
       "@type": "WebPage",
       "name": "Logo and brand assets",
-      "description": "Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), brand colors, usage guidelines and basic company facts for journalists and partners.",
+      "description": "Download the Indigo Studio logo in SVG and PNG, the animated logo (SVG, GIF, MP4), video ads, brand colors, usage guidelines and basic company facts for journalists and partners.",
       "url": "https://indigostudio.cz/en/media",
       "inLanguage": "en",
       "primaryImageOfPage": {
@@ -79,7 +79,7 @@
         "name": "Indigo Studio s.r.o.",
         "url": "https://indigostudio.cz/"
       },
-      "dateModified": "2026-11-26"
+      "dateModified": "2026-12-17"
     }
   ]
 }
@@ -281,6 +281,15 @@
   .asset-links a { font-size: 0.84rem; font-weight: 600; color: var(--accent); text-decoration: none; padding: 0.35rem 0.6rem; border: 1px solid var(--border-strong); border-radius: 5px; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease); }
   .asset-links a:hover { background: var(--accent-soft); border-color: var(--accent); }
   .assets-note { margin-top: 1rem; font-size: 0.9rem; color: var(--fg-muted); max-width: 64ch; }
+  /* reklamní spoty: svislá videa 9:16, na telefonu vodorovný pás */
+  .spots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .spot-video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #0e0c16; border-bottom: 1px solid var(--border); }
+  .spot .asset-meta { flex-direction: column; align-items: flex-start; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  @media (max-width: 640px) {
+    .spots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
+    .spot { scroll-snap-align: start; }
+  }
 
   .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
   .swatch { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); overflow: hidden; }
@@ -439,7 +448,7 @@
     <header class="hero">
       <p class="eyebrow">For media and partners</p>
       <h1>Logo and brand assets</h1>
-      <p class="lead">Our logo, colors and basic facts about Indigo Studio. You are welcome to use these assets in articles, presentations and materials about us.</p>
+      <p class="lead">Our logo, colors, video ads and basic facts about Indigo Studio. You are welcome to use these assets in articles, presentations and materials about us.</p>
       <p class="actions"><a class="button" href="/podklady/indigo-studio-logo.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>Download everything (ZIP, 1.1&nbsp;MB)</a></p>
     </header>
 
@@ -604,6 +613,45 @@
           </figure>
         </div>
         <p class="assets-note">The heart beats and sends out colored waves. The SVG plays right on the web (embed it as an image), GIF works in emails and presentations, MP4 on social media. GIF and MP4 have a solid background, white or dark depending on the variant. For print, use the static logo above.</p>
+      </div>
+    </section>
+
+    <section class="block no-print" aria-labelledby="spoty">
+      <h2 id="spoty">Video ads</h2>
+      <div>
+        <div class="spots">
+          <figure class="asset spot">
+            <video class="spot-video" src="/podklady/indigo-studio-spot-weby-na-miru.mp4" poster="/podklady/indigo-studio-spot-weby-na-miru.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Custom websites ad" aria-describedby="spot-1-text"></video>
+            <p class="sr-only" id="spot-1-text">On-screen text, in Czech: I build snowmen. Right on the Indigo Studio website. And my people? They build websites. Your guests book a table on their own. Shall we build a website for you too? Write to info@indigostudio.cz</p>
+            <figcaption class="asset-meta">
+              <div><h3>Custom websites</h3><p>I build snowmen</p></div>
+              <div class="asset-links">
+                <a href="/podklady/indigo-studio-spot-weby-na-miru.mp4" download aria-label="Download the Custom websites ad as MP4">MP4, 5,9&nbsp;MB</a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="asset spot">
+            <video class="spot-video" src="/podklady/indigo-studio-spot-automatizace.mp4" poster="/podklady/indigo-studio-spot-automatizace.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Automation ad" aria-describedby="spot-2-text"></video>
+            <p class="sr-only" id="spot-2-text">On-screen text, in Czech: Retyping orders by hand again? I have a lazier idea. At Indigo, we connect your online store to your accounting. Orders transfer on their own. What do you retype? Write to info@indigostudio.cz</p>
+            <figcaption class="asset-meta">
+              <div><h3>Automation</h3><p>No more Ctrl+C and&nbsp;Ctrl+V</p></div>
+              <div class="asset-links">
+                <a href="/podklady/indigo-studio-spot-automatizace.mp4" download aria-label="Download the Automation ad as MP4">MP4, 5,4&nbsp;MB</a>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="asset spot">
+            <video class="spot-video" src="/podklady/indigo-studio-spot-prevzeti-vyvoje.mp4" poster="/podklady/indigo-studio-spot-prevzeti-vyvoje.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Development takeover ad" aria-describedby="spot-3-text"></video>
+            <p class="sr-only" id="spot-3-text">On-screen text, in Czech: Your developer left mid-project? Now what? At Indigo, we take over app development. Together with Telion, we unified 4 apps for Aseko. One codebase. Where did your project get stuck? Write to info@indigostudio.cz</p>
+            <figcaption class="asset-meta">
+              <div><h3>Development takeover</h3><p>The developer left. Now what?</p></div>
+              <div class="asset-links">
+                <a href="/podklady/indigo-studio-spot-prevzeti-vyvoje.mp4" download aria-label="Download the Development takeover ad as MP4">MP4, 6,0&nbsp;MB</a>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="assets-note">Short vertical videos featuring Klement, the mascot of our website. Each runs 16&nbsp;seconds with its own instrumental music. The 1080&nbsp;×&nbsp;1920 format fits YouTube Shorts, Instagram Reels and TikTok. The on-screen text is in Czech.</p>
       </div>
     </section>
 
