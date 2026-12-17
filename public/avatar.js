@@ -317,7 +317,9 @@
     ".av-snowman.alive.talk g.sm-arm-r, .av-snowman.alive.wave g.sm-arm-r { animation: sm-wave-r .3s ease-in-out infinite alternate; }",
     "@keyframes sm-wave-l { from { transform: rotate(8deg); } to { transform: rotate(-22deg); } }",
     "@keyframes sm-wave-r { from { transform: rotate(-8deg); } to { transform: rotate(22deg); } }",
-    ".av-sm-say { filter: drop-shadow(3px 3px 0 #8cc6ff); font-size: 1.1rem; z-index: 25; }",
+    // živý sněhulák stojí před postavičkami (ať ho Klement nezakryje) a jeho bublina je nad Klementovou
+    ".av-snowman.alive { z-index: 22; }",
+    ".av-sm-say { filter: drop-shadow(3px 3px 0 #8cc6ff); font-size: 1.1rem; z-index: 27; }",
     // koule do monitoru: míří na návštěvníka (přimhouří oči, kouká z obrazovky ven), koule letí k oknu
     // (nad bublinami) a rozplácne se o sklo: vrstva nad postavičkami, pod bublinami
     ".av.aim .av-eyes { transform: scaleY(.55); }",
@@ -1394,9 +1396,11 @@
   function say(m) {
     if (sayCmd) hideChoices();
     var delay = Math.max(0, lastPoke + 350 - performance.now()); // po kliku nejdřív pisknutí
+    delay = Math.max(delay, smFree - performance.now()); // nepřekřikuje sněhuláka
     setTimeout(function () {
       tip.textContent = m.text;
       tip.hidden = false;
+      smHide(); // Klement mluví: bublina sněhuláka (už přečtená) pryč
       tip.style.animation = "none"; void tip.offsetWidth; tip.style.animation = "";
       placeTip();
       var d = speak(m);
@@ -2081,6 +2085,14 @@
     "Mám studené nohy. Vlastně nemám nohy.",
   ];
   var lastBuilt = null, smTalk = null, smTimer = 0, smLast = "";
+  var smFree = 0; // do kdy Klement čeká se svou replikou (sněhulák mluví a bublina se čte)
+  function smHide() {
+    clearTimeout(smTimer);
+    if (!smTalk) return;
+    smTalk.el.classList.remove("talk", "wave");
+    smSay.hidden = true;
+    smTalk = null;
+  }
   function wake(sm) {
     if (!sm || sm.alive) return sm;
     sm.alive = true;
@@ -2137,12 +2149,10 @@
       sm.el.classList.add("talk");
       if (wave) sm.el.classList.add("wave");
       setTimeout(function () { sm.el.classList.remove("talk"); }, d * 1000);
-      setTimeout(done, d * 1000 + 200);
-      smTimer = setTimeout(function () {
-        sm.el.classList.remove("wave");
-        smSay.hidden = true;
-        if (smTalk === sm) smTalk = null;
-      }, Math.max(SAY_MS + 600, d * 1000 + 1200));
+      var read = d * 1000 + 700 + text.length * 35; // dořekne a jde to v klidu přečíst
+      smFree = performance.now() + read;
+      setTimeout(done, read);
+      smTimer = setTimeout(smHide, Math.max(SAY_MS + 600, read + 1500));
     });
   }
   // mrkání a nálady v prostoji: občas poskočí, někdy dvakrát, a někdy něco prohodí
