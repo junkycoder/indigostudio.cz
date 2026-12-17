@@ -167,7 +167,7 @@ const COMPANY = {
     note: "We reply to inquiries within a few hours. This MCP server cannot send an inquiry.",
   },
   languages: { cs: `${ORIGIN}/`, en: `${ORIGIN}/en/`, vi: `${ORIGIN}/vi/` },
-  social: { fediverse: "@indg@indigostudio.cz", bluesky: "@indg.cz", github: "https://github.com/IndigoStudioCZ" },
+  social: { fediverse: "@indg@indigostudio.cz", bluesky: "@indg.cz", github: "https://github.com/IndigoStudioCZ", youtube: "https://www.youtube.com/@indigostudiocz" },
 };
 
 const CORS = {
