@@ -240,7 +240,9 @@ Jedna stránka, žádný build step, žádné frameworky.
   jsou na stránce vidět. Do 6. 1. 2027 sníh (API `window.__snih` ze snih.js: `piles`, `kick`, `take`, `burst`): oba
   mají sněhule, chůzí a doskokem rozkopávají závěje, v prostoji se občas koulují a Klement nabízí (střídavě s rádiem)
   postavit sněhuláka. Místo pro něj hledá `snowSpot` (široká hrana, nad ní žádný text ani ovládací prvek), hotový
-  sněhulák se pamatuje po stránkách v `sessionStorage["klement"].snowmen` (kotva = cesta v DOM). Když v prostoji
+  sněhulák se pamatuje po stránkách v `sessionStorage["klement"].snowmen` (kotva = cesta v DOM). Hotový sněhulák ožije (přání zadavatele
+  17. 12. 2026): pozdraví, Klement žasne „Von mluví!“, pak se pohupuje, mrká, mává, občas poskočí a sám něco prohodí, na klik
+  poskočí a odpoví; mluví spisovně a hlubším hláskem (repliky `SM_LINES` v avatar.js, nemá paměť ani příběh, proto ne ve vlákně). Když v prostoji
   stojí oba, Klement občas (nejvýš jednou za 2,5 min i přes stránky, `mem.glassAt`) hodí kouli do monitoru: zamíří
   přimhouřenýma očima ven z obrazovky, koule letí k návštěvníkovi a roste (perspektiva) a rozplácne se o „sklo“
   (vrstva `.av-glass` nad postavičkami a pod bublinami: placka v SVG s cákanci, kapkami a pramínky, po chvíli

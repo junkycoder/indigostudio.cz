@@ -299,6 +299,25 @@
     ".sm-scarf path { fill: var(--av-body); }",
     ".sm-nose path { fill: #ff8a1f; stroke: #d9600a; stroke-width: .5; stroke-linejoin: round; }",
     ".sm-crown path { fill: var(--av-crown); stroke: var(--av-crown-line); stroke-width: .8; stroke-linejoin: round; }",
+    // živý sněhulák (po postavení): pohupuje se, mrká, mává, poskakuje a mluví; klik = replika
+    ".av-snowman g.on g { opacity: 1; }",
+    ".sm-mouth circle, .sm-mouth-o ellipse { fill: #1b1626; }",
+    ".av-snowman g.sm-mouth-o, .av-snowman.done g.sm-mouth-o { opacity: 0; }",
+    ".av-snowman.talk g.sm-mouth { opacity: 0; }",
+    ".av-snowman.talk g.sm-mouth-o { animation: sm-talk .22s steps(1) infinite; }",
+    "@keyframes sm-talk { 0% { opacity: 1; } 50% { opacity: 0; } }",
+    ".av-snowman.alive svg { transform-origin: 50% 100%; animation: sm-sway 3.2s ease-in-out infinite; pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }",
+    "@keyframes sm-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }",
+    ".av-snowman.hop { animation: sm-hop .5s cubic-bezier(.3, .7, .4, 1); }",
+    "@keyframes sm-hop { 0%, 100% { translate: 0 0; } 18% { translate: 0 2px; } 50% { translate: 0 -14px; } 82% { translate: 0 1px; } }",
+    ".av-snowman g.sm-eyes { transform-origin: 50% 50%; transition: transform .07s; }",
+    ".av-snowman.blink g.sm-eyes { transform: scaleY(.15); }",
+    ".av-snowman g.sm-arm-l { transform-origin: 100% 100%; } .av-snowman g.sm-arm-r { transform-origin: 0 100%; }",
+    ".av-snowman.alive.talk g.sm-arm-l, .av-snowman.alive.wave g.sm-arm-l { animation: sm-wave-l .3s ease-in-out infinite alternate; }",
+    ".av-snowman.alive.talk g.sm-arm-r, .av-snowman.alive.wave g.sm-arm-r { animation: sm-wave-r .3s ease-in-out infinite alternate; }",
+    "@keyframes sm-wave-l { from { transform: rotate(8deg); } to { transform: rotate(-22deg); } }",
+    "@keyframes sm-wave-r { from { transform: rotate(-8deg); } to { transform: rotate(22deg); } }",
+    ".av-sm-say { filter: drop-shadow(3px 3px 0 #8cc6ff); font-size: 1.1rem; z-index: 25; }",
     // koule do monitoru: míří na návštěvníka (přimhouří oči, kouká z obrazovky ven), koule letí k oknu
     // (nad bublinami) a rozplácne se o sklo: vrstva nad postavičkami, pod bublinami
     ".av.aim .av-eyes { transform: scaleY(.55); }",
@@ -329,7 +348,7 @@
     ".mt-hand, .mt-thumb { fill: var(--boot); stroke: var(--boot-line); stroke-width: 1.4; stroke-linejoin: round; }",
     ".mt-band { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .1 6; }",
     ".mt-cuff { fill: #fff; stroke: #d6d1e6; stroke-width: 1.2; }",
-    "@media (prefers-reduced-motion: reduce) { .av *, .av-tip, .av-you * { animation: none !important; transition: none !important; } }",
+    "@media (prefers-reduced-motion: reduce) { .av *, .av-tip, .av-you *, .av-snowman, .av-snowman * { animation: none !important; transition: none !important; } }",
     "@media print { .av, .av-tip, .av-you { display: none !important; } }",
   ].join("\n");
 
@@ -344,6 +363,7 @@
     '<div class="av-you" aria-hidden="true" hidden>' + SVG_YOU + "</div>" +
     '<button class="av" type="button" aria-label="Klement, maskot Indigo Studia">' + SVG + "</button>" +
     '<div class="av-tip tail" role="status" hidden></div>' +
+    '<div class="av-tip av-sm-say tail" role="status" hidden></div>' +
     '<div class="av-tip av-you-say tail" role="group" aria-label="Co chcete?" hidden><p class="av-mem-h"></p><div class="av-choices"></div><div class="av-mem-x"></div></div>' +
     '<div class="av-glass" aria-hidden="true"></div>';
   document.body.appendChild(root);
@@ -353,6 +373,7 @@
   var tilt = root.querySelector(".av-tilt");
   var pupils = root.querySelector(".av-pupils");
   var tip = root.querySelector(".av-tip");
+  var smSay = root.querySelector(".av-sm-say");
   var youEl = root.querySelector(".av-you");
   var youFlip = root.querySelector(".yo-flip");
   var youPupils = root.querySelector(".yo-pupils");
@@ -611,7 +632,7 @@
     if (m.cmd === "build") {
       // bez pohybu: sněhulák stojí hned celý
       if (!plan) return finish({ ok: false });
-      makeMan(plan.el, plan.fx, plan.k, true);
+      lastBuilt = makeMan(plan.el, plan.fx, plan.k, true);
       return finish({ ok: true, save: { key: domPath(plan.el), fx: plan.fx } });
     }
     finish({ ok: true, side: 1 });
@@ -2005,13 +2026,15 @@
   // ---- sněhulák ----
   var SM_SVG = '<svg viewBox="0 0 60 70" aria-hidden="true">' +
     '<g class="sm-ball sm-b1"><circle cx="30" cy="55" r="15"/></g>' +
-    '<g class="sm-arms"><path d="M20.5 32 9 24M12.5 26.4 9 27.6M39.5 32 51 24M47.5 26.4 51 27.6"/></g>' +
+    '<g class="sm-arms"><g class="sm-arm-l"><path d="M20.5 32 9 24M12.5 26.4 9 27.6"/></g><g class="sm-arm-r"><path d="M39.5 32 51 24M47.5 26.4 51 27.6"/></g></g>' +
     '<g class="sm-ball sm-b2"><circle cx="30" cy="33" r="11"/></g>' +
     '<g class="sm-btn"><circle cx="30" cy="30" r="1.3"/><circle cx="30" cy="36" r="1.3"/></g>' +
     '<g class="sm-ball sm-b3"><circle cx="30" cy="16" r="8.5"/></g>' +
     '<g class="sm-scarf"><path d="M21.5 23.4c5.5 2.2 11.5 2.2 17 0l.6 3.2c-6 2.3-12.2 2.3-18.2 0Z"/><path d="M33.4 26.1l2.7 7.6-3.6.6-1.5-7.6Z"/></g>' +
     '<g class="sm-eyes"><circle cx="27" cy="14.5" r="1.3"/><circle cx="33" cy="14.5" r="1.3"/></g>' +
     '<g class="sm-nose"><path d="M30 16.6 37.5 18.2 30 19.6Z"/></g>' +
+    '<g class="sm-mouth"><circle cx="26.6" cy="20.6" r=".7"/><circle cx="28.2" cy="21.6" r=".7"/><circle cx="30" cy="22" r=".7"/><circle cx="31.8" cy="21.6" r=".7"/><circle cx="33.4" cy="20.6" r=".7"/></g>' +
+    '<g class="sm-mouth-o"><ellipse cx="30" cy="21.4" rx="1.9" ry="1.5"/></g>' +
     '<g class="sm-crown"><path d="M25.5 8.6 24.5 3l3.2 2.6L30 1.5l2.3 4.1L35.5 3l-1 5.6Z"/></g>' +
     "</svg>";
   var men = [], building = null, plan = null;
@@ -2030,9 +2053,121 @@
     men.forEach(function (sm) {
       var r = rectOf(sm.anchor);
       sm.el.style.visibility = r ? "" : "hidden";
-      if (r) sm.el.style.transform = "translate(" + snap(r.left + sm.fx * r.width - 30 * sm.k) + "px," + snap(r.top - 70 * sm.k + 1) + "px)";
+      if (r) {
+        sm.x = r.left + sm.fx * r.width;
+        sm.top = r.top - 70 * sm.k + 1;
+        sm.el.style.transform = "translate(" + snap(sm.x - 30 * sm.k) + "px," + snap(sm.top) + "px)";
+      }
+      sm.seen = !!r && sm.top > 0 && r.top < innerHeight;
+    });
+    if (smTalk && !smSay.hidden) placeSmSay(smTalk);
+  }
+  // živý sněhulák: po postavení (a po návratu na stránku) se pohupuje, mrká, občas poskočí nebo
+  // něco řekne; klik na něj = poskok a replika. Mluví spisovně (nešišlá, to dělá jen Klement),
+  // hlubším a pomalejším hláskem. Repliky jsou tady, ne ve vlákně: sněhulák nemá paměť ani příběh.
+  var SM_HELLO = "Ahoj! Děkuju, že jste mě postavili.";
+  var SM_LINES = [
+    "Brr. Ale je mi tu dobře.",
+    "Mám korunku jako Klement.",
+    "Šála v barvě Indiga mi sluší, že?",
+    "Mrkev mi nesnězte, prosím.",
+    "Hop, hop. Takhle se zahřívám.",
+    "Do Tří králů tu vydržím.",
+    "Hihi, to lechtá.",
+    "Opatrně, jsem jen ze sněhu.",
+    "Hlavně ať netaju.",
+    "Odsud je krásný výhled.",
+    "Klemente, zahrajeme si na schovávanou?",
+    "Mám studené nohy. Vlastně nemám nohy.",
+  ];
+  var lastBuilt = null, smTalk = null, smTimer = 0, smLast = "";
+  function wake(sm) {
+    if (!sm || sm.alive) return sm;
+    sm.alive = true;
+    sm.el.classList.add("alive");
+    sm.el.querySelector("svg").addEventListener("click", function (e) {
+      e.stopPropagation();
+      smHop(sm);
+      if (!smTalk) smSpeak(sm, smLine());
+    });
+    return sm;
+  }
+  function smLine() {
+    var a = SM_LINES.filter(function (x) { return x !== smLast; });
+    return (smLast = a[Math.floor(Math.random() * a.length)]);
+  }
+  function smHop(sm, twice) {
+    if (reduce) return;
+    sm.el.classList.remove("hop");
+    void sm.el.offsetWidth;
+    sm.el.classList.add("hop");
+    if (audio()) boing(ac.currentTime + 0.02, 0.55);
+    setTimeout(function () {
+      sm.el.classList.remove("hop");
+      if (twice) smHop(sm);
+    }, 520);
+  }
+  // hlas sněhuláka: jako Klementův, ale o oktávu níž a pomaleji
+  function smVoice(text) {
+    var g = text.toLowerCase().match(/[aeiouyáéíóúůýě]+/g) || ["a"], n = Math.min(g.length, 10), syl = [];
+    var q = /\?\s*$/.test(text), ex = /!/.test(text);
+    for (var i = 0; i < n; i++) {
+      var base = 300 + ((i * 3) % 5) * 12 - i * 3, d = /[áéíóúůý]/.test(g[i]) ? 0.17 : 0.12;
+      if (i < n - 1) syl.push([base, base - 15 + (i % 2) * 30, d]);
+      else if (q) syl.push([base + 40, 520, 0.2]);
+      else if (ex || i === 0) syl.push([base + 120, 280, 0.22]);
+      else syl.push([base, base - 50, 0.2]);
+    }
+    return { syl: syl };
+  }
+  function placeSmSay(sm) {
+    var side = sm.x >= cx() ? 1 : -1; // bublina na odvrácené straně od Klementa
+    placeBubble(smSay, sm.x, sm.top + 4 * sm.k, sm.top + 70 * sm.k, side, false);
+  }
+  function smSpeak(sm, text, wave) {
+    return new Promise(function (done) {
+      clearTimeout(smTimer);
+      if (smTalk) smTalk.el.classList.remove("talk", "wave");
+      smTalk = sm;
+      smSay.textContent = text;
+      smSay.hidden = false;
+      smSay.style.animation = "none"; void smSay.offsetWidth; smSay.style.animation = "";
+      placeSmSay(sm);
+      var d = speak(smVoice(text));
+      sm.el.classList.add("talk");
+      if (wave) sm.el.classList.add("wave");
+      setTimeout(function () { sm.el.classList.remove("talk"); }, d * 1000);
+      setTimeout(done, d * 1000 + 200);
+      smTimer = setTimeout(function () {
+        sm.el.classList.remove("wave");
+        smSay.hidden = true;
+        if (smTalk === sm) smTalk = null;
+      }, Math.max(SAY_MS + 600, d * 1000 + 1200));
     });
   }
+  // mrkání a nálady v prostoji: občas poskočí, někdy dvakrát, a někdy něco prohodí
+  (function smBlink() {
+    setTimeout(function () {
+      men.forEach(function (sm) {
+        if (!sm.alive) return;
+        sm.el.classList.add("blink");
+        setTimeout(function () { sm.el.classList.remove("blink"); }, 150);
+      });
+      smBlink();
+    }, rand(2600, 5200));
+  })();
+  (function smIdle() {
+    setTimeout(function () {
+      var live = men.filter(function (sm) { return sm.alive && sm.seen; });
+      if (live.length && !document.hidden && !reduce) {
+        var sm = live[Math.floor(Math.random() * live.length)], r = Math.random();
+        smHop(sm, r < 0.35);
+        // nemluví přes Klementa ani přes vlastní bublinu
+        if (r > 0.5 && tip.hidden && youSay.hidden && !smTalk) setTimeout(function () { smSpeak(sm, smLine()); }, 300);
+      }
+      smIdle();
+    }, rand(9000, 18000));
+  })();
   // kotva sněhuláka pro paměť: cesta v DOM (pořadí potomků od body)
   function domPath(el) {
     var p = [];
@@ -2185,7 +2320,7 @@
       return until(function () { return st.mode === "idle"; }).then(function () { st.extra = null; return wait(250); });
     }).then(function () {
       // 4. ozdoby: střídají se
-      var parts = ["sm-eyes", "sm-nose", "sm-btn", "sm-arms", "sm-scarf", "sm-crown"], i = 0;
+      var parts = ["sm-eyes", "sm-nose", "sm-mouth", "sm-btn", "sm-arms", "sm-scarf", "sm-crown"], i = 0;
       st.dir = x0 > cx() ? 1 : -1;
       return (function deco() {
         alive(m);
@@ -2199,6 +2334,7 @@
     }).then(function () {
       building = null;
       sm.el.classList.add("done");
+      lastBuilt = sm;
       return { ok: true, save: { key: domPath(P.el), fx: P.fx } };
     });
   }
@@ -2218,8 +2354,13 @@
         if (m.act === "slide") splats.forEach(slideSplat);
         return reply(m.id);
       case "snowspot": return reply(m.id, snowSpot());
+      case "smwake":
+        // hotový sněhulák ožije a pozdraví; hotovo, až dořekne
+        if (!lastBuilt || men.indexOf(lastBuilt) < 0) return reply(m.id, { ok: false });
+        wake(lastBuilt);
+        return smSpeak(lastBuilt, SM_HELLO, true).then(function () { reply(m.id, { ok: true }); });
       case "snowmen":
-        m.list.forEach(function (x) { var a = fromPath(x.key); if (a) makeMan(a, x.fx, W / 56, true); });
+        m.list.forEach(function (x) { var a = fromPath(x.key); if (a) wake(makeMan(a, x.fx, W / 56, true)); });
         return;
       case "say": return say(m);
       case "spawn": return spawnYou(m.id, m.quiet);

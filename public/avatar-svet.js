@@ -360,7 +360,15 @@ function snowman(s) {
           mem.snowmen[page.path] = b.save;
           learn("Spolu jsme postavili sněhuláka");
           pose("happy", 1600);
-          return say(s, "Tadá!").then(function () { return sleep(s, 500); }).then(function () { return say(s, "Je kálovský!"); });
+          return say(s, "Tadá!").then(function () { return sleep(s, 500); }).then(function () { return say(s, "Je kálovský!"); })
+            // sněhulák ožije a pozdraví, Klement žasne
+            .then(function () { return call(s, "smwake"); })
+            .then(function (w) {
+              if (!w.ok) return;
+              learn("Sněhulák, kterého postavíte, ožije a mluví");
+              pose("wow", 1300);
+              return sleep(s, 300).then(function () { return say(s, "Von mluví!"); });
+            });
         });
     });
   });
