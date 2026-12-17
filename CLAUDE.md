@@ -264,7 +264,7 @@ Jedna stránka, žádný build step, žádné frameworky.
 - `public/media.html` — pro média: logo (SVG z `public/logo*.svg`, PNG a ZIP v `public/podklady/`),
   animované logo (bijící srdce: SVG, GIF, MP4; celé, vodorovné, srdce × světlé/tmavé), černobílá značka
   (`logo-mark-mono*.svg`, generuje `marketing/logo-animace/mono.mjs`), reklamní spoty s Klementem (sekce `#spoty`, od 17. 12. 2026 zakomentovaná, dokud zadavatel spoty nezveřejní,
-  `public/podklady/indigo-studio-spot-*.mp4` 16 s 1080×1920 + náhled `.jpg`, na telefonu vodorovný pás, netiskne se;
+  `public/podklady/indigo-studio-spot-*.mp4` 16–18 s 1080×1920 + náhled `.jpg`, na telefonu vodorovný pás, netiskne se;
   u každého odkaz na Short na YouTube), kanál YouTube **Indigo Studio `@indigostudiocz`** (účet indigo.studio.cz@gmail.com,
   v JSON-LD úvodů `sameAs` a v `COMPANY.social` v `src/mcp.js`; nová verze spotu = nové video, starou přepnout na soukromou),
   barvy, pravidla použití, kontakt; odkaz „Pro média" je v patičce všech stránek
