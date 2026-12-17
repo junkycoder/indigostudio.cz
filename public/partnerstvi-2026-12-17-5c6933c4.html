@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Partnerství Google a Cloudflare: plán | Indigo Studio</title>
+<!-- unlisted: interní plán strategického rozvoje, neodkazovaný a neindexovaný (adresa s náhodným tokenem) -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121019" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f2f7" media="(prefers-color-scheme: light)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  /* Interní plán: jeden sloupec, odškrtávací seznamy (stav si pamatuje prohlížeč, localStorage). */
+  :root {
+    --bg: #f3f2f7; --card: #ffffff; --fg: #16141f; --muted: #5d5a6e; --line: #dcd9e6;
+    --accent: #2A018A; --accent-fg: #ffffff; --info-bg: #ebe6fb; --info-fg: #2A018A;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121019; --card: #1c1a26; --fg: #f1effa; --muted: #a9a5bd; --line: #2f2c3d;
+      --accent: #B899FF; --accent-fg: #14102a; --info-bg: #2a2342; --info-fg: #cdb9ff;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px; line-height: 1.5;
+    padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(48px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 24px; }
+  header { display: grid; gap: 8px; }
+  .eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  h1 { font-weight: 800; font-size: clamp(26px, 6vw, 34px); line-height: 1.1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  .sum { color: var(--muted); font-size: 17px; margin: 0; max-width: 62ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 0; }
+  .meta li { background: var(--info-bg); color: var(--info-fg); border-radius: 999px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+  section > :last-child { margin-bottom: 0; }
+  .progress { font-size: 13px; color: var(--muted); font-weight: 600; margin-left: 6px; }
+  ul { margin: 0 0 10px; padding-left: 1.3em; display: grid; gap: 6px; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+  ul.check input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--accent); flex: none; }
+  ul.check input:checked + span { color: var(--muted); text-decoration: line-through; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; }
+  .tags li { border: 1px solid var(--line); border-radius: 8px; padding: 3px 9px; font-size: 14px; }
+  a { color: var(--accent); }
+  .links { font-size: 15px; }
+  .note { font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Interní plán · Indigo Studio s.r.o.</div>
+    <h1>Technologické partnerství Google a&nbsp;Cloudflare</h1>
+    <p class="sum">Získat oficiální partnerský status u&nbsp;Google Cloud a&nbsp;Cloudflare, odborné certifikace a&nbsp;oprávnění odpovídající poskytování profesionálních technologických služeb klientům.</p>
+    <ul class="meta">
+      <li>Záznam 17. 12. 2026</li>
+      <li>Priorita: strategický rozvoj</li>
+      <li>Stav: plánováno</li>
+    </ul>
+  </header>
+
+  <section data-group="google">
+    <h2>1. Google Cloud a&nbsp;Firebase <span class="progress"></span></h2>
+    <ul class="check">
+      <li><label><input type="checkbox" data-id="g1"><span>Registrovat společnost do Google Cloud Partner Network.</span></label></li>
+      <li><label><input type="checkbox" data-id="g2"><span>Prověřit partnerské kategorie Services a&nbsp;Technology.</span></label></li>
+      <li><label><input type="checkbox" data-id="g3"><span>Zjistit požadavky na získání úrovně Select.</span></label></li>
+      <li><label><input type="checkbox" data-id="g4"><span>Prohloubit znalosti všech služeb Firebase.</span></label></li>
+      <li><label><input type="checkbox" data-id="g5"><span>Absolvovat certifikaci Associate Cloud Engineer.</span></label></li>
+      <li><label><input type="checkbox" data-id="g6"><span>Absolvovat certifikaci Professional Cloud Developer.</span></label></li>
+      <li><label><input type="checkbox" data-id="g7"><span>Zvážit certifikaci Professional Cloud Architect.</span></label></li>
+      <li><label><input type="checkbox" data-id="g8"><span>Prověřit možnosti specializace na Firebase.</span></label></li>
+    </ul>
+    <p class="links">Registrace: <a href="https://partners.cloud.google.com/" rel="noopener">partners.cloud.google.com</a><br>
+    Certifikace: <a href="https://cloud.google.com/learn/certification" rel="noopener">cloud.google.com/learn/certification</a></p>
+  </section>
+
+  <section data-group="cloudflare">
+    <h2>2. Cloudflare <span class="progress"></span></h2>
+    <ul class="check">
+      <li><label><input type="checkbox" data-id="c1"><span>Registrovat společnost do partnerského programu PowerUP.</span></label></li>
+      <li><label><input type="checkbox" data-id="c2"><span>Prověřit kategorii Manage a&nbsp;Technology Alliance.</span></label></li>
+      <li><label><input type="checkbox" data-id="c3"><span>Získat přístup do Cloudflare University.</span></label></li>
+      <li><label><input type="checkbox" data-id="c4"><span>Zjistit dostupné technické certifikace a&nbsp;akreditace.</span></label></li>
+      <li><label><input type="checkbox" data-id="c5"><span>Prověřit podmínky Authorized Service Delivery Partner.</span></label></li>
+      <li><label><input type="checkbox" data-id="c6"><span>Získat praktické zkušenosti s&nbsp;kompletní vývojářskou platformou Cloudflare.</span></label></li>
+    </ul>
+    <p class="links">Registrace: <a href="https://www.cloudflare.com/partners/" rel="noopener">cloudflare.com/partners</a></p>
+  </section>
+
+  <section>
+    <h2>3. Vlastní aplikace Indigo Studio</h2>
+    <p>Vytvořit vlastní aplikaci jako praktický technologický projekt s&nbsp;možností komerčního vydání v&nbsp;App Storu.</p>
+    <p><strong>Technologie k&nbsp;praktickému zvládnutí</strong></p>
+    <ul class="tags">
+      <li>Cloudflare Workers</li><li>Durable Objects</li><li>D1 Database</li><li>R2 Object Storage</li>
+      <li>Workers KV</li><li>Queues a&nbsp;Workflows</li><li>Workers AI a&nbsp;Vectorize</li><li>Hyperdrive</li>
+      <li>WebSocket a&nbsp;WebRTC</li><li>CDN, DNS, WAF a&nbsp;Zero Trust</li><li>Edge computing</li>
+      <li>Distribuované databáze a&nbsp;konzistence dat</li>
+    </ul>
+    <p>Firebase studovat jako samostatnou vzdělávací větev. Srovnání s&nbsp;konkurenčními platformami provést až následně.</p>
+  </section>
+
+  <section>
+    <h2>4. Očekávaný výsledek</h2>
+    <ul>
+      <li>Oficiální partnerský status u&nbsp;obou společností.</li>
+      <li>Mezinárodně uznávané odborné certifikace.</li>
+      <li>Vlastní referenční aplikace.</li>
+      <li>Technické případové studie.</li>
+      <li>Rozšíření nabídky služeb Indigo Studio.</li>
+      <li>Odbornost v&nbsp;moderních distribuovaných systémech a&nbsp;cloudové infrastruktuře.</li>
+    </ul>
+  </section>
+
+  <p class="note">Názvy úrovní a&nbsp;kategorií partnerských programů se mění, při registraci je ověřit na stránkách programu. Odškrtnuté body si pamatuje jen tento prohlížeč.</p>
+</main>
+<script>
+  // Odškrtnuté body v localStorage, počet hotových u nadpisu skupiny.
+  (() => {
+    const KEY = "partnerstvi-2026";
+    let done = {};
+    try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    const update = () => document.querySelectorAll("[data-group]").forEach((g) => {
+      const boxes = g.querySelectorAll("input[type=checkbox]");
+      const n = [...boxes].filter((b) => b.checked).length;
+      g.querySelector(".progress").textContent = n + " z " + boxes.length;
+    });
+    document.querySelectorAll("input[data-id]").forEach((box) => {
+      box.checked = !!done[box.dataset.id];
+      box.addEventListener("change", () => {
+        done[box.dataset.id] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+        update();
+      });
+    });
+    update();
+  })();
+</script>
+</body>
+</html>
