@@ -104,10 +104,25 @@ const SHORT_LINKS = {
   "/starlink": "https://starlink.com/?referral=RC-DF-7355203-43516-42&app_source=qr",
 };
 
+// ----- Subdomény indigostudio.cz s vlastní doménou -----
+// Projekt, který dostal vlastní doménu, má starou adresu jen jako přesměrování (301) se zachovanou cestou.
+// Většinu z nich obsluhují Workery jiných projektů (vlastní domény Workerů): route <sub>.indigostudio.cz/*
+// ve wrangler.toml běží před nimi, takže stačí řádek tady a route. Nový projekt s doménou = obojí.
+const OWN_DOMAINS = {
+  // Web Editor: starší buildy appky a opsané odkazy; nový web si staré cesty (/soukromi, /stahnout/…) přeloží sám
+  "weed.indigostudio.cz": "webeditor.click",
+  // Čí pole (Worker cipole)
+  "cipole.indigostudio.cz": "cipole.cz",
+  // Signal Collector (Worker signal-collector, sám dřív přesměrovával dočasně)
+  "signal-collector.indigostudio.cz": "signalcollector.app",
+};
+
 // Subdoména indg.cz → stejná subdoména indigostudio.cz. Když tam žádná není (překlep, stará adresa),
 // vede na úvod, aby návštěvník neskončil na chybě DNS. Dočasně (302) jako zkratky.
 async function indgSubdomain(url) {
   const host = url.hostname.replace(/\.indg\.cz$/, ".indigostudio.cz");
+  // má-li subdoména vlastní doménu, rovnou na ni (bez mezikroku přes indigostudio.cz)
+  if (Object.hasOwn(OWN_DOMAINS, host)) return Response.redirect(`https://${OWN_DOMAINS[host]}${url.pathname}${url.search}`, 302);
   const target = (await hostExists(host)) ? `https://${host}${url.pathname}${url.search}` : "https://indigostudio.cz/";
   return Response.redirect(target, 302);
 }
@@ -211,6 +226,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
+    // subdomény indigostudio.cz s vlastní doménou trvale na ni
+    if (Object.hasOwn(OWN_DOMAINS, url.hostname)) {
+      return Response.redirect(`https://${OWN_DOMAINS[url.hostname]}${url.pathname}${url.search}`, 301);
+    }
+
     // subdomény indg.cz (kromě zkracovače a vlastních domén jiných Workerů) na indigostudio.cz
     if (url.hostname.endsWith(".indg.cz") && !SHORT_HOSTS.includes(url.hostname)) {
       if (INDG_OWN_HOSTS.includes(url.hostname)) return fetch(request);
@@ -269,13 +289,6 @@ export default {
         return Response.redirect(new URL("/statusboard", url.origin), 302);
       }
       return handleStatusboard(request, env, url);
-    }
-
-    // Web Editor se odstěhoval na vlastní doménu. Stará adresa jen přesměruje
-    // se zachovanou cestou — starší buildy appky a opsané odkazy na ni vedou
-    // dál a nový web si staré cesty (/soukromi, /stahnout/…) přeloží sám.
-    if (url.hostname === "weed.indigostudio.cz") {
-      return Response.redirect(`https://webeditor.click${url.pathname}${url.search}`, 301);
     }
 
     // měření návštěvnosti bez cookies: události z prohlížeče a data pro přehled /mereni (src/mereni.js)

@@ -63,6 +63,17 @@ custom_domain = true
 pattern = "*.indg.cz/*"
 zone_name = "indg.cz"
 
+# ----- Subdomény s vlastní doménou -----
+# Stará adresa trvale na vlastní doménu projektu (OWN_DOMAINS v src/worker.js). Obsluhují je Workery
+# jiných projektů; route běží před jejich vlastní doménou, takže přesměrování dělá tento Worker.
+[[routes]]
+pattern = "cipole.indigostudio.cz/*"
+zone_name = "indigostudio.cz"
+
+[[routes]]
+pattern = "signal-collector.indigostudio.cz/*"
+zone_name = "indigostudio.cz"
+
 # ----- Online nástroje -----
 # nastroje.indigostudio.cz, nástroje na vlastních subdoménách a ceska-republika.indigostudio.cz
 # obsluhuje samostatný Worker `nastroje` z repozitáře IndigoStudioCZ/nastroje.

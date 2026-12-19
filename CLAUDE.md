@@ -286,6 +286,11 @@ Jedna stránka, žádný build step, žádné frameworky.
   Ostatní subdomény `<sub>.indg.cz/<cesta>` → 302 na `<sub>.indigostudio.cz/<cesta>` (route `*.indg.cz/*`
   + DNS `*` AAAA 100:: přes proxy); když subdoména na indigostudio.cz nemá DNS, vede na úvod. Route běží
   i před vlastními doménami jiných Workerů na indg.cz (`log.indg.cz`): nová taková doména = řádek v `INDG_OWN_HOSTS`.
+- Subdomény indigostudio.cz, jejichž projekt má vlastní doménu, vedou trvale (301, i s cestou) na ni: `OWN_DOMAINS`
+  v `src/worker.js` (weed → webeditor.click, cipole → cipole.cz, signal-collector → signalcollector.app) + route
+  `<sub>.indigostudio.cz/*` ve `wrangler.toml` (route běží před vlastní doménou Workeru jiného projektu). Nový projekt
+  s doménou = řádek a route; corikali.indigostudio.cz → corikali.cz přidat, až bude corikali.cz aktivní.
+  `mcp.weed.indigostudio.cz` (Worker `weed`, jiné API než mcp.webeditor.click) se nepřesměrovává.
   Všechny zóny v účtu mají Always Use HTTPS a HSTS (6 měsíců, includeSubDomains) v Cloudflare, nová zóna je má vypnuté.
   `indg.cz/starlink` vede na náš doporučující odkaz Starlinku (QR kód v OG obrázku a v článku `/starlink`,
   matice `QR_STARLINK` v `scripts/og-clanky.mjs`): nový kód doporučení = jen změna cíle v `SHORT_LINKS`.
