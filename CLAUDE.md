@@ -295,6 +295,9 @@ Jedna stránka, žádný build step, žádné frameworky.
 - Květinová burza Benešov (`kvetiny.indigostudio.cz`, pilot tržiště pro květinářství) tady není:
   žije v `~/kvetiny.indigostudio.cz` na Workeru `kvetiny` (D1 `kvetiny`, R2 `kvetiny-foto`).
   Její doménu do `wrangler.toml` nepřidávat.
+- Co říkali? (`corikali.indigostudio.cz`, stránka pilotu aplikace pro přeslechnutá hlášení a přihláška
+  k testům) tady není: žije v `~/corikali.indigostudio.cz` (repo `IndigoStudioCZ/corikali`) na Workeru
+  `corikali` (D1 `corikali` v EU). Její doménu do `wrangler.toml` nepřidávat. Dev server je v `.claude/launch.json`.
 - `wrangler.toml` — Worker config (route `indigostudio.cz`, custom_domain, `send_email` binding)
 - auto-deploy: Cloudflare Workers Builds (git push → CF nasadí, bez tokenu)
 

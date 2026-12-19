@@ -326,6 +326,23 @@
         "8805"
       ],
       "port": 8805
+    },
+    {
+      "name": "corikali worker (wrangler dev)",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/junkycoder/corikali.indigostudio.cz",
+        "wrangler",
+        "dev",
+        "--cwd",
+        "/Users/junkycoder/corikali.indigostudio.cz",
+        "--port",
+        "8806",
+        "--var",
+        "MAIL_MODE:log"
+      ],
+      "port": 8806
     }
   ]
 }
