@@ -286,11 +286,6 @@ Jedna stránka, žádný build step, žádné frameworky.
   Ostatní subdomény `<sub>.indg.cz/<cesta>` → 302 na `<sub>.indigostudio.cz/<cesta>` (route `*.indg.cz/*`
   + DNS `*` AAAA 100:: přes proxy); když subdoména na indigostudio.cz nemá DNS, vede na úvod. Route běží
   i před vlastními doménami jiných Workerů na indg.cz (`log.indg.cz`): nová taková doména = řádek v `INDG_OWN_HOSTS`.
-- Subdomény indigostudio.cz, jejichž projekt má vlastní doménu, vedou trvale (301, i s cestou) na ni: `OWN_DOMAINS`
-  v `src/worker.js` (weed → webeditor.click, cipole → cipole.cz, signal-collector → signalcollector.app) + route
-  `<sub>.indigostudio.cz/*` ve `wrangler.toml` (route běží před vlastní doménou Workeru jiného projektu). Nový projekt
-  s doménou = řádek a route; corikali.indigostudio.cz → corikali.cz přidat, až bude corikali.cz aktivní.
-  `mcp.weed.indigostudio.cz` (Worker `weed`, jiné API než mcp.webeditor.click) se nepřesměrovává.
   Všechny zóny v účtu mají Always Use HTTPS a HSTS (6 měsíců, includeSubDomains) v Cloudflare, nová zóna je má vypnuté.
   `indg.cz/starlink` vede na náš doporučující odkaz Starlinku (QR kód v OG obrázku a v článku `/starlink`,
   matice `QR_STARLINK` v `scripts/og-clanky.mjs`): nový kód doporučení = jen změna cíle v `SHORT_LINKS`.
@@ -299,6 +294,11 @@ Jedna stránka, žádný build step, žádné frameworky.
   Nameservery: Cloudflare přiděluje každé zóně vlastní dvojici — `indg.cz` má `alex`/`grace` ve vlastní
   sadě u Subregu (`SUB-20261129121702`), `indigostudio.cz` má `selah`/`syeef` (`SUB-20240522152301`).
   Volba Subregu „DNS přesměrování na Cloudflare" dá doméně tu druhou sadu a zóna pak zůstane „pending".
+- Subdomény indigostudio.cz, jejichž projekt má vlastní doménu, vedou trvale (301, i s cestou) na ni: `OWN_DOMAINS`
+  v `src/worker.js` (weed → webeditor.click, cipole → cipole.cz, signal-collector → signalcollector.app) + route
+  `<sub>.indigostudio.cz/*` ve `wrangler.toml` (route běží před vlastní doménou Workeru jiného projektu). Nový projekt
+  s doménou = řádek a route; corikali.indigostudio.cz → corikali.cz přidat, až bude corikali.cz aktivní.
+  `mcp.weed.indigostudio.cz` (Worker `weed`, jiné API než mcp.webeditor.click) se nepřesměrovává.
 - Online nástroje (`nastroje.`, subdomény nástrojů, `ceska-republika.`) tady nejsou: žijí
   v repozitáři `IndigoStudioCZ/nastroje` (`~/nastroje.indigostudio.cz`) na vlastním Workeru
   `nastroje`. Jejich domény do `wrangler.toml` nepřidávat — nasazení vizitky by si je přetáhlo.
