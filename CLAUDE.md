@@ -360,6 +360,9 @@ Jedna stránka, žádný build step, žádné frameworky.
 - **Stack je striktní:** vanilla HTML/CSS/JS, žádný build, žádné frameworky, žádné npm
   závislosti mimo `wrangler` (dev). Komentáře česky, identifikátory anglicky.
 - **Texty na klienta:** vykání, stručně, asertivně, bez emoji a vykřičníků, bez žargonu.
+- **Žádný box s barevným pruhem z jedné strany** (`border-left`/`border-top` v barvě a zaoblené rohy), nikde,
+  ani v rozšířeních a okénkách (přání zadavatele 19. 12. 2026). Zvýraznění = tenký okraj kolem celého boxu
+  a jemné pozadí, jako `.tip` v článcích.
 - **Nový článek** = skill `/clanek` (`.claude/skills/clanek/`): rešerše, stopka, když zadání
   nesedí s realitou, psaní cs/en/vi, nezávislá kontrola faktů a `clanek.py --kontrola` (čísla
   v překladech, odkazy na zdroje); zveřejní se sám jen čistý článek. `clanek.py` stránky sestaví
