@@ -39,6 +39,7 @@ In English: Indigo Studio is a software studio working with clients across the C
 ## Vlastní produkty a veřejné projekty
 
 - [WebEditor.click](https://webeditor.click/): ukážete na prvek webu a řeknete, co změnit; vznikne přesné zadání pro vašeho agenta (iPhone, iPad, Mac, rozšíření do Chromu; v testování)
+- [Jen nezbytné](https://indigostudio.cz/jen-nezbytne): rozšíření do prohlížeče zdarma (Chrome, Edge, Brave), které na cookie liště zvolí odmítnutí, nebo jen nezbytné cookies; souhlas nikdy nedá, u volby „souhlas, nebo předplatné“ nic nekliká, nic nikam neposílá; ZIP a návod na instalaci v režimu pro vývojáře, anglicky /en/only-necessary, vietnamsky /vi/only-necessary
 - [Čí pole?](https://cipole.cz/): iOS aplikace s mapou parcel z katastru ČÚZK; vlastníka uživatel ověří v Nahlížení do KN a jméno se ukáže v mapě, výměna polí mezi telefony, offline
 - [Signal Collector](https://signalcollector.app/): Android aplikace pro záznam dat ze senzorů, rádia a sítě přímo v telefonu; funguje offline
 - [Online nástroje](https://nastroje.indigostudio.cz/): 36 online nástrojů a služeb s interaktivními náhledy

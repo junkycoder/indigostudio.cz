@@ -138,6 +138,11 @@ var SITE = {
   "/starlink": article("Starlink", "Intelnet z nebe!"),
   "/vyber-ai": article("Kterou AI do firmy", "AI do filmy!"),
   "/cookies": article("Cookie lišta", "Tady to vysvětlujem!"),
+  "/jen-nezbytne": {
+    label: "Rozšíření proti cookie lištám", say: "Plyč s lištama!",
+    places: { stahnout: { name: "Stáhnout rozšíření", sel: "#stahnout", label: "Chci rozšíření", say: "Tady si ho stáhni!" } },
+    offer: ["#stahnout", "/navstevnost", TEL],
+  },
 };
 var OTHER = { label: "", say: "", places: {}, offer: ["/sluzby", "/#poptavka", TEL] };
 

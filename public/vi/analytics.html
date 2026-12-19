@@ -54,7 +54,7 @@
       "inLanguage": "vi",
       "url": "https://indigostudio.cz/vi/analytics",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
       "publisher": { "@id": "https://indigostudio.cz/#organization" },
       "about": ["Đo lượng truy cập", "Phân tích website", "Cookie", "Thanh thông báo cookie", "GDPR", "ePrivacy", "EDPB", "Google Analytics", "Plausible", "Matomo"]
@@ -383,6 +383,21 @@
   /* ---- Článek Jak na e-shop: drobná poznámka dole v kartičce s číslem ---- */
   .fact .fact-note { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--border-strong); font-size: 0.78rem; line-height: 1.45; color: var(--fg-muted); }
 
+  /* ---- Banner na rozšíření Jen nezbytné (kapitola 01) ---- */
+  .promo { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0.5rem 1.1rem; align-items: center; margin: 1.4rem 0 1.2rem; padding: 1.1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 10px; background: var(--accent-soft); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: border-color 0.2s var(--ease); }
+  .promo:hover { border-color: var(--accent); }
+  .promo img { display: block; width: 56px; height: 56px; border-radius: 12px; }
+  .promo-text { display: flex; flex-direction: column; gap: 0.2rem; }
+  .promo-kicker { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .promo strong { font-size: 1.02rem; font-weight: 650; line-height: 1.35; }
+  .promo-desc { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .promo-cta { font-size: 0.9rem; font-weight: 600; white-space: nowrap; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.6rem 0.95rem; }
+  @media (max-width: 640px) {
+    .promo { grid-template-columns: 48px minmax(0, 1fr); }
+    .promo img { width: 48px; height: 48px; align-self: start; }
+    .promo-cta { grid-column: 1 / -1; justify-self: start; }
+  }
+
   /* ---- Závěrečná výzva ---- */
   .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
   .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
@@ -550,7 +565,17 @@
         </div>
         <p>Google có thể ước tính phần dữ liệu bị thiếu. Nhưng chỉ khi có từ 1.000 sự kiện mỗi ngày từ những người không đồng ý, trong bảy ngày, đồng thời có 1.000 người dùng mỗi ngày đã đồng ý. Trên một website nhỏ, việc ước tính này không bao giờ được bật.</p>
         <p>Dựa vào các con số trên, đo lường có thanh thông báo thấy được khoảng một nửa đến hai phần ba số người. Đây là ước tính sơ bộ của chúng tôi từ nhiều khảo sát khác nhau, không phải số đo. Vì vậy, nên biết những gì có thể đo mà không cần thanh thông báo.</p>
-        <p class="src">Nguồn: <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Google: cookie trong Google Analytics</a> (2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" rel="noopener">Didomi</a> (tháng 3 năm 2026), <a href="https://ppc.land/fewer-yeses-no-more-noes-eu-cookie-consent-falls-to-65-2/" rel="noopener">PPC Land về số liệu TAGGRS</a> (tháng 11 năm 2026), <a href="https://www.mediaguru.cz/clanky/2026/01/cookies-souhlasy-cechy-otravuji-polovina-je-nedava/" rel="noopener">MediaGuru, khảo sát ResSolution</a> (tháng 1 năm 2026), <a href="https://support.google.com/analytics/answer/11161109" rel="noopener">Google: mô hình hóa hành vi</a> (2026)</p>
+        <p>Người dùng thường bỏ qua thanh thông báo hoặc từ chối luôn, và mỗi lần từ chối là Quý khách mất thêm một phần dữ liệu. Yêu cầu đồng ý làm phiền 52 % người Séc. Ai muốn từ chối thường phải tìm: theo một nghiên cứu năm 2024, chỉ 45 % thanh thông báo trên các trang web Séc có nút từ chối ngay ở màn hình đầu tiên. Và chúng tôi giúp họ làm việc đó. Tiện ích trình duyệt của chúng tôi tự chọn từ chối hoặc chỉ cookie cần thiết trên mọi thanh thông báo. Đó cũng là một lý do để đo lường theo cách không cần thanh thông báo.</p>
+        <a class="promo" href="/vi/only-necessary">
+          <img src="/jen-nezbytne/ikona.png" alt="" width="56" height="56" loading="lazy">
+          <span class="promo-text">
+            <span class="promo-kicker">Tiện ích trình duyệt của chúng tôi · miễn phí</span>
+            <strong>Chỉ cần thiết tự từ chối thanh thông báo cookie thay Quý khách</strong>
+            <span class="promo-desc">Trên mọi thanh thông báo, tiện ích chọn từ chối hoặc chỉ cookie cần thiết. Không bao giờ đồng ý và không gửi dữ liệu đi đâu. Dành cho Chrome, Edge và Brave.</span>
+          </span>
+          <span class="promo-cta">Tải về và cài đặt →</span>
+        </a>
+        <p class="src">Nguồn: <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Google: cookie trong Google Analytics</a> (2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" rel="noopener">Didomi</a> (tháng 3 năm 2026), <a href="https://ppc.land/fewer-yeses-no-more-noes-eu-cookie-consent-falls-to-65-2/" rel="noopener">PPC Land về số liệu TAGGRS</a> (tháng 11 năm 2026), <a href="https://www.mediaguru.cz/clanky/2026/01/cookies-souhlasy-cechy-otravuji-polovina-je-nedava/" rel="noopener">MediaGuru, khảo sát ResSolution</a> (tháng 1 năm 2026), <a href="https://support.google.com/analytics/answer/11161109" rel="noopener">Google: mô hình hóa hành vi</a> (2026), <a href="https://arxiv.org/html/2503.19655v1" rel="noopener">Nouwens và cộng sự, CHI</a> (2025)</p>
       </section>
 
       <section class="chapter" id="zakon" aria-labelledby="h-zakon">

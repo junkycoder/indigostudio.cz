@@ -607,7 +607,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost"/>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -617,7 +617,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost"/>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -627,7 +627,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/analytics"/>
     <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/analytics"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/navstevnost"/>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -689,6 +689,36 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/mcp-server"/>
     <lastmod>2026-12-12</lastmod>
     <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/jen-nezbytne</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/jen-nezbytne"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/only-necessary"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/only-necessary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/jen-nezbytne"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/en/only-necessary</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/jen-nezbytne"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/only-necessary"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/only-necessary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/jen-nezbytne"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://indigostudio.cz/vi/only-necessary</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://indigostudio.cz/jen-nezbytne"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/only-necessary"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/only-necessary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/jen-nezbytne"/>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>

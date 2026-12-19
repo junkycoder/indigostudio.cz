@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Ikona rozšíření Jen nezbytné: nakousnutá sušenka s fajfkou v barvách Indiga -->
+  <defs>
+    <mask id="kousnuti">
+      <rect width="128" height="128" fill="#fff"/>
+      <circle cx="101" cy="29" r="17" fill="#000"/>
+      <circle cx="110" cy="53" r="10" fill="#000"/>
+    </mask>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="#2A018A"/>
+  <circle cx="63" cy="67" r="45" fill="#B899FF" mask="url(#kousnuti)"/>
+  <circle cx="42" cy="46" r="5" fill="#2A018A" opacity=".55"/>
+  <circle cx="80" cy="99" r="5" fill="#2A018A" opacity=".55"/>
+  <circle cx="45" cy="95" r="4" fill="#2A018A" opacity=".55"/>
+  <path d="M39 68 L56 85 L88 51" fill="none" stroke="#2A018A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

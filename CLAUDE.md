@@ -201,6 +201,15 @@ Jedna stránka, žádný build step, žádné frameworky.
 - `public/kariera.html` (`/en/careers`, `/vi/careers`) — otevřené pozice (obchodní partner na provizi 10 %,
   smlouva o obchodním zastoupení); otevřeně vysvětluje, proč bez fixního platu. JSON-LD `JobPosting`
   (`validThrough` hlídat). Odkaz „Kariéra“ v patičce všech stránek.
+- Rozšíření do prohlížeče **Jen nezbytné** (en Only Necessary, vi Chỉ cần thiết): kód v `rozsireni/jen-nezbytne/`
+  (MV3, README tamtéž), na cookie liště zvolí odmítnutí, nebo jen nezbytné cookies. Pravidla: **nikdy nesouhlasí**
+  (lišta jen se souhlasem zůstane), volbu „souhlas, nebo předplatné“ nechá být, nic nikam neposílá. Stránka
+  `public/jen-nezbytne.html` (`/en/only-necessary`, `/vi/only-necessary`) s návodem na instalaci v režimu pro
+  vývojáře, snímky okénka a ikona v `public/jen-nezbytne/`, ZIP `public/podklady/jen-nezbytne.zip` balí
+  `sh scripts/rozsireni-zip.sh` (nová verze = `version` v manifestu, ZIP, verze a velikost na stránce a v JSON-LD).
+  Banner na rozšíření je v kapitole 01 článku `/navstevnost` (`.promo`), položka v Projektech, záznam v `SITE`
+  Klementa. Zatím jen ruční instalace; Chrome Web Store, Edge, Firefox a Safari později (účty a poplatky zakládá
+  zadavatel).
 - Menu „Naše služby" = panel ve dvou sloupcích (`<details class="nav-group mega">`), v každé
   stránce zvlášť mezi komentáři `MENU-SLUZBY:START/END`; liší se jen `aria-current="page"`
   u aktuální položky. Nadpisy sloupců jsou `<p class="mega-h">`, ne `<h3>` (osnova stránky má začínat H1),

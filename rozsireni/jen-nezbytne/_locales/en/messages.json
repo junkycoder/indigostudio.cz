@@ -1,0 +1,86 @@
+{
+  "langCode": {
+    "message": "en"
+  },
+  "extName": {
+    "message": "Only Necessary"
+  },
+  "extShortName": {
+    "message": "Only Necessary"
+  },
+  "extDescription": {
+    "message": "Picks only necessary cookies on cookie banners for you. Never consents, collects nothing, sends nothing anywhere."
+  },
+  "popupOnSite": {
+    "message": "On for"
+  },
+  "popupReload": {
+    "message": "Reload page"
+  },
+  "popupPrivacy": {
+    "message": "We collect nothing and send nothing anywhere. Everything stays in your browser."
+  },
+  "popupReport": {
+    "message": "Not working? Let us know"
+  },
+  "popupAbout": {
+    "message": "By Indigo Studio"
+  },
+  "siteUrl": {
+    "message": "https://indigostudio.cz/en/only-necessary"
+  },
+  "reportSubject": {
+    "message": "Only Necessary not working"
+  },
+  "popupCount": {
+    "message": "Banners declined so far: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupUnsupported": {
+    "message": "The extension doesn't run on this page."
+  },
+  "popupPaused": {
+    "message": "Off on this site. The banner is up to you."
+  },
+  "popupResumed": {
+    "message": "On. Takes effect after you reload the page."
+  },
+  "popupDoneNamed": {
+    "message": "We declined the $CMP$ banner on this page.",
+    "placeholders": {
+      "cmp": {
+        "content": "$1",
+        "example": "Cookiebot"
+      }
+    }
+  },
+  "popupDone": {
+    "message": "We declined the cookie banner on this page."
+  },
+  "popupDoneSettingsNamed": {
+    "message": "In the $CMP$ settings we kept only necessary cookies.",
+    "placeholders": {
+      "cmp": {
+        "content": "$1",
+        "example": "Cookiebot"
+      }
+    }
+  },
+  "popupDoneSettings": {
+    "message": "In the banner settings we kept only necessary cookies."
+  },
+  "popupPaywall": {
+    "message": "This banner offers only consent or a subscription. That choice is yours."
+  },
+  "popupNoReject": {
+    "message": "This banner offers no way to decline. We won't consent for you."
+  },
+  "popupNothing": {
+    "message": "No cookie banner found on this page."
+  }
+}

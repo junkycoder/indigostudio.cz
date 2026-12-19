@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" width="32" height="32" alt="">
+    <h1 data-i18n="extName"></h1>
+  </header>
+
+  <main>
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="site" class="site" hidden>
+      <label class="switch">
+        <input type="checkbox" id="enabled">
+        <span class="track" aria-hidden="true"></span>
+        <span><span data-i18n="popupOnSite"></span> <b id="host"></b></span>
+      </label>
+      <button type="button" id="reload" class="reload" hidden data-i18n="popupReload"></button>
+    </div>
+
+    <p id="count" class="count"></p>
+  </main>
+
+  <footer>
+    <p data-i18n="popupPrivacy"></p>
+    <p class="links">
+      <a id="report" target="_blank" rel="noopener" data-i18n="popupReport"></a>
+      <a id="about" target="_blank" rel="noopener" data-i18n="popupAbout"></a>
+    </p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -65,6 +65,8 @@ const PAGES = {
   "/fakturace": "/invoicing",
   // článek: AI orchestrátor, nová práce s AI agenty (názvy, data, Česko, zákon)
   "/ai-orchestrator": "/ai-orchestrator",
+  // rozšíření do prohlížeče Jen nezbytné: odmítá cookie lišty, ZIP a návod na instalaci
+  "/jen-nezbytne": "/only-necessary",
   // kariéra: obchodní partner na provizi
   "/kariera": "/careers",
   // kampaň pro podniky z Týnecka (QR z plakátu), poptávky do 30. 11. 2026

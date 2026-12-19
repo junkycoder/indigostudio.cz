@@ -1,0 +1,86 @@
+{
+  "langCode": {
+    "message": "vi"
+  },
+  "extName": {
+    "message": "Chỉ cần thiết"
+  },
+  "extShortName": {
+    "message": "Chỉ cần thiết"
+  },
+  "extDescription": {
+    "message": "Tự động chỉ chọn cookie cần thiết trên thanh thông báo cookie. Không bao giờ đồng ý, không thu thập, không gửi dữ liệu."
+  },
+  "popupOnSite": {
+    "message": "Bật trên"
+  },
+  "popupReload": {
+    "message": "Tải lại trang"
+  },
+  "popupPrivacy": {
+    "message": "Chúng tôi không thu thập và không gửi bất kỳ dữ liệu nào. Mọi thứ nằm trong trình duyệt của Quý khách."
+  },
+  "popupReport": {
+    "message": "Không hoạt động? Hãy báo cho chúng tôi"
+  },
+  "popupAbout": {
+    "message": "Từ Indigo Studio"
+  },
+  "siteUrl": {
+    "message": "https://indigostudio.cz/vi/only-necessary"
+  },
+  "reportSubject": {
+    "message": "Chỉ cần thiết không hoạt động"
+  },
+  "popupCount": {
+    "message": "Số thanh thông báo cookie đã từ chối: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupUnsupported": {
+    "message": "Tiện ích không hoạt động trên trang này."
+  },
+  "popupPaused": {
+    "message": "Tiện ích đang tắt trên trang này. Quý khách tự quyết định với thanh thông báo cookie."
+  },
+  "popupResumed": {
+    "message": "Đã bật. Có hiệu lực sau khi tải lại trang."
+  },
+  "popupDoneNamed": {
+    "message": "Chúng tôi đã từ chối thanh thông báo cookie $CMP$ trên trang này.",
+    "placeholders": {
+      "cmp": {
+        "content": "$1",
+        "example": "Cookiebot"
+      }
+    }
+  },
+  "popupDone": {
+    "message": "Chúng tôi đã từ chối thanh thông báo cookie trên trang này."
+  },
+  "popupDoneSettingsNamed": {
+    "message": "Trong phần cài đặt của $CMP$, chúng tôi chỉ giữ cookie cần thiết.",
+    "placeholders": {
+      "cmp": {
+        "content": "$1",
+        "example": "Cookiebot"
+      }
+    }
+  },
+  "popupDoneSettings": {
+    "message": "Trong phần cài đặt của thanh thông báo, chúng tôi chỉ giữ cookie cần thiết."
+  },
+  "popupPaywall": {
+    "message": "Thanh thông báo ở đây chỉ cho chọn đồng ý hoặc trả phí. Quý khách tự quyết định."
+  },
+  "popupNoReject": {
+    "message": "Thanh thông báo ở đây không có lựa chọn từ chối. Chúng tôi không đồng ý thay Quý khách."
+  },
+  "popupNothing": {
+    "message": "Không tìm thấy thanh thông báo cookie trên trang này."
+  }
+}

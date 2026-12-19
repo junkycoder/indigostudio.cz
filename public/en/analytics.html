@@ -54,7 +54,7 @@
       "inLanguage": "en",
       "url": "https://indigostudio.cz/en/analytics",
       "datePublished": "2026-12-09",
-      "dateModified": "2026-12-09",
+      "dateModified": "2026-12-19",
       "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
       "publisher": { "@id": "https://indigostudio.cz/#organization" },
       "about": ["Web analytics", "Cookieless analytics", "Cookies", "Cookie banner", "GDPR", "ePrivacy", "EDPB", "Google Analytics", "Plausible", "Matomo"]
@@ -383,6 +383,21 @@
   /* ---- Článek Jak na e-shop: drobná poznámka dole v kartičce s číslem ---- */
   .fact .fact-note { margin-top: auto; padding-top: 0.55rem; border-top: 1px dashed var(--border-strong); font-size: 0.78rem; line-height: 1.45; color: var(--fg-muted); }
 
+  /* ---- Banner na rozšíření Jen nezbytné (kapitola 01) ---- */
+  .promo { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0.5rem 1.1rem; align-items: center; margin: 1.4rem 0 1.2rem; padding: 1.1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border)); border-radius: 10px; background: var(--accent-soft); color: var(--fg); text-decoration: none; box-shadow: var(--shadow); transition: border-color 0.2s var(--ease); }
+  .promo:hover { border-color: var(--accent); }
+  .promo img { display: block; width: 56px; height: 56px; border-radius: 12px; }
+  .promo-text { display: flex; flex-direction: column; gap: 0.2rem; }
+  .promo-kicker { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .promo strong { font-size: 1.02rem; font-weight: 650; line-height: 1.35; }
+  .promo-desc { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .promo-cta { font-size: 0.9rem; font-weight: 600; white-space: nowrap; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.6rem 0.95rem; }
+  @media (max-width: 640px) {
+    .promo { grid-template-columns: 48px minmax(0, 1fr); }
+    .promo img { width: 48px; height: 48px; align-self: start; }
+    .promo-cta { grid-column: 1 / -1; justify-self: start; }
+  }
+
   /* ---- Závěrečná výzva ---- */
   .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
   .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
@@ -550,7 +565,17 @@
         </div>
         <p>Google can model the missing data. But only from 1,000 events per day from people who did not consent, for seven days, together with 1,000 users per day who did. On a small website, modeling never switches on.</p>
         <p>Based on the numbers above, measurement with a banner sees roughly half to two thirds of people. That is our rough estimate from different surveys, not a measurement. This is why it pays to know what you can measure without a banner.</p>
-        <p class="src">Sources: <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Google: cookies in Google Analytics</a> (2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" rel="noopener">Didomi</a> (March 2026), <a href="https://ppc.land/fewer-yeses-no-more-noes-eu-cookie-consent-falls-to-65-2/" rel="noopener">PPC Land on TAGGRS data</a> (November 2026), <a href="https://www.mediaguru.cz/clanky/2026/01/cookies-souhlasy-cechy-otravuji-polovina-je-nedava/" rel="noopener">MediaGuru, ResSolution survey</a> (January 2026), <a href="https://support.google.com/analytics/answer/11161109" rel="noopener">Google: behavioral modeling</a> (2026)</p>
+        <p>People often skip the banner or decline outright, and every decline leaves a gap in your data. Consent requests annoy 52% of Czechs. Those who want to decline often have to search: according to a 2024 study, only 45% of banners on Czech websites have a decline button on the first screen. And we help them do it. Our browser extension picks reject, or necessary cookies only, on every banner by itself. That is one more reason to measure in a way that needs no banner.</p>
+        <a class="promo" href="/en/only-necessary">
+          <img src="/jen-nezbytne/ikona.png" alt="" width="56" height="56" loading="lazy">
+          <span class="promo-text">
+            <span class="promo-kicker">Our browser extension · free</span>
+            <strong>Only Necessary declines cookie banners for you</strong>
+            <span class="promo-desc">On every banner it picks reject, or necessary cookies only. It never consents and sends nothing anywhere. For Chrome, Edge, and Brave.</span>
+          </span>
+          <span class="promo-cta">Download and install →</span>
+        </a>
+        <p class="src">Sources: <a href="https://support.google.com/analytics/answer/11397207" rel="noopener">Google: cookies in Google Analytics</a> (2026), <a href="https://www.didomi.io/blog/benchmark-average-consent-rate-europe" rel="noopener">Didomi</a> (March 2026), <a href="https://ppc.land/fewer-yeses-no-more-noes-eu-cookie-consent-falls-to-65-2/" rel="noopener">PPC Land on TAGGRS data</a> (November 2026), <a href="https://www.mediaguru.cz/clanky/2026/01/cookies-souhlasy-cechy-otravuji-polovina-je-nedava/" rel="noopener">MediaGuru, ResSolution survey</a> (January 2026), <a href="https://support.google.com/analytics/answer/11161109" rel="noopener">Google: behavioral modeling</a> (2026), <a href="https://arxiv.org/html/2503.19655v1" rel="noopener">Nouwens et al., CHI</a> (2025)</p>
       </section>
 
       <section class="chapter" id="zakon" aria-labelledby="h-zakon">

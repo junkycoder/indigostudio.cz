@@ -1,0 +1,86 @@
+{
+  "langCode": {
+    "message": "cs"
+  },
+  "extName": {
+    "message": "Jen nezbytné"
+  },
+  "extShortName": {
+    "message": "Jen nezbytné"
+  },
+  "extDescription": {
+    "message": "Na cookie lištách za vás zvolí jen nezbytné cookies. Nikdy nedá souhlas, nic nesbírá a nic nikam neposílá."
+  },
+  "popupOnSite": {
+    "message": "Zapnuto na"
+  },
+  "popupReload": {
+    "message": "Obnovit stránku"
+  },
+  "popupPrivacy": {
+    "message": "Nic nesbíráme a nic nikam neposíláme. Všechno zůstává ve vašem prohlížeči."
+  },
+  "popupReport": {
+    "message": "Nefunguje to? Napište nám"
+  },
+  "popupAbout": {
+    "message": "Od Indigo Studia"
+  },
+  "siteUrl": {
+    "message": "https://indigostudio.cz/jen-nezbytne"
+  },
+  "reportSubject": {
+    "message": "Jen nezbytné nefunguje"
+  },
+  "popupCount": {
+    "message": "Odmítnutých lišt celkem: $N$",
+    "placeholders": {
+      "n": {
+        "content": "$1",
+        "example": "12"
+      }
+    }
+  },
+  "popupUnsupported": {
+    "message": "Na této stránce rozšíření nepracuje."
+  },
+  "popupPaused": {
+    "message": "Na tomto webu je rozšíření vypnuté. Lištu necháváme na vás."
+  },
+  "popupResumed": {
+    "message": "Zapnuto. Projeví se po obnovení stránky."
+  },
+  "popupDoneNamed": {
+    "message": "Lištu $CMP$ jsme na této stránce odmítli.",
+    "placeholders": {
+      "cmp": {
+        "content": "$1",
+        "example": "Cookiebot"
+      }
+    }
+  },
+  "popupDone": {
+    "message": "Cookie lištu jsme na této stránce odmítli."
+  },
+  "popupDoneSettingsNamed": {
+    "message": "V liště $CMP$ jsme v nastavení nechali jen nezbytné cookies.",
+    "placeholders": {
+      "cmp": {
+        "content": "$1",
+        "example": "Cookiebot"
+      }
+    }
+  },
+  "popupDoneSettings": {
+    "message": "V nastavení lišty jsme nechali jen nezbytné cookies."
+  },
+  "popupPaywall": {
+    "message": "Lišta tu nabízí jen souhlas, nebo předplatné. Rozhodnutí necháváme na vás."
+  },
+  "popupNoReject": {
+    "message": "Lišta tu nenabízí odmítnutí. Souhlas za vás nedáme."
+  },
+  "popupNothing": {
+    "message": "Na této stránce jsme cookie lištu nenašli."
+  }
+}

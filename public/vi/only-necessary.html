@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>Chỉ cần thiết: tiện ích tự từ chối thanh thông báo cookie | Indigo Studio</title>
+<meta name="description" content="Tiện ích trình duyệt miễn phí. Trên mỗi thanh thông báo cookie, tiện ích chọn mức tối thiểu được cung cấp: từ chối tất cả hoặc chỉ cookie cần thiết. Không bao giờ đồng ý thay Quý khách và không gửi dữ liệu đi đâu. Hướng dẫn cài đặt cho Chrome, Edge và Brave.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/vi/only-necessary">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/jen-nezbytne">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/only-necessary">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/only-necessary">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/jen-nezbytne">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="Chỉ cần thiết">
+<meta property="og:description" content="Tiện ích trình duyệt tự từ chối thanh thông báo cookie thay Quý khách. Miễn phí, không bao giờ đồng ý và không gửi dữ liệu đi đâu.">
+<meta property="og:url" content="https://indigostudio.cz/vi/only-necessary">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chỉ cần thiết">
+<meta name="twitter:description" content="Tiện ích trình duyệt tự từ chối thanh thông báo cookie thay Quý khách. Miễn phí, không bao giờ đồng ý và không gửi dữ liệu đi đâu.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-vi.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a rozšíření (SoftwareApplication) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Trang chủ",
+          "item": "https://indigostudio.cz/vi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Chỉ cần thiết",
+          "item": "https://indigostudio.cz/vi/only-necessary"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Chỉ cần thiết",
+      "description": "Tiện ích trình duyệt chọn từ chối hoặc chỉ cookie cần thiết trên thanh thông báo cookie. Không bao giờ đồng ý và không gửi dữ liệu đi đâu.",
+      "url": "https://indigostudio.cz/vi/only-necessary",
+      "applicationCategory": "BrowserApplication",
+      "operatingSystem": "Chrome, Microsoft Edge, Brave và các trình duyệt Chromium khác (máy tính)",
+      "softwareVersion": "1.0.0",
+      "datePublished": "2026-12-19",
+      "inLanguage": [
+        "cs",
+        "en",
+        "vi"
+      ],
+      "downloadUrl": "https://indigostudio.cz/podklady/jen-nezbytne.zip",
+      "fileSize": "30 kB",
+      "screenshot": "https://indigostudio.cz/jen-nezbytne/okenko-vi.webp",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "CZK"
+      },
+      "author": {
+        "@id": "https://indigostudio.cz/#organization"
+      },
+      "publisher": {
+        "@id": "https://indigostudio.cz/#organization"
+      }
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Kapitoly, seznamy a tip (jako u článků) ---- */
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 8px 8px 0; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Stránka rozšíření Jen nezbytné: úvod se snímkem okénka, kroky instalace ---- */
+  .app-hero { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2rem 3.5rem; align-items: center; padding-block: 1.4rem clamp(2.2rem, 5vh, 3rem); }
+  .app-hero h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.1rem; }
+  .app-hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 56ch; margin-bottom: 1.5rem; }
+  .app-hero .actions { margin-bottom: 0.9rem; }
+  .meta { font-size: 0.84rem; color: var(--fg-faint); line-height: 1.55; }
+  .shot { margin: 0; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-strong); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.16); }
+  .shot figcaption { margin-top: 0.75rem; font-size: 0.84rem; color: var(--fg-faint); line-height: 1.5; }
+  @media (max-width: 760px) {
+    .app-hero { grid-template-columns: 1fr; }
+    .shot { max-width: 320px; }
+  }
+
+  .chapter code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; color: var(--fg); background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .chapter b { color: var(--fg); font-weight: 600; }
+
+  .steps { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 0.6rem; margin: 1.2rem 0 1.4rem; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.15rem 0.9rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.9rem 1.1rem; }
+  .steps li::before { content: counter(step); grid-row: span 2; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 650; }
+  .steps h3 { font-size: 1rem; font-weight: 650; line-height: 1.4; align-self: center; }
+  .steps p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/vi/" aria-label="Indigo Studio s. r. o. — trang chủ">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Dịch vụ</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Phát triển</p>
+              <a class="mega-link" href="/vi/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Phần mềm theo yêu cầu</span>
+                <span class="d">Ứng dụng web và di động, hệ thống nội bộ</span>
+              </a>
+              <a class="mega-link" href="/vi/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Tích hợp và tự động hóa</span>
+                <span class="d">Kết nối hệ thống, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/vi/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Tiếp quản phát triển</span>
+                <span class="d">Từ nhà cung cấp trước, đánh giá miễn phí</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Vận hành và hỗ trợ</p>
+              <a class="mega-link" href="/vi/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting và vận hành</span>
+                <span class="d">Website, tên miền, email doanh nghiệp, bảo trì</span>
+              </a>
+              <a class="mega-link" href="/vi/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Website cho doanh nghiệp địa phương</span>
+                <span class="d">Chúng tôi chăm sóc, Quý khách gửi thay đổi qua email</span>
+              </a>
+              <a class="mega-link" href="/vi/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Đào tạo và tư vấn</span>
+                <span class="d">Claude Code và Codex, workshop cho doanh nghiệp</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>Chúng tôi phản hồi trong vòng vài giờ.</span>
+            <a href="/vi/services">Tất cả dịch vụ trên một trang →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Bài viết</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/vi/guide">Hướng dẫn về internet</a>
+          <a class="nav-menu-link" href="/vi/dead-internet">Internet đã chết</a>
+          <a class="nav-menu-link" href="/vi/payments">Nhận thanh toán</a>
+          <a class="nav-menu-link" href="/vi/prd">PRD là gì?</a>
+          <a class="nav-menu-link" href="/vi/shipping">Gửi hàng cho khách</a>
+          <a class="nav-menu-link" href="/vi/choosing-ai">Chọn AI cho doanh nghiệp</a>
+          <a class="nav-menu-link" href="/vi/ecommerce">Mở cửa hàng trực tuyến</a>
+          <a class="nav-menu-link" href="/vi/analytics">Đo lượng truy cập không cookie</a>
+          <a class="nav-menu-link" href="/vi/starlink">Chúng tôi dùng Starlink</a>
+          <a class="nav-menu-link" href="/vi/mcp-server">Máy chủ MCP là gì?</a>
+          <a class="nav-menu-link" href="/vi/invoicing">Lập hóa đơn</a>
+          <a class="nav-menu-link" href="/vi/ai-orchestrator">Người điều phối AI</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/vi/projects">
+        Dự án<span class="nav-more"> và khách hàng</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Ngôn ngữ: </span>Tiếng Việt
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/jen-nezbytne" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/only-necessary" hreflang="en" lang="en">English</a>
+        <a class="nav-menu-link" href="/vi/only-necessary" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/vi/">Trang chủ</a><span class="sep">/</span><span aria-current="page">Chỉ cần thiết</span>
+    </nav>
+
+    <header class="app-hero">
+      <div>
+        <p class="eyebrow">Tiện ích trình duyệt · miễn phí</p>
+        <h1>Chỉ cần thiết</h1>
+        <p class="lead">Tiện ích tự từ chối thanh thông báo cookie thay Quý khách. Trên mỗi thanh, tiện ích chọn mức tối thiểu được cung cấp: từ chối tất cả hoặc chỉ cookie cần thiết. Thanh thông báo biến mất và Quý khách tiếp tục đọc. Tiện ích không bao giờ đồng ý thay Quý khách và không gửi dữ liệu đi đâu.</p>
+        <div class="actions">
+          <a class="button" id="stahnout" href="/podklady/jen-nezbytne.zip" download><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Tải tiện ích (ZIP)</a>
+          <a class="button ghost" href="#install">Hướng dẫn cài đặt</a>
+        </div>
+        <p class="meta">Phiên bản 1.0.0, ngày 19/12/2026 · 30 kB · Chrome, Edge, Brave và các trình duyệt Chromium khác, chỉ trên máy tính</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source srcset="/jen-nezbytne/okenko-vi-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="/jen-nezbytne/okenko-vi.webp" alt="Cửa sổ của tiện ích Chỉ cần thiết: đã từ chối thanh thông báo Cookiebot trên trang này, công tắc cho từng trang web và số thanh thông báo đã từ chối" width="320" height="332">
+        </picture>
+        <figcaption>Cửa sổ của tiện ích cho biết tiện ích đã làm gì trên trang. Công tắc cho phép tắt tiện ích trên từng trang web.</figcaption>
+      </figure>
+    </header>
+
+    <section class="chapter" id="what-it-does" aria-labelledby="h-what-it-does">
+      <p class="num">01</p>
+      <h2 id="h-what-it-does">Tiện ích làm gì</h2>
+      <p>Khi thanh thông báo cookie xuất hiện trên trang, tiện ích tìm thanh đó và bấm nút từ chối. Nếu thanh không có nút từ chối ngay từ đầu, tiện ích mở phần cài đặt, tắt mọi mục đích không bắt buộc và lưu lựa chọn. Cookie cần thiết, loại mà trang web cần để hoạt động, vẫn được giữ. Không thể tắt loại cookie này và trang web không cần sự đồng ý của Quý khách cho chúng.</p>
+      <ul class="list">
+        <li><strong>Nhận biết các thanh thông báo phổ biến nhất.</strong> OneTrust, Cookiebot, Didomi, Usercentrics, CookieYes, Complianz, Google, Seznam, các cửa hàng trực tuyến trên Shoptet và 20 loại khác. Các thanh khác được nhận biết qua chữ trên nút bấm, bằng hơn 20 ngôn ngữ.</li>
+        <li><strong>Không bao giờ đồng ý.</strong> Nếu thanh chỉ có nút “Đồng ý”, tiện ích để nguyên và báo cho Quý khách trong cửa sổ của tiện ích.</li>
+        <li><strong>Không can thiệp vào lựa chọn “đồng ý hoặc trả phí”.</strong> Một số trang web đưa ra gói trả phí thay cho nút từ chối. Trả phí hay đồng ý là quyết định của Quý khách, vì vậy tiện ích để nguyên những thanh như vậy.</li>
+        <li><strong>Có thể tắt cho từng trang web.</strong> Nếu tiện ích gây trở ngại ở trang nào, Quý khách có thể tắt tiện ích cho trang đó trong cửa sổ của tiện ích.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="install" aria-labelledby="h-install">
+      <p class="num">02</p>
+      <h2 id="h-install">Cài đặt ở chế độ dành cho nhà phát triển</h2>
+      <p>Tiện ích chưa có trên Chrome Web Store, vì vậy cần cài đặt thủ công. Việc này mất khoảng hai phút. Các bước dưới đây dành cho Chrome và Brave trên máy tính.</p>
+      <ol class="steps">
+        <li><h3>Tải về và giải nén</h3><p>Trên máy Mac, nhấp đúp vào tệp nén. Trên Windows, nhấp chuột phải và chọn Extract All (Giải nén tất cả). Quý khách sẽ có thư mục <em>jen-nezbytne</em>. Hãy đặt thư mục ở nơi cố định, ví dụ trong Documents.</p></li>
+        <li><h3>Mở trang tiện ích</h3><p>Gõ <code>chrome://extensions</code> vào thanh địa chỉ (trong Brave là <code>brave://extensions</code>) rồi nhấn Enter.</p></li>
+        <li><h3>Bật chế độ dành cho nhà phát triển</h3><p>Công tắc <b>Chế độ dành cho nhà phát triển</b> (Developer mode) nằm ở góc trên bên phải.</p></li>
+        <li><h3>Tải tiện ích vào trình duyệt</h3><p>Bấm <b>Tải tiện ích đã giải nén</b> (Load unpacked) và chọn thư mục đã giải nén, tức thư mục chứa tệp <em>manifest.json</em>. Tiện ích xuất hiện trong danh sách và hoạt động ngay.</p></li>
+        <li><h3>Ghim tiện ích</h3><p>Bấm biểu tượng mảnh ghép cạnh thanh địa chỉ, rồi bấm ghim cạnh Chỉ cần thiết. Biểu tượng của tiện ích sẽ nằm trên thanh công cụ và hiện dấu tích khi đã từ chối một thanh thông báo.</p></li>
+      </ol>
+      <div class="tip">
+        <strong>Giữ nguyên thư mục và để chế độ dành cho nhà phát triển luôn bật.</strong>
+        <p>Trình duyệt tải tiện ích trực tiếp từ thư mục này. Từ phiên bản 134, Chrome cũng tắt các tiện ích cài thủ công khi chế độ dành cho nhà phát triển bị tắt.</p>
+      </div>
+      <h3 class="sub">Microsoft Edge</h3>
+      <p>Các bước tương tự, tại địa chỉ <code>edge://extensions</code>. Sau đó Edge hiển thị thông báo về tiện ích ở chế độ dành cho nhà phát triển, và theo Microsoft thì không thể đóng thông báo này. Nếu thấy phiền, Quý khách có thể chờ phiên bản trên cửa hàng.</p>
+      <h3 class="sub">Firefox, Safari và điện thoại</h3>
+      <p>Chưa hỗ trợ. Chúng tôi đang chuẩn bị phiên bản cho Firefox và Safari và phát hành trên các cửa hàng tiện ích. Chrome trên điện thoại hoàn toàn không hỗ trợ tiện ích.</p>
+      <h3 class="sub">Cập nhật</h3>
+      <p>Tiện ích cài thủ công không tự cập nhật. Quý khách tải phiên bản mới, giải nén và thay nội dung của thư mục cũ. Sau đó trên trang tiện ích, bấm mũi tên tải lại cạnh Chỉ cần thiết. Số phiên bản hiện tại ghi ở đầu trang này.</p>
+      <h3 class="sub">Gỡ cài đặt</h3>
+      <p>Trên trang tiện ích, bấm Xóa (Remove) cạnh Chỉ cần thiết. Sau đó Quý khách có thể xóa cả thư mục.</p>
+      <p class="src">Nguồn: <a href="https://groups.google.com/a/chromium.org/g/chromium-extensions/c/cTdMVtxxooY" rel="noopener">Chromium Extensions: chế độ dành cho nhà phát triển</a> (tháng 2/2025, tiếng Anh), <a href="https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading" rel="noopener">Microsoft Learn: cài tiện ích thủ công</a> (2026, tiếng Anh), <a href="https://support.microsoft.com/en-us/topic/developer-mode-extension-notification-b8c45464-6245-4137-94cb-f478aa6c9ab1" rel="noopener">Microsoft: thông báo tiện ích ở chế độ nhà phát triển</a> (tiếng Anh)</p>
+    </section>
+
+    <section class="chapter" id="privacy" aria-labelledby="h-privacy">
+      <p class="num">03</p>
+      <h2 id="h-privacy">Quyền riêng tư và quyền truy cập</h2>
+      <p>Trong phần chi tiết của tiện ích, Quý khách sẽ thấy quyền “Read and change all your data on all websites” (đọc và thay đổi mọi dữ liệu trên mọi trang web). Nghe có vẻ đáng lo, nhưng thiếu quyền này tiện ích không thể tìm thấy thanh thông báo trên trang. Tiện ích dùng quyền này như sau:</p>
+      <ul class="list">
+        <li><strong>Chỉ tìm thanh thông báo cookie.</strong> Tiện ích đọc chữ trên thanh thông báo và nút bấm, rồi bấm các nút của thanh. Tiện ích không thay đổi gì khác trên trang.</li>
+        <li><strong>Không gửi gì đi đâu.</strong> Tiện ích không kết nối với máy chủ nào, kể cả máy chủ của chúng tôi, và không theo dõi Quý khách truy cập trang nào.</li>
+        <li><strong>Chỉ ghi nhớ hai điều:</strong> số thanh thông báo đã từ chối và những trang web Quý khách đã tắt tiện ích. Cả hai đều nằm trong trình duyệt của Quý khách.</li>
+        <li><strong>Mã nguồn có thể đọc được.</strong> Tệp ZIP chứa các tệp mã nguồn gốc, không mã hóa và không rút gọn.</li>
+      </ul>
+    </section>
+
+    <section class="chapter" id="limits" aria-labelledby="h-limits">
+      <p class="num">04</p>
+      <h2 id="h-limits">Những điều tiện ích không thể bảo đảm</h2>
+      <p>Tiện ích từ chối thanh thông báo thay Quý khách. Trang web có tôn trọng lựa chọn đó hay không thì tiện ích không kiểm soát được. Năm 2023, các nhà nghiên cứu tại ETH Zurich đã kiểm tra hơn 16.000 trang web phổ biến có nút từ chối. Trên 65 % số trang đó, cookie phân tích hoặc quảng cáo vẫn được dùng sau khi người truy cập từ chối.</p>
+      <p>Có những thanh thông báo tiện ích sẽ không nhận ra, ví dụ khi trang web chặn thao tác bấm tự động hoặc dựng thanh thông báo theo cách khác thường. Khi đó Quý khách xử lý thanh thông báo như trước đây và gửi cho chúng tôi địa chỉ trang.</p>
+      <p>Theo Văn phòng Bảo vệ Dữ liệu Cá nhân Séc (ÚOOÚ), cookie không bắt buộc phải được tắt cho đến khi Quý khách đồng ý, và không thể đồng ý thông qua cài đặt trình duyệt. Vì vậy tiện ích không cho phép bất cứ điều gì. Tiện ích chỉ bấm nút từ chối mà chính thanh thông báo đưa ra.</p>
+      <p class="src">Nguồn: <a href="https://usenix.org/system/files/usenixsecurity24-bouhoula.pdf" rel="noopener">Bouhoula và cộng sự, USENIX Security</a> (2024, tiếng Anh), <a href="https://uoou.gov.cz/verejnost/qa-otazky-a-odpovedi/cookies" rel="noopener">ÚOOÚ: hỏi đáp về cookie</a> (tiếng Séc)</p>
+    </section>
+
+    <section class="chapter" id="why" aria-labelledby="h-why">
+      <p class="num">05</p>
+      <h2 id="h-why">Vì sao chúng tôi làm tiện ích này</h2>
+      <p>Thanh thông báo cookie làm phiền hơn một nửa người Séc. Trong khảo sát của ResSolution Group vào tháng 11/2025, 52 % người được hỏi thấy chúng gây phiền, một phần tư từ chối khi việc từ chối dễ dàng và 18 % luôn cố gắng từ chối. Tuy vậy, theo một nghiên cứu năm 2024, chỉ 45 % thanh thông báo trên các trang web Séc có nút từ chối ngay ở màn hình đầu tiên.</p>
+      <p>Chúng tôi khuyên các doanh nghiệp mà chúng tôi làm việc cùng đo lượng truy cập theo cách không cần thanh thông báo. Cách làm được trình bày trong bài <a href="/vi/analytics">Đo lượng truy cập website không cần cookie</a>, còn khi nào không cần thanh thông báo thì trong bài <a href="/vi/cookies">Thanh thông báo cookie</a>. Chỉ cần thiết hỗ trợ từ phía bên kia: những người gặp thanh thông báo.</p>
+      <p class="src">Nguồn: <a href="https://www.mediaguru.cz/clanky/2026/01/cookies-souhlasy-cechy-otravuji-polovina-je-nedava/" rel="noopener">MediaGuru: khảo sát của ResSolution Group</a> (tháng 1/2026, tiếng Séc), <a href="https://arxiv.org/html/2503.19655v1" rel="noopener">Nouwens và cộng sự, CHI</a> (2025, tiếng Anh)</p>
+    </section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Tiện ích không hoạt động trên một trang web?</h2>
+        <p>Hãy gửi cho chúng tôi địa chỉ trang mà tiện ích không từ chối thanh thông báo hoặc làm điều không đúng. Chúng tôi sẽ sửa trong phiên bản tiếp theo. Chúng tôi cũng xây dựng tiện ích trình duyệt theo yêu cầu cho doanh nghiệp.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/vi/services#custom">Phần mềm theo yêu cầu</a>
+        <a class="button" data-mail="Chỉ cần thiết" href="mailto:info@indigostudio.cz?subject=Ch%E1%BB%89%20c%E1%BA%A7n%20thi%E1%BA%BFt">Viết thư đến info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Mã số doanh nghiệp&nbsp;14389096<span class="sep">·</span><wbr>Mã số thuế VAT&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Praha, Cộng hòa Séc</p>
+    <p><a href="/vi/guestbook">Sổ lưu bút</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/?lang=vi">Radio Indigo</a><span class="sep">·</span><a href="https://log.indg.cz/en/">Work log</a><span class="sep">·</span><a href="/vi/guide">Hướng dẫn về internet</a><span class="sep">·</span><a href="/vi/dead-internet">Internet đã chết</a><span class="sep">·</span><a href="/vi/payments">Nhận thanh toán</a><span class="sep">·</span><a href="/vi/prd">PRD là gì?</a><span class="sep">·</span><a href="/vi/shipping">Gửi hàng cho khách</a><span class="sep">·</span><a href="/vi/choosing-ai">Chọn AI cho doanh nghiệp</a><span class="sep">·</span><a href="/vi/ecommerce">Mở cửa hàng trực tuyến</a><span class="sep">·</span><a href="/vi/analytics">Đo lượng truy cập không cookie</a><span class="sep">·</span><a href="/vi/starlink">Chúng tôi dùng Starlink</a><span class="sep">·</span><a href="/vi/mcp-server">Máy chủ MCP là gì?</a><span class="sep">·</span><a href="/vi/invoicing">Lập hóa đơn</a><span class="sep">·</span><a href="/vi/ai-orchestrator">Người điều phối AI</a><span class="sep">·</span><a href="/vi/careers">Tuyển dụng</a><span class="sep">·</span><a href="/vi/media">Dành cho báo chí</a><span class="sep">·</span><a href="/vi/">Về trang chủ</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Xin chào, tôi muốn gửi yêu cầu báo giá." + k);
+    });
+  })();
+</script>
+</body>
+</html>
