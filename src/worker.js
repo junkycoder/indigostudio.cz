@@ -85,6 +85,11 @@ const articleOf = (pathname) => ARTICLE_PATHS.get(pathname) || null;
 // hodnota = celá cílová adresa, např. "/t": "https://indigostudio.cz/tynecko?utm_source=plakat".
 // Přesměrování je dočasné (302), aby šlo cíl zkratky později změnit bez mezipaměti v prohlížečích.
 const SHORT_HOSTS = ["indg.cz", "www.indg.cz"];
+// Ostatní subdomény indg.cz vedou na stejnou subdoménu indigostudio.cz i s cestou
+// (corikali.indg.cz/x → corikali.indigostudio.cz/x), takže nová subdoména nepotřebuje nastavení.
+// Chytá je route *.indg.cz/* (wrangler.toml) a DNS záznam * (AAAA 100::, přes proxy). Route běží
+// i před vlastními doménami jiných Workerů na indg.cz: ty se pouštějí dál beze změny (nová = řádek tady).
+const INDG_OWN_HOSTS = ["log.indg.cz"]; // Záznam práce (~/zaznam-prace)
 // účet webu na Bluesky (Bridgy Fed), handle indg.cz
 const ATPROTO_DID = "did:plc:xbjiqeblo2n7quudqtzcpma2";
 const SHORT_LINKS = {
@@ -96,6 +101,29 @@ const SHORT_LINKS = {
   // změní-li se kód doporučení, stačí upravit tady, obrázky i QR zůstávají
   "/starlink": "https://starlink.com/?referral=RC-DF-7355203-43516-42&app_source=qr",
 };
+
+// Subdoména indg.cz → stejná subdoména indigostudio.cz. Když tam žádná není (překlep, stará adresa),
+// vede na úvod, aby návštěvník neskončil na chybě DNS. Dočasně (302) jako zkratky.
+async function indgSubdomain(url) {
+  const host = url.hostname.replace(/\.indg\.cz$/, ".indigostudio.cz");
+  const target = (await hostExists(host)) ? `https://${host}${url.pathname}${url.search}` : "https://indigostudio.cz/";
+  return Response.redirect(target, 302);
+}
+
+// Existuje adresa? Dotaz DNS přes HTTPS na Cloudflare (výsledek 5 min v mezipaměti).
+// Při chybě dotazu radši přesměruje, jako by existovala.
+async function hostExists(host) {
+  try {
+    const res = await fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(host)}&type=A`, {
+      headers: { Accept: "application/dns-json" },
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+    const dns = await res.json();
+    return dns.Status === 0 && Array.isArray(dns.Answer) && dns.Answer.length > 0;
+  } catch {
+    return true;
+  }
+}
 
 // ----- Rádio Indigo (radio.indigostudio.cz) -----
 // Stránka a přehrávač jsou v public/radio/ (noty v stanice.js, syntéza v radio.js). Na subdoméně se
@@ -180,6 +208,12 @@ const json = (obj, status = 200) =>
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // subdomény indg.cz (kromě zkracovače a vlastních domén jiných Workerů) na indigostudio.cz
+    if (url.hostname.endsWith(".indg.cz") && !SHORT_HOSTS.includes(url.hostname)) {
+      if (INDG_OWN_HOSTS.includes(url.hostname)) return fetch(request);
+      return indgSubdomain(url);
+    }
 
     // Bluesky: indg.cz je handle účtu webu přemostěného přes Bridgy Fed (ověření domény přes HTTPS,
     // https://atproto.com/specs/handle). DID patří účtu indigostudio.cz.web.brid.gy, neměnit.

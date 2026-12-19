@@ -274,6 +274,10 @@ Jedna stránka, žádný build step, žádné frameworky.
   + přesměrování podle jazyka (`PAGES`, `languageRedirect`)
 - Zkracovač `indg.cz` (+ `www.`, zóna ve stejném CF účtu, registrace Subreg): stejný Worker,
   `indg.cz/<cesta>` → 302 na `indigostudio.cz/<cesta>`; vlastní zkratky v `SHORT_LINKS` (`src/worker.js`).
+  Ostatní subdomény `<sub>.indg.cz/<cesta>` → 302 na `<sub>.indigostudio.cz/<cesta>` (route `*.indg.cz/*`
+  + DNS `*` AAAA 100:: přes proxy); když subdoména na indigostudio.cz nemá DNS, vede na úvod. Route běží
+  i před vlastními doménami jiných Workerů na indg.cz (`log.indg.cz`): nová taková doména = řádek v `INDG_OWN_HOSTS`.
+  Všechny zóny v účtu mají Always Use HTTPS a HSTS (6 měsíců, includeSubDomains) v Cloudflare, nová zóna je má vypnuté.
   `indg.cz/starlink` vede na náš doporučující odkaz Starlinku (QR kód v OG obrázku a v článku `/starlink`,
   matice `QR_STARLINK` v `scripts/og-clanky.mjs`): nový kód doporučení = jen změna cíle v `SHORT_LINKS`.
   Článek obsahuje reklamu (označená „Reklama“, `rel="sponsored"`); podle podmínek programu doporučení Starlinku

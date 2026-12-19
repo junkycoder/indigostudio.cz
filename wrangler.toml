@@ -57,6 +57,12 @@ pattern = "www.indg.cz"
 zone_name = "indg.cz"
 custom_domain = true
 
+# Ostatní subdomény indg.cz → stejná subdoména indigostudio.cz (INDG_OWN_HOSTS v src/worker.js).
+# Wildcard vlastní doména neumí, proto route; potřebuje DNS záznam * (AAAA 100::, přes proxy).
+[[routes]]
+pattern = "*.indg.cz/*"
+zone_name = "indg.cz"
+
 # ----- Online nástroje -----
 # nastroje.indigostudio.cz, nástroje na vlastních subdoménách a ceska-republika.indigostudio.cz
 # obsluhuje samostatný Worker `nastroje` z repozitáře IndigoStudioCZ/nastroje.
