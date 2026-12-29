@@ -65,6 +65,8 @@ const PAGES = {
   "/fakturace": "/invoicing",
   // článek: AI orchestrátor, nová práce s AI agenty (názvy, data, Česko, zákon)
   "/ai-orchestrator": "/ai-orchestrator",
+  // článek: jak na QR kódy (výroba, platby, podvody, povinnosti od roku 2027)
+  "/qr-kody": "/qr-codes",
   // rozšíření do prohlížeče Jen nezbytné: odmítá cookie lišty, ZIP a návod na instalaci
   "/jen-nezbytne": "/only-necessary",
   // kariéra: obchodní partner na provizi

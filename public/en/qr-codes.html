@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>How to use QR codes: making them, payments, fraud and the 2027 rules | Indigo Studio</title>
+<meta name="description" content="Where a QR code makes sense for a small business, how to make one that lasts for years, how to accept QR payments in the Czech Republic, how to avoid fraud, and what shops and online stores must display from January 1, 2027. As of December 2026.">
+<meta name="theme-color" content="#0e0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://indigostudio.cz/en/qr-codes">
+<link rel="alternate" hreflang="cs" href="https://indigostudio.cz/qr-kody">
+<link rel="alternate" hreflang="en" href="https://indigostudio.cz/en/qr-codes">
+<link rel="alternate" hreflang="vi" href="https://indigostudio.cz/vi/qr-codes">
+<link rel="alternate" hreflang="x-default" href="https://indigostudio.cz/qr-kody">
+<link rel="alternate" type="application/atom+xml" title="Articles | Indigo Studio" href="https://indigostudio.cz/en/feed.xml">
+<link rel="webmention" href="https://indigostudio.cz/api/webmention">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Indigo Studio">
+<meta property="og:title" content="How to use QR codes">
+<meta property="og:description" content="Where they make sense, how to make a code that lasts, how to get paid with one, and how to avoid fraud.">
+<meta property="og:url" content="https://indigostudio.cz/en/qr-codes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="cs_CZ">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:image" content="https://indigostudio.cz/og-vanoce-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to use QR codes">
+<meta name="twitter:description" content="Where they make sense, how to make a code that lasts, how to get paid with one, and how to avoid fraud.">
+<meta name="twitter:image" content="https://indigostudio.cz/og-vanoce-en.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<!-- JSON-LD pro vyhledávače a agenty: drobečky a článek -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://indigostudio.cz/en/" },
+        { "@type": "ListItem", "position": 2, "name": "How to use QR codes", "item": "https://indigostudio.cz/en/qr-codes" }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "How to use QR codes",
+      "description": "Where a QR code makes sense for a small business, how to make one that lasts for years, how to accept QR payments in the Czech Republic, how to avoid fraud, and what shops and online stores must display from January 1, 2027. As of December 2026.",
+      "inLanguage": "en",
+      "url": "https://indigostudio.cz/en/qr-codes",
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29",
+      "author": { "@type": "Person", "name": "Daniel Hromada", "worksFor": { "@id": "https://indigostudio.cz/#organization" } },
+      "publisher": { "@id": "https://indigostudio.cz/#organization" },
+      "about": ["QR code", "QR payment", "Instant payments", "Quishing", "Legal guarantee", "Barcode", "Digital product passport", "EET 2.0"]
+    }
+  ]
+}
+</script>
+<style>
+  /* Tokeny, lišta a patička jsou shodné s ostatními stránkami */
+  :root {
+    --accent: #b899ff;
+    --accent-strong: #b899ff;
+    --on-accent: #0e0c16;     /* text na tlačítku v barvě značky */
+    --accent-soft: rgba(184, 153, 255, 0.12);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --bg: #0e0c16;
+    --surface: #16131f;
+    --surface-2: #1c1927;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --fg: #f1eff7;
+    --fg-muted: #aaa7b9;
+    --fg-faint: #908ca1;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --accent: #2a018a;
+      --accent-strong: #2a018a;
+      --on-accent: #ffffff;
+      --cta-bg: #2a018a;
+      --accent-soft: rgba(42, 1, 138, 0.07);
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f7f6fb;
+      --border: rgba(12, 13, 22, 0.1);
+      --border-strong: rgba(12, 13, 22, 0.2);
+      --fg: #0c0d16;
+      --fg-muted: #524f63;
+      --fg-faint: #696677;
+      --shadow: 0 1px 2px rgba(16, 18, 32, 0.05);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    line-height: 1.6; min-height: 100svh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+  .container {
+    width: 100%; max-width: 1080px; margin: 0 auto;
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+
+  /* ---- Horní lišta: logo, odkazy jako prostý text, jazyk ---- */
+  .site-header { border-bottom: 1px solid var(--border); padding-top: env(safe-area-inset-top); }
+  .site-header .container {
+    position: relative;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem;
+    min-height: 72px; padding-block: 0.75rem;
+  }
+  /* logo: světlá a tmavá varianta přes <picture> podle prefers-color-scheme */
+  .brand { display: inline-flex; align-items: center; margin-right: auto; border-radius: 4px; }
+  /* animované logo: plátno má kolem místo na vlny (vlevo 30 %, nahoře 10 %, dole 25 % výšky loga),
+     záporné okraje ho vyrovnají, takže logo sedí jako dřív a vlny jdou přes okolí */
+  .brand img { --h: 38px; display: block; height: calc(var(--h) * 1.35); width: auto; margin: calc(var(--h) * -0.1) 0 calc(var(--h) * -0.25) calc(var(--h) * -0.3); }
+
+  .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .nav-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.92rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    padding: 0.5rem 0.7rem; border-radius: 6px;
+    transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--fg-faint); }
+  .site-nav .nav-link > svg { display: none; }
+  .nav-link:hover { background: var(--accent-soft); color: var(--accent); }
+  .nav-link[aria-current="page"] { color: var(--accent); }
+
+  /* rozbalovací nabídka (služby, jazyk) */
+  .nav-group { position: relative; }
+  .nav-group > summary { list-style: none; cursor: pointer; }
+  .nav-group > summary::-webkit-details-marker { display: none; }
+  .nav-group > summary::after {
+    content: ""; width: 0.38em; height: 0.38em; margin: 0 0.1rem 0.2em 0.1rem;
+    border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; opacity: 0.55;
+  }
+  .nav-group[open] > summary::after { rotate: 225deg; margin-bottom: -0.2em; }
+  .nav-group[open] > summary,
+  .nav-group:has([aria-current="page"]) > summary { color: var(--accent); }
+  .nav-menu {
+    position: absolute; z-index: 30; top: calc(100% + 0.4rem); left: 0;
+    min-width: 100%; display: flex; flex-direction: column; gap: 0.15rem;
+    padding: 0.35rem; border: 1px solid var(--border-strong); border-radius: 8px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 16px 36px rgba(16, 18, 32, 0.18);
+  }
+  .nav-menu-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    white-space: nowrap; font-size: 0.9rem; font-weight: 550;
+    color: var(--fg); text-decoration: none;
+    padding: 0.45rem 0.6rem; border-radius: 5px;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .nav-menu-link:hover { background: var(--surface-2); }
+  /* přepínač jazyka: vpravo, na telefonu na řádku s logem (cookie lang ukládá nav.js) */
+  .nav-lang .nav-menu { left: auto; right: 0; min-width: 9rem; }
+  .nav-lang .nav-menu-link[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .nav-lang .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* nabídka služeb: panel zarovnaný k pravému okraji lišty, na telefonu přes celou šířku */
+  .nav-group.mega { position: static; }
+  .mega-panel {
+    position: absolute; z-index: 30; top: calc(100% - 0.35rem);
+    right: max(1.25rem, env(safe-area-inset-right)); width: min(760px, calc(100% - 2.5rem));
+    padding: 0.6rem; border: 1px solid var(--border-strong); border-radius: 10px;
+    background: var(--surface); box-shadow: 0 2px 6px rgba(16, 18, 32, 0.08), 0 18px 40px rgba(16, 18, 32, 0.2);
+  }
+  .mega-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.2rem 0.6rem; }
+  .mega-col .mega-h { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-faint); padding: 0.55rem 0.6rem 0.3rem; }
+  .mega-link {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.7rem; align-items: start;
+    padding: 0.55rem 0.6rem; border-radius: 7px; color: var(--fg); text-decoration: none;
+    transition: background 0.2s var(--ease);
+  }
+  .mega-link:hover { background: var(--surface-2); }
+  .mega-link[aria-current="page"] { background: var(--accent-soft); }
+  .mega-link .ico { grid-row: span 2; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; background: var(--accent-soft); color: var(--accent); }
+  .mega-link .ico svg { width: 18px; height: 18px; }
+  .mega-link .t { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .mega-link .d { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.45; }
+  .mega-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-top: 0.5rem; padding: 0.7rem 0.6rem 0.3rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); }
+  .mega-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .mega-foot a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  /* v tmavém režimu stín na tmavém pozadí skoro není vidět: rozbalená nabídka je proto světlejší
+     než karty pod ní a má ostrý okraj, aby nesplývala s obsahem stránky */
+  @media (prefers-color-scheme: dark) {
+    .nav-menu, .mega-panel {
+      background: #252136; border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55), 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .nav-menu-link:hover:not([aria-current]), .mega-link:hover:not([aria-current]) { background: rgba(255, 255, 255, 0.07); }
+  }
+  @media (max-width: 760px) {
+    .brand img { --h: 32px; }
+    .site-nav { order: 2; flex-basis: 100%; margin-left: -0.7rem; }
+    /* tři položky menu (služby, články, projekty) na jeden řádek i na úzkém telefonu */
+    .site-nav .nav-link { padding-inline: clamp(0.3rem, 1.6vw, 0.7rem); font-size: clamp(0.8rem, 3.7vw, 0.92rem); }
+    @media (max-width: 420px) { .nav-more { display: none; } }
+    .mega-cols { grid-template-columns: 1fr; }
+    .mega-link .d { display: none; }
+  }
+  /* velké animované logo (srdce tepe) v patičce nad údaji o firmě */
+  .footer-logo { flex-basis: 100%; }
+  .footer-logo img { display: block; width: 200px; height: auto; }
+
+  main { flex: 1; }
+
+  /* ---- Úvod ---- */
+  .crumbs { font-size: 0.85rem; color: var(--fg-faint); padding-top: clamp(2rem, 5vh, 3rem); }
+  .crumbs a { color: var(--fg-muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--accent); }
+  .crumbs .sep { opacity: 0.5; padding: 0 0.45rem; }
+  .hero { padding-block: 1.4rem 2.2rem; }
+  .eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .hero h1 { font-size: clamp(2rem, 4.8vw, 3.2rem); font-weight: 650; line-height: 1.1; letter-spacing: -0.03em; max-width: 22ch; margin-bottom: 1.2rem; }
+  .hero .lead { font-size: clamp(1.05rem, 1.7vw, 1.2rem); color: var(--fg-muted); max-width: 62ch; }
+
+
+  /* ---- Obsah průvodce ---- */
+  .toc { padding-bottom: clamp(1.5rem, 4vh, 2.5rem); }
+  .toc ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .toc a {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.88rem; font-weight: 550; color: var(--fg); text-decoration: none;
+    border: 1px solid var(--border-strong); border-radius: 999px; padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+    background: var(--surface); transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  .toc .n { display: grid; place-items: center; width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 650; }
+
+  .chapter { padding-block: clamp(2.2rem, 5vh, 3rem); border-top: 1px solid var(--border); scroll-margin-top: 1rem; max-width: 760px; }
+  .chapter .num { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.4rem; }
+  .chapter h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1rem; }
+  .chapter > p { color: var(--fg-muted); font-size: 1rem; line-height: 1.7; margin-bottom: 0.9rem; max-width: 68ch; }
+  .chapter > p strong { color: var(--fg); }
+  .chapter em { font-style: normal; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; color: var(--fg); }
+  .chapter h3.sub { font-size: 1.05rem; font-weight: 650; letter-spacing: -0.01em; margin: 1.6rem 0 0.7rem; }
+  .ex { font-size: 0.82rem; color: var(--fg-faint); }
+
+  .list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+  .list li { position: relative; padding-left: 1.1rem; color: var(--fg-muted); font-size: 0.97rem; line-height: 1.6; }
+  .list li::before { content: ""; position: absolute; left: 0; top: 0.68em; width: 6px; height: 6px; border-radius: 1px; background: var(--accent); }
+  .list li strong { color: var(--fg); font-weight: 600; }
+
+  /* karty vedle sebe: fakta, srovnání, vrstvy AI, části webu */
+  .facts, .compare, .layers, .parts { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
+  .facts, .layers, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts { list-style: none; counter-reset: part; }
+  .fact, .cmp, .layer, .parts li {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow);
+    padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem;
+  }
+  .fact strong { font-size: 0.95rem; font-weight: 600; }
+  .fact span, .cmp p:not(.ex), .layer p:not(.ex), .parts p { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .cmp h3, .layer h3, .parts h3 { font-size: 1rem; font-weight: 650; }
+  .cmp h3 span { font-weight: 500; color: var(--fg-faint); font-size: 0.85rem; }
+  .parts li { counter-increment: part; }
+  .parts li::before { content: counter(part); display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 6px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: 0.85rem; margin-bottom: 0.3rem; }
+  .layers { position: relative; }
+  .layer:nth-child(2) { border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .layer:nth-child(3) { border-color: var(--accent); }
+
+  /* ukázka okna prohlížeče s vyhledávačem; oranžová = prohlížeč, barva značky = vyhledávač */
+  .mock { --browser: #f0954f; }
+  @media (prefers-color-scheme: light) { .mock { --browser: #b4530f; } }
+  .mock { margin: 1.2rem 0 1.4rem; border: 1px solid var(--border-strong); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+  .mock-bar { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+  .mock .dots { display: flex; gap: 0.3rem; }
+  .mock .dots i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border-strong); }
+  .mock-url { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; padding: 0.3rem 0.7rem; border-radius: 6px; background: var(--bg); outline: 2px solid var(--browser); outline-offset: 1px; }
+  .mock-page { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; padding: 1.8rem 1rem 2rem; }
+  .mock-logo { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; color: var(--fg-muted); }
+  .mock-search { width: min(100%, 360px); font-size: 0.9rem; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mock figcaption { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1.2rem; padding: 0.9rem 1rem; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--fg-muted); line-height: 1.5; }
+  .mock b { font-weight: 650; }
+  .mock .k1 { color: var(--browser); }
+  .mock .k2 { color: var(--accent); }
+
+  .tip { margin: 1.2rem 0; padding: 1rem 1.2rem; border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border)); background: var(--accent-soft); border-radius: 8px; }
+  .tip strong { display: block; font-size: 0.92rem; margin-bottom: 0.25rem; }
+  .tip p { font-size: 0.93rem; color: var(--fg-muted); line-height: 1.6; }
+
+  /* automatizace e-mailu jako řada kroků */
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; margin: 0.4rem 0 1.2rem; counter-reset: flow; }
+  .flow-step { position: relative; counter-increment: flow; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 0.85rem 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
+  .flow-step::before { content: counter(flow); font-size: 0.75rem; font-weight: 650; color: var(--accent); }
+  .flow-step span { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+  .flow-step small { font-size: 0.8rem; color: var(--fg-muted); line-height: 1.45; }
+  .flow-step:last-child { border-color: var(--accent); }
+
+  .more-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+  .more { font-size: 0.92rem; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem; }
+  .more::after { content: "→"; transition: transform 0.2s var(--ease); }
+  .more:hover::after { transform: translateX(2px); }
+
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+  .glossary > div { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+  .glossary dt { font-weight: 600; font-size: 0.95rem; }
+  .glossary dd { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.55; }
+  .glossary a { color: var(--accent); }
+  .chapter#slovnicek { max-width: none; }
+
+  @media (max-width: 880px) {
+    .facts, .layers, .parts { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .compare, .glossary, .mock figcaption { grid-template-columns: 1fr; }
+    .flow { grid-template-columns: 1fr; }
+    .closing { padding: 1.2rem; }
+  }
+
+
+  /* ---- Článek Mrtvý internet: podpis a časová osa ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .timeline { list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0 0 clamp(1.5rem, 4vh, 2.5rem); position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 0.55rem; height: 2px; background: linear-gradient(90deg, var(--accent), var(--border-strong)); }
+  .timeline li { position: relative; padding: 1.5rem 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.2rem; }
+  .timeline li::before { content: ""; position: absolute; left: 0; top: 0.2rem; width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+  .timeline li:last-child::before { background: var(--accent); }
+  .timeline b { font-size: 0.95rem; font-weight: 650; color: var(--accent); }
+  .timeline span { font-size: 0.82rem; color: var(--fg-muted); line-height: 1.4; }
+  .compare .cmp p { font-size: 0.92rem; }
+  @media (max-width: 880px) {
+    .timeline { grid-template-columns: 1fr; gap: 0.7rem; padding-left: 1.4rem; }
+    .timeline::before { left: 0.35rem; right: auto; top: 0.3rem; bottom: 0.3rem; width: 2px; height: auto; background: linear-gradient(180deg, var(--accent), var(--border-strong)); }
+    .timeline li { padding: 0; flex-direction: row; align-items: baseline; gap: 0.7rem; }
+    .timeline li::before { left: -1.4rem; top: 0.3rem; }
+    .timeline b { min-width: 3.2rem; }
+  }
+  .chapter p a, .tip a { color: var(--accent); text-underline-offset: 0.2em; }
+
+  /* ---- Článek Platby: zdroje pod kapitolou a ukázka pokladny ---- */
+  .byline { margin-top: 1rem; font-size: 0.88rem; color: var(--fg-faint); }
+  .chapter > p.src { font-size: 0.82rem; color: var(--fg-faint); line-height: 1.55; margin-top: 0.4rem; }
+  .chapter p a, .tip a, .list a { color: var(--accent); text-underline-offset: 0.2em; }
+  .fact strong { font-size: 1.35rem; font-weight: 650; letter-spacing: -0.02em; color: var(--accent); }
+  .paymock { margin: 1.4rem 0 1.6rem; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1rem 1.6rem; align-items: center; }
+  .paymock-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow); padding: 1.1rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .paymock-total { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.88rem; color: var(--fg-muted); }
+  .paymock-total b { font-size: 1.15rem; color: var(--fg); }
+  .paymock-express { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .pm-btn { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.95rem; background: #000; color: #fff; }
+  @media (prefers-color-scheme: dark) { .pm-btn { background: #fff; color: #000; } }
+  .paymock-or { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--fg-faint); }
+  .paymock-or::before, .paymock-or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .paymock-list { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+  .paymock-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 7px; }
+  .paymock-list li i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: 0 0 auto; }
+  .paymock-list li.on { border-color: var(--accent); background: var(--accent-soft); }
+  .paymock-list li.on i { border: 4px solid var(--accent); }
+  .pm-pay { display: grid; place-items: center; height: 2.6rem; border-radius: 8px; font-weight: 600; font-size: 0.92rem; background: var(--accent-strong); color: var(--on-accent); }
+  .paymock figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.6; }
+  @media (max-width: 640px) { .paymock { grid-template-columns: 1fr; } }
+
+  /* ---- Článek Doprava: výběr dopravy v košíku a tabulka zemí ---- */
+  .shipmock .paymock-list li small { margin-left: auto; font-size: 0.78rem; color: var(--fg-faint); }
+  .shipmock .paymock-list li b { font-weight: 600; min-width: 4.4rem; text-align: right; }
+  .shipmock-free { font-size: 0.82rem; font-weight: 600; color: var(--accent); text-align: center; }
+  .ctable-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+  .ctable { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .ctable th, .ctable td { text-align: left; vertical-align: top; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); line-height: 1.55; }
+  .ctable tbody tr:last-child th, .ctable tbody tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-faint); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 600; white-space: nowrap; }
+  .ctable td { color: var(--fg-muted); }
+  @media (max-width: 640px) { .ctable tbody th { white-space: normal; } }
+
+  /* ---- Článek Znáte MCP server?: příkaz v textu a dlouhá adresa v postupu ---- */
+  .guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; background: var(--surface-2); border: 1px solid var(--border); border-radius: 4px; padding: 0.05em 0.35em; overflow-wrap: anywhere; }
+  .guide .flow-step small { overflow-wrap: anywhere; }
+
+  /* ---- Článek Jak na QR kódy: krátká a dlouhá adresa vedle sebe ---- */
+  .qrduo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 1.2rem 0; }
+  .qrduo figure { margin: 0; padding: 1.1rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+  .qrduo svg { display: block; width: 100%; max-width: 190px; height: auto; margin: 0 auto 0.9rem; border-radius: 4px; }
+  .qrduo figcaption { font-size: 0.9rem; color: var(--fg-muted); line-height: 1.5; text-align: center; }
+  .qrduo figcaption strong { display: block; color: var(--fg); font-weight: 650; }
+  @media (max-width: 420px) { .qrduo figure { padding: 0.8rem 0.6rem; } }
+
+  /* ---- Závěrečná výzva ---- */
+  .closing { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); padding: 1.5rem; margin-block: 1rem clamp(2.5rem, 7vh, 4.5rem); scroll-margin-top: 1.5rem; }
+  .closing h2 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.01em; }
+  .closing p { color: var(--fg-muted); font-size: 0.92rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .button { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 550; font-size: 0.92rem; text-decoration: none; color: var(--on-accent); background: var(--accent-strong); border-radius: 6px; padding: 0.7rem 1.1rem; transition: filter 0.2s var(--ease); }
+  .button:hover { filter: brightness(1.08); }
+  .button.ghost { color: var(--fg); background: transparent; border: 1px solid var(--border-strong); }
+  .button.ghost:hover { border-color: var(--accent); filter: none; }
+
+  /* ---- Patička ---- */
+  /* poloprůhledné pozadí — malůvky prosvítají jen jemně */
+  .site-footer { border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 2rem; padding-block: 1.6rem 2rem; font-size: 0.84rem; color: var(--fg-muted); line-height: 1.7; }
+  .site-footer strong { color: var(--fg); font-weight: 600; }
+  .site-footer a { color: var(--fg-muted); text-decoration: none; }
+  .site-footer a:hover { color: var(--accent); }
+  .site-footer .sep { opacity: 0.4; padding: 0 0.4rem; }
+  @media (max-width: 640px) { .closing { padding: 1.2rem; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }</style>
+<script src="/doodles.js"></script>
+<script src="/vanoce.js" defer></script>
+<script src="/cursors.js"></script>
+<script src="/nav.js" defer></script>
+<script src="/palce.js" defer></script>
+<link rel="stylesheet" href="/ohlasy.css">
+<link rel="stylesheet" href="/print.css" media="print">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="/en/" aria-label="Indigo Studio s. r. o. — home">
+      <picture>
+        <source srcset="/logo-horizontal-animated-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="/logo-horizontal-animated.svg" alt="Indigo Studio" width="186" height="51">
+      </picture>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <!-- MENU-SLUZBY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group mega">
+        <summary class="nav-link">Our services</summary>
+        <div class="mega-panel">
+          <div class="mega-cols">
+            <div class="mega-col" role="group" aria-labelledby="mega-dev">
+              <p class="mega-h" id="mega-dev">Development</p>
+              <a class="mega-link" href="/en/services#custom">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/><path d="m14 5-4 14"/></svg></span>
+                <span class="t">Custom software</span>
+                <span class="d">Web and mobile apps, internal systems</span>
+              </a>
+              <a class="mega-link" href="/en/services#integrations">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2"/><path d="M15 7h2a5 5 0 0 1 0 10h-2"/><path d="M8 12h8"/></svg></span>
+                <span class="t">Integrations and automation</span>
+                <span class="d">Connected systems, Google Workspace, AI</span>
+              </a>
+              <a class="mega-link" href="/en/development-takeover">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="m14 4 4 4-4 4"/><path d="M20 16H7"/><path d="m10 12-4 4 4 4"/></svg></span>
+                <span class="t">Development takeover</span>
+                <span class="d">From your previous supplier, with a free review</span>
+              </a>
+            </div>
+            <div class="mega-col" role="group" aria-labelledby="mega-ops">
+              <p class="mega-h" id="mega-ops">Operations and growth</p>
+              <a class="mega-link" href="/en/hosting">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01"/><path d="M7 16.5h.01"/></svg></span>
+                <span class="t">Hosting and operations</span>
+                <span class="d">Website, domain, business email, maintenance</span>
+              </a>
+              <a class="mega-link" href="/en/services#local-business">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span class="t">Websites for local businesses</span>
+                <span class="d">We look after it, you email us the changes</span>
+              </a>
+              <a class="mega-link" href="/en/training">
+                <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span>
+                <span class="t">Training and consulting</span>
+                <span class="d">Claude Code and Codex, workshops for companies</span>
+              </a>
+            </div>
+          </div>
+          <div class="mega-foot">
+            <span>We reply within a few hours.</span>
+            <a href="/en/services">All services on one page →</a>
+          </div>
+        </div>
+      </details>
+      <!-- MENU-SLUZBY:END -->
+      <!-- MENU-CLANKY:START (stejné na všech stránkách, liší se jen aria-current) -->
+      <details class="nav-group">
+        <summary class="nav-link">Articles</summary>
+        <div class="nav-menu">
+          <a class="nav-menu-link" href="/en/guide">Internet guide</a>
+          <a class="nav-menu-link" href="/en/dead-internet">Dead internet</a>
+          <a class="nav-menu-link" href="/en/payments">Accepting payments</a>
+          <a class="nav-menu-link" href="/en/prd">What is a PRD?</a>
+          <a class="nav-menu-link" href="/en/shipping">Shipping to customers</a>
+          <a class="nav-menu-link" href="/en/choosing-ai">Which AI for your business</a>
+          <a class="nav-menu-link" href="/en/ecommerce">Starting an online store</a>
+          <a class="nav-menu-link" href="/en/analytics">Analytics without cookies</a>
+          <a class="nav-menu-link" href="/en/starlink">We use Starlink</a>
+          <a class="nav-menu-link" href="/en/mcp-server">What is an MCP server?</a>
+          <a class="nav-menu-link" href="/en/invoicing">How to invoice</a>
+          <a class="nav-menu-link" href="/en/ai-orchestrator">AI orchestrator</a>
+          <a class="nav-menu-link" href="/en/qr-codes" aria-current="page">How to use QR codes</a>
+        </div>
+      </details>
+      <!-- MENU-CLANKY:END -->
+      <a class="nav-link" href="/en/projects">
+        Projects<span class="nav-more"> and references</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+    <details class="nav-group nav-lang">
+      <summary class="nav-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="vh">Language: </span>English
+      </summary>
+      <div class="nav-menu">
+        <a class="nav-menu-link" href="/qr-kody" hreflang="cs" lang="cs">Čeština</a>
+        <a class="nav-menu-link" href="/en/qr-codes" hreflang="en" lang="en" aria-current="true">English</a>
+        <a class="nav-menu-link" href="/vi/qr-codes" hreflang="vi" lang="vi">Tiếng Việt</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+
+<main class="h-entry">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/en/">Home</a><span class="sep">/</span><span aria-current="page">How to use QR codes</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">Article · <time class="dt-published" datetime="2026-12-29">December 29, 2026</time></p>
+      <h1 class="p-name">How to use QR codes</h1>
+      <p class="lead p-summary">Anyone can make a QR code in a minute and for free. The trouble starts later: the code on your printed flyers stops working, a customer shows you a confirmation of a payment that never arrived, or nobody scans the code at all. And from January 1, 2027, sellers of goods in the Czech Republic get a new European guarantee notice with a QR code built right into it. We'll go through where a code makes sense, how to make one that lasts for years, how to get paid with it, and how to avoid being cheated.</p>
+      <p class="byline"><span class="p-author h-card">Daniel Hromada</span>, Indigo Studio · 13-minute read</p>
+      <data class="u-url" value="https://indigostudio.cz/en/qr-codes"></data>
+      <a class="u-bridgy-fed" href="https://fed.brid.gy/" hidden="from-humans"></a>
+    </header>
+
+    <nav class="toc" aria-label="Contents">
+      <ol>
+        <li><a href="#co-to-je"><span class="n">1</span>What a QR code is</a></li>
+        <li><a href="#kde"><span class="n">2</span>Where it makes sense</a></li>
+        <li><a href="#trvanlivost"><span class="n">3</span>A code that lasts</a></li>
+        <li><a href="#vyroba"><span class="n">4</span>Making and printing</a></li>
+        <li><a href="#platba"><span class="n">5</span>QR payments</a></li>
+        <li><a href="#podvody"><span class="n">6</span>Fraud</a></li>
+        <li><a href="#povinnosti"><span class="n">7</span>What changes in 2027</a></li>
+        <li><a href="#slovnicek"><span class="n">8</span>Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="guide e-content">
+      <section class="chapter" id="co-to-je" aria-labelledby="h-co-to-je">
+        <p class="num">01</p>
+        <h2 id="h-co-to-je">What a QR code is and what it isn't</h2>
+        <p>A QR code is a short text written in little squares. Most often it is a web address, but it can also be a payment order, a business card, or a Wi-Fi login. The phone reads the text and offers the next step. The code itself doesn't launch anything and doesn't know who scanned it.</p>
+        <p>It was invented at the Japanese company DENSO WAVE and introduced in 1994, because a barcode could hold only about twenty characters. You no longer need a special app for it: the iPhone has read QR codes directly with its camera since the fall of 2017. Using them is free for businesses too, with no license and no application.</p>
+        <div class="facts">
+          <div class="fact"><strong>CZK 0</strong><span>is what it costs to use QR codes, even if you make money with them.</span></div>
+          <div class="fact"><strong>87%</strong><span>of people aged 16 and over in the Czech Republic use a smartphone. Over the age of 75 it is 35%.</span></div>
+          <div class="fact"><strong>31%</strong><span>of people pay by QR code in a store or online.</span></div>
+          <div class="fact"><strong>1 in 5</strong><span>small business owners accepts QR payments on the spot.</span></div>
+          <div class="fact"><strong>3 seconds</strong><span>is the average time for an instant payment to reach the account.</span></div>
+          <div class="fact"><strong>January 1, 2027</strong><span>is when sellers of goods get the legal guarantee notice with a QR code.</span></div>
+        </div>
+        <p class="src">Sources: <a href="https://www.qrcode.com/en/history/" rel="noopener">DENSO WAVE, history</a> and <a href="https://www.qrcode.com/en/faq.html" rel="noopener">FAQ</a>, <a href="https://techcrunch.com/2017/09/13/ios-11-is-a-second-chance-for-qr-codes-and-nfc-to-hit-it-big" rel="noopener">TechCrunch</a> (September 2017), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">ČSÚ</a> (November 2026), ČNB and Ipsos: <a href="https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Okamzite-platby-u-Cechu-boduji.-Aktivne-jepouziva-uz-vetsina-populace-99-klientu-je-s-nimi-spokojeno" rel="noopener">1,007 people aged 18 to 65</a> and <a href="https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Okamzite-platby-CNB-setri-podnikatelum-cas-i-penize-QR-kod-vmiste-prodeje-presto-zatim-vyuziva-jen-petina-znich" rel="noopener">300 sole traders and companies with up to five employees</a> (collected in October 2025), <a href="https://www.zakonyprolidi.cz/cs/2026-271" rel="noopener">Act No. 271/2026 Coll.</a></p>
+      </section>
+
+      <section class="chapter" id="kde" aria-labelledby="h-kde">
+        <p class="num">02</p>
+        <h2 id="h-kde">Where a code makes sense and where it doesn't</h2>
+        <p>Think of a QR code as a shortcut for someone who already wants something: to pay, to book, to open a manual. It saves them typing. Don't expect it to bring in new customers. There are few measurements, but the results are low: in a US experiment with oyster packaging, 1.2% of people scanned the code with their own phone. Covid posters at 40 sites in the city of Dunedin, New Zealand, were scanned at half of the sites by roughly a tenth of arrivals at most. We found no Czech figures outside of payments.</p>
+        <div class="ctable-wrap">
+          <table class="ctable">
+            <thead><tr><th scope="col">Place</th><th scope="col">Does it make sense?</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Invoice</th><td>Yes</td><td>The customer pays without copying the account number and payment reference.</td></tr>
+              <tr><th scope="row">Counter, receipt</th><td>Yes</td><td>The person is standing right there with a phone at hand. Good for payments and for reviews.</td></tr>
+              <tr><th scope="row">Shop window, door</th><td>Yes, with a caption</td><td>Bookings or questions after closing time.</td></tr>
+              <tr><th scope="row">Machine, product</th><td>Yes</td><td>The manual, warranty, or service contact exactly where it is needed.</td></tr>
+              <tr><th scope="row">Business card</th><td>As an extra</td><td>Keep the phone number and email in plain text too.</td></tr>
+              <tr><th scope="row">Poster, flyer</th><td>Depends on the place</td><td>Where people can comfortably stop.</td></tr>
+              <tr><th scope="row">Moving vehicle, roadside billboard</th><td>No</td><td>Allow at least fifteen seconds for a scan. A large name and a short address do more.</td></tr>
+              <tr><th scope="row">Email, your own website on a phone</th><td>No</td><td>You can't point a camera at the display you are holding. Use a link instead.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Two things always belong next to the code. A caption saying what happens after scanning (“Pay”, “Book”), and a short address for anyone who can't scan it. Between the ages of 65 and 74, 74% of people have a smartphone; over 75 it is only a third.</p>
+        <ul class="list">
+          <li><strong>A menu available only by QR code is a risk.</strong> In a US survey from 2025, 37% of people liked QR menus and 58% would gladly go back to paper. There is no Czech figure. Czech law does not ban QR menus. But it wants the price shown on the goods or in a price list in a visible place, and it allows another way only when neither of these can be used. In 2015 the Regional Court in Plzeň did not accept a guesthouse's accommodation price list published only on its website. Our reading is that the code should be an addition to paper or a board.</li>
+          <li><strong>Google gives you a review code for free.</strong> You create it in your Business Profile, for now only in a browser on a computer. A discount or a gift for a review is against Google's rules. So is asking only satisfied customers for a review.</li>
+          <li><strong>Your phone can make a Wi-Fi code by itself.</strong> Both iPhone and Android can do it. The password is written in the code in readable form, so use it only for a guest network, never for the company one.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://jareonline.org/articles/to-scan-or-not-to-scan-the-question-of-consumer-behavior-and-qr-codes-on-food-packages/" rel="noopener">oyster packaging experiment, USA</a> (2019), <a href="https://pubmed.ncbi.nlm.nih.gov/33767478" rel="noopener">measurement in Dunedin, New Zealand</a> (2021), <a href="https://www.nngroup.com/articles/qr-code-guidelines/" rel="noopener">Nielsen Norman Group</a> (2024), <a href="https://www.nottinghamshire.gov.uk/global-content/how-to-create-accessible-content/qr-codes" rel="noopener">Nottinghamshire County Council rules</a> (2026), <a href="https://csu.gov.cz/docs/107508/e3191da6-11d9-b021-3b67-264ee6d6b659/06200426.pdf?version=1.0" rel="noopener">ČSÚ</a> (2026), <a href="https://www.ipsos.com/en-us/qr-code-menus-are-growing-even-less-popular" rel="noopener">Ipsos, USA</a> (July 2025), <a href="https://www.zakonyprolidi.cz/cs/1990-526" rel="noopener">Czech Price Act, Section 13</a>, <a href="https://vyhledavac.nssoud.cz/DokumentOriginal/Index/539955" rel="noopener">judgment 30A 119/2014</a> (2015), Google: <a href="https://support.google.com/business/answer/16816815?hl=en" rel="noopener">review code</a>, <a href="https://support.google.com/contributionpolicy/answer/7400114?hl=en" rel="noopener">review rules</a> and <a href="https://support.google.com/android/answer/9075847?hl=en" rel="noopener">sharing Wi-Fi</a>, <a href="https://support.apple.com/en-us/guide/iphone/iph96e6aa9bb/ios" rel="noopener">Apple, sharing Wi-Fi</a>, <a href="https://github.com/zxing/zxing/wiki/Barcode-Contents" rel="noopener">how Wi-Fi is written in a code</a></p>
+      </section>
+
+      <section class="chapter" id="trvanlivost" aria-labelledby="h-trvanlivost">
+        <p class="num">03</p>
+        <h2 id="h-trvanlivost">A code that lasts for years</h2>
+        <p>People say that QR codes expire. The code itself cannot expire, it is just a picture. What can expire is the address inside it. That is why the most important question is whose address it is.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>Static code <span>carries your address directly</span></h3>
+            <p>It is free, needs no account, and nobody can switch it off. Once printed, the address in it can't be changed.</p>
+          </div>
+          <div class="cmp">
+            <h3>Dynamic code <span>carries the generator's address</span></h3>
+            <p>The generator sends the visitor on, so the destination can be changed and the visits counted. It works only as long as the generator's service runs.</p>
+          </div>
+        </div>
+        <p>With dynamic codes, “free” often means a trial period or a limit. Uniqode and QR Code Creator switch codes off when the trial or subscription ends, and a free dynamic code from QR Tiger stops working after 500 scans. This is not true of all of them: Bitly says its free links do not expire, but you can't change their destination without paying. It is easy to check. Scan the code and look at the address your phone offers. If your own domain isn't in it, the code depends on someone else.</p>
+        <p>But even your own address doesn't last forever if you stop paying for it. In late 2026, codes on service labels of Xerox printers in the United Kingdom started leading to a Chinese adult website. The old domain of an acquired company had lapsed, and somebody else obtained it in October. Heinz ketchup in Germany ended up in a similar way in 2015, when the code on a bottle belonged to a contest that was over. With a .cz domain you have 60 days after expiry to renew it, but the website may stop working after just 30 days. After that the domain goes to auction.</p>
+        <div class="tip">
+          <strong>The best of both: a static code with a short address on your own domain</strong>
+          <p>Put something like vasefirma.cz/letak in the code and set on your website where it should lead. You can change the destination at any time and pay no subscription. If every flyer and every shop window gets its own address, you will also see what people really scan. It is enough to count visits per day, without cookies and without data about people. We describe how in the article <a href="/en/analytics">Analytics without cookies</a>. Never cancel an address that has been printed, only redirect it, and turn on automatic renewal for the domain.</p>
+        </div>
+        <p class="src">Sources: <a href="https://www.drweb.de/qr-code-generator-vergleich/" rel="noopener">Dr. Web, generator comparison</a> (2026), <a href="https://www.uniqode.com/pricing" rel="noopener">Uniqode</a>, <a href="https://help.qrcodecreator.com/en/articles/10394536-what-happens-to-my-qr-codes-when-the-trial-period-ends" rel="noopener">QR Code Creator</a> (October 2026), <a href="https://qrtiger.helpscoutdocs.com/article/201-is-using-qr-tiger-free" rel="noopener">QR Tiger</a> (2025), <a href="https://bitly.com/blog/bitly-free-plan/" rel="noopener">Bitly</a> (April 2026), Xerox: <a href="https://techradar.com/pro/xerox-forced-to-fix-printer-qr-code-after-it-sends-uk-users-to-adult-websites" rel="noopener">TechRadar</a> and <a href="https://www.bluewin.ch/en/news/qr-code-on-british-printers-links-to-a-porn-site-li.3694924" rel="noopener">Bluewin</a> (December 2026), Heinz: <a href="https://thenextweb.com/news/heinz-qr-code-leads-customer-to-porn-or-why-you-should-hold-on-to-your-domains" rel="noopener">The Next Web</a> and <a href="https://www.foodengineeringmag.com/articles/94138-heinz-apologizes-after-qr-code-links-to-porn-site" rel="noopener">Food Engineering</a> (2015), <a href="https://www.nic.cz/files/nic/doc/Pravidla_registrace_CZ.pdf" rel="noopener">CZ.NIC registration rules</a> (2026), <a href="https://www.e15.cz/byznys/spravce-ceske-internetove-domeny-zarizl-spekulanty-a-preprodejce-se-svym-napadem-chce-do-zahranici-1426196" rel="noopener">e15, domain auctions</a> (2025)</p>
+      </section>
+
+      <section class="chapter" id="vyroba" aria-labelledby="h-vyroba">
+        <p class="num">04</p>
+        <h2 id="h-vyroba">How to make and print a code</h2>
+        <p>Start with the address, not the generator. The longer it is, the more squares the code needs and the smaller each of them is. Both codes below lead to this article (in Czech) and are the same size. The one on the right simply has a longer address with tracking tags.</p>
+        <div class="qrduo">
+          <figure>
+            <svg viewBox="0 0 33 33" role="img" aria-label="QR code with the short address indg.cz/qr-kody, 25 by 25 squares"><path fill="#fff" d="M0 0h33v33H0z"/><path fill="#0C0D16" shape-rendering="crispEdges" d="M4 4h7v1H4zM14 4h1v1H14zM16 4h1v1H16zM18 4h1v1H18zM20 4h1v1H20zM22 4h7v1H22zM4 5h1v1H4zM10 5h1v1H10zM13 5h2v1H13zM17 5h1v1H17zM19 5h2v1H19zM22 5h1v1H22zM28 5h1v1H28zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM12 6h1v1H12zM14 6h1v1H14zM19 6h1v1H19zM22 6h1v1H22zM24 6h3v1H24zM28 6h1v1H28zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h2v1H12zM17 7h1v1H17zM19 7h2v1H19zM22 7h1v1H22zM24 7h3v1H24zM28 7h1v1H28zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM12 8h2v1H12zM17 8h1v1H17zM20 8h1v1H20zM22 8h1v1H22zM24 8h3v1H24zM28 8h1v1H28zM4 9h1v1H4zM10 9h1v1H10zM12 9h4v1H12zM18 9h3v1H18zM22 9h1v1H22zM28 9h1v1H28zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h7v1H22zM12 11h2v1H12zM18 11h1v1H18zM20 11h1v1H20zM4 12h1v1H4zM6 12h5v1H6zM13 12h3v1H13zM17 12h2v1H17zM22 12h5v1H22zM4 13h1v1H4zM7 13h1v1H7zM11 13h1v1H11zM13 13h1v1H13zM17 13h1v1H17zM23 13h1v1H23zM27 13h1v1H27zM6 14h1v1H6zM10 14h1v1H10zM15 14h3v1H15zM19 14h1v1H19zM21 14h1v1H21zM23 14h1v1H23zM25 14h1v1H25zM27 14h2v1H27zM4 15h2v1H4zM13 15h2v1H13zM18 15h1v1H18zM24 15h1v1H24zM28 15h1v1H28zM4 16h1v1H4zM7 16h1v1H7zM9 16h2v1H9zM13 16h2v1H13zM16 16h3v1H16zM20 16h3v1H20zM24 16h1v1H24zM26 16h3v1H26zM4 17h1v1H4zM6 17h1v1H6zM9 17h1v1H9zM13 17h1v1H13zM17 17h1v1H17zM20 17h1v1H20zM23 17h1v1H23zM25 17h1v1H25zM27 17h1v1H27zM4 18h1v1H4zM6 18h1v1H6zM10 18h1v1H10zM15 18h11v1H15zM27 18h2v1H27zM4 19h1v1H4zM8 19h2v1H8zM13 19h1v1H13zM15 19h1v1H15zM18 19h1v1H18zM22 19h3v1H22zM28 19h1v1H28zM4 20h1v1H4zM7 20h1v1H7zM10 20h4v1H10zM15 20h1v1H15zM17 20h8v1H17zM26 20h1v1H26zM12 21h1v1H12zM16 21h1v1H16zM19 21h2v1H19zM24 21h2v1H24zM4 22h7v1H4zM13 22h1v1H13zM18 22h1v1H18zM20 22h1v1H20zM22 22h1v1H22zM24 22h1v1H24zM26 22h3v1H26zM4 23h1v1H4zM10 23h1v1H10zM12 23h1v1H12zM16 23h1v1H16zM20 23h1v1H20zM24 23h2v1H24zM27 23h1v1H27zM4 24h1v1H4zM6 24h3v1H6zM10 24h1v1H10zM12 24h3v1H12zM16 24h9v1H16zM26 24h3v1H26zM4 25h1v1H4zM6 25h3v1H6zM10 25h1v1H10zM12 25h1v1H12zM17 25h6v1H17zM24 25h5v1H24zM4 26h1v1H4zM6 26h3v1H6zM10 26h1v1H10zM12 26h1v1H12zM14 26h3v1H14zM20 26h1v1H20zM25 26h2v1H25zM28 26h1v1H28zM4 27h1v1H4zM10 27h1v1H10zM15 27h1v1H15zM18 27h8v1H18zM28 27h1v1H28zM4 28h7v1H4zM12 28h1v1H12zM15 28h2v1H15zM19 28h1v1H19zM21 28h1v1H21zM23 28h6v1H23z"/></svg>
+            <figcaption><strong>23-character address</strong>25 × 25 squares, easier to read from a distance</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 49 49" role="img" aria-label="QR code with a long address and tracking tags, 41 by 41 squares"><path fill="#fff" d="M0 0h49v49H0z"/><path fill="#0C0D16" shape-rendering="crispEdges" d="M4 4h7v1H4zM12 4h1v1H12zM14 4h2v1H14zM18 4h1v1H18zM23 4h1v1H23zM26 4h2v1H26zM32 4h2v1H32zM35 4h2v1H35zM38 4h7v1H38zM4 5h1v1H4zM10 5h1v1H10zM12 5h1v1H12zM14 5h1v1H14zM16 5h6v1H16zM24 5h5v1H24zM30 5h1v1H30zM38 5h1v1H38zM44 5h1v1H44zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM13 6h2v1H13zM19 6h1v1H19zM22 6h1v1H22zM24 6h3v1H24zM28 6h1v1H28zM34 6h2v1H34zM38 6h1v1H38zM40 6h3v1H40zM44 6h1v1H44zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h1v1H12zM15 7h6v1H15zM22 7h6v1H22zM30 7h2v1H30zM33 7h1v1H33zM35 7h2v1H35zM38 7h1v1H38zM40 7h3v1H40zM44 7h1v1H44zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM14 8h2v1H14zM17 8h4v1H17zM22 8h2v1H22zM25 8h1v1H25zM28 8h5v1H28zM38 8h1v1H38zM40 8h3v1H40zM44 8h1v1H44zM4 9h1v1H4zM10 9h1v1H10zM13 9h1v1H13zM15 9h2v1H15zM18 9h1v1H18zM20 9h5v1H20zM26 9h1v1H26zM28 9h1v1H28zM30 9h1v1H30zM32 9h1v1H32zM35 9h2v1H35zM38 9h1v1H38zM44 9h1v1H44zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h1v1H22zM24 10h1v1H24zM26 10h1v1H26zM28 10h1v1H28zM30 10h1v1H30zM32 10h1v1H32zM34 10h1v1H34zM36 10h1v1H36zM38 10h7v1H38zM12 11h2v1H12zM16 11h1v1H16zM20 11h3v1H20zM26 11h3v1H26zM31 11h1v1H31zM33 11h2v1H33zM4 12h1v1H4zM6 12h2v1H6zM9 12h3v1H9zM13 12h1v1H13zM15 12h2v1H15zM20 12h4v1H20zM25 12h1v1H25zM30 12h1v1H30zM32 12h3v1H32zM38 12h1v1H38zM41 12h1v1H41zM43 12h2v1H43zM4 13h2v1H4zM8 13h2v1H8zM14 13h1v1H14zM16 13h3v1H16zM23 13h1v1H23zM25 13h1v1H25zM27 13h1v1H27zM30 13h1v1H30zM32 13h9v1H32zM42 13h1v1H42zM44 13h1v1H44zM5 14h1v1H5zM10 14h1v1H10zM12 14h3v1H12zM16 14h2v1H16zM19 14h4v1H19zM24 14h1v1H24zM26 14h2v1H26zM29 14h2v1H29zM32 14h1v1H32zM34 14h1v1H34zM37 14h2v1H37zM42 14h2v1H42zM8 15h1v1H8zM11 15h1v1H11zM13 15h1v1H13zM18 15h1v1H18zM20 15h1v1H20zM26 15h1v1H26zM28 15h4v1H28zM34 15h1v1H34zM36 15h1v1H36zM39 15h1v1H39zM44 15h1v1H44zM4 16h4v1H4zM10 16h2v1H10zM14 16h1v1H14zM16 16h2v1H16zM19 16h3v1H19zM23 16h1v1H23zM26 16h1v1H26zM29 16h5v1H29zM35 16h1v1H35zM39 16h1v1H39zM41 16h2v1H41zM4 17h1v1H4zM7 17h1v1H7zM12 17h1v1H12zM14 17h2v1H14zM19 17h1v1H19zM27 17h1v1H27zM29 17h2v1H29zM33 17h3v1H33zM38 17h2v1H38zM44 17h1v1H44zM4 18h1v1H4zM7 18h2v1H7zM10 18h6v1H10zM18 18h1v1H18zM20 18h1v1H20zM22 18h1v1H22zM26 18h1v1H26zM28 18h3v1H28zM32 18h2v1H32zM35 18h2v1H35zM38 18h2v1H38zM42 18h3v1H42zM5 19h1v1H5zM7 19h2v1H7zM11 19h2v1H11zM15 19h1v1H15zM19 19h1v1H19zM23 19h3v1H23zM28 19h1v1H28zM30 19h2v1H30zM38 19h1v1H38zM41 19h1v1H41zM4 20h2v1H4zM10 20h3v1H10zM15 20h1v1H15zM17 20h2v1H17zM22 20h6v1H22zM32 20h1v1H32zM34 20h1v1H34zM36 20h1v1H36zM40 20h1v1H40zM43 20h2v1H43zM4 21h1v1H4zM11 21h2v1H11zM16 21h1v1H16zM19 21h1v1H19zM21 21h2v1H21zM24 21h1v1H24zM26 21h3v1H26zM30 21h2v1H30zM36 21h2v1H36zM39 21h1v1H39zM5 22h2v1H5zM10 22h1v1H10zM12 22h1v1H12zM14 22h4v1H14zM20 22h2v1H20zM24 22h2v1H24zM29 22h1v1H29zM31 22h4v1H31zM38 22h1v1H38zM40 22h2v1H40zM7 23h2v1H7zM13 23h1v1H13zM18 23h3v1H18zM23 23h1v1H23zM26 23h2v1H26zM30 23h1v1H30zM32 23h3v1H32zM37 23h3v1H37zM41 23h3v1H41zM4 24h1v1H4zM6 24h2v1H6zM9 24h2v1H9zM12 24h1v1H12zM14 24h1v1H14zM18 24h1v1H18zM22 24h3v1H22zM26 24h1v1H26zM30 24h1v1H30zM33 24h3v1H33zM37 24h2v1H37zM40 24h4v1H40zM4 25h1v1H4zM7 25h1v1H7zM9 25h1v1H9zM12 25h1v1H12zM14 25h3v1H14zM18 25h3v1H18zM22 25h3v1H22zM26 25h2v1H26zM32 25h5v1H32zM38 25h3v1H38zM42 25h3v1H42zM4 26h5v1H4zM10 26h1v1H10zM12 26h2v1H12zM15 26h1v1H15zM19 26h3v1H19zM24 26h4v1H24zM29 26h2v1H29zM32 26h1v1H32zM34 26h1v1H34zM36 26h3v1H36zM43 26h1v1H43zM6 27h2v1H6zM9 27h1v1H9zM13 27h1v1H13zM18 27h3v1H18zM22 27h1v1H22zM24 27h1v1H24zM28 27h3v1H28zM35 27h6v1H35zM44 27h1v1H44zM5 28h1v1H5zM9 28h2v1H9zM12 28h1v1H12zM14 28h1v1H14zM16 28h2v1H16zM21 28h1v1H21zM24 28h1v1H24zM27 28h5v1H27zM33 28h1v1H33zM37 28h1v1H37zM39 28h1v1H39zM42 28h1v1H42zM44 28h1v1H44zM4 29h4v1H4zM11 29h1v1H11zM13 29h2v1H13zM16 29h4v1H16zM22 29h2v1H22zM28 29h1v1H28zM31 29h3v1H31zM35 29h4v1H35zM41 29h2v1H41zM44 29h1v1H44zM4 30h4v1H4zM9 30h2v1H9zM13 30h1v1H13zM15 30h2v1H15zM19 30h2v1H19zM22 30h3v1H22zM26 30h1v1H26zM28 30h3v1H28zM33 30h1v1H33zM35 30h2v1H35zM39 30h1v1H39zM41 30h1v1H41zM43 30h2v1H43zM6 31h3v1H6zM12 31h4v1H12zM17 31h4v1H17zM23 31h1v1H23zM25 31h2v1H25zM30 31h2v1H30zM35 31h2v1H35zM41 31h1v1H41zM44 31h1v1H44zM4 32h1v1H4zM7 32h1v1H7zM10 32h1v1H10zM12 32h1v1H12zM14 32h3v1H14zM20 32h3v1H20zM25 32h3v1H25zM29 32h4v1H29zM34 32h3v1H34zM40 32h2v1H40zM43 32h2v1H43zM8 33h1v1H8zM12 33h1v1H12zM14 33h1v1H14zM16 33h5v1H16zM22 33h2v1H22zM26 33h1v1H26zM28 33h1v1H28zM30 33h1v1H30zM32 33h2v1H32zM36 33h1v1H36zM39 33h1v1H39zM42 33h1v1H42zM4 34h1v1H4zM6 34h1v1H6zM8 34h5v1H8zM14 34h1v1H14zM16 34h1v1H16zM18 34h2v1H18zM22 34h1v1H22zM24 34h2v1H24zM27 34h8v1H27zM36 34h3v1H36zM40 34h3v1H40zM6 35h3v1H6zM12 35h2v1H12zM15 35h3v1H15zM20 35h2v1H20zM24 35h1v1H24zM26 35h1v1H26zM28 35h1v1H28zM32 35h3v1H32zM38 35h1v1H38zM41 35h4v1H41zM5 36h1v1H5zM8 36h1v1H8zM10 36h1v1H10zM12 36h3v1H12zM16 36h3v1H16zM21 36h3v1H21zM25 36h1v1H25zM27 36h1v1H27zM30 36h2v1H30zM33 36h1v1H33zM36 36h8v1H36zM12 37h1v1H12zM14 37h2v1H14zM19 37h1v1H19zM22 37h3v1H22zM27 37h1v1H27zM32 37h1v1H32zM34 37h3v1H34zM40 37h2v1H40zM43 37h2v1H43zM4 38h7v1H4zM12 38h1v1H12zM17 38h1v1H17zM20 38h2v1H20zM25 38h4v1H25zM30 38h1v1H30zM33 38h4v1H33zM38 38h1v1H38zM40 38h1v1H40zM42 38h1v1H42zM4 39h1v1H4zM10 39h1v1H10zM12 39h2v1H12zM15 39h2v1H15zM20 39h1v1H20zM22 39h2v1H22zM25 39h3v1H25zM29 39h1v1H29zM31 39h1v1H31zM34 39h1v1H34zM36 39h1v1H36zM40 39h1v1H40zM4 40h1v1H4zM6 40h3v1H6zM10 40h1v1H10zM13 40h3v1H13zM17 40h1v1H17zM19 40h2v1H19zM22 40h2v1H22zM25 40h2v1H25zM28 40h1v1H28zM31 40h4v1H31zM36 40h5v1H36zM42 40h2v1H42zM4 41h1v1H4zM6 41h3v1H6zM10 41h1v1H10zM12 41h1v1H12zM14 41h3v1H14zM19 41h2v1H19zM22 41h4v1H22zM28 41h1v1H28zM30 41h4v1H30zM35 41h2v1H35zM40 41h1v1H40zM43 41h1v1H43zM4 42h1v1H4zM6 42h3v1H6zM10 42h1v1H10zM12 42h1v1H12zM14 42h2v1H14zM17 42h4v1H17zM23 42h3v1H23zM28 42h3v1H28zM34 42h1v1H34zM36 42h1v1H36zM39 42h1v1H39zM43 42h2v1H43zM4 43h1v1H4zM10 43h1v1H10zM17 43h1v1H17zM21 43h3v1H21zM25 43h1v1H25zM32 43h1v1H32zM34 43h3v1H34zM40 43h2v1H40zM43 43h1v1H43zM4 44h7v1H4zM12 44h2v1H12zM16 44h2v1H16zM20 44h7v1H20zM28 44h2v1H28zM31 44h1v1H31zM34 44h4v1H34zM43 44h1v1H43z"/></svg>
+            <figcaption><strong>96-character address</strong>41 × 41 squares, each a third smaller</figcaption>
+          </figure>
+        </div>
+        <ul class="list">
+          <li><strong>Generator:</strong> QRCode Monkey, for example, makes a static code for free and without registration, also as an SVG. That is a format you can enlarge to poster size without blurring. The sign-up offers on the same page lead to a paid service; you don't need them for a static code.</li>
+          <li><strong>Size:</strong> at least 2 × 2 cm, plus roughly one centimeter for every 10 cm of distance. A code on a poster that people read from two meters away should be about 20 cm wide. A payment code tends to be denser, and the banking standard recommends roughly 3 × 3 cm for it.</li>
+          <li><strong>Margin and colors:</strong> leave an empty strip four squares wide around the code. Print a dark code on a light background; black on white is the safest. Avoid glossy surfaces.</li>
+          <li><strong>Logo in the middle:</strong> it actually damages the code, which stays readable only thanks to its error correction reserve. In a test by the organization GS1, a code with a logo passed reliably only with the highest reserve, marked H. The code is then denser, so print it larger.</li>
+          <li><strong>Test:</strong> print one copy and scan it with both an iPhone and an Android phone from the spot where the customer will stand. Only then order the print run.</li>
+        </ul>
+        <p class="src">Sources: <a href="https://www.qrcode-monkey.com/" rel="noopener">QRCode Monkey</a> (2026), <a href="https://www.nngroup.com/articles/qr-code-guidelines/" rel="noopener">Nielsen Norman Group</a> (2024), DENSO WAVE: <a href="https://www.qrcode.com/en/howto/code.html" rel="noopener">code margin</a>, <a href="https://www.qrcode.com/en/about/version.html" rel="noopener">sizes</a> and <a href="https://www.qrcode.com/en/faq.html" rel="noopener">colors</a>, <a href="https://ref.gs1.org/docs/2025/GS1-2D-colour-guide-i10-f-25-02-10" rel="noopener">GS1, colors and logos in codes</a> (February 2025), <a href="https://qr-platba.cz/wp-content/uploads/1645-standard-qr-v1-2-cerven-2021.pdf" rel="noopener">QR Platba standard 1.2, Annex 1</a> (2021)</p>
+      </section>
+
+      <section class="chapter" id="platba" aria-labelledby="h-platba">
+        <p class="num">05</p>
+        <h2 id="h-platba">QR payments: money without a terminal</h2>
+        <p>QR Platba is a Czech standard created by the banking association in 2012. The code only pre-fills the payment order: account number, amount, and variable symbol (the Czech payment reference). The customer checks and confirms it in their bank, and the money goes straight from account to account, with no payment gateway and no terminal. The standard handles only Czech crowns. Your invoicing software or banking app will create the code.</p>
+        <p>44% of people pay invoices this way, and 31% pay for purchases in a store or online. Of the small business owners who take QR payments on the spot, 98% are satisfied. People who don't pay by QR code most often say they don't want to log in to their bank in public. So offer it alongside cards, not instead of them. According to the Czech National Bank (ČNB), banks mostly charge nothing for receiving an instant payment, but check your own price list.</p>
+        <div class="tip">
+          <strong>“Sent” does not mean paid</strong>
+          <p>Hand over the goods once you see the money in your account, not on the customer's phone. An instant payment arrives in three seconds on average and can't be taken back. But the customer's bank doesn't have to offer it. And if it fails, today it can leave as an ordinary transfer that arrives later. From August 1, 2027 at the latest, banks will not be allowed to do that without the customer's consent.</p>
+        </div>
+        <p>If an employee without access to the account stands at the counter, a service that confirms the payment directly to them comes in handy. According to price lists from December 2026, such a service takes up to 0.8% of the payment. You will find a comparison with cards and gateways in the article <a href="/en/payments">Accepting payments</a>.</p>
+        <p>From January 1, 2027, a QR payment belongs in the Czech electronic records of sales (EET) when the customer makes it at your premises or during a personal meeting. The same rules apply as for cards. A code on an invoice paid later from home is not recorded. The act on records of sales does not require you to issue a receipt. Examples are in the article <a href="/en/invoicing#eet">How to invoice</a>.</p>
+        <p>The payment code may change over time. The requests that the ČNB has collected include scanning directly with the camera, a locked amount, and limited validity of the code. But the standard is managed by the banking association and nothing has been decided; the next meeting is on January 6, 2027. The plan is for today's codes to keep working.</p>
+        <p class="src">Sources: <a href="https://qr-platba.cz/wp-content/uploads/1645-standard-qr-v1-2-cerven-2021.pdf" rel="noopener">QR Platba standard 1.2</a> (2021), ČNB: <a href="https://www.cnb.cz/export/sites/cnb/cs/verejnost/.galleries/pro_media/konference_projevy/vystoupeni_projevy/download/kubelkova_20260610_nfp_praha.pdf" rel="noopener">how Czechs pay</a> (June 2026), <a href="https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Okamzite-platby-u-Cechu-boduji.-Aktivne-jepouziva-uz-vetsina-populace-99-klientu-je-s-nimi-spokojeno" rel="noopener">survey of the public</a> (May 2026), <a href="https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Okamzite-platby-CNB-setri-podnikatelum-cas-i-penize-QR-kod-vmiste-prodeje-presto-zatim-vyuziva-jen-petina-znich" rel="noopener">survey of business owners</a> (April 2026), <a href="https://www.cnb.cz/export/sites/cnb/cs/verejnost/.galleries/pro_media/konference_projevy/vystoupeni_projevy/download/vodrazka_20260914_nfp_praha.pdf" rel="noopener">debate on the standard</a> (September 2026), <a href="https://www.cnb.cz/cs/platebni-styk/narodni-forum-pro-platby/" rel="noopener">National Payments Forum</a>, <a href="https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/certis/download/pravidla_CERTIS_priloha_09.pdf" rel="noopener">instant payment rules</a> and <a href="https://www.cnb.cz/export/sites/cnb/cs/platebni-styk/.galleries/certis/download/seznam_okamzite_platby.pdf" rel="noopener">list of participants</a> (2026), price lists of <a href="https://mo.one/cenik" rel="noopener">Mo.one</a> and <a href="https://www.cvak.cz/pro-obchodniky" rel="noopener">Cvak</a> (December 2026), <a href="https://eet.gov.cz/cs/koho-se-eet-tyka/kdo-musi-evidovat-trzby" rel="noopener">Czech Financial Administration, who records sales</a> and <a href="https://eet.gov.cz/cs/zacinam-s-eet/prakticke-informace" rel="noopener">practical information</a> (2026)</p>
+      </section>
+
+      <section class="chapter" id="podvody" aria-labelledby="h-podvody">
+        <p class="num">06</p>
+        <h2 id="h-podvody">Fraud: what is documented and how to protect yourself</h2>
+        <p>There are few documented cases in the Czech Republic, and official statistics do not track QR codes separately. Still, three types deserve attention.</p>
+        <ul class="list">
+          <li><strong>The faked payment.</strong> The most important case for sellers. In November 2026, police in the Moravian-Silesian Region announced that they had charged a man who, according to them, had a QR code issued, only pretended to pay, and showed a “confirmation” on his display. At other times he asked for cash at an ATM in exchange for a supposed transfer. There are almost 40 cases with damage of over CZK 430,000.</li>
+          <li><strong>The code stuck over another.</strong> Fake stickers appeared on Prague parking machines in November 2024 and February 2025. In the United Kingdom, 123 of the 373 councils that answered journalists' questions reported fraudulent codes in parking lots.</li>
+          <li><strong>The code with someone else's account.</strong> After the 2021 tornado, someone copied the image of a collection run by the charity Diecézní charita Brno and put their own account in it. Nobody lost money, but the charity had to explain to donors where their gifts had gone.</li>
+        </ul>
+        <p>We found no documented case of a code stuck over another in a Czech restaurant or store. That doesn't mean it hasn't happened, only that nobody tracks it. And the phone? Scanning a code is the same as reading a text. The damage usually comes later, when a person fills in their card on a fraudulent page, installs an app, or confirms a payment.</p>
+        <div class="compare">
+          <div class="cmp">
+            <h3>What the business does</h3>
+            <p>Prints the code directly in the menu or on a stand, not on a sticker. Writes the address or account number next to it. Points it to its own domain. Regularly walks around and scans the codes on display, those outdoors more often.</p>
+          </div>
+          <div class="cmp">
+            <h3>What the customer looks at</h3>
+            <p>With a link, at the address before opening it. With a payment, at the account number and the amount. The name written in a payment code guarantees nothing, and for payments in crowns banks don't have to verify it yet.</p>
+          </div>
+        </div>
+        <p>Anyone who has been cheated should immediately call their bank and the police at 158. The bank's number is on the card or on the bank's website, not in the message they received.</p>
+        <p class="src">Sources: <a href="https://polar.cz/zpravy/moravskoslezsky-kraj/cely-ms-kraj/11000057799/fiktivni-platby-v-bankovni-aplikaci-podvodnik-v-kraji-pripravil-lidi-o-430-tisic-skoncil-ve-vazbe" rel="noopener">TV Polar with a police statement</a> (November 2026), <a href="https://www.e15.cz/finexpert/banky-a-ucty/kybersmejdi-utoci-pres-qr-kody-na-parkovacich-automatech-i-v-e-mailech-jak-se-branit-pred-rostouci-hrozbou-1427895" rel="noopener">e15, missing statistics</a> (October 2025), parking in Prague: <a href="https://parking.praha.eu/cs/aktuality/?post=5858" rel="noopener">November 2024</a> and <a href="https://parking.praha.eu/cs/aktuality/?post=6388" rel="noopener">February 2025</a>, <a href="https://www.thebureauinvestigates.com/stories/2025-06-27/quishing-new-qr-code-scam-sweeps-uk-car-parks" rel="noopener">Bureau of Investigative Journalism</a> (June 2025), <a href="https://www.ceskenoviny.cz/zpravy/2198591" rel="noopener">ČTK, collection after the tornado</a> (2022), <a href="https://www.ic3.gov/PSA/2022/PSA220118" rel="noopener">FBI</a> (2022), <a href="https://www.test.de/Gefaelschte-QR-Codes-Betrug-am-Parkscheinautomat-6178561-0/" rel="noopener">Stiftung Warentest</a> (2026), <a href="https://qr-platba.cz/wp-content/uploads/1645-standard-qr-v1-2-cerven-2021.pdf" rel="noopener">QR Platba standard</a> (2021), <a href="https://www.cnb.cz/cs/cnb-news/tiskove-zpravy/Okamzite-platby-nove-iveurech.-Korunove-uz-se-vCesku-staly-standardem/" rel="noopener">ČNB, verification of payee</a> (December 2026), <a href="https://www.kybertest.cz/pomoc-pri-podvodu" rel="noopener">Czech Banking Association, help with fraud</a></p>
+      </section>
+
+      <section class="chapter" id="povinnosti" aria-labelledby="h-povinnosti">
+        <p class="num">07</p>
+        <h2 id="h-povinnosti">What changes in 2027</h2>
+        <p>From January 1, 2027, sellers of goods are to show consumers a uniform European notice on the legal guarantee, both in stores and online. The notice has a prescribed design and a QR code that leads to a European portal explaining the customer's rights. You must not change anything in it, and you don't make the code yourself, it is part of the finished file. If you sell only services, the obligation does not apply to you.</p>
+        <p>For physical stores, Czech law has an exception for ordinary everyday purchases where goods and money change hands on the spot. Exactly where its boundary lies is not clear: the European Commission's guidelines speak of all shops and even give kiosks as an example. In our view, putting up one sheet of paper is easier than researching it.</p>
+        <div class="tip">
+          <strong>What to do right away</strong>
+          <p>Download the Czech version of the notice from the <a href="https://commission.europa.eu/publications/practical-guidelines-and-high-resolution-vector-files-eu-notice-and-label-product-guarantees_en" rel="noopener">European Commission</a> website. In a store, put it up printed in at least A4 size, in color or black and white, for example by the checkout. In an online store, show it in color and prominently, for example after a click on a sentence in the header or in the cart. According to the Czech Ministry of Industry and Trade, having it only in the terms and conditions is not enough. The Commission's guidelines also ask for a clickable link and for the notice in the order confirmation. Some guides still give the date September 27, 2026, but the Czech obligation starts on January 1.</p>
+        </div>
+        <p>Two other things associated with 2027, on the other hand, are not true.</p>
+        <ul class="list">
+          <li><strong>“Barcodes are ending.”</strong> They are not. By the end of 2027, checkouts should be able to read QR-type codes in addition to barcodes. It is a voluntary goal of GS1, the organization that manages barcodes, and both forms will exist side by side.</li>
+          <li><strong>“Every product must have a QR code.”</strong> It doesn't have to. From February 18, 2027, batteries should have one. Whoever places them on the market takes care of it, meaning the manufacturer, the importer, or the private label owner. The seller checks that the battery has it. For small batteries it may be on the packaging and in the documents. Other products will get a digital passport gradually: the European Commission is preparing the rules for textiles for late 2027, and there should generally be at least 18 months to prepare.</li>
+        </ul>
+        <p>Wine has a special regime. Bottles produced since December 8, 2023 must state ingredients and nutrition information. A QR code is only one of the ways to do it, and the energy value and allergens must always be directly on the label. The page behind such a code must not contain advertising and visitors must not be tracked there. A link to the winery's regular website is therefore not enough.</p>
+        <p class="src">Sources: <a href="https://www.zakonyprolidi.cz/cs/2026-271" rel="noopener">Act No. 271/2026 Coll.</a>, <a href="https://www.zakonyprolidi.cz/cs/2012-89/zneni-20270101#p1811" rel="noopener">Czech Civil Code, Sections 1811 and 1820</a> (text as of January 1, 2027), <a href="https://commission.europa.eu/publications/practical-guidelines-and-high-resolution-vector-files-eu-notice-and-label-product-guarantees_en" rel="noopener">European Commission guidelines</a> (April 2026), <a href="https://europa.eu/youreurope/business/selling-in-eu/consumer-contracts-guarantees/eu-legal-guarantee-notice-and-garan-label/index_en.htm" rel="noopener">Your Europe, guarantee notice</a> (December 2026), <a href="https://mpo.gov.cz/cz/ochrana-spotrebitele/prehledne-o-ochrane-spotrebitele/harmonizovane-informace-o-zarukach-stitek--oznameni---aktualizace--291656/" rel="noopener">Czech Ministry of Industry and Trade</a> (July 2026), <a href="https://ref.gs1.org/guidelines/2d-in-retail/" rel="noopener">GS1</a> and <a href="https://www.gs1cz.org/standardy-sluzby/sdileni-dat/gs1-digitalni-link/" rel="noopener">GS1 Czech Republic</a>, <a href="https://eur-lex.europa.eu/eli/reg/2023/1542/oj/eng" rel="noopener">Batteries Regulation, Art. 13</a>, <a href="https://single-market-economy.ec.europa.eu/single-market/digital-product-passport/textile-apparel_en" rel="noopener">European Commission, digital passport for textiles</a>, <a href="https://eur-lex.europa.eu/eli/reg/2024/1781/oj/eng" rel="noopener">Ecodesign Regulation, Art. 4</a>, <a href="https://www.szpi.gov.cz/docDetail.aspx?docid=3382754&amp;docType=ART&amp;nid=13353" rel="noopener">SZPI, information on wine</a></p>
+      </section>
+
+      <section class="chapter" id="slovnicek" aria-labelledby="h-slovnicek">
+        <p class="num">08</p>
+        <h2 id="h-slovnicek">Glossary</h2>
+        <dl class="glossary">
+          <div><dt>Static code</dt><dd>Carries the final address or text directly. It can't be changed or switched off.</dd></div>
+          <div><dt>Dynamic code</dt><dd>Carries the address of a service that sends the visitor on. The destination can be changed as long as the service runs.</dd></div>
+          <div><dt>Redirect</dt><dd>A website setting that sends a visitor from one address to another.</dd></div>
+          <div><dt>QR Platba</dt><dd>The Czech standard for a code that pre-fills a payment order in crowns in your bank.</dd></div>
+          <div><dt>Instant payment</dt><dd>A transfer between banks that arrives within seconds at any time of day and can't be taken back.</dd></div>
+          <div><dt>Quishing</dt><dd>Fraud in which a QR code leads to a fake page or someone else's account.</dd></div>
+          <div><dt>SVG</dt><dd>An image format that can be enlarged to any size without blurring.</dd></div>
+          <div><dt>Digital product passport</dt><dd>Product information available through a code on the product. The European Union is introducing it by product group.</dd></div>
+        </dl>
+        <p class="src">QR Code is a registered trademark of DENSO WAVE INCORPORATED.</p>
+      </section>
+    </article>
+
+    <div class="palce no-print" data-palce="qr-kody"></div>
+
+    <section class="ohlasy no-print" id="ohlasy" data-ohlasy="qr-kody"></section>
+
+    <section class="closing" id="poptavka" aria-labelledby="closing-title">
+      <div>
+        <h2 id="closing-title">Want codes that last?</h2>
+        <p>We'll set up short addresses on your domain, prepare the page the code leads to, and add visit counting without cookies. We can also help with QR payments on your website or invoices.</p>
+      </div>
+      <div class="actions">
+        <a class="button ghost" href="/en/services#integrations">Integrations and automation</a>
+        <a class="button" data-mail="QR codes for our business" href="mailto:info@indigostudio.cz?subject=QR%20codes%20for%20our%20business">Email info@indigostudio.cz</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="site-footer">
+  <div class="container">
+    <picture class="footer-logo"><source srcset="/logo-animated-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo-animated.svg" alt="" width="200" height="178" loading="lazy"></picture>
+    <p><strong>Indigo&nbsp;Studio&nbsp;s.r.o.</strong><span class="sep">·</span><wbr>Company ID&nbsp;14389096<span class="sep">·</span><wbr>VAT ID&nbsp;CZ14389096<br>Chudenická 1059/30, Hostivař, 102 00 Prague, Czech Republic</p>
+    <p><a href="/en/guestbook">Guestbook</a><span class="sep">·</span><a href="https://radio.indigostudio.cz/?lang=en">Radio Indigo</a><span class="sep">·</span><a href="https://log.indg.cz/en/">Work log</a><span class="sep">·</span><a href="/en/guide">Internet guide</a><span class="sep">·</span><a href="/en/dead-internet">Dead internet</a><span class="sep">·</span><a href="/en/payments">Accepting payments</a><span class="sep">·</span><a href="/en/prd">What is a PRD?</a><span class="sep">·</span><a href="/en/shipping">Shipping to customers</a><span class="sep">·</span><a href="/en/choosing-ai">Which AI for your business</a><span class="sep">·</span><a href="/en/ecommerce">Starting an online store</a><span class="sep">·</span><a href="/en/analytics">Analytics without cookies</a><span class="sep">·</span><a href="/en/starlink">We use Starlink</a><span class="sep">·</span><a href="/en/mcp-server">What is an MCP server?</a><span class="sep">·</span><a href="/en/invoicing">How to invoice</a><span class="sep">·</span><a href="/en/ai-orchestrator">AI orchestrator</a><span class="sep">·</span><a href="/en/qr-codes" aria-current="page">How to use QR codes</a><span class="sep">·</span><a href="/en/careers">Careers</a><span class="sep">·</span><a href="/en/media">Media kit</a><span class="sep">·</span><a href="/en/">Back to home</a></p>
+  </div>
+</footer>
+
+<script>
+  // Zdroj kampaně bez cookies: ?k=gads|sklik|li se propíše do předmětu e-mailu a textu zprávy.
+  // Předmět e-mailu je v data-mail u každého tlačítka (podle služby).
+  (function () {
+    var k = new URLSearchParams(location.search).get("k");
+    k = k && /^[a-z0-9-]{1,20}$/.test(k) ? " [" + k + "]" : "";
+    document.querySelectorAll("[data-mail]").forEach(function (a) {
+      a.href = "mailto:info@indigostudio.cz?subject=" + encodeURIComponent(a.getAttribute("data-mail") + k);
+    });
+    document.querySelectorAll("[data-wa]").forEach(function (a) {
+      a.href = "https://wa.me/420777407690?text=" + encodeURIComponent("Hello, I have an inquiry." + k);
+    });
+  })();
+</script>
+</body>
+</html>
