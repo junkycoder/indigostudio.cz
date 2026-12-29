@@ -102,6 +102,8 @@ const SHORT_LINKS = {
   // doporučující odkaz na Starlink (QR kód v obrázku a v článku /starlink, scripts/og-clanky.mjs);
   // změní-li se kód doporučení, stačí upravit tady, obrázky i QR zůstávají
   "/starlink": "https://starlink.com/?referral=RC-DF-7355203-43516-42&app_source=qr",
+  // prodej auta, inzerát na Bazoši; po prodeji smazat
+  "/auto": "https://auto.bazos.cz/inzerat/228285264/mitsubishi-space-runner-18-glxi-4x4-85-kw-bez-stk-na-opr.php",
 };
 
 // ----- Subdomény indigostudio.cz s vlastní doménou -----
